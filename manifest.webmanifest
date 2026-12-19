@@ -1,11 +1,11 @@
 {
- "name": "Step Up: SOLO",
- "short_name": "Step Up",
+ "name": "SOLO Test",
+ "short_name": "SOLO Test",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
  "background_color": "#04060f",
- "theme_color": "#04060f",
+ "theme_color": "#3a0a14",
  "lang": "de",
  "icons": [
   {

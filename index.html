@@ -5,11 +5,11 @@
 <meta name="theme-color" content="#04060f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Step Up">
+<meta name="apple-mobile-web-app-title" content="SOLO Test">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Step Up: SOLO</title>
+<title>SOLO Test</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one narrow column (phone first). Top: profile card. Bottom: floating tab bar. Quests are picture cards. Dark, cold, restrained; the artwork carries the colour. */
@@ -1907,8 +1907,10 @@ h2.gl-fh{margin:0 0 4px}
 .skt small{font-size:10.5px;color:#7ff0c8}
 .skt.lock{opacity:.5}.skt.lock img{filter:grayscale(1)}.skt.lock small{color:var(--dim)}
 </style>
+<script>window.__TEST_LOCAL=1</script>
+<style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
 </head>
-<body>
+<body><div id="testbar" aria-hidden="true">TEST · NUR LOKAL</div>
 <div id="app">
   <header class="win" id="hdr"></header>
   <div id="warn" hidden></div>
@@ -1919,17 +1921,16 @@ h2.gl-fh{margin:0 0 4px}
 <div id="modal" hidden></div>
 <div id="toast"></div>
 
-<script>try{var _l=localStorage.getItem('hunter-lang')||window.__LANG0||'';if(_l!=='de'&&_l!=='en'&&_l!=='ko')_l=/^de/i.test(navigator.language||'de')?'de':/^ko/i.test(navigator.language||'')?'ko':'en';if(_l==='en'||localStorage.getItem('hunter-lang-used-en'))document.write('<script src="lang-en.js"><\/script>');if(_l==='ko'||localStorage.getItem('hunter-lang-used-ko'))document.write('<script src="lang-ko.js"><\/script>')}catch(e){}</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>try{var _l=localStorage.getItem('huntertest-lang')||window.__LANG0||'';if(_l!=='de'&&_l!=='en'&&_l!=='ko')_l=/^de/i.test(navigator.language||'de')?'de':/^ko/i.test(navigator.language||'')?'ko':'en';if(_l==='en'||localStorage.getItem('huntertest-lang-used-en'))document.write('<script src="lang-en.js"><\/script>');if(_l==='ko'||localStorage.getItem('huntertest-lang-used-ko'))document.write('<script src="lang-ko.js"><\/script>')}catch(e){}</script>
 <script>
 (function(){
 'use strict';
-const KEY='hunter-system-v2';
+const KEY='huntertest-system-v2';
 /* ---------- Sprache (DE/EN) ---------- */
-const LANG=(function(){let l='';try{l=localStorage.getItem('hunter-lang')||''}catch(e){}
+const LANG=(function(){let l='';try{l=localStorage.getItem('huntertest-lang')||''}catch(e){}
   const OKL=x=>x==='de'||x==='en'||x==='ko';
   if(!OKL(l)){l=window.__LANG0||'';if(!OKL(l)){const n=String(navigator.language||'de').toLowerCase();l=n.indexOf('de')===0?'de':n.indexOf('ko')===0?'ko':'en'}}
-  if(l==='en'||l==='ko'){try{localStorage.setItem('hunter-lang-used-'+l,'1')}catch(e){}}
+  if(l==='en'||l==='ko'){try{localStorage.setItem('huntertest-lang-used-'+l,'1')}catch(e){}}
   return l})();
 const DS=LANG==='de'?',':'.';
 const HPL=LANG==='de'?' LP':' HP';
@@ -3839,7 +3840,7 @@ function pmRender(){
   el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\"><div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-status.webp\" style=\"object-position:50% 40%\" onerror=\"this.parentNode.remove()\"></div>{0}<div style=\"display:grid;gap:10px\">{1}{2}</div><p class=\"ob-note\">Du kannst Premium später jederzeit unter Spieler und Konto freischalten.</p>{3}</div></div></div>",obHead(Tx("Wie möchtest du starten?"),Tx("Deine Quests sind fertig. Wähle, wie du loslegst.")),obCard('pm-trial','trial',false,gico('skill-blade',44),Tx("{0} Tage gratis testen",PREM_DAYS),Tx("Alles freigeschaltet: Training mit Stoppuhr, Muskelanalyse und Monatsbericht.")),obCard('pm-free','free',false,qico('weights',46),Tx("Ohne Kauf nutzen"),Tx("Tägliche Quests passend zu deinen Antworten, dazu Level, Rang, Arena, Shop und Dungeons mit Schlüsseln. Training und Muskelanalyse sind gesperrt.")),BETA?Tx("<p class=\"ob-note\">Beta: Es wird nichts abgebucht.</p>"):'');
   document.body.appendChild(el);
 }
-function lgNeed(){try{return !localStorage.getItem('hunter-lang-ok')&&!localStorage.getItem('hunter-lang')}catch(e){return false}}
+function lgNeed(){try{return !localStorage.getItem('huntertest-lang-ok')&&!localStorage.getItem('huntertest-lang')}catch(e){return false}}
 function lgRender(){
   if(document.getElementById('lgpick'))return;
   const el=document.createElement('div');el.id='lgpick';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Sprache"));
@@ -4112,7 +4113,7 @@ function planPrev0(pl){
   if(rest.length)h+=Tx("<p class=\"dim\" style=\"font-size:13px;margin-top:6px\">Ruhetage: {0}</p>",rest.join(', '));
   return h;
 }
-function plInDrop(){try{localStorage.removeItem('hunter-plan-in')}catch(e){}plIn=null}
+function plInDrop(){try{localStorage.removeItem('huntertest-plan-in')}catch(e){}plIn=null}
 function plInModal(code,pl){
   plIn={code:code,pl:pl};
   const pr=premOn();
@@ -4122,7 +4123,7 @@ function plInModal(code,pl){
      :Tx("<p class=\"dim\" style=\"font-size:13.5px;margin-top:10px\">Ansehen ist gratis. Zum Übernehmen und Speichern brauchst du Premium.</p><div class=\"acts\" style=\"margin-top:10px\">{0}<button class=\"btn vio\" data-act=\"pl-in-prem\">Premium ansehen</button><button class=\"btn ghost\" data-act=\"pl-in-close\">Schließen</button></div>",premTrialOk()?Tx("<button class=\"btn ok\" data-act=\"prem-trial\">{0} Tage gratis testen</button>",PREM_DAYS):''))});
 }
 function planInCheck(){
-  let code='';try{code=localStorage.getItem('hunter-plan-in')||''}catch(e){}
+  let code='';try{code=localStorage.getItem('huntertest-plan-in')||''}catch(e){}
   if(!code||!S.started||modalOpen||sesOn||document.getElementById('onb'))return;
   const k=premOn()?'p':'f';
   if(plShown[k]===code)return;
@@ -4578,7 +4579,7 @@ function remsDownload(){
   if(!txt){toast(Tx("Lege zuerst eine Erinnerung an"));return}
   try{
     const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),a=document.createElement('a');
-    a.href=u;a.download='hunter-erinnerungen.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    a.href=u;a.download='huntertest-erinnerungen.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
     toast(Tx("Kalender-Eintrag geladen. Öffne die Datei und speichere ihn."));
   }catch(e){toast(Tx("Das Laden ging nicht. Versuche es in einem anderen Browser."))}
 }
@@ -5106,7 +5107,7 @@ function buildPlan(P,rec){
 }
 
 /* ---------- v23o: Körperdaten (nur auf diesem Gerät) ---------- */
-const BODY_KEY='hunter-body-v1';
+const BODY_KEY='huntertest-body-v1';
 let BODY={sex:'',born:0,h:0,w:0,waist:0,act:0,view:'',log:[]};
 try{const o=JSON.parse(localStorage.getItem(BODY_KEY)||'null');if(o&&typeof o==='object')BODY=Object.assign(BODY,o)}catch(e){}
 if(!Array.isArray(BODY.log))BODY.log=[];
@@ -5826,7 +5827,7 @@ function downloadIcs(t){
   if(!txt){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
   try{
     const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),a=document.createElement('a');
-    a.href=u;a.download='hunter-training.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    a.href=u;a.download='huntertest-training.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
     toast(Tx("Kalender-Eintrag geladen. Öffne die Datei und speichere ihn."));
   }catch(e){toast(Tx("Das Laden ging nicht. Versuche es in einem anderen Browser."))}
 }
@@ -6557,7 +6558,7 @@ function backupSave(){
   try{
     const j=JSON.stringify(Object.assign({},S,{ses:null}));
     const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),a=document.createElement('a');
-    a.href=u;a.download='hunter-sicherung-'+dayKey()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    a.href=u;a.download='huntertest-sicherung-'+dayKey()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
     S.bk=dayKey();save();toast(Tx("Sicherung gespeichert"));
   }catch(e){toast(Tx("Das Speichern ging nicht"))}
 }
@@ -7807,11 +7808,11 @@ async function chClaim(id){
 
 /* ---------- state + persistence ---------- */
 let S=defaults();
-try{const raw=localStorage.getItem(KEY)||localStorage.getItem('hunter-system-v1');if(raw)S=Object.assign(defaults(),JSON.parse(raw));migrate()}catch(e){}
+try{const raw=localStorage.getItem(KEY)||localStorage.getItem('huntertest-system-v1');if(raw)S=Object.assign(defaults(),JSON.parse(raw));migrate()}catch(e){}
 let authResolve=null,acct={guest:true,email:''},onlineErr='',sb=null,online=false,myId=null,samp=null,sampImg=false,lastSig='',lastDuelMax=0,showAll=false;
 const pendingAdd=(()=>{try{return (new URLSearchParams(location.search).get('add')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}catch(e){return ''}})();
 (function(){try{const u=new URLSearchParams(location.search),c=(u.get('plan')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,12000);
-  if(c){try{localStorage.setItem('hunter-plan-in',c)}catch(e){}u.delete('plan');const q=u.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(e){}}}catch(e){}})();
+  if(c){try{localStorage.setItem('huntertest-plan-in',c)}catch(e){}u.delete('plan');const q=u.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(e){}}}catch(e){}})();
 let dirty=false,writing=false,tmr=null,lastCard='';
 let peers=[],peersLoaded=false,unsubPeers=null;
 let duelsIn=[],unsubDuels=null,firstDuel=true,arenaSince=0;
@@ -7970,12 +7971,13 @@ async function accDelGo(){
   window.__wiped=true;
   try{clearTimeout(tmr)}catch(e){}
   dirty=false;
-  try{Object.keys(localStorage).filter(k=>/^hunter-/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{Object.keys(localStorage).filter(k=>/^huntertest-/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
   location.reload();
 }
 function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=()=>rej(new Error('load'));document.head.appendChild(e)})}
 const isRec=/type=recovery/.test(location.hash||'');
 async function initRemote(){
+  if(window.__TEST_LOCAL){onlineErr=Tx("Du spielst lokal, ohne Konto.");render();showIntro();return}
   if(!SUPABASE_URL||!SUPABASE_KEY){onlineErr=Tx("Keine Zugangsdaten in der Datei.");render();return}
   if(!window.supabase){try{await loadScript('https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js')}catch(e){}}
   if(!window.supabase){onlineErr=Tx("Die Online-Bibliothek konnte nicht geladen werden (Netzwerk oder Werbeblocker?).");render();showIntro();return}
@@ -8727,7 +8729,7 @@ document.addEventListener('click',e=>{
     case 'tour-later':{if(S.tour){S.tour.st='later';tourHide();save()}return}
     case 'tour-skip':{if(S.tour){if(tourSubEnd())return;S.unlQ=[];if(premOn())S.tourPD=1;S.tour.st='skip';if(!premOn())S.tour.pPend=0;tourHide();save()}return}
     case 'tour-start':{S.tour={st:'run',mode:'F',id:'hi'};tourEnt='';tourKey='';coachQ.length=0;coachHide();tab='quests';form=null;save();render();return}
-    case 'lg-pick':{try{localStorage.setItem('hunter-lang',id);localStorage.setItem('hunter-lang-ok','1')}catch(e){}location.reload();return}
+    case 'lg-pick':{try{localStorage.setItem('huntertest-lang',id);localStorage.setItem('huntertest-lang-ok','1')}catch(e){}location.reload();return}
     case 'pm-trial':premTrial();S.pmPick=0;save();render();toast(Tx("{0} Tage Test gestartet",PREM_DAYS));return;
     case 'pm-free':S.prem={m:'free',used:0};S.pmPick=0;syncTraining();save();render();return;
     case 'prem-open2':nextModal();modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody(id):premModalBody(id),nobtn:true});return;
@@ -9320,7 +9322,7 @@ document.addEventListener('click',e=>{
     }
     case 'gym-check':sesFinish(true);return;
     case 'stat':if(S.free>0&&S.stats[id]!=null){S.free--;S.stats[id]++;save()}break;
-    case 'lang-toggle':case 'lang':{const nl=a==='lang-toggle'?(LANG==='de'?'en':LANG==='en'?'ko':'de'):id;if(nl==='de'||nl==='en'||nl==='ko'){try{localStorage.setItem('hunter-lang',nl)}catch(e){}save();Promise.race([flush(),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(()=>location.reload())}return}
+    case 'lang-toggle':case 'lang':{const nl=a==='lang-toggle'?(LANG==='de'?'en':LANG==='en'?'ko':'de'):id;if(nl==='de'||nl==='en'||nl==='ko'){try{localStorage.setItem('huntertest-lang',nl)}catch(e){}save();Promise.race([flush(),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(()=>location.reload())}return}
     case 'settings':{
       S.name=(document.getElementById('setName').value.trim()||Tx("Spieler"));
       save();toast(Tx("Gespeichert"));break;
