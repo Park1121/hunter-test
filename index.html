@@ -1906,6 +1906,22 @@ h2.gl-fh{margin:0 0 4px}
 .skt b{font-size:11px;line-height:1.15;font-weight:600}
 .skt small{font-size:10.5px;color:#7ff0c8}
 .skt.lock{opacity:.5}.skt.lock img{filter:grayscale(1)}.skt.lock small{color:var(--dim)}
+
+.pmv>section.win{margin:0 0 8px;border:0;background:none;box-shadow:none;padding:0}
+.pmv .seg{margin-top:4px}
+
+.qhd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.qcnt{text-align:right;display:grid;gap:2px}
+.qcnt b{font-family:var(--f-d);font-size:30px;line-height:1}
+.qcnt b small{font-size:17px;color:var(--dim)}
+.qcnt span{font-size:12px;color:var(--dim)}
+.qcnt .cd{font-style:normal;font-size:12px;font-family:inherit;letter-spacing:0;color:var(--dim)}
+.qbar{margin-bottom:12px}
+
+.pill.ai{margin-left:auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;color:inherit;border:1px solid #9b6bff66;background:#1c0f3fcc}
+.pill.ai img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.pill.ai span{font-size:13px;font-weight:600}
+#main{padding-bottom:24px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2072,7 +2088,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v74';
+const APP_V='v75-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -2125,8 +2141,8 @@ function spSection(){
 }
 
 function rankSection(){
-  const r=rankOf(S.level),i=rankIdx(S.level),lo=RANK_AT[i],hi=RANK_AT[i+1],pct=hi?Math.min(100,(S.level-lo)/(hi-lo)*100):100;
-  return Tx("<section class=\"win rankbox\"><div class=\"rkrow\">{0}<div class=\"rkinfo\"><div class=\"lbl\">Rang</div><div class=\"num\" style=\"font-size:22px\">{1} {2}</div>{3}</div></div><div class=\"lbl\" style=\"margin-top:12px\">Prestige-Siegel für deine Serie</div><div class=\"pres\">{4}</div><div class=\"qp\" style=\"margin-top:6px\">Beste Serie: {5} Tage. Das Siegel steht neben deinem Namen, auch für deine Freunde.</div>{6}</section>",emblem(rkOf(),132,'big'),esc(ttlOf()),stars(prestigeOf()),hi?Tx("<div class=\"qp\">Nächster Rang {0} bei LV {1} (noch {2} Level)</div><div class=\"bar\" style=\"margin-top:6px\"><i style=\"width:{3}%\"></i></div>",RANKS[i+1],hi,hi-S.level,pct):Tx("<div class=\"qp\">Höchster Rang erreicht.</div>"),PRESTIGE.map((p,k)=>Tx("<div class=\"pz{0}\">{1}<div>{2} {3}<small>{4} Tage am Stück</small></div></div>",(S.bestStreak||0)>=p.d?' on':'',gico('seal-'+['bronze','silver','gold','diamond'][k]),'★'.repeat(k+1),p.n,p.d)).join(''),S.bestStreak||0,spSection());
+  const i=rankIdx(S.level),lo=RANK_AT[i],hi=RANK_AT[i+1],pct=hi?Math.min(100,(S.level-lo)/(hi-lo)*100):100;
+  return '<section class="win rankbox"><div class="rkrow">'+emblem(rkOf(),112,'big')+'<div class="rkinfo"><div class="lbl">'+Tx("Rang")+'</div><div class="num" style="font-size:22px">'+esc(ttlOf())+'</div>'+(hi?'<div class="qp">'+Tx("Nächster Rang {0} ab Level {1}",RANKS[i+1],hi)+'</div><div class="bar" style="margin-top:6px"><i style="width:'+pct+'%"></i></div>':'<div class="qp">'+Tx("Höchster Rang erreicht.")+'</div>')+'</div></div></section>';
 }
 function prevText(f){
   const x=calcXP(f.target,f.unit,f.type,f.rank);
@@ -2208,6 +2224,7 @@ function migrate(){
     const L0=Math.max(1,Math.floor(Number(S.level))||1),o0=Math.round((100+(L0-1)*50)*(S.xk===3?0.6:S.xk===2?1.1:2.5)),n0=need(L0);
     S.xp=Math.max(0,Math.min(n0-1,Math.round((Number(S.xp)||0)*n0/o0)));S.xk=4;ch=true}
   if(S.xk===4){const L1=Math.max(1,Math.floor(Number(S.level))||1),o1=Math.round(100+(L1-1)*21.7),n1=need(L1);S.xp=Math.max(0,Math.min(n1-1,Math.round((Number(S.xp)||0)*n1/o1)));S.xk=5;ch=true}
+  if(S.coach&&COACH_MAP[S.coach]){S.coach=COACH_MAP[S.coach];ch=true}
   if(S.xk===5){const L2=Math.max(1,Math.floor(Number(S.level))||1),o2=Math.round(3.6*(100+(L2-1)*21.7)),n2=need(L2);S.xp=Math.max(0,Math.min(n2-1,Math.round((Number(S.xp)||0)*n2/o2)));S.xk=6;ch=true}
   if(S.xe!==1){
     const CHQ={wadenheben:'db',step_up:'db',russian:'db',schraegbank:'bb'};
@@ -2674,36 +2691,10 @@ const COACH={
   daydone:[Tx("Alles geschafft heute. Gönn dir eine Pause."),Tx("Tag abgeschlossen. Das hast du gut gemacht.")],
   penalty:[Tx("Die Serie ist gerissen. Das ist okay. Wichtig ist, dass du wieder anfängst."),Tx("Nicht schlimm. Ich bin bei dir. Fang heute neu an.")],
   comeback:[Tx("Schön, dass du wieder da bist. Wir gehen es ruhig an."),Tx("Ich habe dich vermisst. Starten wir langsam.")],
-  morning:[Tx("Guten Morgen. Heute gehen wir es Schritt für Schritt an."),Tx("Ein neuer Tag, eine neue Chance.")]}},
- thyra:{n:'Thyra',t:Tx("Kühl, fordernd, Kriegerin"),q:Tx("Lob von mir zählt doppelt."),say:{
-  welcome:[Tx("Ich bin Thyra. Ich erwarte Leistung. Beweise dich."),Tx("Du hast mich gewählt. Enttäusche mich nicht.")],
-  level:[Tx("Level erreicht. Das Minimum. Weiter."),Tx("Höher. Aber ruh dich nicht darauf aus."),Tx("Ein Level. Das nächste kommt nicht von allein.")],
-  rank:[Tx("Neuer Rang. Das nenne ich Leistung."),Tx("Rangaufstieg. Du hast mich überrascht. Das passiert selten.")],
-  streak:[Tx("Die Serie steht. Halte sie."),Tx("Konstanz. Genau das erwarte ich.")],
-  daydone:[Tx("Quests erledigt. Akzeptabel. Morgen wieder."),Tx("Tag erledigt. Gut. Morgen mehr.")],
-  penalty:[Tx("Serie gerissen. Das war schwach. Heute machst du es besser."),Tx("Ausreden helfen nicht. Fang neu an.")],
-  comeback:[Tx("Du warst weg. Du weißt, was das heißt. Zurück an die Arbeit."),Tx("Endlich. Fangen wir an.")],
-  morning:[Tx("Der Tag beginnt. Deine Quests warten nicht."),Tx("Heute. Keine Ausreden.")]}},
- fenrik:{n:'Fenrik',t:Tx("Still, treu, Monsterkrieger"),q:Tx("Wenige Worte. Ich bleibe an deiner Seite."),say:{
-  welcome:[Tx("Ich bin Fenrik. Ich bleibe bei dir."),Tx("Das Rudel wächst. Willkommen.")],
-  level:[Tx("Level. Gut."),Tx("Stärker. Weiter."),Tx("Das Rudel ist stolz.")],
-  rank:[Tx("Neuer Rang. Ehre dir."),Tx("Aufstieg. Das Rudel heult für dich.")],
-  streak:[Tx("Die Serie hält. Treue zahlt sich aus."),Tx("Tag für Tag. So jagt man.")],
-  daydone:[Tx("Tag geschafft. Ruh dich aus."),Tx("Alles erledigt. Gut.")],
-  penalty:[Tx("Serie weg. Wir stehen wieder auf."),Tx("Gefallen. Aufstehen. Weiter.")],
-  comeback:[Tx("Du bist zurück. Gut. Ich habe gewartet."),Tx("Das Rudel wartet nicht ewig. Komm.")],
-  morning:[Tx("Neuer Tag. Neue Jagd."),Tx("Quests warten. Ich auch.")]}},
- ember:{n:'Ember',t:Tx("Frech, stolz, spöttisch"),q:Tx("Ich bin heißer als dein Ehrgeiz. Beweis mir das Gegenteil."),say:{
-  welcome:[Tx("Ich bin Ember. Mal sehen, ob du mich beeindruckst."),Tx("Du hast mich gewählt? Mutig. Fang an.")],
-  level:[Tx("Ein Level. Ich bin fast beeindruckt."),Tx("Hoch mit dir. Das war nicht schlecht."),Tx("Na also. Geht doch.")],
-  rank:[Tx("Neuer Rang? Okay, das war heiß."),Tx("Aufstieg. Ich sag's nur einmal: gut gemacht.")],
-  streak:[Tx("Die Serie brennt. Lass sie nicht ausgehen."),Tx("Tag für Tag. Du überraschst mich.")],
-  daydone:[Tx("Alles erledigt? Du bist ja doch zu was nütze."),Tx("Tag geschafft. Gönn dir die Asche.")],
-  penalty:[Tx("Serie weg. Hab ich's nicht gesagt? Beweis mir das Gegenteil."),Tx("Verbrannt. Fang neu an, wenn du dich traust.")],
-  comeback:[Tx("Sieh an, wer sich wieder traut."),Tx("Lange nicht gesehen. Ich dachte, du bist verglüht.")],
-  morning:[Tx("Aufstehen. Die Quests brennen nicht von allein."),Tx("Heute wieder oder wieder Ausreden?")]}}
+  morning:[Tx("Guten Morgen. Heute gehen wir es Schritt für Schritt an."),Tx("Ein neuer Tag, eine neue Chance.")]}}
 };
 const COACH_IDS=Object.keys(COACH);
+const COACH_MAP={thyra:'kaito',fenrik:'kaito',ember:'rex'};
 const COACH_MOOD={welcome:'encourage',level:'proud',rank:'cheer',streak:'proud',daydone:'cheer',penalty:'stern',comeback:'encourage',morning:'neutral'};
 const coachImg=(id,m,sm)=>'img/coach-'+id+'-'+m+(sm?'-s':'')+'.webp';
 let coachQ=[],coachTm=0;
@@ -2912,6 +2903,7 @@ function aiRender(){
 }
 function aiFab(){
   let f=document.getElementById('aifab');
+  if(f)f.remove();return;
   const show=S.started&&!aiOpen&&!document.querySelector('#onb,#lgpick,#pmpick,#cpick')&&!(S.tour&&S.tour.st==='run')&&!(S.ses&&typeof sesOn!=='undefined'&&sesOn)&&!document.getElementById('coach')&&['quests','plan','status','verlauf'].includes(tab);
   if(!show){if(f)f.remove();return}
   if(!f){f=document.createElement('button');f.id='aifab';f.type='button';f.dataset.act='ai-open';document.body.appendChild(f)}
@@ -3410,7 +3402,7 @@ function figOpen(){modal({kind:'vio',title:Tx("Deine Kampffigur"),body:'<div id=
 function figSet(id){const i=id.indexOf(':'),cat=id.slice(0,i),k=id.slice(i+1);if(!FIG_OPT[cat]||!figOk(cat,k))return;S.fig=Object.assign({},S.fig||{},{[cat]:k});save();const m=document.getElementById('figm');if(m)m.innerHTML=figBody();figStart();vib(8)}
 /* ---------- v58: Freischaltung per Level ---------- */
 const UNL={fight:2,shadows:5,arena:7};
-const TAB_F={dungeon:'fight',shop:'fight',shadows:'shadows',arena:'arena'};
+const TAB_F={dungeon:'fight',shop:'fight',arena:'arena'};
 function unlName(k){return k==='fight'?Tx("Dungeon und Shop"):k==='shadows'?Tx("Gefährten"):Tx("Freunde und Duelle")}
 function isUnl(k){if(!k||!UNL[k])return true;if(!S.unl||S.unl===1)return true;return !!S.unl[k]}
 function tabUnl(t){return isUnl(TAB_F[t])}
@@ -3631,6 +3623,20 @@ function tourTick(){
   try{tourTick2()}finally{tourBusy=false}
 }
 function tourTick2(){
+  if(!S.started){tourHide();return}
+  if(S.tour&&S.tour.st==='run'){S.tour.st='done';save()}
+  tourHide();
+  if(!S.tour){S.tour={st:'done',mode:'F',id:'hi'};save()}
+  if(!modalOpen&&!S.coachPick&&!S.pmPick&&!document.querySelector('#lgpick,#pmpick,#cpick,#onb')&&S.unl!==1&&S.unlQ&&S.unlQ.length){
+    const f=S.unlQ.shift();save();
+    if(isUnl(f)&&UNL[f]){const D={fight:Tx("Neu: Kampf. Mit Schlüsseln öffnest du Dungeons und kämpfst mit deinen Karten."),arena:Tx("Neu: Freunde. Füge Freunde hinzu und fordert euch zu Duellen heraus.")};
+      if(D[f])modal({kind:'vio',title:Tx("Freigeschaltet"),body:'<p>'+D[f]+'</p>',btn:Tx("Ansehen"),act:'unl-go'})}
+    if(f==='fight')unlGo='dungeon';else if(f==='arena')unlGo='arena';
+  }
+  return;
+}
+let unlGo='';
+function tourTick2_old(){
   if(!S.started){tourHide();return}
   const cs0=S.tour&&tourCur(),blocked=modalOpen||S.coachPick||S.pmPick||(S.ses&&sesOn&&!(cs0&&cs0.ses))||document.querySelector('#lgpick,#pmpick,#cpick,#onb');
   let T=S.tour;
@@ -4446,9 +4452,9 @@ function dayTools(d){
   else h+=Tx("<button type=\"button\" class=\"btn ghost sm wide\" data-act=\"dl-open\">Gespeicherte Tage ({0})</button>",n);
   return h+'</div>';
 }
-let libOpen=false,dtOpen=false;
+let libOpen=false,dtOpen=false,muOpen=false;
 function planBarHtml2(){
-  return '<div class="ptb"><button type="button" data-act="tp-setgo">'+Tx("Einstellungen")+'</button><button type="button" data-act="pb-lib">'+Tx("Meine Pläne")+' <span>'+libL().length+'</span></button><button type="button" data-act="pl-share" data-id="cur"'+(S.tp&&S.tp.days.some(isTrain)?'':' disabled')+'>'+Tx("Teilen")+'</button></div>';
+  return '';
 }
 function dayTools2(d){
   let h='<button type="button" class="dtm" data-act="dt-more" aria-expanded="'+dtOpen+'">'+Tx("Weitere Optionen für diesen Tag")+'<i aria-hidden="true">'+(dtOpen?'–':'+')+'</i></button>';
@@ -4460,15 +4466,11 @@ function planManage(){
   const cy=s.cyc&&s.cyc.on?Tx("{0} an, {1} Pause",s.cyc.on,s.cyc.off):Tx("{0} Tage pro Woche",s.days);
   let h='<section class="win" id="pllib"><div class="lbl" style="margin-bottom:4px">'+Tx("Plan verwalten")+'</div>';
   h+=row('tp-setopen',Tx("Einstellungen"),[s.place==='gym'?Tx("Studio"):Tx("Zu Hause"),cy,(s.time===60?'60+':s.time)+' '+Tx("Min."),FOCN[s.foc||'bal'][0]].join(' · '),tpSetOpen);
-  if(tpSetOpen)h+='<div class="pmx">'+setForm()+'<div class="acts" style="margin-top:14px"><button class="btn '+(tpArm==='gen'?'bad':'warn')+'" data-act="tp-gen">'+(tpArm==='gen'?Tx("Sicher? Alle Tage werden ersetzt"):Tx("Plan neu erstellen"))+'</button></div><p class="ob-note">'+Tx("Eigene Änderungen an den Tagen gehen dabei verloren. Deine Gewichte und Bestwerte bleiben erhalten.")+'</p><div class="acts" style="margin-top:12px"><button class="btn '+(tpArm==='off'?'bad':'ghost')+' sm" data-act="tp-off">'+(tpArm==='off'?Tx("Sicher? Plan und Tages-GYM-Quest verschwinden"):Tx("Keinen Trainingsplan mehr"))+'</button></div></div>';
-  h+=row('pb-lib',Tx("Meine Pläne"),Tx("{0} von {1} gespeichert",L.length,PL_MAX),libOpen);
-  if(libOpen){
-    h+='<div class="pmx">';
-    if(has)h+='<div class="acts"><input type="text" id="pl-name" maxlength="30" placeholder="'+Tx("Name des Plans")+'" autocomplete="off" aria-label="'+Tx("Name des Plans")+'"><button class="btn" data-act="pl-save">'+Tx("Speichern")+'</button></div>';
-    h+=L.length?L.map(x=>{const pl=planUnpack(x.p),k=String(x.at||'');const meta=pl?Tx("{0} Trainingstage · {1}",pl.nt,k.length===10?fmtDM(k.slice(8),k.slice(5,7)):''):Tx("Beschädigt");
-      return '<div class="plr"><span class="nm">'+esc(x.n)+'<small>'+esc(meta)+'</small></span><span class="plb">'+(pl?'<button class="btn ok sm" data-act="pl-act" data-id="'+esc(x.id)+'">'+Tx("Aktivieren")+'</button><button class="btn ghost sm" data-act="pl-share" data-id="'+esc(x.id)+'">'+Tx("Teilen")+'</button>':'')+'<button class="btn ghost sm" data-act="rn-open" data-k="pl" data-id="'+esc(x.id)+'">'+Tx("Umbenennen")+'</button><button class="btn '+(plDelArm===x.id?'bad':'ghost')+' sm" data-act="pl-del" data-id="'+esc(x.id)+'">'+(plDelArm===x.id?Tx("Sicher? Löschen"):Tx("Löschen"))+'</button></span></div>'}).join(''):'<p class="dim" style="font-size:13.5px;margin:8px 0">'+Tx("Noch kein Plan gespeichert.")+'</p>';
-    h+=plPasteRow()+'<div class="acts" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="pb-blank-ask">'+Tx("Mit leerem Plan neu beginnen")+'</button></div></div>';
-  }
+  if(tpSetOpen)h+='<div class="pmx">'+setForm()+'<div class="acts" style="margin-top:14px"><button class="btn '+(tpArm==='gen'?'bad':'warn')+'" data-act="tp-gen">'+(tpArm==='gen'?Tx("Sicher? Alle Tage werden ersetzt"):Tx("Plan neu erstellen"))+'</button></div><p class="ob-note">'+Tx("Eigene Änderungen an den Tagen gehen dabei verloren. Deine Gewichte und Bestwerte bleiben erhalten.")+'</p><div class="acts" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="pb-blank-ask">'+Tx("Leerer Plan")+'</button><button class="btn '+(tpArm==='off'?'bad':'ghost')+' sm" data-act="tp-off">'+(tpArm==='off'?Tx("Sicher? Plan und Tages-GYM-Quest verschwinden"):Tx("Keinen Trainingsplan mehr"))+'</button></div></div>';
+  h+=row('pb-lib',Tx("Fortschritt"),Tx("Einheiten der letzten Wochen"),libOpen);
+  if(libOpen)h+='<div class="pmx pmv">'+viewTrain()+'</div>';
+  h+=row('pm-mu',Tx("Muskeln"),Tx("Was du trainierst und was zu kurz kommt"),muOpen);
+  if(muOpen)h+='<div class="pmx pmv">'+viewMuskel()+'</div>';
   return h+'</section>';
 }
 function planBarHtml(){
@@ -4611,8 +4613,8 @@ function rmOpen(kind,id){
   modal({title:kind==='quest'?Tx("Quest-Erinnerung"):kind==='train'?Tx("Trainingserinnerung"):Tx("Offene Quests"),nobtn:true,body:body});
 }
 function viewPlan(){
-  if(!premOn())return lockView('plan')+'<section class="win plbare">'+plPasteRow()+'</section>';
-  if(!S.tp)return planIntro()+planLibSec();
+  if(!premOn())return lockView('plan');
+  if(!S.tp)return planIntro0()+blankCard();
   return (S.tp.days.some(x=>x&&x.t)?gymCard():'')+weekStrip()+dayEditor()+planManage()+'<p class="pfoot">'+HEALTH+'</p>';
 }
 
@@ -5191,7 +5193,7 @@ const obBodyStep=()=>Tx("{0}<p class=\"ob-note\">Die Taille misst du auf Höhe d
 
 
 /* ---------- v59: Fragebogen neu ---------- */
-const OB_ALL=['hi','story','name','goal','focus','level','sex','born','height','weight','act','place','time','freq','days','role','limits','coach','test','build','result','curve','oath','pay'];
+const OB_ALL=['hi','name','goal','focus','level','sex','place','time','freq','limits','coach','build','result','pay'];
 const OB_BODY=['born','height','weight','act'];
 const OB_STORY=[
  ['ob-story1','ui-intro',Tx("Jeden Tag dasselbe"),Tx("Du weißt, was du ändern willst. Aber der Alltag gewinnt immer wieder.")],
@@ -6374,6 +6376,9 @@ function defCard(){
 let defArm=false;
 
 function viewVerlauf(){
+  return viewGoals()+viewKalender();
+}
+function viewVerlauf0(){
   const T=[['kal',Tx("Kalender")],['train',Tx("Training")],['muskel',Tx("Muskeln")],['ziele',Tx("Ziele")]];
   return scene(vSub==='ziele'?'ziele':'verlauf','vbn','50% 40%')+'<div class="seg c4" role="tablist" style="margin-bottom:12px">'+T.map(([k,l])=>'<button role="tab" aria-selected="'+(vSub===k)+'" data-act="v-sub" data-id="'+k+'">'+l+'</button>').join('')+'</div>'+({kal:viewKalender,train:viewTrain,muskel:(premOn()?viewMuskel:()=>lockView('muskel')),ziele:viewGoals})[vSub]();
 }
@@ -6399,9 +6404,8 @@ function kAcc(h){
 }
 /* Status in Unterreiter */
 function stSplit(str){
-  const p=str.split(/[\u0001-\u0005]/),T=[['ueber',Tx("Profil")],['erf',Tx("Erfolge")],['konto',Tx("Konto")]];
-  const body={ueber:p[0]+p[4],erf:p[1],konto:betaSection()+kAcc(premSection()+coachSection()+remsSection()+tourSection()+p[2]+p[5]+backupSection()+guideSection())}[stSub]||p[0];
-  return '<div class="seg c3" role="tablist" style="margin-bottom:12px">'+T.map(([k,l])=>'<button role="tab" aria-selected="'+(stSub===k)+'" data-act="st-sub" data-id="'+k+'">'+l+'</button>').join('')+'</div>'+(stSub==='erf'?scene('erfolge','vbn','50% 45%'):'')+body;
+  const p=str.split(/[\u0001-\u0005]/);
+  return stSub==='konto'?betaSection()+kAcc(premSection()+coachSection()+remsSection()+p[2]+p[5]+backupSection())+'<p class="pfoot">Step Up: SOLO · '+APP_V+'</p>':p[0]+p[4];
 }
 
 /* ---------- v20: Gefährten-Karten, Team, Pausen-Spiel, Backup, Wochenrückblick ---------- */
@@ -6804,8 +6808,8 @@ function viewProfile(p){
 /* ---------- v22: Klarheit (Tabs, Erste Schritte, Hilfen, Plan aus Angaben) ---------- */
 const HEALTH=Tx("Höre auf, wenn es wehtut. Bei Vorerkrankungen oder Beschwerden sprich vorher mit einer Ärztin oder einem Arzt. Das System ersetzt keine medizinische Beratung.");
 const healthNote=()=>Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Wichtig</div></div><p class=\"dim\" style=\"font-size:13.5px\">{0}</p></section>",HEALTH);
-const GROUPS={fight:['dungeon','shadows','shop'],hero:['status','verlauf']};
-const GLAB={dungeon:Tx("Dungeon"),shadows:Tx("Gefährten"),shop:Tx("Shop"),status:Tx("Status"),verlauf:Tx("Verlauf")};
+const GROUPS={fight:['dungeon','shop'],hero:['status','verlauf','arena','konto']};
+const GLAB={dungeon:Tx("Dungeon"),shop:Tx("Shop"),status:Tx("Profil"),verlauf:Tx("Ziele"),arena:Tx("Freunde"),konto:Tx("Konto")};
 const lastSub={fight:'dungeon',hero:'status'};
 const grpOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t))||null;
 const navId=k=>GROUPS[k]?(GROUPS[k].find(t=>tabUnl(t)&&tabDot(t))||(tabUnl(lastSub[k])?lastSub[k]:GROUPS[k][0])):k;
@@ -8472,7 +8476,8 @@ const SVG_KEY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function renderHdr(){
   const r=rankOf(S.level),n=need(S.level),pct=Math.min(100,S.xp/n*100),pf=getProfile();
   document.getElementById('hdr').innerHTML=
-   Tx("{0}<div class=\"hm\"><div class=\"pname{1}\"{2}>{3} {4}</div><div class=\"ptitle\">{5}{6}{7}</div></div><div class=\"lvw\">{8}<div class=\"lvbox\"><small>Level</small><b class=\"num\">{9}</b></div></div><div class=\"xpwrap\"><div class=\"xl\"><span>Erfahrung {10}</span><span class=\"num\">{11} / {12}</span></div><div class=\"bar\" role=\"progressbar\" aria-valuenow=\"{13}\" aria-valuemax=\"{14}\"><i style=\"width:{15}%\"></i></div></div><div class=\"pills\"><span class=\"pill g\" title=\"Gold\" data-act=\"help\" data-id=\"gold\">{16}{17}</span><span class=\"pill s\" title=\"Serie in Tagen\" data-act=\"help\" data-id=\"serie\">{18}{19}</span><span class=\"pill k\" title=\"Schlüssel\" data-act=\"help\" data-id=\"schluessel\">{20}{21}</span></div>",S.avatar?avatarHtml('',S.avatar,r,S.name,S.aura):'<div class="hemb'+auCls(S.aura)+'"'+auAttr(S.aura)+'>'+emblem(rkOf(),72)+'</div>',auCls(S.aura),auAttr(S.aura),esc(S.name),stars(prestigeOf()),pf.klasse?esc(pf.klasse)+' · ':'',esc(ttlOf()),titleOf()?' · <span class="tt">'+esc(titleOf())+'</span>':'',S.avatar?emblem(rkOf(),58):'',S.level,helpBtn('xp'),S.xp,n,S.xp,n,pct,SVG_COIN,S.gold,SVG_FLAME,S.streak,SVG_KEY,S.keys);
+   Tx("{0}<div class=\"hm\"><div class=\"pname{1}\"{2}>{3} {4}</div><div class=\"ptitle\">{5}{6}{7}</div></div><div class=\"lvw\">{8}<div class=\"lvbox\"><small>Level</small><b class=\"num\">{9}</b></div></div><div class=\"xpwrap\"><div class=\"xl\"><span>Erfahrung {10}</span><span class=\"num\">{11} / {12}</span></div><div class=\"bar\" role=\"progressbar\" aria-valuenow=\"{13}\" aria-valuemax=\"{14}\"><i style=\"width:{15}%\"></i></div></div><div class=\"pills\"><span class=\"pill g\" title=\"Gold\" data-act=\"help\" data-id=\"gold\">{16}{17}</span><span class=\"pill s\" title=\"Serie in Tagen\" data-act=\"help\" data-id=\"serie\">{18}{19}</span><span class=\"pill k\" title=\"Schlüssel\" data-act=\"help\" data-id=\"schluessel\">{20}{21}</span></div>",S.avatar?avatarHtml('',S.avatar,r,S.name,S.aura):'<div class="hemb'+auCls(S.aura)+'"'+auAttr(S.aura)+'>'+emblem(rkOf(),72)+'</div>',auCls(S.aura),auAttr(S.aura),esc(S.name),'','',esc(ttlOf()),'',S.avatar?emblem(rkOf(),58):'',S.level,'',S.xp,n,S.xp,n,pct,SVG_COIN,S.gold,SVG_FLAME,S.streak,SVG_KEY,S.keys);
+  try{const pl=document.querySelector('#hdr .pills');if(pl&&S.started&&aiOn()){const w=aiWho();pl.insertAdjacentHTML('beforeend','<button type="button" class="pill ai" data-act="ai-open" aria-label="'+Tx("KI-Trainer öffnen")+'">'+(w.img?'<img alt="" src="'+w.img+'" onerror="this.remove()">':'')+'<span>'+Tx("Trainer")+'</span></button>')}}catch(e){}
 }
 function renderWarn(){
   const el=document.getElementById('warn');
@@ -8488,7 +8493,7 @@ function renderWarn(){
 }
 function renderTabs(){
   const IC={"plan": "<path d=\"M3 9.500v5M6.500 6.500v11M17.500 6.500v11M21 9.500v5M6.500 12h11\"/>", "quests": "<path d=\"M6 3h10a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z\"/><path d=\"M10 8h5M10 12h5M10 16h3\"/>", "dungeon": "<path d=\"M5 21V10a7 7 0 0 1 14 0v11\"/><path d=\"M3 21h18M9 21v-7a3 3 0 0 1 6 0v7\"/>", "status": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.2-4.2 4-6 8-6s6.8 1.8 8 6\"/>", "arena": "<path d=\"M4 20 18 6M14 5h5v5\"/><path d=\"M20 20 6 6M5 10V5h5\"/>", "shop": "<circle cx=\"5.5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"18.5\" cy=\"12\" r=\"1.6\"/>"};
-  const T=[['quests',Tx("Heute")],['plan',Tx("Training")],['fight',Tx("Kampf")],['hero',Tx("Spieler")],['arena',Tx("Freunde")]],IK={fight:'dungeon',hero:'status'},FK={fight:'fight',arena:'arena'};
+  const T=[['quests',Tx("Heute")],['plan',Tx("Training")],['fight',Tx("Kampf")],['hero',Tx("Ich")]],IK={fight:'dungeon',hero:'status'},FK={fight:'fight'};
   document.getElementById('tabs').innerHTML=T.map(([k,l])=>{
     if(FK[k]&&!isUnl(FK[k]))return '<button role="tab" aria-selected="false" class="tlock" data-act="unl-info" data-id="'+FK[k]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[IK[k]||k]+'</svg>'+l+'<small class="tlv">'+Tx("ab LV {0}",UNL[FK[k]])+'</small></button>';
     const dot=navDot(k)?'<span class="dot"></span>':'';
@@ -8579,7 +8584,8 @@ function viewQuests(){
   if(S.penalties.length){
     h+=Tx("<section class=\"win bad\" id=\"pen-zone\"><div class=\"banner\"><img alt=\"\" src=\"img/ui-penalty.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><h2>Strafzone{0}</h2><span class=\"lbl\">{1} offen</span></div>{2}</section>",helpBtn('strafzone'),S.penalties.length,S.penalties.map(p=>Tx("<div class=\"item\"><div class=\"pic pth red\" style=\"--c:#ff5468\"><img alt=\"\" loading=\"lazy\" src=\"img/quest-{0}-s.webp\" onerror=\"this.remove()\"></div><span class=\"nm\">{1}</span>{2}<button class=\"btn bad sm\" data-act=\"pen\" data-id=\"{3}\">Abgeleistet</button></div>",qKey({name:p.text}),esc(penTxt(p.text)),hasIt('pardon')?Tx("<button class=\"btn ghost sm\" data-act=\"pen-erlass\" data-id=\"{0}\" title=\"Strafen-Erlass einsetzen\">Erlass ({1})</button>",p.id,hasIt('pardon')):'',p.id)).join(''));
   }
-  h+=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Tägliche Quest</div><h2>Training des Spielers</h2></div><div style=\"text-align:right\"><div class=\"lbl\">Zeitlimit</div><div class=\"cd\" id=\"cd\">--:--:--</div></div></div><div class=\"row\" style=\"margin-bottom:8px\"><span class=\"qp\">Abgeschlossen {0} / {1}</span><span class=\"sp\"></span><span class=\"dim\" style=\"font-size:13px\">Tageslimit: {2} / {3} XP{4}</span></div>{5}{6}{7}</section>",dn,rq.length,capState().xp,dayCap(),helpBtn('tageslimit'),hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'',d.length?(()=>{const op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),f=op[0];return op.map(x=>qRow(x,x===f)).join('')+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?Tx("Heute ist ein freier Tag. Es steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>',offHtml(off));
+  const cxp=capState().xp,ccap=dayCap();
+  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(rq.length&&dn>=rq.length?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+dn+'<small>/'+rq.length+'</small></b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(rq.length?dn/rq.length*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),f=op[0];return op.map(x=>qRow(x,x===f)).join('')+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?Tx("Heute ist ein freier Tag. Es steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
   let hq='';
   if(S.auto)hq+=autoCard();
   else hq+=form&&form.type==='daily'?formHtml():Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"newq\" data-id=\"daily\">+ Eigene Quest</button><button class=\"btn vio\" data-act=\"sug-toggle\" aria-expanded=\"{0}\">{1}</button></div>{2}{3}",sugOpen,sugOpen?Tx("Vorschläge schließen"):Tx("Vorschläge"),ownHint(),sugHtml());
@@ -8589,12 +8595,11 @@ function viewQuests(){
   const sq=S.quests.filter(q=>q.type==='system');
   if(S.sys.q&&S.sys.st==='open'){
     const s=S.sys.q;
-    h+=Tx("<section class=\"win gold\"><div class=\"banner\"><img alt=\"\" src=\"img/ui-system.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Das System schreibt vor</div><h2>System-Quest{0}</h2></div></div>{1}<div class=\"chips\" style=\"margin:8px 0\"><span class=\"chip xp\">+{2} XP</span><span class=\"chip g\">+{3} G</span><span class=\"chip\">{4}</span><span class=\"chip sys\">Schlüssel-Chance 40 %</span></div>{5}<div class=\"acts\"><button class=\"btn ok\" data-act=\"sys-accept\">Annehmen</button><button class=\"btn ghost\" data-act=\"sys-decline\">Ablehnen</button><span class=\"dim\" style=\"font-size:13px\">Gilt nur heute, keine Strafe bei Ablehnung.</span></div></section>",helpBtn('system'),s.test?Tx("<p style=\"font-size:18px;font-weight:600\">{0}</p><p class=\"dim\" style=\"font-size:13.5px;margin-top:4px\">{1} Trage danach dein Ergebnis ein.{2}</p>",esc(s.n),esc(recOf(s.test).how),S.pr&&S.pr[s.test]?Tx(" Zuletzt: {0} {1}.",fmtRec(recOf(s.test),S.pr[s.test].v),esc(s.u)):''):'<p style="font-size:18px;font-weight:600">'+esc(s.n)+': '+s.target+(s.u?' '+esc(s.u):'')+'</p>',s.xp,s.gold,HINT[s.s],s.weak?Tx("<p class=\"dim\" style=\"font-size:13px;margin-bottom:8px\">Das System hat deinen schwächsten Wert erkannt.</p>"):'');
+    h+='<section class="win gold sysq"><div class="sub"><div><div class="lbl" style="color:var(--warn)">'+Tx("Bonus-Quest für heute")+'</div><h2 style="font-size:20px">'+esc(s.n)+(s.test?'':': '+s.target+(s.u?' '+esc(s.u):''))+'</h2></div></div><div class="chips" style="margin:6px 0 10px"><span class="chip xp">+'+s.xp+' XP</span><span class="chip g">+'+s.gold+' G</span></div><div class="acts"><button class="btn ok" data-act="sys-accept">'+Tx("Annehmen")+'</button><button class="btn ghost" data-act="sys-decline">'+Tx("Nein danke")+'</button></div></section>';
   }
   if(sq.length)h+=Tx("<section class=\"win gold\"><div class=\"sub\"><div class=\"lbl\" style=\"color:var(--warn)\">System-Quest (heute)</div></div>{0}</section>",sq.map(x=>qRow(x,false)).join(''));
   h+=defCard()+premCard();
   h+=weekHtml();
-  h+=stepsCard();
   h+=reviewCard()+monthCard()+growCard();
   h+=hq;
   h+=planHtml();
@@ -8615,7 +8620,7 @@ function viewStatus(){
   const st=STATS.map(([k,l])=>Tx("<div class=\"stat\"><span class=\"nm\">{0}<span>{1}</span></span><div class=\"bar\"><i style=\"width:{2}%\"></i></div><span class=\"num v\">{3}</span>{4}</div><div class=\"qp\" style=\"margin:-4px 0 4px;font-size:12px\">{5}</div>",gico('stat-'+k),l,Math.min(100,(S.prog[k]||0)/statNeed(S.stats[k])*100),S.stats[k],S.free>0?Tx("<button class=\"btn sm\" data-act=\"stat\" data-id=\"{0}\" aria-label=\"{1} erhöhen\">+</button>",k,l):'<span></span>',HINT[k],S.stats[k],S.prog[k]||0,statNeed(S.stats[k]),Math.round((S.sx&&S.sx[k])||0))).join('');
   const r=rankOf(S.level),p=pStats(),pf=getProfile();
   const sk=SKILLS.map(k=>'<div class="skill '+(S.level>=k.lv?'':'lock')+'"><span class="nm">'+gico('skill-'+k.id)+'<span>'+esc(k.name)+'</span></span><span class="qp">'+(S.level>=k.lv?skMp(k)+' MP':Tx("ab LV {0}",k.lv))+'</span><span class="dim" style="flex-basis:100%;font-size:13px">'+esc(k.desc)+'</span></div>').join('');
-  return stSplit(Tx("<section class=\"win hall\" style=\"--sbg:url(img/ui-status.webp)\"><div class=\"sub\"><div><div class=\"lbl\">Status-Fenster</div><h2>{0}</h2></div>{1}</div><div class=\"char\">{2}<div class=\"info\">{3}{4}<div class=\"acts\"><button class=\"btn sm\" data-act=\"photo\">{5}</button>{6}</div></div></div></section>{7}<section id=\"stat-pts\" class=\"win\"><div class=\"sub\"><div class=\"lbl\">Werte{8}</div></div>{9}<div class=\"kv\" style=\"margin:12px 0\"><div><span class=\"lbl\">Rang</span><span class=\"num\">{10}</span></div><div><span class=\"lbl\">Level</span><span class=\"num\">{11}</span></div><div><span class=\"lbl\">Leben im Kampf</span><span class=\"num\">{12}</span></div><div><span class=\"lbl\">Energie</span><span class=\"num\">{13}</span></div><div><span class=\"lbl\">Handkarten</span><span class=\"num\">{14}</span></div><div><span class=\"lbl\">Ausweichen</span><span class=\"num\">{15}</span></div></div>{16}</section>\u0001{18}{19}\u0002{20}{21}\u0003\u0004<section class=\"win vio\"><div class=\"sub\"><div class=\"lbl\" style=\"color:var(--violet)\">Fähigkeiten</div></div>{22}{23}</section>\u0005{24}<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Daten</div><h2>Datenschutz und Konto</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:10px\">Deine Körperdaten bleiben nur auf diesem Gerät. Dein Charakter und dein Arena-Profil liegen auf dem Server, wenn du online spielst. Name und Profilbild sehen andere Spieler, nimm am besten einen Spitznamen. Step Up: SOLO ist ein Spiel und keine medizinische Beratung. Alle Werte sind grobe Richtwerte. Bei Vorerkrankungen, Beschwerden oder Unsicherheit sprich vor dem Training mit einer Ärztin oder einem Arzt. Trainiere im Rahmen deiner Möglichkeiten und höre bei Schmerzen auf.</p><div class=\"acts\" style=\"flex-wrap:wrap\"><a class=\"btn ghost\" href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a><a class=\"btn ghost\" href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a><a class=\"btn ghost\" href=\"agb.html\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a></div><div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn bad\" data-act=\"acc-del\">Konto und alle Daten löschen</button></div></section><section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Einstellungen</div></div><div class=\"grid\"><label class=\"f\">Name<input type=\"text\" id=\"setName\" maxlength=\"30\" value=\"{25}\"></label><div class=\"f wide dim\" style=\"font-size:13px\">Strafen legt das System fest. Sie wechseln und werden mit deinem Level härter.</div><div class=\"f wide\"><span>Sprache / Language</span><div class=\"pick\"><button type=\"button\" data-act=\"lang\" data-id=\"de\">Deutsch</button><button type=\"button\" data-act=\"lang\" data-id=\"en\">English</button></div></div><div class=\"f wide\"><span>Tagesquests</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"auto-ask\" style=\"width:20px;height:20px\"{28}><span class=\"nm dim\" style=\"font-weight:400\">Quests vom System: abwechslungsreich nach Fragebogen, ohne eigene Quests</span></label></div><div class=\"f wide\"><span>Kampf-Effekte</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"vib\" style=\"width:20px;height:20px\"{29}><span class=\"nm dim\" style=\"font-weight:400\">Vibration bei Treffern</span></label><label class=\"item\" style=\"cursor:pointer\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"snd\" style=\"width:20px;height:20px\"{30}><span class=\"nm dim\" style=\"font-weight:400\">Kampf-Töne</span></label></div><div class=\"f wide dim\" style=\"font-size:13px\">Spitzname und Beschreibung erstellt das System aus deinem Foto und deinem Level. Rahmen und Farbe richten sich nach deinem Rang.</div></div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"settings\">Speichern</button><span class=\"sp\"></span><button class=\"btn {31} sm\" data-act=\"reset\">{32}</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:10px\">Step Up: SOLO {33}</p></section>",esc(S.name),S.free>0?Tx("<span class=\"lbl\" style=\"color:var(--warn)\">Freie Punkte: {0}</span>",S.free):'',avatarHtml('big',S.avatar,r,S.name,S.aura),pf?'<div class="num cname" style="font-size:22px">'+clsIco(pf.klasse)+'<span>'+esc(pf.klasse)+'</span></div>'+(pf.spitzname?'<div class="lbl">„'+esc(pf.spitzname)+'“</div>':'')+'<div class="lore">'+esc(pf.lore)+'</div>':'<div class="dim">'+(S.avatar?Tx("Noch kein Profil."):Tx("Lade ein Foto hoch, damit das System deinen Charakter erstellt."))+'</div>',aiMsg?'<div class="think">'+esc(aiMsg)+'</div>':'',S.avatar?Tx("Foto ändern"):Tx("Foto wählen"),S.avatar&&samp&&sampImg?Tx("<button class=\"btn vio sm\" data-act=\"profile\">Profil neu erzeugen</button>"):'',rankSection(),helpBtn('skill'),radar(),r,S.level,cbPlayer().max,cbPlayer().en,cbPlayer().hand,Math.round(cbPlayer().dodge*100)+' %',st,Math.round(skillSum()),recSection(),achSection(),bodySection(),profSection(),'',skNote(),online?(acct.guest
+  return stSplit(Tx("<section class=\"win hall\" style=\"--sbg:url(img/ui-status.webp)\"><div class=\"sub\"><div><div class=\"lbl\">Status-Fenster</div><h2>{0}</h2></div>{1}</div><div class=\"char\">{2}<div class=\"info\">{3}{4}<div class=\"acts\"><button class=\"btn sm\" data-act=\"photo\">{5}</button>{6}</div></div></div></section>{7}<section id=\"stat-pts\" class=\"win\"><div class=\"sub\"><div class=\"lbl\">Werte{8}</div></div>{9}<div class=\"kv\" style=\"margin:12px 0\"><div><span class=\"lbl\">Rang</span><span class=\"num\">{10}</span></div><div><span class=\"lbl\">Level</span><span class=\"num\">{11}</span></div><div><span class=\"lbl\">Leben im Kampf</span><span class=\"num\">{12}</span></div><div><span class=\"lbl\">Energie</span><span class=\"num\">{13}</span></div><div><span class=\"lbl\">Handkarten</span><span class=\"num\">{14}</span></div><div><span class=\"lbl\">Ausweichen</span><span class=\"num\">{15}</span></div></div>{16}</section>\u0001{18}{19}\u0002{20}{21}\u0003\u0004<section class=\"win vio\"><div class=\"sub\"><div class=\"lbl\" style=\"color:var(--violet)\">Fähigkeiten</div></div>{22}{23}</section>\u0005{24}<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Daten</div><h2>Datenschutz und Konto</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:10px\">Deine Körperdaten bleiben nur auf diesem Gerät. Dein Charakter und dein Arena-Profil liegen auf dem Server, wenn du online spielst. Name und Profilbild sehen andere Spieler, nimm am besten einen Spitznamen. Step Up: SOLO ist ein Spiel und keine medizinische Beratung. Alle Werte sind grobe Richtwerte. Bei Vorerkrankungen, Beschwerden oder Unsicherheit sprich vor dem Training mit einer Ärztin oder einem Arzt. Trainiere im Rahmen deiner Möglichkeiten und höre bei Schmerzen auf.</p><div class=\"acts\" style=\"flex-wrap:wrap\"><a class=\"btn ghost\" href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a><a class=\"btn ghost\" href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a><a class=\"btn ghost\" href=\"agb.html\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a></div><div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn bad\" data-act=\"acc-del\">Konto und alle Daten löschen</button></div></section><section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Einstellungen</div></div><div class=\"grid\"><label class=\"f\">Name<input type=\"text\" id=\"setName\" maxlength=\"30\" value=\"{25}\"></label><div class=\"f wide dim\" style=\"font-size:13px\">Strafen legt das System fest. Sie wechseln und werden mit deinem Level härter.</div><div class=\"f wide\"><span>Sprache / Language</span><div class=\"pick\"><button type=\"button\" data-act=\"lang\" data-id=\"de\">Deutsch</button><button type=\"button\" data-act=\"lang\" data-id=\"en\">English</button></div></div><div class=\"f wide\"><span>Tagesquests</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"auto-ask\" style=\"width:20px;height:20px\"{28}><span class=\"nm dim\" style=\"font-weight:400\">Quests vom System: abwechslungsreich nach Fragebogen, ohne eigene Quests</span></label></div><div class=\"f wide\"><span>Kampf-Effekte</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"vib\" style=\"width:20px;height:20px\"{29}><span class=\"nm dim\" style=\"font-weight:400\">Vibration bei Treffern</span></label><label class=\"item\" style=\"cursor:pointer\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"snd\" style=\"width:20px;height:20px\"{30}><span class=\"nm dim\" style=\"font-weight:400\">Kampf-Töne</span></label></div><div class=\"f wide dim\" style=\"font-size:13px\">Spitzname und Beschreibung erstellt das System aus deinem Foto und deinem Level. Rahmen und Farbe richten sich nach deinem Rang.</div></div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"settings\">Speichern</button><span class=\"sp\"></span><button class=\"btn {31} sm\" data-act=\"reset\">{32}</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:10px\">Step Up: SOLO {33}</p></section>",esc(S.name),S.free>0?Tx("<span class=\"lbl\" style=\"color:var(--warn)\">Freie Punkte: {0}</span>",S.free):'',avatarHtml('big',S.avatar,r,S.name,S.aura),pf?'<div class="num cname" style="font-size:22px">'+clsIco(pf.klasse)+'<span>'+esc(pf.klasse)+'</span></div>'+(pf.spitzname?'<div class="lbl">„'+esc(pf.spitzname)+'“</div>':'')+'<div class="lore">'+esc(pf.lore)+'</div>':'<div class="dim">'+(S.avatar?Tx("Noch kein Profil."):Tx("Lade ein Foto hoch, damit das System deinen Charakter erstellt."))+'</div>',aiMsg?'<div class="think">'+esc(aiMsg)+'</div>':'',S.avatar?Tx("Foto ändern"):Tx("Foto wählen"),S.avatar&&samp&&sampImg?Tx("<button class=\"btn vio sm\" data-act=\"profile\">Profil neu erzeugen</button>"):'',rankSection(),helpBtn('skill'),'',r,S.level,cbPlayer().max,cbPlayer().en,cbPlayer().hand,Math.round(cbPlayer().dodge*100)+' %',st,Math.round(skillSum()),recSection(),achSection(),bodySection(),profSection(),'',skNote(),online?(acct.guest
      ?Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Konto</div><h2>Charakter sichern</h2></div></div><p class=\"dim\" style=\"margin-bottom:10px\">Du spielst als Gast. Ohne Konto ist dein Charakter weg, wenn du den Browser wechselst oder die Browserdaten löschst. Mit E-Mail und Passwort findest du ihn überall wieder.</p><div class=\"grid\"><label class=\"f\">E-Mail<input type=\"text\" id=\"accMail\" autocomplete=\"email\" inputmode=\"email\" autocapitalize=\"off\"></label><label class=\"f\">Passwort<input type=\"password\" id=\"accPw\" autocomplete=\"new-password\"></label></div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"acc-upgrade\">Konto anlegen</button></div></section>")
      :Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Konto</div><h2>Angemeldet</h2></div></div><p class=\"dim\" style=\"margin-bottom:10px;overflow-wrap:anywhere\">{0}</p><div class=\"acts\"><button class=\"btn ghost\" data-act=\"pw-change\">Passwort ändern</button><button class=\"btn ghost\" data-act=\"acc-out\">Abmelden</button></div></section>",esc(acct.email))):accOff(),esc(S.name),CLASSES.map(c=>'<button type="button" class="cl '+(pf.klasse===c[0]?'on':'')+'"'+(c[1]>S.level?' disabled':'')+' data-act="setcls" data-id="'+c[0]+'">'+clsIco(c[0])+'<span>'+c[0]+'</span>'+(c[1]>1?'<small>'+(c[1]>S.level?Tx("ab LV {0}",c[1]):Tx("freigeschaltet"))+'</small>':'')+'</button>').join(''),clsInfo(pf.klasse),S.auto?' checked':'',S.fx&&S.fx.vib===false?'':' checked',S.fx&&S.fx.snd===true?' checked':'',penArmed?'bad':'ghost',penArmed?Tx("Alles löschen. Sicher?"):Tx("Neu beginnen"),APP_V));
 }
@@ -8684,20 +8689,21 @@ function goldMig(){
 }
 function render(){
   goldMig();unlCheck();trialWarn();
-  if(!tabUnl(tab))tab=isUnl('fight')&&grpOf(tab)==='fight'?'dungeon':'quests';
+  if(tab==='shadows')tab='dungeon';
+  if(!tabUnl(tab))tab=isUnl('fight')&&grpOf(tab)==='fight'?'dungeon':grpOf(tab)==='hero'?'status':'quests';
   if(S.started&&checkAch())save();
   gearNoteCheck();
   renderHdr();renderTabs();renderWarn();
   const m=document.getElementById('main');
   const seg=subSeg();
-  m.innerHTML=seg+({quests:viewQuests,plan:viewPlan,dungeon:viewDungeon,status:viewStatus,shop:viewShop,arena:viewArena,verlauf:viewVerlauf,shadows:viewShadows})[tab]();
+  m.innerHTML=seg+({quests:viewQuests,plan:viewPlan,dungeon:viewDungeon,status:()=>{stSub='ueber';return viewStatus()},konto:()=>{stSub='konto';return viewStatus()},shop:viewShop,arena:viewArena,verlauf:viewVerlauf})[tab]();
   markLang();tickCd();ensureLook();try{aiPro();aiFab()}catch(e){}cpRender();pmRender();coachWatch();tourTick();
 }
 function tickCd(){
   const el=document.getElementById('cd');
   const n=new Date(),e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
   const s=Math.max(0,Math.floor((e-n)/1000));
-  if(el){el.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');el.style.color=s<3600?'var(--bad)':'var(--warn)'}
+  if(el){el.textContent=Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')+' min';el.style.color=s<3600?'var(--bad)':''}
   renderWarn();
 }
 setInterval(()=>{if(S.started&&dayKey()!==S.lastDay){rollover();render()}else tickCd()},1000);
@@ -9147,9 +9153,11 @@ document.addEventListener('click',e=>{
       const nm=((document.getElementById('pb-name')||{}).value||'').trim().slice(0,30)||plDefName();
       if(libSave(nm,planPack(S.tp,nm))){plDelArm=null;nextModal();toast(Tx("In Meine Pläne gespeichert"));render()}
       return}
-    case 'pb-lib':{libOpen=!libOpen;const go=b.closest('.ptb');if(go)libOpen=true;render();if(go)setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
+    case 'pb-lib':libOpen=!libOpen;render();return;
+    case 'pm-mu':muOpen=!muOpen;render();return;
     case 'tp-setgo':{tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
     case 'kd':kOpen=kOpen===id?'':id;render();return;
+    case 'unl-go':nextModal();if(unlGo){tab=unlGo;unlGo='';render()}return;
     case 'dt-more':dtOpen=!dtOpen;render();return;
     case 'dl-save-open':dlSaveOpen();return;
     case 'rn-open':rnOpen(id==='day'?'day':b.dataset.k||id,b.dataset.k?id:'');return;
@@ -9266,7 +9274,7 @@ document.addEventListener('click',e=>{
     }
     case 'help':{const hp=HELP[id];if(hp)modal({title:hp[0],body:'<p>'+esc(hp[1])+'</p>',btn:Tx("Verstanden")});return}
     case 'wk-toggle':wkOpen=!wkOpen;break;
-    case 'go-konto':tab='status';stSub='konto';form=null;profId=null;break;
+    case 'go-konto':tab='konto';form=null;profId=null;break;
     case 'tp-quick':{S.tp=genPlan(tpDefaults());S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());syncTraining();save();toast(Tx("Plan erstellt. Du kannst ihn im Tab Training ändern."));break}
     case 'ses-open':sesOpen();return;
     case 'def-open':sesOpenDef();return;
