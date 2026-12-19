@@ -1922,6 +1922,8 @@ h2.gl-fh{margin:0 0 4px}
 .pill.ai img{width:22px;height:22px;border-radius:50%;object-fit:cover}
 .pill.ai span{font-size:13px;font-weight:600}
 #main{padding-bottom:24px}
+
+.qadd{width:100%;margin:4px 0 14px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -5193,7 +5195,7 @@ const obBodyStep=()=>Tx("{0}<p class=\"ob-note\">Die Taille misst du auf Höhe d
 
 
 /* ---------- v59: Fragebogen neu ---------- */
-const OB_ALL=['hi','name','goal','focus','level','sex','place','time','freq','limits','coach','build','result','pay'];
+const OB_ALL=['hi','name','goal','level','place','freq','coach','build','result','pay'];
 const OB_BODY=['born','height','weight','act'];
 const OB_STORY=[
  ['ob-story1','ui-intro',Tx("Jeden Tag dasselbe"),Tx("Du weißt, was du ändern willst. Aber der Alltag gewinnt immer wieder.")],
@@ -5857,8 +5859,6 @@ async function pwSave(){
 let sugOpen=false,vAll=false,stSub='ueber',vSub='kal',vEx='',gForm=false,gArm=null,tpOffArm=false,jump=null;
 const SHOPI=[
  {id:'shield',n:Tx("Straf-Schild"),d:Tx("Fängt die nächste Strafe von selbst ab und rettet deine Serie."),b:300,max:3,ic:'item-shield'},
- {id:'pardon',n:Tx("Strafen-Erlass"),d:Tx("Streicht eine offene Strafquest."),b:150,max:5,ic:'item-pardon'},
- {id:'decree',n:Tx("Tages-Erlass"),d:Tx("Schließt alle offenen Tagesquests ab, ohne Belohnung. Die Serie läuft weiter."),b:700,max:2,ic:'item-decree'},
  {id:'potion',n:Tx("Trank"),d:Tx("Heilt dich im Dungeon-Kampf um 40 %."),b:60,max:20,ic:'item-potion'},
  {id:'key',n:Tx("Dungeon-Schlüssel"),d:Tx("Öffnet eine Tür im Dungeon. Höchstens 2 pro Tag."),b:220,max:99,ic:'item-shadowkey'}
 ];
@@ -5898,7 +5898,6 @@ function viewShop(){
   const lg=S.inv&&S.inv.length;
   let h=Tx("<section class=\"win\">{0}<div class=\"sub\"><div><div class=\"lbl\">Shop</div><h2>Shop</h2></div><span class=\"lbl ic\" style=\"color:var(--warn)\"><img class=\"mi\" alt=\"\" src=\"img/item-gold.webp\" onerror=\"this.remove()\">Gold: {1}</span></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:4px\">Hier kaufst du Dinge, die dir im Spiel helfen. Gold verdienst du mit Quests und Dungeons.</p>{2}</section>",scene('shop'),S.gold,SHOPI.map(it=>{const pr=itemPrice(it),n=ownedOf(it),full=n>=it.max;
      return '<div class="si">'+gico(it.ic,46)+'<div class="sm"><b>'+esc(it.n)+(n>0?' <span class="chip" style="vertical-align:middle">×'+n+'</span>':'')+'</b><small>'+esc(it.d)+'</small></div><button class="btn ok sm" data-act="buy" data-id="'+it.id+'"'+(S.gold<pr||full?' disabled':'')+'>'+(full?Tx("Voll"):pr+' G')+'</button></div>'}).join(''));
-  if(S.penalties.length||hasIt('decree')||hasIt('pardon'))h+=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Einsatz</div></div><p class=\"dim\" style=\"font-size:14px\">Erlasse setzt du dort ein, wo sie wirken: den Strafen-Erlass bei jeder Strafe in der Strafzone, den Tages-Erlass bei den Tagesquests. Das Straf-Schild wirkt von selbst.</p></section>");
   if(lg)h+=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Alte Belohnungen</div></div>{0}</section>",S.inv.map(i=>Tx("<div class=\"item\"><span class=\"nm\">{0}</span><span class=\"chip\">x{1}</span><button class=\"btn sm\" data-act=\"use\" data-id=\"{2}\">Einlösen</button></div>",esc(i.name),i.n,esc(i.name))).join(''));
   return h;
 }
@@ -5929,15 +5928,19 @@ function sugItems(){
 function sugHtml(){
   if(!sugOpen)return '';
   const L=sugItems(),lim=limsOf();
-  if(!L.length)return Tx("<section class=\"win\"><div class=\"empty\">Alle Vorschläge sind schon bei deinen Quests.</div></section>");
-  let h=Tx("<section class=\"win vio\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Vorschläge</div><h2>Quest hinzufügen</h2></div></div><p class=\"dim\" style=\"font-size:13.5px;margin-bottom:6px\">Tippe auf +, dann steht die Quest bei deinen Tagesquests. Ändern kannst du sie danach mit dem Stift.</p>");
+  if(!L.length)return '<section class="win vio" id="sugbox"><div class="sub"><h2>'+Tx("Quest hinzufügen")+'</h2><button class="btn ghost sm" data-act="sug-toggle">'+Tx("Schließen")+'</button></div><button class="btn" data-act="newq" data-id="daily" style="width:100%">'+Tx("Eigene Quest erstellen")+'</button></section>';
+  let h='<section class="win vio" id="sugbox"><div class="sub"><h2>'+Tx("Quest hinzufügen")+'</h2><button class="btn ghost sm" data-act="sug-toggle">'+Tx("Schließen")+'</button></div><button class="btn" data-act="newq" data-id="daily" style="width:100%;margin-bottom:6px">'+Tx("Eigene Quest erstellen")+'</button><p class="dim" style="font-size:13px;margin:8px 0 0">'+Tx("Oder tippe einen Vorschlag an:")+'</p>';
+  let sugMore=false;
   STATS.forEach(([k,l])=>{
-    const g=L.filter(t=>t.s===k);if(!g.length)return;
+    let g=L.filter(t=>t.s===k);if(!g.length)return;
+    const g0=g;if(!sugAll)g=g.slice(0,3);if(g0.length>g.length)sugMore=true;
     h+='<div class="lbl" style="margin:12px 0 2px">'+l+'</div>'+g.map(t=>{const i=SYS_T.indexOf(t),idx=i>=0?i:'x',w=(t.x||[]).filter(x=>lim.includes(x)).length;
       return Tx("<div class=\"item\"><span class=\"nm\">{0}<small class=\"dim\" style=\"display:block;font-weight:400\">{1}{2}</small></span><span class=\"chip xp\">+{3} XP</span><button class=\"btn ok sm\" data-act=\"sug-add\" data-id=\"{4}\" aria-label=\"{5} hinzufügen\">+</button></div>",esc(t.n),t.b>1||t.u?t.b+(t.u?' '+esc(t.u):''):Tx("einmal am Tag"),w?Tx(" · belastet deine Gelenke"):'',calcXP(t.b,t.u,'daily'),esc(t.n),esc(t.n))}).join('');
   });
+  if(sugMore)h+='<button class="btn ghost sm" data-act="sug-all" style="margin-top:10px">'+Tx("Alle Vorschläge zeigen")+'</button>';
   return h+'</section>';
 }
+let sugAll=false;
 /* Grafiken */
 const fmtN=v=>v>=1000?(Math.round(v/100)/10)+'k':String(Math.round(v*10)/10).replace('.',DS);
 const shortD=k=>{const p=k.split('-');return fmtDM(Number(p[2]),Number(p[1]))};
@@ -8555,7 +8558,7 @@ function qRow0(q,big){
 }
 function formHtml(){
   const f=form;
-  return Tx("<section class=\"win\" id=\"qform\"><div class=\"sub\"><h2>{0}</h2></div><div class=\"grid\"><label class=\"f wide\">Name<input type=\"text\" id=\"fName\" maxlength=\"80\" value=\"{1}\"></label>{2}<label class=\"f wide\">Stärkt Fähigkeit<select id=\"fStat\">{3}</select></label><label class=\"f\">Ziel<input type=\"number\" id=\"fTarget\" min=\"1\" step=\"any\" value=\"{4}\"></label>{5}{6}<p id=\"fPrev\" style=\"grid-column:1/-1;font-family:var(--f-d);letter-spacing:.06em;color:var(--glow)\">{7}</p></div><p class=\"dim\" style=\"font-size:13px;margin-top:8px\">{8}</p><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"fsave\">Speichern</button><button class=\"btn ghost\" data-act=\"fcancel\">Abbrechen</button></div></section>",f.id?Tx("Quest ändern"):Tx("Neue Quest"),esc(f.name),f.type==='dungeon'?Tx("<label class=\"f\">Rang<select id=\"fRank\">{0}</select></label>",RANKS.slice(0,maxGate()+1).map(r=>'<option'+(f.rank===r?' selected':'')+'>'+r+'</option>').join('')):'',STATS.map(([k])=>'<option value="'+k+'"'+(f.stat===k?' selected':'')+'>'+HINT[k]+'</option>').join(''),f.target,unitSel(f),f.type==='daily'?daysHtml(f):'',prevText(f),f.type==='dungeon'?Tx("Dungeons gibt es bis Rang {0}, höchstens {1} offen. Pro Tag zählt ein Dungeon.",RANKS[maxGate()],GATE_MAX):Tx("Das System berechnet die Belohnung aus Ziel und Einheit. Die Quest stärkt die gewählte Fähigkeit. Aus Quests zählen pro Tag höchstens {0} XP, pro Fähigkeit höchstens {1} XP, höchstens {2} tägliche Quests.",dayCap(),statCap(),QUEST_MAX));
+  return Tx("<section class=\"win\" id=\"qform\"><div class=\"sub\"><h2>{0}</h2></div><div class=\"grid\"><label class=\"f wide\">Name<input type=\"text\" id=\"fName\" maxlength=\"80\" value=\"{1}\"></label>{2}<label class=\"f wide\">Stärkt Fähigkeit<select id=\"fStat\">{3}</select></label><label class=\"f\">Ziel<input type=\"number\" id=\"fTarget\" min=\"1\" step=\"any\" value=\"{4}\"></label>{5}{6}<p id=\"fPrev\" style=\"grid-column:1/-1;font-family:var(--f-d);letter-spacing:.06em;color:var(--glow)\">{7}</p></div><p class=\"dim\" style=\"font-size:13px;margin-top:8px\">{8}</p><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"fsave\">Speichern</button><button class=\"btn ghost\" data-act=\"fcancel\">Abbrechen</button></div></section>",f.id?Tx("Quest ändern"):Tx("Neue Quest"),esc(f.name),f.type==='dungeon'?Tx("<label class=\"f\">Rang<select id=\"fRank\">{0}</select></label>",RANKS.slice(0,maxGate()+1).map(r=>'<option'+(f.rank===r?' selected':'')+'>'+r+'</option>').join('')):'',STATS.map(([k])=>'<option value="'+k+'"'+(f.stat===k?' selected':'')+'>'+HINT[k]+'</option>').join(''),f.target,unitSel(f),f.type==='daily'?daysHtml(f):'',prevText(f),'');
 }
 function readForm(){
   const v=id=>{const e=document.getElementById(id);return e?e.value:undefined};
@@ -8588,7 +8591,8 @@ function viewQuests(){
   h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(rq.length&&dn>=rq.length?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+dn+'<small>/'+rq.length+'</small></b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(rq.length?dn/rq.length*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),f=op[0];return op.map(x=>qRow(x,x===f)).join('')+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?Tx("Heute ist ein freier Tag. Es steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
   let hq='';
   if(S.auto)hq+=autoCard();
-  else hq+=form&&form.type==='daily'?formHtml():Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"newq\" data-id=\"daily\">+ Eigene Quest</button><button class=\"btn vio\" data-act=\"sug-toggle\" aria-expanded=\"{0}\">{1}</button></div>{2}{3}",sugOpen,sugOpen?Tx("Vorschläge schließen"):Tx("Vorschläge"),ownHint(),sugHtml());
+  else hq+=form&&form.type==='daily'?formHtml():(sugOpen?sugHtml():'<button class="btn qadd" data-act="sug-toggle" aria-expanded="false">'+Tx("+ Quest hinzufügen")+'</button>');
+  h+=hq;hq='';
   h+=chalHtml();
   h+=S.tp?gymCard():'';
   if(false)h+=(S.tpHide?'':gymCard().replace(Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"go-plan\">Anpassen</button></div>"),Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"go-plan\">Anpassen</button><button class=\"btn ghost\" data-act=\"tp-hide\">Ausblenden</button></div>")));
@@ -9157,6 +9161,7 @@ document.addEventListener('click',e=>{
     case 'pm-mu':muOpen=!muOpen;render();return;
     case 'tp-setgo':{tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
     case 'kd':kOpen=kOpen===id?'':id;render();return;
+    case 'sug-all':sugAll=true;break;
     case 'unl-go':nextModal();if(unlGo){tab=unlGo;unlGo='';render()}return;
     case 'dt-more':dtOpen=!dtOpen;render();return;
     case 'dl-save-open':dlSaveOpen();return;
