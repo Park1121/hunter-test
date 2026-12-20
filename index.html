@@ -2262,6 +2262,13 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 .cbc .cbty i{top:auto;bottom:2.6cqw;right:5cqw;font-size:8cqw}
 .cbc .cbnm{padding-right:3cqw}
 .cbc .cbtx{margin-bottom:7cqw}
+/* Gefährten: Ausschnitt statt ganzer Figur, größer und heller */
+.cbc.cbc.cbc.cmp .cbart{background:radial-gradient(ellipse at 50% 28%,color-mix(in srgb,var(--rc,#8aa) 38%,#33407f),#141a3c 78%)}
+.cbc.cmp .cbart img{object-fit:cover;object-position:50% 9%;filter:brightness(1.32) saturate(1.12) contrast(1.04)}
+.cbc.cmp.gen .cbart img{object-position:50% 12%;mix-blend-mode:screen;filter:brightness(1.9) saturate(1.2) contrast(1.08)}
+.cbc.cbc.cbc.t-sum.cmp .cbart{aspect-ratio:1/.56}
+.cbc.t-sum.cmp .cbart img{object-position:50% 6%}
+
 .cbinfo .btn{white-space:nowrap;flex:none}
 </style>
 <script>window.__TEST_LOCAL=1</script>
@@ -2429,7 +2436,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v89-test';
+const APP_V='v90-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3663,7 +3670,7 @@ function cbCardHtml(c,act,dis,k,n){
   if(b)parts.push(Tx("{0} Block",'<b>'+b+'</b>'));if(p)parts.push(Tx("{0} Gift",'<b>'+p+'</b>'));if(h)parts.push(Tx("+{0} Leben",'<b>'+h+'</b>'));if(T.st)parts.push(Tx("+{0} Stärke im Kampf",'<b>'+T.st+'</b>'));if(T.dr)parts.push(Tx("Ziehe {0} Karte",T.dr));if(T.dg)parts.push(Tx("Weicht dem nächsten Angriff aus"));if(T.hpp)parts.push(Tx("Heilt {0} % Leben",'<b>'+T.hpp+'</b>'));if(T.stn)parts.push(Tx("Gegner setzt aus"));if(T.gs)parts.push(Tx("Klaut {0} Gold",'<b>'+cbVal(c,'gs')+'+</b>'));if(T.ex)parts.push('<i>'+Tx("Einmalig")+'</i>');
   if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);parts.unshift(Tx("{0} Leben",'<b>'+st.hp+'</b>'),Tx("Jede Runde:")+' '+cbSumTx(c.sk,st.v))}
   let pos='';if(n>1){const m=(n-1)/2,o=k-m;pos=' style="--i:'+k+';--o:'+o+';--n:'+n+';--rc:'+col+'"'}else pos=' style="--rc:'+col+'"';
-  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm'+(T.n.length>19?' ll':T.n.length>14?' ln':'')+'">'+esc(T.n)+'</span><span class="cbty"><span>'+(c.nm?esc(c.nm):({atk:'⚔ ',def:'🛡 ',skl:'✦ ',sum:'☗ '}[T.t]+TY))+'</span><i style="color:'+col+'" title="'+(SRAR[R]||SRAR[0]).n+'">'+'★'.repeat(Math.min(6,R+1))+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
+  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+(c.nm?' cmp'+((c.src||'').indexOf('img/sh-')===0?' gen':''):'')+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm'+(T.n.length>19?' ll':T.n.length>14?' ln':'')+'">'+esc(T.n)+'</span><span class="cbty"><span>'+(c.nm?esc(c.nm):({atk:'⚔ ',def:'🛡 ',skl:'✦ ',sum:'☗ '}[T.t]+TY))+'</span><i style="color:'+col+'" title="'+(SRAR[R]||SRAR[0]).n+'">'+'★'.repeat(Math.min(6,R+1))+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
 }
 function cbIntHtml(it,e){
   if(!it)return '';
