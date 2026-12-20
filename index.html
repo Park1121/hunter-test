@@ -2352,7 +2352,25 @@ const TITLES={E:Tx("Schwächster Spieler"),D:Tx("Aufsteiger"),C:Tx("Erprobter Sp
 const DUNGEON_REWARD={E:[50,25],D:[100,50],C:[200,100],B:[400,200],A:[800,400],S:[1500,800]};
 const TIER_PRICE=[40,100,250,500],TIER_NAME=[Tx("Klein"),Tx("Mittel"),Tx("Groß"),Tx("Riesig")];
 const QUEST_MAX=16,GATE_MAX=3,SHOP_MAX=15;
-const PEN_T=[{n:Tx("Burpees"),u:'Wdh.',b:20},{n:'Kniebeugen',u:'Wdh.',b:30},{n:Tx("Planke"),u:'Sek.',b:60},{n:Tx("Mountain Climbers"),u:'Wdh.',b:40},{n:'Liegestütze',u:'Wdh.',b:15},{n:Tx("Hampelmänner"),u:'Wdh.',b:50},{n:Tx("Wandsitzen"),u:'Sek.',b:60},{n:'Ausfallschritte',u:'Wdh.',b:30},{n:'Sit-ups',u:'Wdh.',b:30},{n:'Dips',u:'Wdh.',b:15},{n:Tx("Treppen sprinten"),u:'Stockwerke',b:5},{n:'Seilspringen',u:'Min.',b:5}];
+/* Strafquests: pro verpassten Tag genau eine, jedes Mal eine andere, passend zur Fitness und trotzdem fordernd.
+   b = Menge für Anfänger / Fortgeschrittene / Erfahrene, x = Einschränkungen, die die Übung ausschließen, r = Rekord, nach dem sich die Menge richtet */
+const PEN_T=[
+ {k:'burpee',n:Tx("Burpees"),u:'Wdh.',b:[10,20,35],x:['knee','wrist','back']},
+ {k:'squat',n:'Kniebeugen',u:'Wdh.',b:[25,45,75],x:['knee'],r:'squat'},
+ {k:'pushup',n:'Liegestütze',u:'Wdh.',b:[10,22,40],x:['shoulder','wrist'],r:'pushup'},
+ {k:'plank',n:Tx("Planke"),u:'Sek.',b:[40,75,130],x:[],r:'plank'},
+ {k:'mc',n:Tx("Mountain Climbers"),u:'Wdh.',b:[30,50,80],x:['wrist']},
+ {k:'jj',n:Tx("Hampelmänner"),u:'Wdh.',b:[40,70,110],x:[]},
+ {k:'wall',n:Tx("Wandsitzen"),u:'Sek.',b:[40,70,110],x:['knee']},
+ {k:'lunge',n:'Ausfallschritte',u:'Wdh.',b:[20,36,60],x:['knee']},
+ {k:'situp',n:'Sit-ups',u:'Wdh.',b:[20,35,55],x:['back'],r:'situp'},
+ {k:'dip',n:'Dips',u:'Wdh.',b:[10,18,30],x:['shoulder','wrist']},
+ {k:'stairs',n:Tx("Treppen sprinten"),u:'Stockwerke',b:[4,7,12],x:['knee']},
+ {k:'jsq',n:Tx("Sprungkniebeugen"),u:'Wdh.',b:[10,20,35],x:['knee']},
+ {k:'legr',n:Tx("Beinheben"),u:'Wdh.',b:[12,22,36],x:['back']},
+ {k:'bridge',n:Tx("Beckenheben"),u:'Wdh.',b:[20,35,55],x:[]},
+ {k:'shadow',n:Tx("Schattenboxen"),u:'Min.',b:[2,3,5],x:[]}
+];
 /* Belohnungen kommen vom System, nicht vom Spieler */
 function effortMin(target,unit){
   const t=Math.max(0,Number(target)||0),u=String(unit||'').toLowerCase().trim();
@@ -2386,10 +2404,24 @@ function shopMinTier(name){
   if(/stunde|std|gaming|zocken|serie|film|spiel|hour|series|movie|game/.test(n))return 1;
   return 0;
 }
-function genPenalty(){
-  const t=PEN_T[Math.floor(Math.random()*PEN_T.length)];
-  const n=Math.max(10,Math.round(t.b*1.5*(1+S.level*0.03)/5)*5);
-  return n+' '+Dx(t.u)+' '+Dx(t.n);
+function penAmount(e){
+  const P=S.prof||{},li=Math.max(0,['anf','mid','adv'].indexOf(P.level||'anf'));
+  const rk=e.r&&S.pr&&S.pr[e.r]&&S.pr[e.r].b>0?S.pr[e.r].b:0;
+  let n=rk>0?Math.max(e.b[0]*.8,Math.min(e.b[2]*1.6,rk*.8)):e.b[li]*Math.min(1.4,1+(S.level||1)*.01);
+  const age=typeof bAge==='function'?bAge():0;if(age>=65)n*=.7;else if(age>=50)n*=.85;
+  const step=(e.u==='Sek.'||n>=20)?5:1;
+  return Math.max(e.u==='Min.'?2:e.u==='Stockwerke'?3:5,Math.round(n/step)*step);
+}
+function genPenalty(used){
+  const lim=(S.prof&&S.prof.limits)||[],hist=Array.isArray(S.penHist)?S.penHist:[],u=used||new Set();
+  let pool=PEN_T.filter(e=>!e.x.some(x=>lim.includes(x)));
+  if(!pool.length)pool=PEN_T.filter(e=>!e.x.length);
+  let c=pool.filter(e=>!u.has(e.k)&&!hist.slice(-3).includes(e.k));
+  if(!c.length)c=pool.filter(e=>!u.has(e.k));
+  if(!c.length)c=pool;
+  const e=c[Math.floor(Math.random()*c.length)];
+  u.add(e.k);S.penHist=hist.concat(e.k).slice(-6);
+  return penAmount(e)+' '+Dx(e.u)+' '+Dx(e.n);
 }
 function mkQ(name,target,unit,stat){const xp=calcXP(target,unit,'daily');return {id:uid(),name,target,unit,stat,xp,gold:calcGold(xp),type:'daily',rank:'E',cur:0,done:false}}
 function packQuests(id){return (PACKS[id]&&PACKS[id].q||[]).map(a=>mkQ(a[0],a[1],a[2],a[3]))}
@@ -2436,7 +2468,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v90-test';
+const APP_V='v91-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7312,7 +7344,7 @@ const HELP={
  system:[Tx("System-Quest"),Tx("Eine freiwillige Zusatzaufgabe für heute. Ablehnen kostet nichts.")],
  wochenziel:[Tx("Wochenziel"),Tx("Ein großes Ziel für die ganze Woche. Du trägst deinen Fortschritt nach und nach ein.")],
  schluessel:[Tx("Schlüssel"),Tx("Mit einem Schlüssel startest du einen Dungeon-Lauf im Kampf-Tab. Du findest Schlüssel bei Quests, bei System-Quests, bei Wächtern, auf Expeditionen und wenn du alle Tagesquests schaffst.")],
- strafzone:[Tx("Strafzone"),Tx("Verpasste Tage ergeben Strafquests. Leiste sie ab oder streiche sie mit einem Erlass aus dem Shop.")],
+ strafzone:[Tx("Strafzone"),Tx("Pro verpasstem Tag gibt es eine Strafquest, jedes Mal eine andere. Sie passt zu deiner Fitness, ist aber fordernd. Leiste sie ab.")],
  serie:[Tx("Serie"),Tx("Anzahl Tage in Folge, an denen du alle Tagesquests geschafft hast. Freie Tage unterbrechen sie nicht. An geplanten Ruhetagen entfallen nur die Sport-Quests, alle anderen bleiben Pflicht.")],
  konstanz:[Tx("Konstanz"),Tx("Wie viel du in den letzten 30 Tagen geschafft hast, in Prozent. Es zählen nur Tage, seit du dabei bist. Im Duell wirkt sie als Bonus oder Abzug von bis zu 25 %.")],
  fairness:[Tx("Fairness im Duell"),Tx("Gewonnen wird nicht nach dem Level, sondern nach Werten, Gefährten und Konstanz. Wer den letzten Monat dranbleibt, bekommt bis zu +25 %, wer schludert bis zu −25 %. Neueinsteiger zählen nur ab ihrem ersten Tag. Das Ergebnis ist festgelegt: dieselben Werte ergeben immer dasselbe Duell.")],
@@ -8793,8 +8825,8 @@ function rollover(){
       const pd=dailies.length?dailies:dAll,sx=pd.reduce((a,q)=>a+q.xp,0),sg=pd.reduce((a,q)=>a+q.gold,0);
       const lx=Math.min(S.xp,Math.round(sx*0.75*failed)),lg=Math.min(S.gold,Math.round(sg*0.4*failed));
       S.xp-=lx;S.gold-=lg;S.streak=0;
-      const ptx=[];for(let i=0;i<failed;i++){const tx=genPenalty();ptx.push(tx);S.penalties.push({id:uid(),text:tx})}
-      modal({kind:'bad',title:Tx("Strafe"),body:Tx("<p>Die täglichen Quests wurden nicht abgeschlossen.</p><p style=\"color:var(--bad);font-family:var(--f-d);font-size:20px\">−{0} XP, −{1} G</p><p>Strafquest{2}:<br>{3}</p><p class=\"dim\">Die Serie ist zurückgesetzt. Leiste die Strafe ab oder streiche sie mit einem Strafen-Erlass aus dem Shop.</p>",lx,lg,failed>1?'s':'',ptx.map(esc).join('<br>')),btn:Tx("Verstanden")});
+      const ptx=[],usedP=new Set();for(let i=0;i<failed;i++){const tx=genPenalty(usedP);ptx.push(tx);S.penalties.push({id:uid(),text:tx})}
+      modal({kind:'bad',title:Tx("Strafe"),body:Tx("<p>Die täglichen Quests wurden nicht abgeschlossen.</p><p style=\"color:var(--bad);font-family:var(--f-d);font-size:20px\">−{0} XP, −{1} G</p><p>Strafquest{2}:<br>{3}</p><p class=\"dim\">Die Serie ist zurückgesetzt. Leiste die Strafe ab. Ein Straf-Schild aus dem Shop fängt die nächste ab.</p>",lx,lg,failed>1?'s':'',ptx.map(esc).join('<br>')),btn:Tx("Verstanden")});
     }
     const keys=Object.keys(S.hist).sort();
     while(keys.length>150)delete S.hist[keys.shift()];
