@@ -2169,6 +2169,60 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 #tabs{grid-template-columns:repeat(4,1fr)}
 .pmx .kv .lbl{font-size:12px;white-space:nowrap}
 .pmx .kv>div{padding:12px 10px}
+/* ---- Karten: Pokémon-Format, skaliert mit der Kartenbreite ---- */
+.cbc{container-type:inline-size;min-height:0;overflow:hidden;aspect-ratio:63/88;border-radius:calc(var(--cw,100px) * .06);padding:calc(var(--cw,100px) * .026);width:var(--cw,100px);left:auto;top:auto;margin-left:0}
+.cbc .cbfr{border-radius:4.4cqw;background:linear-gradient(180deg,var(--tc2),#0a0d1c 80%);box-shadow:inset 0 0 0 .7cqw var(--tc);align-items:stretch;padding-bottom:6cqw}
+.cbc .cbnm{order:1;margin:0;min-width:0;width:auto;padding:4.5cqw 3cqw 1.5cqw 19cqw;text-align:left;font-family:inherit;font-size:11.5cqw;line-height:1.1;background:none;box-shadow:none;border-radius:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none}
+.cbc .cbnm em{font-size:8cqw}
+.cbc.cbc.cbc .cbart{order:2;display:block;width:auto;height:auto;aspect-ratio:1/.68;margin:0 3.5cqw;clip-path:none;border-radius:2.2cqw;box-shadow:0 0 0 .6cqw #ffffff40}
+.cbc .cbart img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cbc.t-sum .cbart img{object-position:50% 14%}
+.cbc .cbty{order:3;margin:2.2cqw 0 0;padding:0 4cqw;text-align:left;font-size:7.4cqw;letter-spacing:0;text-transform:none;color:#b9c3e6}
+.cbc .cbtx{order:4;flex:1;margin:2cqw 3.5cqw 0;padding:2cqw 3cqw;border-radius:2.2cqw;background:#ffffff12;font-size:9cqw;line-height:1.2;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cbc .cbtx b{font-size:12.5cqw}.cbc .cbtx i{font-size:8cqw}
+.cbc .cbwho{top:auto;right:auto;left:3.5cqw;bottom:auto;display:none}
+.cbc .cbgem{bottom:2.4cqw;width:3.8cqw;height:3.8cqw;margin-left:-1.9cqw}
+.cbc .cbe{top:2.4cqw;left:2.4cqw;width:15cqw;height:15cqw;font-size:9.6cqw;box-shadow:0 0 0 .8cqw #0a0f24,0 0 0 1.4cqw #9fb4ff}
+/* Hand: eine ruhige Reihe, nichts überlappt, nichts wird abgeschnitten */
+.cbbot{padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+.cbhand.fan{position:static;height:auto;display:flex;justify-content:safe center;gap:8px;padding:12px 8px 4px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x proximity;scrollbar-width:none;touch-action:pan-x}
+.cbhand.fan::-webkit-scrollbar{display:none}
+.cbhand.fan .cbc{position:relative;left:auto;bottom:auto;margin:0;flex:none;scroll-snap-align:center;--cw:min(124px,calc((100vw - 40px) / 3.3));transform:none;transition:transform .15s}
+.cbhand.fan .cbc:active{transform:translateY(-6px)}
+.cbhand.fan .cbc.selx{box-shadow:0 0 0 2px #8fd0ff,0 0 18px #8fd0ff88}
+.cbhand.pick{gap:10px}.cbhand.pick .cbc{--cw:min(112px,28vw);width:var(--cw)}
+.cbstage{min-height:0}
+.cbfig{height:min(36vh,260px)}
+/* Großansicht beim Antippen */
+.cbpvc .cbc{--cw:min(230px,64vw);transform:none;margin-bottom:0;animation:cbpvin .18s ease-out}
+@keyframes cbpvin{from{transform:scale(.8);opacity:.4}to{transform:none;opacity:1}}
+.cbpva{margin-top:16px}
+.cbpvh{display:none}
+/* Deck-Editor */
+.dkx,#dkx{background:#0b0b12}
+.dktop{border:0;padding:12px 14px 6px}
+.dkh b{font-size:19px;letter-spacing:0;text-transform:none;font-family:inherit;font-weight:700}
+.dkh span{font-family:inherit;font-size:15px;font-weight:600;color:var(--sky,#8fd0ff)}
+.dkhint{font-size:13px;color:#8e8ea0;margin:0 0 10px}
+.dkf{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -14px 12px;padding:0 14px;scrollbar-width:none}
+.dkf::-webkit-scrollbar{display:none}
+.dkf button{flex:none;border:0;background:#1d1d29;color:#c8c8d8;height:34px;padding:0 14px;font-size:14px}
+.dkf button.on{background:var(--grad,#8fd0ff);color:#0b0b12;font-weight:600}
+.dkgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;align-items:start}
+.dkc{height:auto;display:flex;flex-direction:column;gap:8px;align-items:center}
+.dkc .cbc{position:relative;left:auto;top:auto;transform:none;--cw:100%;width:100%}
+.dkc.out .cbc{filter:saturate(.45) brightness(.7)}
+.dkst{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.dkst button{width:36px;height:36px;border-radius:50%;border:0;background:#1d1d29;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center}
+.dkst button:disabled{opacity:.3}
+.dkst .ok{background:var(--grad,#8fd0ff);color:#0b0b12}
+.dkst span{min-width:42px;text-align:center;font-size:14px;color:#c8c8d8}.dkst span b{color:#fff;font-size:16px}
+.dkmsg{font-size:13px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#1d1d29;color:#c8c8d8}.dkmsg.bad{color:#ff9aa8}
+#dkv .dkvt{width:min(240px,66vw)}
+#dkv .dkvt .cbc{position:relative;left:auto;top:auto;transform:none;--cw:100%;width:100%}
+.cbc.t-sum .cbart{aspect-ratio:1/.56}
+.cbc.t-sum .cbtx{font-size:7.8cqw;line-height:1.15;padding:1.5cqw 2.5cqw}.cbc.t-sum .cbtx b{font-size:9.5cqw}
+.cbc .cbty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2335,7 +2389,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v81-test';
+const APP_V='v82-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3514,20 +3568,28 @@ function dkvTilt(el){
   const up=()=>{const t=el.querySelector('.dkvt');if(!t)return;t.classList.remove('hold');set(0,0)};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerdown',mv);el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);
 }
+function dkGroups(){
+  const C=cbColl(),G=[],M={};
+  C.forEach(c=>{const key=c.id.indexOf(':')>0?c.id:c.k+'|'+(c.r||0)+'|'+(c.src||'')+'|'+(c.nm||'');if(!M[key]){M[key]={c,ids:[]};G.push(M[key])}M[key].ids.push(c.id)});
+  return G;
+}
 function dkRender(){
   let el=document.getElementById('dkx');
   if(!dkOpen){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='dkx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Dein Deck"));document.body.appendChild(el)}
-  const C=cbColl(),d=cbDeckIds(),inD=new Set(d),M={};C.forEach(c=>M[c.id]=c);
-  const card=(c,on)=>'<div class="dkc'+(on?' in':'')+'">'+cbCardHtml(Object.assign({},c),'data-act="dk-view" data-id="'+c.id+'"')+'</div>';
-  const F=[['all',Tx("Alle")],['base',Tx("Grundkarten")],['skill',Tx("Fähigkeiten")],['boss',Tx("Boss-Karten")],['sh',Tx("Gefährten")]];
-  const list=C.filter(c=>!inD.has(c.id)&&(dkF==='all'||c.g===dkF));
+  const sc=el.querySelector('.dkbody'),st0=sc?sc.scrollTop:0,fl=el.querySelector('.dkf'),fl0=fl?fl.scrollLeft:0;
+  const d=cbDeckIds(),inD=new Set(d),G=dkGroups();
+  const F=[['all',Tx("Alle")],['deck',Tx("Im Deck")],['base',Tx("Grundkarten")],['skill',Tx("Fähigkeiten")],['boss',Tx("Boss-Karten")],['sh',Tx("Gefährten")]];
   const sm=d.filter(x=>x.startsWith('m:')).length;
-  el.innerHTML='<div class="dktop"><button type="button" class="btn ghost sm" data-act="dk-close">'+Tx("Fertig")+'</button><div class="dkh"><b>'+Tx("Dein Deck")+'</b><span class="'+(d.length<DECK_MIN?'bad':'')+'">'+d.length+' / '+DECK_MAX+'</span></div><span class="dksm">'+Tx("Beschwörungen {0}/{1}",sm,DECK_SUM)+'</span></div>'
-   +'<div class="dkbody"><p class="dkhint">'+Tx("Tippe eine Karte an, um sie groß anzusehen. Dort nimmst du sie ins Deck oder heraus. Mindestens {0}, höchstens {1} Karten.",DECK_MIN,DECK_MAX)+'</p>'
-   +'<h3 class="dkt">'+Tx("Im Deck")+'</h3><div class="dkgrid">'+d.map(id=>card(M[id],1)).join('')+'</div>'
-   +'<h3 class="dkt">'+Tx("Sammlung")+'</h3><div class="dkf">'+F.map(f=>'<button type="button" class="'+(dkF===f[0]?'on':'')+'" data-act="dk-f" data-id="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>'
-   +(list.length?'<div class="dkgrid">'+list.map(c=>card(c,0)).join('')+'</div>':'<p class="dkhint">'+Tx("Hier ist keine weitere Karte. Neue Karten bekommst du für jeden besiegten Endboss und mit jedem neuen Gefährten.")+'</p>')+'</div>';
+  const tile=(g,gi)=>{const n=g.ids.filter(id=>inD.has(id)).length,t=g.ids.length;
+    return '<div class="dkc'+(n?'':' out')+'">'+cbCardHtml(Object.assign({},g.c),'data-act="dk-view" data-id="'+gi+'"')+'<div class="dkst"><button type="button" data-act="dk-rm" data-id="'+gi+'" aria-label="'+Tx("Karte entfernen")+'"'+(n?'':' disabled')+'>−</button><span><b>'+n+'</b>/'+t+'</span><button type="button" class="'+(n<t?'ok':'')+'" data-act="dk-add" data-id="'+gi+'" aria-label="'+Tx("Karte hinzufügen")+'"'+(n<t?'':' disabled')+'>+</button></div></div>'};
+  const rows=G.map((g,gi)=>[g,gi]).filter(([g])=>dkF==='all'||(dkF==='deck'?g.ids.some(id=>inD.has(id)):g.c.g===dkF));
+  const bad=d.length<DECK_MIN;
+  el.innerHTML='<div class="dktop"><button type="button" class="btn ghost sm" data-act="dk-close">'+Tx("Fertig")+'</button><div class="dkh"><b>'+Tx("Dein Deck")+'</b><span>'+d.length+' / '+DECK_MAX+'</span></div><span class="dksm">'+Tx("Beschwörungen {0}/{1}",sm,DECK_SUM)+'</span></div>'
+   +'<div class="dkbody">'+(bad?'<p class="dkmsg bad">'+Tx("Noch {0} Karten bis zum Minimum von {1}.",DECK_MIN-d.length,DECK_MIN)+'</p>':'<p class="dkhint">'+Tx("Mit + und − stellst du dein Deck zusammen. Tippe auf eine Karte für die Großansicht.")+'</p>')
+   +'<div class="dkf">'+F.map(f=>'<button type="button" class="'+(dkF===f[0]?'on':'')+'" data-act="dk-f" data-id="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>'
+   +(rows.length?'<div class="dkgrid">'+rows.map(([g,gi])=>tile(g,gi)).join('')+'</div>':'<p class="dkhint">'+Tx("Hier ist keine Karte. Neue Karten bekommst du für jeden besiegten Endboss und mit jedem neuen Gefährten.")+'</p>')+'</div>';
+  const nb=el.querySelector('.dkbody');if(nb)nb.scrollTop=st0;const nf=el.querySelector('.dkf');if(nf)nf.scrollLeft=fl0;
 }
 function cbClose(){CBX=null;const el=document.getElementById('cbx');if(el)el.remove();render()}
 function cbCardHtml(c,act,dis,k,n){
@@ -3537,7 +3599,7 @@ function cbCardHtml(c,act,dis,k,n){
   if(b)parts.push(Tx("{0} Block",'<b>'+b+'</b>'));if(p)parts.push(Tx("{0} Gift",'<b>'+p+'</b>'));if(h)parts.push(Tx("+{0} Leben",'<b>'+h+'</b>'));if(T.st)parts.push(Tx("+{0} Stärke im Kampf",'<b>'+T.st+'</b>'));if(T.dr)parts.push(Tx("Ziehe {0} Karte",T.dr));if(T.dg)parts.push(Tx("Weicht dem nächsten Angriff aus"));if(T.hpp)parts.push(Tx("Heilt {0} % Leben",'<b>'+T.hpp+'</b>'));if(T.stn)parts.push(Tx("Gegner setzt aus"));if(T.gs)parts.push(Tx("Klaut {0} Gold",'<b>'+cbVal(c,'gs')+'+</b>'));if(T.ex)parts.push('<i>'+Tx("Einmalig")+'</i>');
   if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);parts.unshift(Tx("{0} Leben",'<b>'+st.hp+'</b>'),Tx("Jede Runde:")+' '+cbSumTx(c.sk,st.v))}
   let pos='';if(n>1){const m=(n-1)/2,o=k-m;pos=' style="--i:'+k+';--o:'+o+';--n:'+n+';--rc:'+col+'"'}else pos=' style="--rc:'+col+'"';
-  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm">'+esc(T.n)+'</span><span class="cbty">'+TY+' · <i style="color:'+col+'">'+(SRAR[R]||SRAR[0]).n+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
+  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm">'+esc(T.n)+'</span><span class="cbty">'+(c.nm?esc(c.nm)+' · ':'')+TY+' · <i style="color:'+col+'">'+(SRAR[R]||SRAR[0]).n+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
 }
 function cbIntHtml(it,e){
   if(!it)return '';
@@ -3570,7 +3632,6 @@ function cbRender(){
     '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt="" src="'+e.img+'" style="filter:'+(e.fx||'none')+'" onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">☣'+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
    (mid||('<div class="cbbot"><div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Stapel {0} · Ablage {1}",R.draw.length,R.disc.length)+'</small>'+((S.potions||0)>0?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
-  cbHandWire();
   if(R.sum)R.sum.forEach(m=>{m.nw=0});
   figStart();
   const stg=document.getElementById('cb-stage');if(stg)CBF.forEach(f=>stg.appendChild(f));
@@ -3585,7 +3646,7 @@ function cbEntry(){
 const FIGD={"m":{"b":{"torso":{"f":"m-torso","w":493,"h":903,"p":[300,340],"a":-4,"s":1.11,"z":5,"X":772,"Y":630},"head":{"f":"m-head","w":243,"h":266,"p":[110,245],"a":4,"s":0.95,"z":4,"par":"torso","at":[272,62]},"armB":{"f":"m-armb","w":173,"h":244,"p":[70,30],"a":10,"s":0.92,"z":1,"par":"torso","at":[392,112]},"foreB":{"f":"m-foreb","w":105,"h":194,"p":[55,30],"a":-23,"s":1,"z":1.5,"par":"armB","at":[122,215]},"handB":{"f":"m-handb","w":105,"h":172,"p":[30,22],"a":0,"s":1,"z":1.6,"par":"foreB","at":[72,175]},"hip":{"f":"m-hip","w":243,"h":189,"p":[125,4],"a":4,"s":0.95,"z":7,"par":"torso","at":[318,482]},"thighL":{"f":"m-thighl","w":125,"h":252,"p":[70,25],"a":14,"s":1.1,"z":6,"par":"hip","at":[62,95]},"bootL":{"f":"m-bootl","w":165,"h":388,"p":[68,22],"a":-4,"s":1.0,"z":5.9,"par":"thighL","at":[60,250]},"thighR":{"f":"m-thighr","w":127,"h":263,"p":[75,25],"a":-6,"s":1.1,"z":6,"par":"hip","at":[188,100]},"bootR":{"f":"m-bootr","w":170,"h":380,"p":[78,20],"a":2,"s":1.0,"z":5.9,"par":"thighR","at":[60,262]},"armF":{"f":"m-armf","w":169,"h":248,"p":[110,32],"a":22,"s":0.95,"z":11,"par":"torso","at":[160,130]},"foreF":{"f":"m-foref","w":101,"h":197,"p":[55,30],"a":-14,"s":1,"z":12,"par":"armF","at":[48,222]},"fist":{"f":"m-fist","w":106,"h":140,"p":[45,15],"a":0,"s":1,"z":13,"par":"foreF","at":[45,180]},"g_wp":{"f":"m-gwp","w":731,"h":178,"p":[120,78],"a":18,"s":0.65,"z":12.5,"par":"fist","at":[52,108]}}},"f":{"b":{"torso":{"f":"f-torso","w":543,"h":879,"p":[330,300],"a":-1,"s":1.1238,"z":5,"X":780.2,"Y":667.9},"head":{"f":"f-head","w":371,"h":328,"p":[275,235],"a":1,"s":0.99,"z":4,"par":"torso","at":[300,40]},"armB":{"f":"f-armb","w":97,"h":259,"p":[65,22],"a":-2,"s":0.95,"z":1,"par":"torso","at":[392,105]},"foreB":{"f":"f-foreb","w":77,"h":236,"p":[40,22],"a":-18,"s":1,"z":5.5,"par":"armB","at":[55,238]},"handB":{"f":"f-handb","w":101,"h":174,"p":[25,20],"a":0,"s":1,"z":5.6,"par":"foreB","at":[40,218]},"hip":{"f":"f-hip","w":235,"h":170,"p":[118,4],"a":1,"s":0.95,"z":7,"par":"torso","at":[335,400]},"thighL":{"f":"f-thighl","w":127,"h":225,"p":[80,0],"a":14,"s":1.15,"z":6.5,"par":"hip","at":[55,100]},"bootL":{"f":"f-bootl","w":129,"h":326,"p":[60,18],"a":-4,"s":1.08,"z":6.4,"par":"thighL","at":[60,228]},"thighR":{"f":"f-thighr","w":123,"h":233,"p":[75,0],"a":-6,"s":1.15,"z":6.5,"par":"hip","at":[180,105]},"bootR":{"f":"f-bootr","w":177,"h":320,"p":[55,18],"a":2,"s":1.08,"z":6.4,"par":"thighR","at":[55,238]},"armF":{"f":"f-armf","w":118,"h":262,"p":[75,25],"a":22,"s":0.95,"z":11,"par":"torso","at":[205,115]},"foreF":{"f":"f-foref","w":79,"h":237,"p":[45,20],"a":-14,"s":1,"z":12,"par":"armF","at":[45,240]},"fist":{"f":"f-fist","w":92,"h":144,"p":[35,15],"a":0,"s":1,"z":13,"par":"foreF","at":[35,222]},"g_wp":{"f":"f-gwp","w":731,"h":178,"p":[120,78],"a":18,"s":0.65,"z":12.5,"par":"fist","at":[42,108]}}},"k":{"b":{"torso":{"f":"k-torso","w":337,"h":584,"p":[175,300],"a":0,"s":1.3253,"z":5,"X":760.0,"Y":589.4},"head":{"f":"k-head","w":192,"h":226,"p":[100,200],"a":0,"s":0.755,"z":4,"par":"torso","at":[182,18]},"hip":{"f":"k-hip","w":285,"h":168,"p":[140,15],"a":0,"s":1.03,"z":4.5,"par":"torso","at":[183,285]},"thighL":{"f":"k-thighl","w":150,"h":270,"p":[75,2],"a":14,"s":1.0,"z":4.7,"par":"hip","at":[70,135]},"bootL":{"f":"k-bootl","w":200,"h":368,"p":[75,15],"a":-6,"s":1.0,"z":4.65,"par":"thighL","at":[75,262]},"thighR":{"f":"k-thighr","w":166,"h":267,"p":[85,2],"a":-6,"s":1.0,"z":4.7,"par":"hip","at":[215,140]},"bootR":{"f":"k-bootr","w":206,"h":367,"p":[75,15],"a":2,"s":1.0,"z":4.65,"par":"thighR","at":[78,262]},"armB":{"f":"k-armb","w":241,"h":299,"p":[120,90],"a":-5,"s":0.93,"z":1,"par":"torso","at":[300,65]},"foreB":{"f":"k-foreb","w":165,"h":259,"p":[115,50],"a":-30,"s":1,"z":1.5,"par":"armB","at":[125,285]},"handB":{"f":"k-handb","w":152,"h":120,"p":[20,60],"a":100,"s":1,"z":1.6,"par":"foreB","at":[45,245]},"armF":{"f":"k-armf","w":238,"h":303,"p":[130,90],"a":8,"s":0.93,"z":11,"par":"torso","at":[12,60]},"foreF":{"f":"k-foref","w":163,"h":264,"p":[60,60],"a":30,"s":1,"z":11.5,"par":"armF","at":[100,285]},"fist":{"f":"k-fist","w":152,"h":120,"p":[20,60],"a":45,"s":1,"z":13,"par":"foreF","at":[125,250]},"g_wp":{"f":"k-gwp","w":1476,"h":276,"p":[250,138],"a":-43,"s":0.65,"z":12.5,"par":"fist","at":[103,75]}}},"a":{"b":{"torso":{"f":"a-torso","w":463,"h":557,"p":[370,330],"a":6,"s":1.1264,"z":5,"X":712.5,"Y":790.1},"head":{"f":"a-head","w":287,"h":333,"p":[165,290],"a":-4,"s":0.96,"z":6,"par":"torso","at":[345,30]},"hip":{"f":"a-hip","w":259,"h":199,"p":[125,0],"a":-6,"s":1.05,"z":4.5,"par":"torso","at":[372,300]},"thighL":{"f":"a-thighl","w":143,"h":245,"p":[70,0],"a":25,"s":1.0,"z":4.6,"par":"hip","at":[62,150]},"bootL":{"f":"a-bootl","w":168,"h":346,"p":[60,30],"a":-18,"s":1.0,"z":4.65,"par":"thighL","at":[85,238]},"thighR":{"f":"a-thighr","w":181,"h":243,"p":[80,0],"a":-12,"s":1.0,"z":4.6,"par":"hip","at":[200,150]},"bootR":{"f":"a-bootr","w":171,"h":347,"p":[55,30],"a":8,"s":1.0,"z":4.65,"par":"thighR","at":[106,238]},"armB":{"f":"a-armb","w":152,"h":258,"p":[95,30],"a":-28,"s":0.95,"z":1,"par":"torso","at":[430,110]},"foreB":{"f":"a-foreb","w":154,"h":208,"p":[38,42],"a":-5,"s":1,"z":1.5,"par":"armB","at":[50,232]},"handB":{"f":"a-handb","w":163,"h":160,"p":[30,40],"a":20,"s":1,"z":1.6,"par":"foreB","at":[125,190]},"armF":{"f":"a-armf","w":144,"h":266,"p":[85,30],"a":16,"s":0.95,"z":11,"par":"torso","at":[255,100]},"foreF":{"f":"a-foref","w":111,"h":256,"p":[50,42],"a":18,"s":1,"z":11.5,"par":"armF","at":[38,228]},"fist":{"f":"a-fist","w":115,"h":113,"p":[40,25],"a":10,"s":1,"z":12,"par":"foreF","at":[85,240]},"g_wp":{"f":"a-gwp","w":527,"h":117,"p":[100,48],"a":0,"s":0.55,"z":11.9,"par":"fist","at":[60,62]}}},"p":{"b":{"torso":{"f":"p-torso","w":252,"h":343,"p":[125.5,328.3],"a":0,"s":1.04,"z":5,"X":684.5,"Y":700},"head":{"f":"p-head","w":245,"h":293,"p":[114.7,271.6],"a":0,"s":1,"z":4,"par":"torso","at":[125.5,23.9]},"hip":{"f":"p-hip","w":306,"h":253,"p":[152.5,20.2],"a":0,"s":1,"z":4.5,"par":"torso","at":[125.5,318.1]},"thighL":{"f":"p-thighl","w":238,"h":403,"p":[169.5,40.5],"a":-11.24,"s":1,"z":4.4,"par":"hip","at":[85.4,156.2]},"bootL":{"f":"p-bootl","w":176,"h":415,"p":[96.0,33.8],"a":10.15,"s":1,"z":4.3,"par":"thighL","at":[54.0,360.8]},"thighR":{"f":"p-thighr","w":211,"h":397,"p":[137.4,45.2],"a":-23.81,"s":1,"z":4.4,"par":"hip","at":[219.6,156.2]},"bootR":{"f":"p-bootr","w":223,"h":409,"p":[83.1,37.4],"a":28.55,"s":1,"z":4.3,"par":"thighR","at":[61.9,350.8]},"armF":{"f":"p-armf","w":185,"h":249,"p":[135.1,38.1],"a":-19.06,"s":1,"z":11,"par":"torso","at":[37.6,82.1]},"foreF":{"f":"p-foref","w":209,"h":144,"p":[32.4,103.4],"a":9.12,"s":1,"z":11.5,"par":"armF","at":[41.6,210.3]},"fist":{"f":"p-fist","w":137,"h":145,"p":[26.1,115.1],"a":13.12,"s":1,"z":13,"par":"foreF","at":[175.2,35.7]},"armB":{"f":"p-armb","w":152,"h":253,"p":[55.7,42.5],"a":5.45,"s":1,"z":1,"par":"torso","at":[213.4,82.1]},"foreB":{"f":"p-foreb","w":198,"h":139,"p":[31.5,100.7],"a":-30.19,"s":1,"z":1.5,"par":"armB","at":[106.0,211.7]},"handB":{"f":"p-handb","w":127,"h":158,"p":[39.9,134.8],"a":37.63,"s":1,"z":1.6,"par":"foreB","at":[164.5,37.3]}}},"d":{"b":{"torso":{"f":"d-torso","w":247,"h":339,"p":[123.0,324.5],"a":0,"s":1.1,"z":5,"X":640.0,"Y":729},"head":{"f":"d-head","w":268,"h":314,"p":[146.9,256.7],"a":0,"s":1,"z":4,"par":"torso","at":[123.0,23.7]},"hip":{"f":"d-hip","w":308,"h":259,"p":[153.5,20.6],"a":0,"s":1,"z":4.5,"par":"torso","at":[123.0,314.3]},"thighL":{"f":"d-thighl","w":182,"h":375,"p":[111.3,42.0],"a":-2.25,"s":1,"z":4.4,"par":"hip","at":[86.0,160.0]},"bootL":{"f":"d-bootl","w":165,"h":379,"p":[71.3,31.1],"a":7.15,"s":1,"z":4.3,"par":"thighL","at":[46.4,329.3]},"thighR":{"f":"d-thighr","w":168,"h":371,"p":[72.0,41.5],"a":-1.15,"s":1,"z":4.4,"par":"hip","at":[221.0,160.0]},"bootR":{"f":"d-bootr","w":195,"h":378,"p":[56.9,32.0],"a":9.31,"s":1,"z":4.3,"par":"thighR","at":[112.8,324.2]},"armF":{"f":"d-armf","w":170,"h":232,"p":[120.6,34.7],"a":-37.32,"s":1,"z":11,"par":"torso","at":[36.9,74.4]},"foreF":{"f":"d-foref","w":153,"h":174,"p":[118.6,22.9],"a":-54.45,"s":1,"z":11.5,"par":"armF","at":[37.5,195.9]},"fist":{"f":"d-fist","w":145,"h":125,"p":[17.4,101.3],"a":152.69,"s":1,"z":13,"par":"foreF","at":[29.2,147.3]},"armB":{"f":"d-armb","w":160,"h":235,"p":[108.3,35.1],"a":-37.81,"s":1,"z":1,"par":"torso","at":[209.1,74.4]},"foreB":{"f":"d-foreb","w":168,"h":181,"p":[134.4,23.3],"a":-136.87,"s":1,"z":1.5,"par":"armB","at":[40.3,197.0]},"handB":{"f":"d-handb","w":195,"h":121,"p":[18.6,93.0],"a":155.6,"s":1,"z":1.6,"par":"foreB","at":[29.5,154.5]},"g_wp":{"f":"d-gwp","w":731,"h":178,"p":[120,78],"a":-90,"s":0.55,"z":12.5,"par":"fist","at":[85,62]}}},"l":{"b":{"torso":{"f":"l-torso","w":265,"h":336,"p":[132.0,321.6],"a":0,"s":1.17,"z":5,"X":600.0,"Y":749},"head":{"f":"l-head","w":232,"h":275,"p":[97.0,260.3],"a":0,"s":1,"z":4,"par":"torso","at":[132.0,23.5]},"hip":{"f":"l-hip","w":264,"h":204,"p":[131.5,16.2],"a":0,"s":1,"z":4.5,"par":"torso","at":[132.0,311.6]},"thighL":{"f":"l-thighl","w":208,"h":342,"p":[144.6,39.6],"a":-9.6,"s":1,"z":4.4,"par":"hip","at":[73.6,125.9]},"bootL":{"f":"l-bootl","w":208,"h":365,"p":[64.0,39.5],"a":20.3,"s":1,"z":4.3,"par":"thighL","at":[57.5,294.4]},"thighR":{"f":"l-thighr","w":197,"h":343,"p":[129.4,40.7],"a":-25.85,"s":1,"z":4.4,"par":"hip","at":[189.4,125.9]},"bootR":{"f":"l-bootr","w":214,"h":368,"p":[56.0,40.4],"a":34.94,"s":1,"z":4.3,"par":"thighR","at":[60.2,294.0]},"armF":{"f":"l-armf","w":203,"h":252,"p":[138.5,42.9],"a":-40.26,"s":1,"z":11,"par":"torso","at":[39.6,73.7]},"foreF":{"f":"l-foref","w":161,"h":242,"p":[119.1,33.6],"a":-40.64,"s":1,"z":11.5,"par":"armF","at":[46.7,206.8]},"fist":{"f":"l-fist","w":160,"h":170,"p":[24.6,144.3],"a":155.64,"s":1,"z":13,"par":"foreF","at":[36.0,209.3]},"armB":{"f":"l-armb","w":202,"h":254,"p":[139.1,43.7],"a":-44.85,"s":1,"z":1,"par":"torso","at":[224.4,73.7]},"foreB":{"f":"l-foreb","w":168,"h":243,"p":[125.0,33.0],"a":-116.99,"s":1,"z":1.5,"par":"armB","at":[46.2,207.7]},"handB":{"f":"l-handb","w":215,"h":188,"p":[28.4,157.8],"a":157.28,"s":1,"z":1.6,"par":"foreB","at":[36.7,210.8]},"g_wp":{"f":"l-gwp","w":731,"h":178,"p":[120,78],"a":-115,"s":0.68,"z":12.5,"par":"fist","at":[95,85]}}}};
 const FIG_VB={x:100,y:-30,w:1250,h:1630};
 const FIG_OPT={
- g:[['m',Tx("Jäger"),0],['f',Tx("Jägerin"),0],['k',Tx("Krieger"),0],['a',Tx("Schattenklinge"),0],['p',Tx("Faustkämpfer"),0],['d',Tx("Klingentänzerin"),0],['l',Tx("Lichtritter"),0]],
+ g:[['m',Tx("Jäger"),0],['f',Tx("Jägerin"),0]],
  col:[['blue',Tx("Blau"),0],['violet',Tx("Violett"),1],['red',Tx("Rot"),2],['green',Tx("Grün"),3],['gold',Tx("Gold"),5]]
 };
 const FIG_COL={blue:'none',violet:'hue-rotate(45deg)',red:'hue-rotate(140deg) saturate(1.2)',green:'hue-rotate(-100deg)',gold:'hue-rotate(185deg) saturate(1.6) brightness(1.1)'};
@@ -9232,7 +9293,9 @@ document.addEventListener('click',e=>{
     case 'dk-close':dkvId=null;dkvRender();dkOpen=false;dkRender();render();return;
     case 'dk-f':dkF=id;dkRender();return;
     case 'dk-tg':dkToggle(id);return;
-    case 'dk-view':dkvId=id;vib(4);dkvRender();return;
+    case 'dk-view':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds());dkvId=g.ids.find(x=>inD.has(x))||g.ids[0];vib(4);dkvRender();return}
+    case 'dk-add':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds()),x=g.ids.find(i=>!inD.has(i));if(x)dkToggle(x);return}
+    case 'dk-rm':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds()),x=g.ids.slice().reverse().find(i=>inD.has(i));if(x)dkToggle(x);return}
     case 'dkv-close':dkvId=null;dkvRender();return;
     case 'dkv-tg':dkToggle(id);return;
     case 'rep-open':repOpen();return;
