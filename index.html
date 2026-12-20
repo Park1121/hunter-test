@@ -2251,7 +2251,7 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 .dkmsg{font-size:13px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#1d1d29;color:#c8c8d8}.dkmsg.bad{color:#ff9aa8}
 #dkv .dkvt{width:min(240px,66vw)}
 #dkv .dkvt .cbc{position:relative;left:auto;top:auto;transform:none;--cw:100%;width:100%}
-.cbc.t-sum .cbart{aspect-ratio:1/.5}
+.cbc.cbc.cbc.t-sum .cbart{aspect-ratio:1/.5}
 .cbc.t-sum .cbtx{font-size:7.8cqw;line-height:1.15;padding:1.5cqw 2.5cqw}.cbc.t-sum .cbtx b{font-size:9.5cqw}
 .cbc .cbty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cbc .cbnm.ln{font-size:9.4cqw;padding-top:6cqw}.cbc .cbnm.ll{font-size:7.8cqw;padding-top:7cqw}
@@ -2429,7 +2429,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v88-test';
+const APP_V='v89-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -9961,6 +9961,14 @@ if(S.started&&S.seenV!==APP_V&&!navigator.webdriver){
 if(S.started&&!S.terms&&!navigator.webdriver&&!window.__noTermsAsk){
   modal({title:Tx("Nutzungsbedingungen"),nobtn:true,body:Tx("<p>Wir haben Nutzungsbedingungen ergänzt. Sie regeln unter anderem Verhalten in der Arena, Premium und Haftung. Bitte lies sie und stimme zu, um weiterzuspielen.</p><p style=\"margin:10px 0\"><a href=\"{0}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen lesen</a></p><div class=\"btnrow\"><button class=\"btn ok\" data-act=\"terms-ok\">Akzeptieren</button></div>",termsHref())});
 }
+try{if(S.started&&!S.tgift1){
+  const gk=(t,r,nm)=>({id:uid(),name:nm,t,r,lv:1,xp:0,rank:rankOf(S.level)});
+  const sp=(id,r)=>{const x=mkSp(spOf(id),0);if(r!=null)x.r=r;return x};
+  const G=[sp('yoruha'),sp('monarchin'),sp('mira',2),gk('geist',3,'Schattenhexe'),sp('lunara'),sp('kagari'),sp('skorn',1),gk('kraft',0,'Schattensoldat'),gk('disziplin',1,'Schattenwache'),gk('ausdauer',2,'Schattenjäger')];
+  G.forEach(addShadow);S.tgift1=1;
+  if(Array.isArray(S.deck)){let n=S.deck.filter(x=>x.startsWith('m:')).length;[G[0],G[1]].forEach(x=>{if(n<2&&S.deck.length<DECK_MAX){S.deck.push('m:'+x.id);n++}})}
+  save();setTimeout(()=>toast('Test: 10 Gefährten geschenkt'),900)
+}}catch(e){}
 render();
 if(!S.started&&!(SUPABASE_URL&&SUPABASE_KEY))showIntro();
 initRemote();
