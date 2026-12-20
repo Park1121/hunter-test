@@ -2174,9 +2174,8 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 .cbc .cbfr{border-radius:4.4cqw;background:linear-gradient(180deg,var(--tc2),#0a0d1c 80%);box-shadow:inset 0 0 0 .7cqw var(--tc);align-items:stretch;padding-bottom:6cqw}
 .cbc .cbnm{order:1;margin:0;min-width:0;width:auto;padding:4.5cqw 3cqw 1.5cqw 19cqw;text-align:left;font-family:inherit;font-size:11.5cqw;line-height:1.1;background:none;box-shadow:none;border-radius:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none}
 .cbc .cbnm em{font-size:8cqw}
-.cbc.cbc.cbc .cbart{order:2;display:block;width:auto;height:auto;aspect-ratio:1/.68;margin:0 3.5cqw;clip-path:none;border-radius:2.2cqw;box-shadow:0 0 0 .6cqw #ffffff40}
-.cbc .cbart img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.cbc.t-sum .cbart img{object-position:50% 14%}
+.cbc.cbc.cbc .cbart{order:2;display:block;width:auto;height:auto;aspect-ratio:1/.72;margin:0 3.5cqw;clip-path:none;border-radius:2.2cqw;box-shadow:0 0 0 .6cqw #ffffff40;background:radial-gradient(circle at 50% 40%,#1b2347,#080b1a);display:grid;place-items:center}
+.cbc .cbart img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
 .cbc .cbty{order:3;margin:2.2cqw 0 0;padding:0 4cqw;text-align:left;font-size:7.4cqw;letter-spacing:0;text-transform:none;color:#b9c3e6}
 .cbc .cbtx{order:4;flex:1;margin:2cqw 3.5cqw 0;padding:2cqw 3cqw;border-radius:2.2cqw;background:#ffffff12;font-size:9cqw;line-height:1.2;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cbc .cbtx b{font-size:12.5cqw}.cbc .cbtx i{font-size:8cqw}
@@ -2220,9 +2219,11 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 .dkmsg{font-size:13px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#1d1d29;color:#c8c8d8}.dkmsg.bad{color:#ff9aa8}
 #dkv .dkvt{width:min(240px,66vw)}
 #dkv .dkvt .cbc{position:relative;left:auto;top:auto;transform:none;--cw:100%;width:100%}
-.cbc.t-sum .cbart{aspect-ratio:1/.56}
+.cbc.t-sum .cbart{aspect-ratio:1/.5}
 .cbc.t-sum .cbtx{font-size:7.8cqw;line-height:1.15;padding:1.5cqw 2.5cqw}.cbc.t-sum .cbtx b{font-size:9.5cqw}
 .cbc .cbty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbc .cbnm.ln{font-size:9.4cqw;padding-top:6cqw}.cbc .cbnm.ll{font-size:7.8cqw;padding-top:7cqw}
+.cbc .cbty{display:flex;justify-content:space-between;gap:2cqw}.cbc .cbty>span{overflow:hidden;text-overflow:ellipsis}.cbc .cbty i{font-style:normal;letter-spacing:-.05em;flex:none}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2389,7 +2390,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v82-test';
+const APP_V='v83-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3363,7 +3364,7 @@ function cbBase(){if(!Array.isArray(S.cards)||!S.cards.length){S.cards=[];for(le
   if(!S.cdv){const a=S.cards.find(c=>c.id==='b4'),b=S.cards.find(c=>c.id==='b8');if(a&&a.k==='hit')a.k='slash';if(b&&b.k==='def')b.k='rage';if(!S.cards.some(c=>c.id==='b10'))S.cards.push({id:'b10',k:'steal',r:0});S.cdv=1}
   return S.cards}
 function cbColl(){
-  const L=cbBase().map(c=>Object.assign({g:c.boss?'boss':'base'},c));
+  const L=cbBase().map(c=>Object.assign({},c,{g:'base'}));
   {const busy=new Set((S.exp||[]).map(e=>e.id));(S.shadows||[]).forEach(sh=>{if(!CB_T[sh.t]||busy.has(sh.id))return;const r=Math.min(5,sh.r||0),src=cbShSrc(sh);L.push({id:'s:'+sh.id,k:sh.t,r,src,nm:sh.name,g:'sh'});if(r>=3)L.push({id:'m:'+sh.id,k:'sum',sk:sh.t,r,src,nm:sh.name,g:'sh'})})}
   SKILLS.forEach(k=>{if(S.level>=k.lv&&CB_T['sk_'+k.id])L.push({id:'k:'+k.id,k:'sk_'+k.id,r:2,g:'skill'})});
   return L;
@@ -3483,7 +3484,7 @@ function cbCheck(){
   }
   cbRender();
 }
-function cbBossOffer(){const o=[],pool=CB_POOL.slice();cbShuffle(pool);const lv=Math.min(3,2+((S.cb&&S.cb.df)||0)-1+((S.cb&&S.cb.ri)>=3?1:0));for(let i=0;i<3;i++)o.push(cbCard(pool[i],cbRoll(Math.max(1,lv))));o.sort((a,b)=>a.r-b.r);return o}
+function cbBossOffer(){const o=[],pool=CB_POOL.slice();cbShuffle(pool);const lv=Math.min(3,2+((S.cb&&S.cb.df)||0)-1+((S.cb&&S.cb.ri)>=3?1:0));for(let i=0;i<3;i++){const c=cbCard(pool[i],cbRoll(Math.max(1,lv)));c.r=Math.max(1,c.r);o.push(c)}o.sort((a,b)=>b.r-a.r);return o}
 function cbOffer(){const o=[],pool=CB_POOL.slice();cbShuffle(pool);const e=S.cb&&S.cb.e,lv=e&&e.boss?2:e&&e.elite?1:0;for(let i=0;i<3;i++)o.push(cbCard(pool[i],cbRoll(lv)));o.sort((a,b)=>a.r-b.r);return o}
 function cbEnd(){
   const R=S.cb;if(!R||R.st!=='fight'||cbAnim)return;
@@ -3513,7 +3514,7 @@ function cbAfter(){
 }
 function cbBossPick(i){
   const R=S.cb;if(!R||R.st!=='bosscard')return;
-  const c=R.offer&&R.offer[i];if(c){cbBase();const nc={id:'c'+uid(),k:c.k,r:c.r,boss:1};S.cards.push(nc);if(Array.isArray(S.deck)&&S.deck.length<DECK_MAX)S.deck.push(nc.id);R.won=c}
+  const c=R.offer&&R.offer[i];if(c){cbBase();const nc={id:'c'+uid(),k:c.k,r:c.r};S.cards.push(nc);if(Array.isArray(S.deck)&&S.deck.length<DECK_MAX)S.deck.push(nc.id);R.won=c}
   R.st='won';R.offer=null;save();cbRender();
 }
 function cbPick(i){
@@ -3560,7 +3561,7 @@ function dkvRender(){
   const inD=cbDeckIds().includes(c.id),R=c.r||0;
   if(!el){el=document.createElement('div');el.id='dkv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);dkvTilt(el)}
   el.setAttribute('aria-label',CB_T[c.k].n);
-  el.innerHTML='<button type="button" class="dkvbg" data-act="dkv-close" aria-label="'+Tx("Schließen")+'"></button><div class="dkvst"><div class="dkvt">'+cbCardHtml(Object.assign({},c),'tabindex="-1" aria-hidden="true"')+'<span class="dkvsh" aria-hidden="true"></span></div></div><div class="dkvi"><b>'+esc(CB_T[c.k].n)+'</b><span>'+(SRAR[R]?SRAR[R].n+' · ':'')+(CB_SRC[c.g]||'')+'</span></div><div class="dkva"><button type="button" class="btn '+(inD?'ghost':'ok')+'" data-act="dkv-tg" data-id="'+c.id+'">'+(inD?Tx("Aus dem Deck"):Tx("Ins Deck"))+'</button><button type="button" class="btn ghost" data-act="dkv-close">'+Tx("Schließen")+'</button></div>';
+  el.innerHTML='<button type="button" class="dkvbg" data-act="dkv-close" aria-label="'+Tx("Schließen")+'"></button><div class="dkvst"><div class="dkvt">'+cbCardHtml(Object.assign({},c),'tabindex="-1" aria-hidden="true"')+'<span class="dkvsh" aria-hidden="true"></span></div></div><div class="dkvi"><b>'+esc(CB_T[c.k].n)+'</b><span>'+(SRAR[R]?Tx("Seltenheit {0}",SRAR[R].n)+' · ':'')+(CB_SRC[c.g]||'')+'</span></div><div class="dkva"><button type="button" class="btn '+(inD?'ghost':'ok')+'" data-act="dkv-tg" data-id="'+c.id+'">'+(inD?Tx("Aus dem Deck"):Tx("Ins Deck"))+'</button><button type="button" class="btn ghost" data-act="dkv-close">'+Tx("Schließen")+'</button></div>';
 }
 function dkvTilt(el){
   let raf=0;const set=(x,y)=>{const t=el.querySelector('.dkvt');if(!t)return;t.style.setProperty('--rx',(-y*9).toFixed(2)+'deg');t.style.setProperty('--ry',(x*11).toFixed(2)+'deg');t.style.setProperty('--sx',(50+x*40).toFixed(1)+'%');t.style.setProperty('--sy',(50+y*40).toFixed(1)+'%')};
@@ -3571,6 +3572,7 @@ function dkvTilt(el){
 function dkGroups(){
   const C=cbColl(),G=[],M={};
   C.forEach(c=>{const key=c.id.indexOf(':')>0?c.id:c.k+'|'+(c.r||0)+'|'+(c.src||'')+'|'+(c.nm||'');if(!M[key]){M[key]={c,ids:[]};G.push(M[key])}M[key].ids.push(c.id)});
+  const cost=g=>CB_T[g.c.k].c;G.sort((a,b)=>(b.c.r||0)-(a.c.r||0)||cost(b)-cost(a)||CB_T[a.c.k].n.localeCompare(CB_T[b.c.k].n));
   return G;
 }
 function dkRender(){
@@ -3579,14 +3581,14 @@ function dkRender(){
   if(!el){el=document.createElement('div');el.id='dkx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Dein Deck"));document.body.appendChild(el)}
   const sc=el.querySelector('.dkbody'),st0=sc?sc.scrollTop:0,fl=el.querySelector('.dkf'),fl0=fl?fl.scrollLeft:0;
   const d=cbDeckIds(),inD=new Set(d),G=dkGroups();
-  const F=[['all',Tx("Alle")],['deck',Tx("Im Deck")],['base',Tx("Grundkarten")],['skill',Tx("Fähigkeiten")],['boss',Tx("Boss-Karten")],['sh',Tx("Gefährten")]];
+  const F=[['all',Tx("Alle")],['deck',Tx("Im Deck")],['atk',Tx("Angriff")],['def',Tx("Abwehr")],['skl',Tx("Fähigkeit")],['sh',Tx("Gefährten")]];
   const sm=d.filter(x=>x.startsWith('m:')).length;
   const tile=(g,gi)=>{const n=g.ids.filter(id=>inD.has(id)).length,t=g.ids.length;
     return '<div class="dkc'+(n?'':' out')+'">'+cbCardHtml(Object.assign({},g.c),'data-act="dk-view" data-id="'+gi+'"')+'<div class="dkst"><button type="button" data-act="dk-rm" data-id="'+gi+'" aria-label="'+Tx("Karte entfernen")+'"'+(n?'':' disabled')+'>−</button><span><b>'+n+'</b>/'+t+'</span><button type="button" class="'+(n<t?'ok':'')+'" data-act="dk-add" data-id="'+gi+'" aria-label="'+Tx("Karte hinzufügen")+'"'+(n<t?'':' disabled')+'>+</button></div></div>'};
-  const rows=G.map((g,gi)=>[g,gi]).filter(([g])=>dkF==='all'||(dkF==='deck'?g.ids.some(id=>inD.has(id)):g.c.g===dkF));
+  const rows=G.map((g,gi)=>[g,gi]).filter(([g])=>dkF==='all'||(dkF==='deck'?g.ids.some(id=>inD.has(id)):dkF==='sh'?g.c.g==='sh':g.c.g!=='sh'&&CB_T[g.c.k].t===dkF));
   const bad=d.length<DECK_MIN;
   el.innerHTML='<div class="dktop"><button type="button" class="btn ghost sm" data-act="dk-close">'+Tx("Fertig")+'</button><div class="dkh"><b>'+Tx("Dein Deck")+'</b><span>'+d.length+' / '+DECK_MAX+'</span></div><span class="dksm">'+Tx("Beschwörungen {0}/{1}",sm,DECK_SUM)+'</span></div>'
-   +'<div class="dkbody">'+(bad?'<p class="dkmsg bad">'+Tx("Noch {0} Karten bis zum Minimum von {1}.",DECK_MIN-d.length,DECK_MIN)+'</p>':'<p class="dkhint">'+Tx("Mit + und − stellst du dein Deck zusammen. Tippe auf eine Karte für die Großansicht.")+'</p>')
+   +'<div class="dkbody">'+(bad?'<p class="dkmsg bad">'+Tx("Noch {0} Karten bis zum Minimum von {1}.",DECK_MIN-d.length,DECK_MIN)+'</p>':'<p class="dkhint">'+Tx("Mit + und − stellst du dein Deck zusammen. Die besten Karten stehen oben. Tippe auf eine Karte für die Großansicht.")+'</p>')
    +'<div class="dkf">'+F.map(f=>'<button type="button" class="'+(dkF===f[0]?'on':'')+'" data-act="dk-f" data-id="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>'
    +(rows.length?'<div class="dkgrid">'+rows.map(([g,gi])=>tile(g,gi)).join('')+'</div>':'<p class="dkhint">'+Tx("Hier ist keine Karte. Neue Karten bekommst du für jeden besiegten Endboss und mit jedem neuen Gefährten.")+'</p>')+'</div>';
   const nb=el.querySelector('.dkbody');if(nb)nb.scrollTop=st0;const nf=el.querySelector('.dkf');if(nf)nf.scrollLeft=fl0;
@@ -3599,7 +3601,7 @@ function cbCardHtml(c,act,dis,k,n){
   if(b)parts.push(Tx("{0} Block",'<b>'+b+'</b>'));if(p)parts.push(Tx("{0} Gift",'<b>'+p+'</b>'));if(h)parts.push(Tx("+{0} Leben",'<b>'+h+'</b>'));if(T.st)parts.push(Tx("+{0} Stärke im Kampf",'<b>'+T.st+'</b>'));if(T.dr)parts.push(Tx("Ziehe {0} Karte",T.dr));if(T.dg)parts.push(Tx("Weicht dem nächsten Angriff aus"));if(T.hpp)parts.push(Tx("Heilt {0} % Leben",'<b>'+T.hpp+'</b>'));if(T.stn)parts.push(Tx("Gegner setzt aus"));if(T.gs)parts.push(Tx("Klaut {0} Gold",'<b>'+cbVal(c,'gs')+'+</b>'));if(T.ex)parts.push('<i>'+Tx("Einmalig")+'</i>');
   if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);parts.unshift(Tx("{0} Leben",'<b>'+st.hp+'</b>'),Tx("Jede Runde:")+' '+cbSumTx(c.sk,st.v))}
   let pos='';if(n>1){const m=(n-1)/2,o=k-m;pos=' style="--i:'+k+';--o:'+o+';--n:'+n+';--rc:'+col+'"'}else pos=' style="--rc:'+col+'"';
-  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm">'+esc(T.n)+'</span><span class="cbty">'+(c.nm?esc(c.nm)+' · ':'')+TY+' · <i style="color:'+col+'">'+(SRAR[R]||SRAR[0]).n+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
+  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm'+(T.n.length>16?' ll':T.n.length>11?' ln':'')+'">'+esc(T.n)+'</span><span class="cbty"><span>'+(c.nm?esc(c.nm):({atk:'⚔ ',def:'🛡 ',skl:'✦ ',sum:'☗ '}[T.t]+TY))+'</span><i style="color:'+col+'" title="'+(SRAR[R]||SRAR[0]).n+'">'+'★'.repeat(Math.min(6,R+1))+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
 }
 function cbIntHtml(it,e){
   if(!it)return '';
