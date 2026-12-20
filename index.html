@@ -2108,6 +2108,34 @@ details>summary{list-style:none}
 main .scene:not(.ob-sc),.gbanner{display:none}
 .item .nm{font-size:16px}
 .item .btn{background:#2a2a3d}
+/* ===== Training: ruhig und kurz ===== */
+#gymc .chip:not(.xp){display:none}
+.wkc>.sub .lbl{display:none}
+.wkc>.sub h2{font-size:20px}
+.dyc .gx.dmu,.dyc>.chips{display:none}
+.dyc>.sub h2{font-size:22px}
+.kind{display:flex;background:#26263a;border-radius:10px;padding:2px;gap:0}
+.kind button{background:none;border:0;border-radius:8px;padding:5px 11px;font-size:13px;font-weight:500;color:var(--dim)}
+.kind button.on,.kind button[aria-pressed=true]{background:#3a3a50;color:#fff;box-shadow:none}
+.tx{background:#26263a;border:0;border-radius:16px}
+.th .tm b{font-weight:600;font-size:16px}
+.th .tm small{font-size:13px;color:var(--dim)}
+.pmr{background:none;border:0;border-top:1px solid var(--line);padding:16px 2px;color:var(--fg)}
+#pllib .pmr:first-of-type,#pllib>.pmr:first-child{border-top:0}
+.pmr b{font-family:var(--f-b);font-weight:600;font-size:16px}
+.pmr small{color:var(--dim);font-size:13px}
+.pmr i{color:var(--sakura)}
+.pmx{padding:4px 0 12px}
+.pmx .win{background:none;padding:0;margin:0 0 12px;border-radius:0}
+.pmx .win .sub{margin-bottom:8px}
+.pmx .win h2{font-size:18px}
+.dtm{background:none;border:0;color:var(--dim);font-size:14px}
+.pmx .kv{grid-template-columns:repeat(3,1fr)}
+.pmx .kv .num{font-size:22px}
+.mmlg+p{display:none}
+.mmlg{justify-content:center;font-size:12px}
+.pmx .sub .lbl{display:none}
+.pmx .mmcap{font-size:13px;color:var(--dim)}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2274,7 +2302,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v76-test';
+const APP_V='v77-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4500,7 +4528,7 @@ function dayTools0(d){
   return Tx("{0}<button type=\"button\" class=\"btn ghost sm\" data-act=\"dl-open\">Gespeicherte Tage ({1})</button></div>",h,dlL().length);
 }
 function dayEditor(){
-  let h=dayEditor0();
+  let h=dayEditor0().replace('<section class="win">','<section class="win dyc">');
   if(S.tp&&S.tp.days&&!S.tp.days.some(x=>x&&x.t))h=Tx("<div class=\"empty\" style=\"margin-bottom:10px\">Dein Plan ist leer. Wähle oben einen Wochentag und tippe auf „Eigenes Training“.</div>{0}",h);
   try{const d0=S.tp.days[tpDay];if(d0&&d0.t&&!d0.ex.length)h=h.replace(/<div class="chips" style="margin-bottom:6px">[\s\S]*?<\/div>/,'')}catch(e){}
   try{
@@ -4650,13 +4678,14 @@ function planManage(){
   const s=S.tp.set,L=libL(),has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
   const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true">'+(open?'–':'+')+'</i></button>';
   const cy=s.cyc&&s.cyc.on?Tx("{0} an, {1} Pause",s.cyc.on,s.cyc.off):Tx("{0} Tage pro Woche",s.days);
-  let h='<section class="win" id="pllib"><div class="lbl" style="margin-bottom:4px">'+Tx("Plan verwalten")+'</div>';
-  h+=row('tp-setopen',Tx("Einstellungen"),[s.place==='gym'?Tx("Studio"):Tx("Zu Hause"),cy,(s.time===60?'60+':s.time)+' '+Tx("Min."),FOCN[s.foc||'bal'][0]].join(' · '),tpSetOpen);
-  if(tpSetOpen)h+='<div class="pmx">'+setForm()+'<div class="acts" style="margin-top:14px"><button class="btn '+(tpArm==='gen'?'bad':'warn')+'" data-act="tp-gen">'+(tpArm==='gen'?Tx("Sicher? Alle Tage werden ersetzt"):Tx("Plan neu erstellen"))+'</button></div><p class="ob-note">'+Tx("Eigene Änderungen an den Tagen gehen dabei verloren. Deine Gewichte und Bestwerte bleiben erhalten.")+'</p><div class="acts" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="pb-blank-ask">'+Tx("Leerer Plan")+'</button><button class="btn '+(tpArm==='off'?'bad':'ghost')+' sm" data-act="tp-off">'+(tpArm==='off'?Tx("Sicher? Plan und Tages-GYM-Quest verschwinden"):Tx("Keinen Trainingsplan mehr"))+'</button></div></div>';
+  let h='<section class="win" id="pllib">';
   h+=row('pb-lib',Tx("Fortschritt"),Tx("Einheiten der letzten Wochen"),libOpen);
   if(libOpen)h+='<div class="pmx pmv">'+viewTrain()+'</div>';
   h+=row('pm-mu',Tx("Muskeln"),Tx("Was du trainierst und was zu kurz kommt"),muOpen);
   if(muOpen)h+='<div class="pmx pmv">'+viewMuskel()+'</div>';
+
+  h+=row('tp-setopen',Tx("Einstellungen"),[s.place==='gym'?Tx("Studio"):Tx("Zu Hause"),cy,(s.time===60?'60+':s.time)+' '+Tx("Min."),FOCN[s.foc||'bal'][0]].join(' · '),tpSetOpen);
+  if(tpSetOpen)h+='<div class="pmx">'+setForm()+'<div class="acts" style="margin-top:14px"><button class="btn '+(tpArm==='gen'?'bad':'warn')+'" data-act="tp-gen">'+(tpArm==='gen'?Tx("Sicher? Alle Tage werden ersetzt"):Tx("Plan neu erstellen"))+'</button></div><p class="ob-note">'+Tx("Eigene Änderungen an den Tagen gehen dabei verloren. Deine Gewichte und Bestwerte bleiben erhalten.")+'</p><div class="acts" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="pb-blank-ask">'+Tx("Leerer Plan")+'</button><button class="btn '+(tpArm==='off'?'bad':'ghost')+' sm" data-act="tp-off">'+(tpArm==='off'?Tx("Sicher? Plan und Tages-GYM-Quest verschwinden"):Tx("Keinen Trainingsplan mehr"))+'</button></div></div>';
   return h+'</section>';
 }
 function planBarHtml(){
@@ -4664,7 +4693,7 @@ function planBarHtml(){
   return Tx("<div class=\"ptools\"><div class=\"lbl\" style=\"margin-bottom:6px\">Ganzer Plan</div><div class=\"dtools\"><button type=\"button\" class=\"btn ghost sm\" data-act=\"pb-save-open\"{0}>Plan speichern</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"pb-lib\">Meine Pläne ({1})</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"pl-share\" data-id=\"cur\"{2}>Plan teilen</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"pb-blank-ask\">Leerer Plan</button></div></div>",has?'':' disabled',libL().length,has?'':' disabled');
 }
 function weekStrip(){
-  let h=weekStrip0();
+  let h=weekStrip0().replace('<section class="win">','<section class="win wkc">');
   try{const j=h.lastIndexOf('</section>');if(j>0)h=h.slice(0,j)+planBarHtml2()+h.slice(j)}catch(e){}
   return h;
 }
@@ -6200,23 +6229,14 @@ function viewTrain(){
   const wk=weekKeys(12),cnt=wk.map(w=>tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).length),vol=wk.map(w=>Math.round(tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).reduce((a,e)=>a+(e.vol||0),0)/10)/100);
   const sets=cntOf('sets'),vt=cntOf('vol'),pl=trainDays();
   let h=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Bilanz</div></div><div class=\"kv\"><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{0}</span></div><div><span class=\"lbl\">Sätze</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Bewegt</span><span class=\"num\">{2}</span></div></div></section>",tl.length,fmtN(sets),vt?fmtN(Math.round(vt/100)/10)+' t':'–');
-  h+=monthView();
+  const act=cnt.filter(n=>n>0).length,best=Math.max(...cnt),avg=cnt.reduce((a,b)=>a+b,0)/12;
+  let ws=0;for(let i=11;i>=0;i--){if(cnt[i]>0)ws++;else if(i<11)break;else continue}
+  h+=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Rhythmus</div><h2>Training pro Woche</h2></div><span class=\"qp\">letzte 12 Wochen</span></div><div class=\"wks\" role=\"img\" aria-label=\"Einheiten pro Woche, letzte 12 Wochen. Diese Woche: {0}\">{1}</div><div class=\"wkl\"><span>{2}</span><span>diese Woche</span></div><div class=\"kv\" style=\"margin-top:10px\"><div><span class=\"lbl\">Aktive Wochen</span><span class=\"num\">{3} / 12</span></div><div><span class=\"lbl\">Schnitt</span><span class=\"num\">{4}</span></div><div><span class=\"lbl\">Beste Woche</span><span class=\"num\">{5}</span></div></div>{6}</section>",cnt[11],cnt.map((n,i)=>'<div class="wkn'+(n>0?' l'+Math.min(3,n):'')+(pl>0&&n>=pl?' full':'')+(i===11?' now':'')+'"><b>'+(n||'')+'</b></div>').join(''),shortD(wk[0]),act,fmtN(Math.round(avg*10)/10),best,pl>0?Tx("<p class=\"dim\" style=\"font-size:12.5px;margin-top:8px\">Gold: alle {0} geplanten Einheiten der Woche geschafft.</p>",pl):'');
   const P=exProg().filter(p=>p.e);
   if(P.length){
     const t0=dayNum(dayKey()),rec=P.filter(p=>t0-dayNum(p.last)<=14),up=rec.filter(p=>p.diff>0).length,prs=rec.filter(p=>p.pr).length;
     const show=vAll?P:P.slice(0,5);
-    h+=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Fortschritt</div><h2>Deine Übungen</h2></div></div><p class=\"dim\" style=\"font-size:13.5px;margin-bottom:10px\">{0} Der Vergleich geht immer gegen das letzte Mal.</p><div class=\"pgl\">{1}</div>{2}</section>",rec.length?(up?Tx("In den letzten 14 Tagen bist du bei <b style=\"color:var(--ok)\">{0}</b> von {1} Übungen besser geworden{2}.",up,rec.length,prs?Tx(", {0} neuer Bestwert{1}",prs,prs>1?PLS('e'):''):''):Tx("In den letzten 14 Tagen hast du {0} Übung{1} trainiert. Noch keine Steigerung zum letzten Mal.",rec.length,rec.length>1?PLS('en'):'')):Tx("Seit 14 Tagen keine Übung protokolliert."),show.map(exCard).join(''),P.length>5?'<div class="acts" style="margin-top:10px"><button class="btn ghost sm" data-act="v-all">'+(vAll?Tx("Weniger zeigen"):Tx("Alle {0} zeigen",P.length))+'</button></div>':'');
-  }
-  const act=cnt.filter(n=>n>0).length,best=Math.max(...cnt),avg=cnt.reduce((a,b)=>a+b,0)/12;
-  let ws=0;for(let i=11;i>=0;i--){if(cnt[i]>0)ws++;else if(i<11)break;else continue}
-  h+=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Rhythmus</div><h2>Training pro Woche</h2></div><span class=\"qp\">letzte 12 Wochen</span></div><div class=\"wks\" role=\"img\" aria-label=\"Einheiten pro Woche, letzte 12 Wochen. Diese Woche: {0}\">{1}</div><div class=\"wkl\"><span>{2}</span><span>diese Woche</span></div><div class=\"kv\" style=\"margin-top:10px\"><div><span class=\"lbl\">Aktive Wochen</span><span class=\"num\">{3} / 12</span></div><div><span class=\"lbl\">Schnitt</span><span class=\"num\">{4}</span></div><div><span class=\"lbl\">Beste Woche</span><span class=\"num\">{5}</span></div></div>{6}</section>",cnt[11],cnt.map((n,i)=>'<div class="wkn'+(n>0?' l'+Math.min(3,n):'')+(pl>0&&n>=pl?' full':'')+(i===11?' now':'')+'"><b>'+(n||'')+'</b></div>').join(''),shortD(wk[0]),act,fmtN(Math.round(avg*10)/10),best,pl>0?Tx("<p class=\"dim\" style=\"font-size:12.5px;margin-top:8px\">Gold: alle {0} geplanten Einheiten der Woche geschafft.</p>",pl):'');
-  if(vol.some(v=>v>0))h+=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Pro Woche</div><h2>Bewegtes Gewicht</h2></div><span class=\"qp\">in Tonnen</span></div>{0}</section>",svgBars(vol,wk.map((w,i)=>((11-i)%3===0)?shortD(w):''),Tx("Bewegtes Gewicht pro Woche in Tonnen. Diese Woche: {0}",vol[11])));
-  if(P.length){
-    if(!P.some(p=>p.id===vEx))vEx=P[0].id;
-    const p=P.find(x=>x.id===vEx),e=p.e,ser=p.L.map(x=>[x.d,x.sc]);
-    const f=p.L[0],tot=Math.round((p.cur.sc-f.sc)*10)/10,pct=f.sc>0?Math.round((p.cur.sc-f.sc)/f.sc*100):0;
-    const u=e.m==='kg'?'kg':unitOf(e).replace(/\.$/,'');
-    h+=Tx("<section id=\"v-det\" class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Verlauf</div><h2>{0}</h2></div></div><label class=\"f\"><select id=\"vEx\" aria-label=\"Übung wählen\">{1}</select></label>{2}<div class=\"kv\" style=\"margin-top:10px\"><div><span class=\"lbl\">Erster Wert</span><span class=\"num\">{3}</span></div><div><span class=\"lbl\">Jetzt</span><span class=\"num\">{4}</span></div><div><span class=\"lbl\">Seit Beginn</span><span class=\"num\" style=\"color:{5}\">{6}{7} {8}{9}</span></div><div><span class=\"lbl\">Bestwert</span><span class=\"num\">{10}</span></div></div><p class=\"dim\" style=\"font-size:12.5px;margin-top:8px\">{11}</p></section>",esc(e.n),P.map(q=>'<option value="'+esc(q.id)+'"'+(q.id===vEx?' selected':'')+'>'+esc(q.e.n)+' ('+q.n+'×)</option>').join(''),ser.length>1?svgLine(ser,null,Tx("{0}: {1} Einheiten, zuletzt {2}",esc(e.n),ser.length,p.cur.sc)):Tx("<p class=\"dim\" style=\"font-size:13.5px;margin-top:10px\">Erst eine Einheit mit dieser Übung. Ab der zweiten siehst du hier die Kurve.</p>"),exVal(e,f),exVal(e,p.cur),tot>0?'var(--ok)':'inherit',tot>0?'+':'',fmtW(tot).replace('-','−'),u,f.sc>0&&ser.length>1?' ('+(pct>0?'+':'')+pct+' %)':'',exVal(e,p.L.reduce((a,b)=>b.sc>=a.sc?b:a)),e.m==='kg'?Tx("Die Kurve zeigt deinen geschätzten Bestwert pro Einheit in kg. Gewicht und Wiederholungen werden dafür zusammengerechnet."):Tx("Die Kurve zeigt deine beste Leistung pro Einheit in {0}.",unitOf(e).replace(/\.$/,'')));
+    h+=Tx("<section class=\"win\"><div class=\"sub\"><div><h2>Deine Übungen</h2></div></div><div class=\"pgl\">{0}</div>{1}</section>",show.map(exCard).join(''),P.length>5?'<div class="acts" style="margin-top:10px"><button class="btn ghost sm" data-act="v-all">'+(vAll?Tx("Weniger zeigen"):Tx("Alle {0} zeigen",P.length))+'</button></div>':'');
   }
   return h;
 }
@@ -6515,7 +6535,7 @@ function viewMuskel(){
   const st=muStats(),has=(S.tlog||[]).some(t=>t.ex&&t.ex.length);
   const seg='<div class="seg c2" role="tablist" style="margin-bottom:12px">'+[['w',Tx("Diese Woche")],['m',Tx("4 Wochen")]].map(([k,l])=>'<button role="tab" aria-selected="'+(mPer===k)+'" data-act="mu-per" data-id="'+k+'">'+l+'</button>').join('')+'</div>';
   let h=Tx("{0}<section class=\"win\"><div class=\"mmf\"><div><div class=\"mmcap\">Vorne</div>{1}</div><div><div class=\"mmcap\">Hinten</div>{2}</div></div><div class=\"mmlg\"><span class=\"l0\">Nicht trainiert</span><span class=\"l1\">Wenig</span><span class=\"l2\">Gut</span><span class=\"l3\">Stark</span></div><p class=\"dim\" style=\"font-size:12.5px;text-align:center;margin-top:6px\">Gezählt werden Sätze pro Woche. Die Farbe zeigt, wie nah du an der empfohlenen Satzzahl bist: rot weit darunter, gelb darunter, grün im Ziel. Männlich oder weiblich stellst du unter Spieler > Status > Konto ein.</p>{3}</section>",seg,muFig('front',st),muFig('back',st),has?'':Tx("<p class=\"dim\" style=\"text-align:center;margin-top:8px\">Noch keine Einheit mit Übungen protokolliert. Sobald du im Training-Tab trainierst, färbt sich die Karte.</p>"));
-  return h+muRecList(st)+muDetail(st)+muUmfang();
+  return h;
 }
 
 /* ---------- Defizit-Training ---------- */
