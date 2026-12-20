@@ -2154,6 +2154,21 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 #cam .cmb .btn{min-width:130px;min-height:52px;font-size:17px}
 #cam .cmb .btn.ghost{background:#000a;color:#fff}
 #friendCode{width:100%}
+/* Untere Leiste: vier gleich breite Felder */
+#tabs button{flex:1 1 0;min-width:0}
+/* Fortschritt: ruhig */
+.wks{gap:3px;margin-top:14px}
+.wkn{aspect-ratio:auto;height:26px;border-radius:6px}
+.wkn.now{outline:0;box-shadow:inset 0 0 0 1.5px var(--sakura)}
+.cmk{font-style:normal;font-size:13px;color:var(--ok);margin-left:6px}
+.rcr>span:first-of-type small{display:block}
+.rcr .gq{margin-right:12px;flex:none}
+.rcr{gap:0;text-align:left}
+.rcr>span:nth-of-type(1){flex:1}
+.pgl .pgc{background:#1d1d29;border:0;border-radius:16px}
+#tabs{grid-template-columns:repeat(4,1fr)}
+.pmx .kv .lbl{font-size:12px;white-space:nowrap}
+.pmx .kv>div{padding:12px 10px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2320,7 +2335,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v80-test';
+const APP_V='v81-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4416,9 +4431,32 @@ function copyTxt(t,msg){
   const done=()=>{tmp.remove();toast(msg)};
   try{navigator.clipboard.writeText(t).then(done,()=>{tmp.select();try{document.execCommand('copy')}catch(x){}done()})}catch(x){tmp.select();try{document.execCommand('copy')}catch(y){}done()}
 }
+let plInbox=[];
+async function loadPlIn(){
+  if(!online||!myId||!sb)return;
+  try{const r=await sb.from('plan_shares').select('*').eq('to_id',myId).order('created_at',{ascending:false}).limit(20);
+    if(!r.error)plInbox=(r.data||[]).filter(x=>!isBlocked(x.from_id));
+  }catch(e){}
+}
+async function plToFriend(){
+  const fid=(document.getElementById('plF')||{}).value,p=peers.find(x=>x.id===fid);
+  if(!p||!plSh){toast(Tx("Bitte Freund wählen"));return}
+  nextModal();
+  try{
+    const r=await sb.from('plan_shares').insert({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),from_id:myId,to_id:fid,from_name:S.name,name:String(plSh.name||'').slice(0,30),code:plSh.code});
+    if(r.error)throw r.error;
+    toast(Tx("Plan an {0} gesendet",p.name));
+  }catch(e){toast(Tx("Senden hat nicht geklappt{0}",/relation|does not exist|42P01/i.test(String(e&&(e.message||e.code)))?Tx(" (Tabelle fehlt)"):''))}
+}
+function plInboxHtml(){
+  if(!plInbox.length)return '';
+  return '<section class="win"><div class="sub"><h2>'+Tx("Pläne von Freunden")+'</h2></div>'+plInbox.map(x=>'<div class="pmr rcr" style="cursor:default"><span><b>'+esc(x.name||Tx("Trainingsplan"))+'</b><small>'+esc(x.from_name||'')+'</small></span><span class="acts" style="gap:6px"><button class="btn sm ok" data-act="pl-inbox" data-id="'+esc(x.id)+'">'+Tx("Ansehen")+'</button><button class="btn sm ghost" data-act="pl-inbox-del" data-id="'+esc(x.id)+'" aria-label="'+Tx("Löschen")+'">✕</button></span></div>').join('')+'</section>';
+}
 function plShare(code,name){
   plSh={code:code,name:name};
-  modal({title:Tx("Plan teilen"),nobtn:true,body:Tx("<p style=\"margin-bottom:8px\">Dein Freund kann den Plan gratis ansehen. Zum Übernehmen braucht er Premium.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"pl-send\">Link senden</button><button class=\"btn\" data-act=\"pl-copyl\">Link kopieren</button><button class=\"btn ghost\" data-act=\"pl-copyc\">Nur Code kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin-top:10px\">Der Link öffnet sich im Browser. Wer die App schon auf dem Home-Bildschirm hat, fügt den Code unter Training > Meine Pläne ein.</p><div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>")});
+  const fr=online?peers.filter(isFriend):[];
+  const toF=fr.length?'<div class="acts" style="margin-bottom:12px"><select id="plF">'+fr.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><button class="btn ok" data-act="pl-tofriend">'+Tx("An Freund senden")+'</button></div>':'';
+  modal({title:Tx("Plan teilen"),nobtn:true,body:toF+Tx("<p style=\"margin-bottom:8px\">Dein Freund kann den Plan gratis ansehen. Zum Übernehmen braucht er Premium.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"pl-send\">Link senden</button><button class=\"btn\" data-act=\"pl-copyl\">Link kopieren</button><button class=\"btn ghost\" data-act=\"pl-copyc\">Nur Code kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin-top:10px\">Der Link öffnet sich im Browser. Wer die App schon auf dem Home-Bildschirm hat, fügt den Code unter Training > Meine Pläne ein.</p><div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>")});
 }
 function plPasteRow(){
   return Tx("<div style=\"margin-top:14px;border-top:1px solid var(--line);padding-top:12px\"><div class=\"lbl\" style=\"margin-bottom:6px\">Plan von einem Freund?</div><div class=\"acts\"><input type=\"text\" id=\"pl-code\" maxlength=\"12000\" placeholder=\"Code oder Link einfügen\" autocomplete=\"off\" aria-label=\"Plan-Code\"><button class=\"btn ghost\" data-act=\"pl-paste\">Ansehen</button></div></div>");
@@ -4692,44 +4730,29 @@ function dayTools2(d){
   let h='<button type="button" class="dtm" data-act="dt-more" aria-expanded="'+dtOpen+'">'+Tx("Weitere Optionen für diesen Tag")+'<i aria-hidden="true">'+(dtOpen?'–':'+')+'</i></button>';
   return h+(dtOpen?dayTools(d):'');
 }
-const REC_PRE=[
- {id:'r_push',n:'Liegestütze',u:'Wdh.',re:/liegest|push/i},
- {id:'r_pull',n:'Klimmzüge',u:'Wdh.',re:/klimmz|pull/i},
- {id:'r_sit',n:'Sit-ups',u:'Wdh.',re:/sit.?up|bauchpresse|crunch/i},
- {id:'r_plank',n:'Planke',u:'Sek.',re:/plank/i},
- {id:'r_squat',n:'Kniebeugen',u:'Wdh.',re:/kniebeug|squat/i},
- {id:'r_run',n:'Laufen 5 km',u:'Min.',low:1}];
-function recBest(p){
-  const man=S.recs&&S.recs[p.id]?S.recs[p.id].v:0;
-  let auto=0;
-  if(p.re)exProg().forEach(x=>{if(x.e&&x.e.m!=='kg'&&(p.re.test(x.id)||p.re.test(x.e.n)))x.L.forEach(y=>{if(y.sc>auto)auto=y.sc})});
-  const v=p.low?man:Math.max(man,auto);
-  return v>0?v:0;
+function recBestOf(r){const o=S.pr&&S.pr[r.k];return o&&o.b>0?o.b:0}
+function xBest(p){let b=p.L[0];p.L.forEach(y=>{if(y.sc>b.sc)b=y});return b}
+function xList(){
+  const all=exProg();
+  return all.filter(p=>p.e&&!REC.some(r=>r.re.test(p.e.n)||r.re.test(p.id))).sort((a,b)=>(b.last||'')>(a.last||'')?1:-1).slice(0,6);
 }
-function recTxt(p,v){return v?fmtN(v)+' '+Tx(p.u):'–'}
+function recRow(k,img,nm,val,sub,cam){
+  return '<button type="button" class="pmr rcr" data-act="rec-p" data-id="'+esc(k)+'">'+(img||'')+'<span><b>'+esc(nm)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="rcv'+(val?'':' none')+'">'+(val?esc(val):'–')+(cam?'<em class="cmk" title="'+Tx("Kamera-geprüft")+'">✓</em>':'')+'</span></button>';
+}
 function viewRec(){
   let h='';
-  REC_PRE.forEach(p=>{const v=recBest(p);
-    h+='<button type="button" class="pmr rcr" data-act="rec-p" data-id="'+p.id+'"><span><b>'+Tx(p.n)+'</b></span><span class="rcv'+(v?'':' none')+'">'+esc(recTxt(p,v))+'</span></button>';
-  });
+  REC.forEach(r=>{const o=S.pr&&S.pr[r.k],v=recBestOf(r);
+    h+=recRow(r.k,qico(r.img,36),r.n,v?fmtRec(r,v)+' '+r.u:'',o&&o.at?agoTxt(o.at):'',!!(o&&o.cam&&o.v===o.b))});
+  xList().forEach(p=>{const b=xBest(p);h+=recRow('x:'+p.id,'',p.e.n,exVal(p.e,b),p.last?agoTxt(p.last):'',false)});
   return h;
 }
-function recMine(p){const r=S.recs&&S.recs[p.id];const v=recBest(p);return {v:v,cam:!!(r&&r.c&&r.v===v)}}
-function recPOpen(id){
-  const p=REC_PRE.find(x=>x.id===id);if(!p)return;const m=recMine(p);
-  modal({title:Tx(p.n),nobtn:true,body:Tx("<div class=\"big\">{0}</div><p class=\"dim\" style=\"margin:6px 0 12px\">{1}</p>{2}<div class=\"acts\" style=\"margin-bottom:12px\"><input type=\"number\" inputmode=\"decimal\" step=\"any\" min=\"0\" id=\"rec-in\" placeholder=\"{3}\" aria-label=\"Neuer Rekord\"><button class=\"btn\" data-act=\"rcd-save\" data-id=\"{4}\">Eintragen</button></div><div class=\"acts\"><button class=\"btn ok\" data-act=\"rec-share\" data-id=\"{4}\">Freund herausfordern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",esc(recTxt(p,m.v)),m.cam?Tx("Dein Rekord · Kamera-geprüft"):Tx("Dein Rekord"),CAM_KINDS[id]?'<div class="acts" style="margin-bottom:12px"><button class="btn" data-act="cam-go" data-id="'+id+'">'+Tx("Mit Kamera messen")+'</button></div>':'',esc(Tx(p.u)),p.id)});
-}
-function recSave(id){
-  const p=REC_PRE.find(x=>x.id===id),el=document.getElementById('rec-in'),n=Number(el&&el.value);
-  if(!p||!(n>0)){toast(Tx("Gib eine Zahl ein"));return}
-  const cur=recBest(p);
-  S.recs=S.recs||{};
-  const better=!cur||(p.low?n<cur:n>cur);
-  S.recs[p.id]=better?{v:n,d:dayKey(),c:0}:S.recs[p.id]||{v:cur,d:dayKey(),c:0};
-  save();
-  if(better){toast(cur?Tx("Neuer Rekord!"):Tx("Rekord gespeichert"))}else toast(Tx("Dein Rekord bleibt: {0}",recTxt(p,cur)));
-  document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());
-  render();
+function recPOpen(k){
+  const r=recOf(k);if(!r)return;
+  let val='–',cam=false,btn='';
+  if(k.startsWith('x:')){const p=exProg().find(x=>x.id===k.slice(2));if(p)val=exVal(p.e,xBest(p))}
+  else{const o=S.pr&&S.pr[k],v=recBestOf(r);if(v)val=fmtRec(r,v)+' '+r.u;cam=!!(o&&o.cam&&o.v===o.b);
+    btn=(CAM_KINDS[k]?'<button class="btn" data-act="cam-go" data-id="'+k+'">'+Tx("Mit Kamera messen")+'</button>':'')+'<button class="btn" data-act="rc-test" data-id="'+k+'">'+Tx("Wert eintragen")+'</button>'}
+  modal({title:r.n,nobtn:true,body:'<div class="big">'+esc(val)+'</div><p class="dim" style="margin:6px 0 14px">'+(cam?Tx("Dein Rekord · Kamera-geprüft"):Tx("Dein Rekord"))+'</p><div class="acts" style="margin-bottom:10px">'+btn+'</div><div class="acts"><button class="btn ok" data-act="rc-ch" data-id="'+esc(k)+'">'+Tx("Freund herausfordern")+'</button><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button></div>'});
 }
 /* ===== Kamera-Zähler (läuft komplett auf dem Gerät, nichts wird hochgeladen) ===== */
 function repCore(kind){
@@ -4747,26 +4770,26 @@ function repCore(kind){
     const mark=p=>{if(st.ph!==p)st.dT=t;st.ph=p};
     const count=()=>{if(t-st.dT>=250&&t-st.cntT>=450){st.n++;st.cntT=t}};
     st.valid=false;st.why='';
-    if(kind==='r_push'){
+    if(kind==='pushup'){
       if(!ok(S,E,W,H,A)){st.why='body';return st}
       if(!flat){st.why='pose';return st}
       st.valid=true;const a=ang(S,E,W);
       if(a<95)mark('down');else if(a>155&&st.ph==='down'){st.ph='up';count()}
-    }else if(kind==='r_squat'){
+    }else if(kind==='squat'){
       if(!ok(S,H,K,A)){st.why='body';return st}
       if(!up){st.why='pose';return st}
       st.valid=true;const a=ang(H,K,A);
       if(a<105)mark('down');else if(a>160&&st.ph==='down'){st.ph='up';count()}
-    }else if(kind==='r_sit'){
+    }else if(kind==='situp'){
       if(!ok(S,H,K)){st.why='body';return st}
       st.valid=true;const a=ang(S,H,K);
       if(a<75)mark('top');else if(a>130&&st.ph==='top'){st.ph='low';count()}
-    }else if(kind==='r_pull'){
+    }else if(kind==='pullup'){
       if(!ok(N,S,E,W)){st.why='body';return st}
       if(!(W.y<S.y-.03)){st.why='pose';return st}
       st.valid=true;const a=ang(S,E,W);
       if(N.y<W.y&&a<110)mark('top');else if(a>150&&st.ph==='top'){st.ph='low';count()}
-    }else if(kind==='r_plank'){
+    }else if(kind==='plank'){
       if(!ok(S,H,A)){st.why='body';return st}
       if(!flat||ang(S,H,A)<155){st.why='pose';return st}
       st.valid=true;st.sec+=dt/1000;
@@ -4775,11 +4798,11 @@ function repCore(kind){
   };
   return st;
 }
-const CAM_KINDS={r_push:1,r_pull:1,r_sit:1,r_plank:1,r_squat:1};
+const CAM_KINDS={pushup:1,pullup:1,situp:1,plank:1,squat:1};
 let camS=null;
 async function camStart(id,onDone){
   if(camS)return;
-  const pre=REC_PRE.find(x=>x.id===id);if(!pre||!CAM_KINDS[id])return;
+  if(!recOf(id)||!CAM_KINDS[id])return;
   const box=document.createElement('div');box.id='cam';
   box.innerHTML='<video playsinline muted autoplay></video><div class="cmh"><b id="cm-n">0</b><span id="cm-m"></span></div><div class="cmb"><button type="button" class="btn ghost" id="cm-x"></button><button type="button" class="btn ok" id="cm-f"></button></div>';
   document.body.appendChild(box);
@@ -4789,7 +4812,7 @@ async function camStart(id,onDone){
   const core=repCore(id);camS={box,core,stop:false,stream:null};
   const close=(res)=>{camS.stop=true;try{camS.stream&&camS.stream.getTracks().forEach(t=>t.stop())}catch(e){}box.remove();camS=null;if(res!=null)onDone(res)};
   $('#cm-x').onclick=()=>close(null);
-  $('#cm-f').onclick=()=>{const v=id==='r_plank'?Math.round(core.sec):core.n;close(v>0?v:null);if(!(v>0))toast(Tx("Nichts gezählt"))};
+  $('#cm-f').onclick=()=>{const v=id==='plank'?Math.round(core.sec):core.n;close(v>0?v:null);if(!(v>0))toast(Tx("Nichts gezählt"))};
   try{
     msg(Tx("Kamera wird geladen …"));
     const v=$('video');
@@ -4807,7 +4830,7 @@ async function camStart(id,onDone){
       if(t-last>60&&v.readyState>=2){last=t;
         try{const r=lm.detectForVideo(v,t);const L=r&&r.landmarks&&r.landmarks[0];
           if(L){const s=core.step(L,t);
-            $('#cm-n').textContent=id==='r_plank'?Math.round(s.sec):s.n;
+            $('#cm-n').textContent=id==='plank'?Math.round(s.sec):s.n;
             msg(s.valid?'':(s.why==='pose'?Tx("Nimm die richtige Haltung ein"):Tx("Dein ganzer Körper muss im Bild sein")));
           }else msg(Tx("Dein ganzer Körper muss im Bild sein"));
         }catch(e){}
@@ -4820,14 +4843,6 @@ async function camStart(id,onDone){
     $('#cm-f').style.display='none';
   }
 }
-function recApply(id,v,cam){
-  const p=REC_PRE.find(x=>x.id===id);if(!p||!(v>0))return false;
-  S.recs=S.recs||{};const cur=S.recs[id]?S.recs[id].v:0;
-  const better=!cur||(p.low?v<cur:v>cur);
-  if(better){S.recs[id]={v:v,d:dayKey(),c:cam?1:0}}
-  save();return better;
-}
-
 function planManage(){
   const s=S.tp.set,L=libL(),has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
   const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true">'+(open?'–':'+')+'</i></button>';
@@ -5317,7 +5332,12 @@ const REC=[
   {k:'situp',n:'Sit-ups',u:'Wdh.',s:'str',img:'situp',max:2000,how:Tx("So viele Sit-ups wie möglich, ohne Pause."),re:/sit-?up/i},
   {k:'run',n:Tx("Längster Lauf"),u:'km',s:'vit',img:'run',max:300,dec:1,how:Tx("Die weiteste Strecke, die du am Stück läufst oder joggst."),re:/^laufen|^lauf\b|jogg|^running|^run\b/i}
 ];
-const recOf=k=>REC.find(r=>r.k===k);
+function xRec(k){
+  const e=exOf(String(k).slice(2));if(!e)return null;
+  const kg=e.m==='kg';
+  return {k:k,n:e.n,u:kg?'kg':e.m==='sec'?'Sek.':e.m==='min'?'Min.':e.m==='km'?'km':'Wdh.',s:'str',img:'',max:kg?1000:2000,dec:kg?1:0,how:'',re:/^$/};
+}
+const recOf=k=>REC.find(r=>r.k===k)||(String(k).startsWith('x:')?xRec(k):null);
 const qico=(k,sz)=>'<img class="gq" alt="" loading="lazy" src="img/quest-'+k+'-s.webp" style="--gs:'+(sz||36)+'px" onerror="this.remove()">';
 const ico2=(f,sz)=>f.startsWith('quest-')?qico(f.slice(6),sz):gico(f,sz);
 const fmtRec=(r,v)=>String(r&&r.dec?Math.round(v*10)/10:Math.round(v)).replace('.',DS);
@@ -6376,45 +6396,6 @@ function spark(L){
   const P=v.map((y,i)=>[3+i*(W-6)/(v.length-1),H-3-(y-lo)/r*(H-6)]);
   return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'"/><circle cx="'+P[P.length-1][0].toFixed(1)+'" cy="'+P[P.length-1][1].toFixed(1)+'" r="2.6"/></svg>';
 }
-const REC_P='SOLOREC1:';
-function recCode(p){
-  const e=p.e;
-  return REC_P+b64e(JSON.stringify({i:p.id,n:e.n,m:e.m,s:p.cur.sc,t:exVal(e,p.cur),p:S.name||''}));
-}
-function recDecode(t){
-  try{t=String(t).trim();const k=t.indexOf(REC_P);if(k<0)return null;const o=JSON.parse(b64d(t.slice(k+REC_P.length).split(/\s/)[0]));
-    if(!o||typeof o.s!=='number'||!o.n)return null;return o}catch(e){return null}
-}
-function recOpen(id){
-  const p=exProg().find(x=>x.id===id);if(!p)return;
-  modal({title:p.e.n,nobtn:true,body:Tx("<div class=\"big\">{0}</div><p class=\"dim\" style=\"margin:6px 0 14px\">Dein bester Wert</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"rec-share\" data-id=\"{1}\">Freund herausfordern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",exVal(p.e,p.cur),esc(id))});
-}
-function recShare(id){
-  const pre=REC_PRE.find(x=>x.id===id);let txt;
-  if(pre){const v=recBest(pre);if(!v){toast(Tx("Trage zuerst deinen Rekord ein"));return}
-    const nm=Tx(pre.n);
-    txt=Tx("Schlag meinen Rekord bei {0}: {1}. Füge den Code in Step Up: SOLO bei Freunde ein.\n{2}",nm,recTxt(pre,v),REC_P+b64e(JSON.stringify({i:pre.id,n:nm,s:v,t:recTxt(pre,v),l:pre.low?1:0,c:recMine(pre).cam?1:0,p:S.name||''})));
-  }else{
-  const p=exProg().find(x=>x.id===id);if(!p)return;
-  txt=Tx("Schlag meinen Rekord bei {0}: {1}. Füge den Code in Step Up: SOLO bei Freunde ein.\n{2}",p.e.n,exVal(p.e,p.cur),recCode(p));}
-  if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
-  else{try{navigator.clipboard.writeText(txt).then(()=>toast(Tx("Herausforderung kopiert")),()=>prompt('',txt))}catch(x){prompt('',txt)}}
-}
-function recDuel(o){
-  const pre=REC_PRE.find(x=>x.id===o.i);
-  let mine=exProg().find(x=>x.id===o.i)||exProg().find(x=>x.e&&x.e.n===o.n),mid=mine&&mine.id,msc=mine&&mine.cur.sc;
-  if(pre){const v=recBest(pre);mine=v?{id:pre.id}:null;mid=pre.id;msc=v}
-  let res,mv='';
-  if(!mine)res=Tx("Du hast diese Übung noch nicht trainiert. Trainiere sie, dann kannst du den Rekord angreifen.");
-  else{
-    mv=pre?recTxt(pre,msc):exVal(mine.e,mine.cur);
-    const ahead=o.l?msc<o.s:msc>o.s;
-    res=ahead?Tx("Du liegst vorn. Gib den Rekord zurück."):msc===o.s?Tx("Gleichstand. Ein Satz mehr entscheidet."):Tx("Dir fehlt noch etwas. Steigere dich und fordere zurück.");
-  }
-  if(mine&&msc>0){const key=(o.p||'')+'|'+o.i+'|'+o.s+'|'+msc;S.duels=S.duels||[];
-    if(!S.duels.some(x=>x.k===key)){S.duels.push({k:key,n:o.n,f:o.p||'',th:o.s,me:msc,w:(o.l?msc<o.s:msc>o.s)?1:msc===o.s?0:-1,d:dayKey()});if(S.duels.length>50)S.duels.shift();save()}}
-  modal({title:o.n,nobtn:true,body:Tx("<div class=\"kv\"><div><span class=\"lbl\">{0}</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Du</span><span class=\"num\">{2}</span></div></div><p style=\"margin:12px 0\">{3}</p><div class=\"acts\">{4}<button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",esc(o.p||Tx("Freund")),esc(String(o.t||o.s)),mv?esc(mv):'–',res,mine?'<button class="btn ok" data-act="rec-share" data-id="'+esc(mid)+'">'+Tx("Zurückfordern")+'</button>':'')});
-}
 function exCard(p){
   const e=p.e,kg=e.m==='kg',u=kg?'kg':unitOf(e).replace(/\.$/,'');
   let tag;
@@ -6430,10 +6411,8 @@ function viewTrain(){
   if(!tl.length)return Tx("<section class=\"win\"><div class=\"empty\">Noch keine Einheit protokolliert. Sobald du im Training-Tab ein Training abschließt, siehst du hier deine Entwicklung.</div></section>");
   const wk=weekKeys(12),cnt=wk.map(w=>tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).length),vol=wk.map(w=>Math.round(tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).reduce((a,e)=>a+(e.vol||0),0)/10)/100);
   const sets=cntOf('sets'),vt=cntOf('vol'),pl=trainDays();
-  let h=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Bilanz</div></div><div class=\"kv\"><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{0}</span></div><div><span class=\"lbl\">Sätze</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Bewegt</span><span class=\"num\">{2}</span></div></div></section>",tl.length,fmtN(sets),vt?fmtN(Math.round(vt/100)/10)+' t':'–');
-  const act=cnt.filter(n=>n>0).length,best=Math.max(...cnt),avg=cnt.reduce((a,b)=>a+b,0)/12;
   let ws=0;for(let i=11;i>=0;i--){if(cnt[i]>0)ws++;else if(i<11)break;else continue}
-  h+=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Rhythmus</div><h2>Training pro Woche</h2></div><span class=\"qp\">letzte 12 Wochen</span></div><div class=\"wks\" role=\"img\" aria-label=\"Einheiten pro Woche, letzte 12 Wochen. Diese Woche: {0}\">{1}</div><div class=\"wkl\"><span>{2}</span><span>diese Woche</span></div><div class=\"kv\" style=\"margin-top:10px\"><div><span class=\"lbl\">Aktive Wochen</span><span class=\"num\">{3} / 12</span></div><div><span class=\"lbl\">Schnitt</span><span class=\"num\">{4}</span></div><div><span class=\"lbl\">Beste Woche</span><span class=\"num\">{5}</span></div></div>{6}</section>",cnt[11],cnt.map((n,i)=>'<div class="wkn'+(n>0?' l'+Math.min(3,n):'')+(pl>0&&n>=pl?' full':'')+(i===11?' now':'')+'"><b>'+(n||'')+'</b></div>').join(''),shortD(wk[0]),act,fmtN(Math.round(avg*10)/10),best,pl>0?Tx("<p class=\"dim\" style=\"font-size:12.5px;margin-top:8px\">Gold: alle {0} geplanten Einheiten der Woche geschafft.</p>",pl):'');
+  let h=Tx("<section class=\"win\"><div class=\"kv\"><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{0}</span></div><div><span class=\"lbl\">Diese Woche</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Wochen in Folge</span><span class=\"num\">{2}</span></div></div><div class=\"wks\" role=\"img\" aria-label=\"Einheiten pro Woche, letzte 12 Wochen\">{3}</div></section>",tl.length,cnt[11],ws,cnt.map((n,i)=>'<div class="wkn'+(n>0?' l'+Math.min(3,n):'')+(pl>0&&n>=pl?' full':'')+(i===11?' now':'')+'"></div>').join(''));
   const P=exProg().filter(p=>p.e);
   if(P.length){
     const t0=dayNum(dayKey()),rec=P.filter(p=>t0-dayNum(p.last)<=14),up=rec.filter(p=>p.diff>0).length,prs=rec.filter(p=>p.pr).length;
@@ -6594,7 +6573,7 @@ function muStats(per){
   return {pts,det};
 }
 const muAvg=p=>mPer==='w'?p:p/4;
-const muLv=(p,k)=>{const v=muAvg(p||0),r=k&&MU_REC[k]?MU_REC[k][0]:10;return v<.5?0:v<r*.4?1:v<r?2:3};
+const muLv=(p,k)=>{if(!(p>0))return 0;const v=muAvg(p),r=k&&MU_REC[k]?MU_REC[k][0]:10;return v<r*.4?1:v<r?2:3};
 const MU_LV=[Tx("Nicht trainiert"),Tx("Wenig"),Tx("Gut"),Tx("Stark")];
 const MU_VB=[560,1022];
 const MU_P={"m":{"front":[["quad","M196.0 448.0Q203.0 427.0 227.5 437.5Q252.0 448.0 261.8 469.0Q271.6 490.0 267.4 525.0Q263.2 560.0 257.6 588.0Q252.0 616.0 238.0 624.8Q224.0 633.5 208.2 628.2Q192.5 623.0 183.1 598.5Q173.6 574.0 174.3 546.0Q175.0 518.0 182.0 493.5Q189.0 469.0 196.0 448.0Z","M361.2 448.0Q354.2 427.0 329.7 437.5Q305.2 448.0 295.4 469.0Q285.6 490.0 289.8 525.0Q294.0 560.0 299.6 588.0Q305.2 616.0 319.2 624.8Q333.2 633.5 348.9 628.2Q364.7 623.0 374.1 598.5Q383.6 574.0 382.9 546.0Q382.2 518.0 375.2 493.5Q368.2 469.0 361.2 448.0Z"],["wade","M178.5 665.0Q192.5 647.5 217.0 647.5Q241.5 647.5 239.0 677.2Q236.6 707.0 228.6 745.5Q220.5 784.0 211.8 833.0Q203.0 882.0 192.5 887.2Q182.0 892.5 175.7 859.2Q169.4 826.0 163.4 780.5Q157.5 735.0 161.0 708.8Q164.5 682.5 178.5 665.0Z","M378.7 665.0Q364.7 647.5 340.2 647.5Q315.7 647.5 318.1 677.2Q320.6 707.0 328.6 745.5Q336.7 784.0 345.4 833.0Q354.2 882.0 364.7 887.2Q375.2 892.5 381.5 859.2Q387.8 826.0 393.8 780.5Q399.7 735.0 396.2 708.8Q392.7 682.5 378.7 665.0Z"],["seite","M207.2 301.0Q208.6 266.0 223.3 268.8Q238.0 271.6 237.3 293.3Q236.6 315.0 240.1 339.5Q243.6 364.0 251.3 386.4Q259.0 408.8 246.8 406.7Q234.5 404.6 220.5 402.5Q206.5 400.4 206.1 368.2Q205.8 336.0 207.2 301.0Z","M350.0 301.0Q348.6 266.0 333.9 268.8Q319.2 271.6 319.9 293.3Q320.6 315.0 317.1 339.5Q313.6 364.0 305.9 386.4Q298.2 408.8 310.4 406.7Q322.7 404.6 336.7 402.5Q350.7 400.4 351.0 368.2Q351.4 336.0 350.0 301.0Z"],["brust","M199.5 203.7Q204.4 183.4 221.2 180.9Q238.0 178.5 258.3 180.9Q278.6 183.4 278.6 221.9Q278.6 260.4 265.3 263.9Q252.0 267.4 238.0 263.9Q224.0 260.4 214.2 250.9Q204.4 241.5 199.5 232.8Q194.6 224.0 199.5 203.7Z","M357.7 203.7Q352.8 183.4 336.0 180.9Q319.2 178.5 298.9 180.9Q278.6 183.4 278.6 221.9Q278.6 260.4 291.9 263.9Q305.2 267.4 319.2 263.9Q333.2 260.4 343.0 250.9Q352.8 241.5 357.7 232.8Q362.6 224.0 357.7 203.7Z"],["bauch","M238.0 293.3Q239.4 271.6 259.0 269.5Q278.6 267.4 278.6 340.2Q278.6 413.0 268.1 411.2Q257.6 409.5 249.5 386.8Q241.5 364.0 239.0 339.5Q236.6 315.0 238.0 293.3Z","M319.2 293.3Q317.8 271.6 298.2 269.5Q278.6 267.4 278.6 340.2Q278.6 413.0 289.1 411.2Q299.6 409.5 307.6 386.8Q315.7 364.0 318.1 339.5Q320.6 315.0 319.2 293.3Z"],["bizeps","M145.6 276.5Q154.0 269.5 169.4 266.0Q184.8 262.5 182.0 281.8Q179.2 301.0 169.4 322.0Q159.6 343.0 140.0 343.7Q120.4 344.4 123.2 326.2Q126.0 308.0 131.6 295.8Q137.2 283.5 145.6 276.5Z","M411.6 276.5Q403.2 269.5 387.8 266.0Q372.4 262.5 375.2 281.8Q378.0 301.0 387.8 322.0Q397.6 343.0 417.2 343.7Q436.8 344.4 434.0 326.2Q431.2 308.0 425.6 295.8Q420.0 283.5 411.6 276.5Z"],["unterarm","M107.4 364.0Q120.4 346.5 140.7 345.4Q161.0 344.4 147.0 371.7Q133.0 399.0 119.7 420.7Q106.4 442.4 89.9 436.4Q73.5 430.5 84.0 406.0Q94.5 381.5 107.4 364.0Z","M449.8 364.0Q436.8 346.5 416.5 345.4Q396.2 344.4 410.2 371.7Q424.2 399.0 437.5 420.7Q450.8 442.4 467.2 436.4Q483.7 430.5 473.2 406.0Q462.7 381.5 449.8 364.0Z"],["schulter","M203.0 177.8Q203.0 166.6 186.2 169.8Q169.4 172.9 158.2 180.9Q147.0 189.0 141.4 201.2Q135.8 213.5 137.2 229.2Q138.6 245.0 146.3 257.2Q154.0 269.5 168.7 264.9Q183.4 260.4 189.0 242.2Q194.6 224.0 198.8 206.5Q203.0 189.0 203.0 177.8Z","M354.2 177.8Q354.2 166.6 371.0 169.8Q387.8 172.9 399.0 180.9Q410.2 189.0 415.8 201.2Q421.4 213.5 420.0 229.2Q418.6 245.0 410.9 257.2Q403.2 269.5 388.5 264.9Q373.8 260.4 368.2 242.2Q362.6 224.0 358.4 206.5Q354.2 189.0 354.2 177.8Z"]],"back":[["hamstring","M196.0 505.8Q203.0 497.0 224.0 495.2Q245.0 493.5 259.0 495.9Q273.0 498.4 272.3 529.2Q271.6 560.0 265.3 595.0Q259.0 630.0 245.0 635.2Q231.0 640.5 215.2 635.2Q199.5 630.0 191.4 595.0Q183.4 560.0 186.2 537.2Q189.0 514.5 196.0 505.8Z","M364.0 505.8Q357.0 497.0 336.0 495.2Q315.0 493.5 301.0 495.9Q287.0 498.4 287.7 529.2Q288.4 560.0 294.7 595.0Q301.0 630.0 315.0 635.2Q329.0 640.5 344.8 635.2Q360.5 630.0 368.5 595.0Q376.6 560.0 373.8 537.2Q371.0 514.5 364.0 505.8Z"],["wade","M180.2 670.2Q192.5 651.0 211.8 649.2Q231.0 647.5 231.0 673.8Q231.0 700.0 225.8 735.0Q220.5 770.0 213.5 805.0Q206.5 840.0 196.0 845.2Q185.5 850.5 175.0 820.8Q164.5 791.0 161.0 763.0Q157.5 735.0 162.8 712.2Q168.0 689.5 180.2 670.2Z","M379.8 670.2Q367.5 651.0 348.2 649.2Q329.0 647.5 329.0 673.8Q329.0 700.0 334.2 735.0Q339.5 770.0 346.5 805.0Q353.5 840.0 364.0 845.2Q374.5 850.5 385.0 820.8Q395.5 791.0 399.0 763.0Q402.5 735.0 397.2 712.2Q392.0 689.5 379.8 670.2Z"],["lat","M193.2 252.7Q193.2 232.4 205.1 222.9Q217.0 213.5 230.3 220.5Q243.6 227.5 255.5 246.0Q267.4 264.6 273.0 280.0Q278.6 295.4 277.5 312.2Q276.5 329.0 259.0 332.5Q241.5 336.0 229.2 350.0Q217.0 364.0 214.2 357.0Q211.4 350.0 206.5 325.5Q201.6 301.0 197.4 287.0Q193.2 273.0 193.2 252.7Z","M366.8 252.7Q366.8 232.4 354.9 222.9Q343.0 213.5 329.7 220.5Q316.4 227.5 304.5 246.0Q292.6 264.6 287.0 280.0Q281.4 295.4 282.4 312.2Q283.5 329.0 301.0 332.5Q318.5 336.0 330.8 350.0Q343.0 364.0 345.8 357.0Q348.6 350.0 353.5 325.5Q358.4 301.0 362.6 287.0Q366.8 273.0 366.8 252.7Z"],["trap","M276.8 204.8Q275.1 115.5 262.8 126.0Q250.6 136.5 238.0 145.9Q225.4 155.4 213.5 161.7Q201.6 168.0 209.3 176.8Q217.0 185.5 229.2 204.8Q241.5 224.0 253.8 245.0Q266.0 266.0 272.3 280.0Q278.6 294.0 276.8 204.8Z","M283.1 204.8Q284.9 115.5 297.1 126.0Q309.4 136.5 322.0 145.9Q334.6 155.4 346.5 161.7Q358.4 168.0 350.7 176.8Q343.0 185.5 330.8 204.8Q318.5 224.0 306.2 245.0Q294.0 266.0 287.7 280.0Q281.4 294.0 283.1 204.8Z"],["uruecken","M228.5 351.8Q241.5 336.0 259.0 332.5Q276.5 329.0 277.5 359.1Q278.6 389.2 264.6 390.6Q250.6 392.0 235.6 390.6Q220.5 389.2 218.1 378.4Q215.6 367.5 228.5 351.8Z","M331.4 351.8Q318.5 336.0 301.0 332.5Q283.5 329.0 282.4 359.1Q281.4 389.2 295.4 390.6Q309.4 392.0 324.4 390.6Q339.5 389.2 341.9 378.4Q344.4 367.5 331.4 351.8Z"],["gesaess","M208.2 441.0Q206.5 420.0 229.2 416.5Q252.0 413.0 265.3 420.0Q278.6 427.0 279.3 455.0Q280.0 483.0 269.5 488.2Q259.0 493.5 245.0 490.0Q231.0 486.5 220.5 474.2Q210.0 462.0 208.2 441.0Z","M351.8 441.0Q353.5 420.0 330.8 416.5Q308.0 413.0 294.7 420.0Q281.4 427.0 280.7 455.0Q280.0 483.0 290.5 488.2Q301.0 493.5 315.0 490.0Q329.0 486.5 339.5 474.2Q350.0 462.0 351.8 441.0Z"],["trizeps","M141.1 255.5Q145.6 245.0 168.0 239.7Q190.4 234.5 187.9 259.0Q185.5 283.5 175.0 308.0Q164.5 332.5 145.9 333.5Q127.4 334.6 129.5 314.3Q131.6 294.0 134.1 280.0Q136.5 266.0 141.1 255.5Z","M418.9 255.5Q414.4 245.0 392.0 239.7Q369.6 234.5 372.0 259.0Q374.5 283.5 385.0 308.0Q395.5 332.5 414.0 333.5Q432.6 334.6 430.5 314.3Q428.4 294.0 425.9 280.0Q423.5 266.0 418.9 255.5Z"],["unterarm","M114.4 359.4Q127.4 337.4 145.9 336.0Q164.5 334.6 148.8 366.8Q133.0 399.0 119.7 422.1Q106.4 445.2 92.4 443.1Q78.4 441.0 89.9 411.2Q101.5 381.5 114.4 359.4Z","M445.5 359.4Q432.6 337.4 414.0 336.0Q395.5 334.6 411.2 366.8Q427.0 399.0 440.3 422.1Q453.6 445.2 467.6 443.1Q481.6 441.0 470.0 411.2Q458.5 381.5 445.5 359.4Z"],["schulter","M209.3 175.7Q203.0 168.0 185.5 171.5Q168.0 175.0 157.5 184.8Q147.0 194.6 143.5 209.3Q140.0 224.0 142.8 234.5Q145.6 245.0 167.3 238.0Q189.0 231.0 197.8 217.0Q206.5 203.0 211.1 193.2Q215.6 183.4 209.3 175.7Z","M350.7 175.7Q357.0 168.0 374.5 171.5Q392.0 175.0 402.5 184.8Q413.0 194.6 416.5 209.3Q420.0 224.0 417.2 234.5Q414.4 245.0 392.7 238.0Q371.0 231.0 362.2 217.0Q353.5 203.0 348.9 193.2Q344.4 183.4 350.7 175.7Z"]]},"f":{"front":[["quad","M193.2 444.5Q203.0 427.0 231.0 432.2Q259.0 437.5 266.0 460.2Q273.0 483.0 271.6 521.5Q270.2 560.0 264.6 591.5Q259.0 623.0 245.0 631.8Q231.0 640.5 218.8 631.8Q206.5 623.0 197.8 598.5Q189.0 574.0 183.8 542.5Q178.5 511.0 180.9 486.5Q183.4 462.0 193.2 444.5Z","M366.8 444.5Q357.0 427.0 329.0 432.2Q301.0 437.5 294.0 460.2Q287.0 483.0 288.4 521.5Q289.8 560.0 295.4 591.5Q301.0 623.0 315.0 631.8Q329.0 640.5 341.2 631.8Q353.5 623.0 362.2 598.5Q371.0 574.0 376.2 542.5Q381.5 511.0 379.0 486.5Q376.6 462.0 366.8 444.5Z"],["wade","M199.5 670.2Q210.0 651.0 231.0 651.0Q252.0 651.0 247.8 682.5Q243.6 714.0 237.3 759.5Q231.0 805.0 224.0 854.0Q217.0 903.0 204.8 904.7Q192.5 906.5 189.0 866.2Q185.5 826.0 182.0 787.5Q178.5 749.0 183.8 719.2Q189.0 689.5 199.5 670.2Z","M360.5 670.2Q350.0 651.0 329.0 651.0Q308.0 651.0 312.2 682.5Q316.4 714.0 322.7 759.5Q329.0 805.0 336.0 854.0Q343.0 903.0 355.2 904.7Q367.5 906.5 371.0 866.2Q374.5 826.0 378.0 787.5Q381.5 749.0 376.2 719.2Q371.0 689.5 360.5 670.2Z"],["seite","M220.5 313.2Q220.5 297.5 235.6 299.2Q250.6 301.0 249.5 318.5Q248.5 336.0 250.9 358.8Q253.4 381.5 259.0 402.9Q264.6 424.2 249.5 422.1Q234.5 420.0 220.5 416.5Q206.5 413.0 208.9 388.5Q211.4 364.0 215.9 346.5Q220.5 329.0 220.5 313.2Z","M339.5 313.2Q339.5 297.5 324.4 299.2Q309.4 301.0 310.4 318.5Q311.5 336.0 309.0 358.8Q306.6 381.5 301.0 402.9Q295.4 424.2 310.4 422.1Q325.5 420.0 339.5 416.5Q353.5 413.0 351.0 388.5Q348.6 364.0 344.0 346.5Q339.5 329.0 339.5 313.2Z"],["brust","M212.8 229.2Q215.6 213.5 226.1 203.0Q236.6 192.5 257.6 201.2Q278.6 210.0 278.6 251.3Q278.6 292.6 263.5 295.0Q248.5 297.5 235.5 295.0Q222.6 292.6 216.3 284.5Q210.0 276.5 210.0 260.8Q210.0 245.0 212.8 229.2Z","M347.2 229.2Q344.4 213.5 333.9 203.0Q323.4 192.5 302.4 201.2Q281.4 210.0 281.4 251.3Q281.4 292.6 296.4 295.0Q311.5 297.5 324.4 295.0Q337.4 292.6 343.7 284.5Q350.0 276.5 350.0 260.8Q350.0 245.0 347.2 229.2Z"],["bauch","M250.2 318.5Q252.0 301.0 265.3 300.3Q278.6 299.6 278.6 363.3Q278.6 427.0 271.6 425.2Q264.6 423.5 259.0 402.5Q253.4 381.5 250.9 358.8Q248.5 336.0 250.2 318.5Z","M309.8 318.5Q308.0 301.0 294.7 300.3Q281.4 299.6 281.4 363.3Q281.4 427.0 288.4 425.2Q295.4 423.5 301.0 402.5Q306.6 381.5 309.0 358.8Q311.5 336.0 309.8 318.5Z"],["bizeps","M170.8 281.8Q175.0 269.5 191.8 274.0Q208.6 278.6 204.4 296.8Q200.2 315.0 189.3 337.8Q178.5 360.5 161.0 362.2Q143.5 364.0 149.4 343.0Q155.4 322.0 161.0 308.0Q166.6 294.0 170.8 281.8Z","M389.2 281.8Q385.0 269.5 368.2 274.0Q351.4 278.6 355.6 296.8Q359.8 315.0 370.6 337.8Q381.5 360.5 399.0 362.2Q416.5 364.0 410.5 343.0Q404.6 322.0 399.0 308.0Q393.4 294.0 389.2 281.8Z"],["unterarm","M129.5 389.2Q141.4 365.4 160.3 363.6Q179.2 361.9 164.8 390.9Q150.5 420.0 138.2 442.8Q126.0 465.5 108.5 462.0Q91.0 458.5 104.3 435.8Q117.6 413.0 129.5 389.2Z","M430.5 389.2Q418.6 365.4 399.7 363.6Q380.8 361.9 395.1 390.9Q409.5 420.0 421.8 442.8Q434.0 465.5 451.5 462.0Q469.0 458.5 455.7 435.8Q442.4 413.0 430.5 389.2Z"],["schulter","M220.5 198.8Q225.4 187.6 212.4 193.9Q199.5 200.2 188.6 207.9Q177.8 215.6 173.9 228.5Q170.1 241.5 172.6 255.5Q175.0 269.5 186.2 274.0Q197.4 278.6 204.4 260.0Q211.4 241.5 213.5 225.8Q215.6 210.0 220.5 198.8Z","M339.5 198.8Q334.6 187.6 347.5 193.9Q360.5 200.2 371.4 207.9Q382.2 215.6 386.0 228.5Q389.9 241.5 387.4 255.5Q385.0 269.5 373.8 274.0Q362.6 278.6 355.6 260.0Q348.6 241.5 346.5 225.8Q344.4 210.0 339.5 198.8Z"]],"back":[["hamstring","M197.8 511.0Q203.0 500.5 227.5 498.7Q252.0 497.0 264.2 500.5Q276.5 504.0 274.8 535.5Q273.0 567.0 267.8 598.5Q262.5 630.0 248.5 642.2Q234.5 654.5 220.5 651.0Q206.5 647.5 199.5 614.2Q192.5 581.0 192.5 551.2Q192.5 521.5 197.8 511.0Z","M365.0 511.0Q359.8 500.5 335.3 498.7Q310.8 497.0 298.5 500.5Q286.3 504.0 288.0 535.5Q289.8 567.0 295.0 598.5Q300.3 630.0 314.3 642.2Q328.3 654.5 342.3 651.0Q356.3 647.5 363.3 614.2Q370.3 581.0 370.3 551.2Q370.3 521.5 365.0 511.0Z"],["wade","M194.2 691.2Q203.0 661.5 222.2 659.8Q241.5 658.0 246.7 682.5Q252.0 707.0 248.5 738.5Q245.0 770.0 238.0 784.0Q231.0 798.0 225.8 847.0Q220.5 896.0 210.0 897.8Q199.5 899.5 196.0 862.8Q192.5 826.0 190.8 798.0Q189.0 770.0 187.2 745.5Q185.5 721.0 194.2 691.2Z","M368.5 691.2Q359.8 661.5 340.5 659.8Q321.3 658.0 316.0 682.5Q310.8 707.0 314.3 738.5Q317.8 770.0 324.8 784.0Q331.8 798.0 337.0 847.0Q342.3 896.0 352.8 897.8Q363.3 899.5 366.8 862.8Q370.3 826.0 372.0 798.0Q373.8 770.0 375.5 745.5Q377.3 721.0 368.5 691.2Z"],["lat","M217.7 247.8Q219.8 236.6 227.1 227.5Q234.5 218.4 246.8 222.9Q259.0 227.5 268.1 246.8Q277.2 266.0 276.5 283.5Q275.8 301.0 257.6 300.3Q239.4 299.6 232.4 289.8Q225.4 280.0 220.5 269.5Q215.6 259.0 217.7 247.8Z","M345.1 247.8Q343.0 236.6 335.6 227.5Q328.3 218.4 316.0 222.9Q303.8 227.5 294.7 246.8Q285.6 266.0 286.3 283.5Q287.0 301.0 305.2 300.3Q323.4 299.6 330.4 289.8Q337.4 280.0 342.3 269.5Q347.2 259.0 345.1 247.8Z"],["trap","M277.9 204.8Q277.2 143.5 267.4 152.2Q257.6 161.0 248.5 172.2Q239.4 183.4 231.7 191.4Q224.0 199.5 238.0 204.8Q252.0 210.0 262.5 220.5Q273.0 231.0 275.8 248.5Q278.6 266.0 277.9 204.8Z","M284.9 204.8Q285.6 143.5 295.4 152.2Q305.2 161.0 314.3 172.2Q323.4 183.4 331.1 191.4Q338.8 199.5 324.8 204.8Q310.8 210.0 300.3 220.5Q289.8 231.0 287.0 248.5Q284.2 266.0 284.9 204.8Z"],["uruecken","M231.3 325.5Q235.2 301.0 255.5 301.7Q275.8 302.4 277.2 357.7Q278.6 413.0 265.3 411.2Q252.0 409.5 241.5 399.0Q231.0 388.5 229.2 369.2Q227.5 350.0 231.3 325.5Z","M331.4 325.5Q327.6 301.0 307.3 301.7Q287.0 302.4 285.6 357.7Q284.2 413.0 297.5 411.2Q310.8 409.5 321.3 399.0Q331.8 388.5 333.5 369.2Q335.3 350.0 331.4 325.5Z"],["gesaess","M208.6 430.5Q211.4 420.0 231.7 419.3Q252.0 418.6 265.3 426.3Q278.6 434.0 278.6 462.0Q278.6 490.0 265.3 495.2Q252.0 500.5 236.2 497.0Q220.5 493.5 211.1 481.2Q201.6 469.0 203.7 455.0Q205.8 441.0 208.6 430.5Z","M354.2 430.5Q351.4 420.0 331.1 419.3Q310.8 418.6 297.5 426.3Q284.2 434.0 284.2 462.0Q284.2 490.0 297.5 495.2Q310.8 500.5 326.5 497.0Q342.3 493.5 351.8 481.2Q361.2 469.0 359.1 455.0Q357.0 441.0 354.2 430.5Z"],["trizeps","M180.6 281.8Q186.2 273.0 198.8 269.5Q211.4 266.0 208.9 287.0Q206.5 308.0 197.8 329.0Q189.0 350.0 171.5 351.8Q154.0 353.5 159.2 334.2Q164.5 315.0 169.8 302.8Q175.0 290.5 180.6 281.8Z","M382.2 281.8Q376.6 273.0 364.0 269.5Q351.4 266.0 353.8 287.0Q356.3 308.0 365.0 329.0Q373.8 350.0 391.3 351.8Q408.8 353.5 403.5 334.2Q398.3 315.0 393.0 302.8Q387.8 290.5 382.2 281.8Z"],["unterarm","M141.8 384.3Q154.0 355.6 171.5 353.5Q189.0 351.4 173.2 385.7Q157.5 420.0 141.8 448.0Q126.0 476.0 110.2 473.2Q94.5 470.4 112.0 441.7Q129.5 413.0 141.8 384.3Z","M421.0 384.3Q408.8 355.6 391.3 353.5Q373.8 351.4 389.5 385.7Q405.3 420.0 421.0 448.0Q436.8 476.0 452.5 473.2Q468.3 470.4 450.8 441.7Q433.3 413.0 421.0 384.3Z"],["schulter","M228.2 205.4Q231.0 197.4 217.7 199.5Q204.4 201.6 193.9 209.3Q183.4 217.0 179.9 231.0Q176.4 245.0 181.3 258.3Q186.2 271.6 198.1 268.1Q210.0 264.6 214.9 249.5Q219.8 234.5 222.6 224.0Q225.4 213.5 228.2 205.4Z","M334.6 205.4Q331.8 197.4 345.1 199.5Q358.4 201.6 368.9 209.3Q379.4 217.0 382.9 231.0Q386.4 245.0 381.5 258.3Q376.6 271.6 364.7 268.1Q352.8 264.6 347.9 249.5Q343.0 234.5 340.2 224.0Q337.4 213.5 334.6 205.4Z"]]}};
@@ -8107,7 +8086,7 @@ function chNewModal(pre){
   if(!fr.length){toast(Tx("Füge zuerst Freunde hinzu"));return}
   const k0=recOf(recSel)?recSel:REC[0].k;
   modal({title:Tx("Freund herausfordern"),act:'ch-send',btn:Tx("Senden"),body:
-    Tx("<label class=\"f\">Freund<select id=\"chF\">{0}</select></label><label class=\"f\">Disziplin<select id=\"chK\">{1}</select></label><label class=\"f\">Einsatz<select id=\"chS\">{2}</select></label><p class=\"dim\" style=\"font-size:13px\">Dein Freund hat 3 Tage zum Annehmen. Danach hat jeder 3 Tage Zeit, sein Ergebnis einzutragen. Wer mehr schafft, gewinnt {3} G plus den Einsatz.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",fr.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===pre?' selected':'')+'>'+esc(p.name)+'</option>').join(''),REC.map(r=>'<option value="'+r.k+'"'+(r.k===k0?' selected':'')+'>'+esc(r.n)+' ('+esc(r.u)+')</option>').join(''),CH_STAKES.map(s=>'<option value="'+s+'"'+(s>S.gold?' disabled':'')+'>'+(s?Tx("{0} Gold",s):Tx("Kein Einsatz"))+'</option>').join(''),CH_REW)});
+    Tx("<label class=\"f\">Freund<select id=\"chF\">{0}</select></label><label class=\"f\">Disziplin<select id=\"chK\">{1}</select></label><label class=\"f\">Einsatz<select id=\"chS\">{2}</select></label><p class=\"dim\" style=\"font-size:13px\">Dein Freund hat 3 Tage zum Annehmen. Danach hat jeder 3 Tage Zeit, sein Ergebnis einzutragen. Wer mehr schafft, gewinnt {3} G plus den Einsatz.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",fr.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===pre?' selected':'')+'>'+esc(p.name)+'</option>').join(''),REC.concat(xList().map(p=>recOf('x:'+p.id)).filter(Boolean)).map(r=>'<option value="'+esc(r.k)+'"'+(r.k===k0?' selected':'')+'>'+esc(r.n)+' ('+esc(r.u)+')</option>').join(''),CH_STAKES.map(s=>'<option value="'+s+'"'+(s>S.gold?' disabled':'')+'>'+(s?Tx("{0} Gold",s):Tx("Kein Einsatz"))+'</option>').join(''),CH_REW)});
 }
 async function chSend(){
   const fid=(document.getElementById('chF')||{}).value,k=(document.getElementById('chK')||{}).value,stake=Number((document.getElementById('chS')||{}).value)||0;
@@ -8434,6 +8413,7 @@ async function refreshOnline(first){
   try{
     const a=await sb.from('hunters').select('user_id,card').neq('user_id',myId).limit(100);
     if(!a.error){peers=(a.data||[]).filter(x=>!isBlocked(x.user_id)).map(x=>Object.assign({},x.card,{id:x.user_id}));peersLoaded=true;try{if(wkClaim()&&tab==='arena')render()}catch(e){}}
+    loadPlIn().then(()=>{if(tab==='arena')render()});
     const d=await sb.from('duels').select('data,from_id').eq('to_id',myId).limit(50);
     if(!d.error){
       duelsIn=(d.data||[]).filter(x=>!isBlocked(x.from_id)).map(x=>cleanDuel(x.data)).filter(Boolean).sort((p,q)=>q.t-p.t);
@@ -9035,17 +9015,15 @@ function viewStatus(){
      :Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Konto</div><h2>Angemeldet</h2></div></div><p class=\"dim\" style=\"margin-bottom:10px;overflow-wrap:anywhere\">{0}</p><div class=\"acts\"><button class=\"btn ghost\" data-act=\"pw-change\">Passwort ändern</button><button class=\"btn ghost\" data-act=\"acc-out\">Abmelden</button></div></section>",esc(acct.email))):accOff(),esc(S.name),CLASSES.map(c=>'<button type="button" class="cl '+(pf.klasse===c[0]?'on':'')+'"'+(c[1]>S.level?' disabled':'')+' data-act="setcls" data-id="'+c[0]+'">'+clsIco(c[0])+'<span>'+c[0]+'</span>'+(c[1]>1?'<small>'+(c[1]>S.level?Tx("ab LV {0}",c[1]):Tx("freigeschaltet"))+'</small>':'')+'</button>').join(''),clsInfo(pf.klasse),S.auto?' checked':'',S.fx&&S.fx.vib===false?'':' checked',S.fx&&S.fx.snd===true?' checked':'',penArmed?'bad':'ghost',penArmed?Tx("Alles löschen. Sicher?"):Tx("Neu beginnen"),APP_V));
 }
 function viewDuels(){
-  const D=S.duels||[],w=D.filter(x=>x.w>0).length,l=D.filter(x=>x.w<0).length;
-  let h='<section class="win"><div class="sub"><h2>'+Tx("Freunde herausfordern")+'</h2></div><p class="dim" style="margin-bottom:6px">'+Tx("Wähle eine Übung. Miss sie mit der Kamera und schick deinem Freund den Code.")+'</p>'+viewRec()+'</section>';
-  h+='<section class="win"><div class="sub"><h2>'+Tx("Herausforderung annehmen")+'</h2></div><textarea id="friendCode" rows="2" placeholder="'+Tx("Code deines Freundes einfügen")+'" aria-label="'+Tx("Code deines Freundes")+'"></textarea><div class="acts" style="margin-top:10px"><button class="btn ok" data-act="duelcode">'+Tx("Annehmen")+'</button></div></section>';
-  h+='<section class="win"><div class="sub"><h2>'+Tx("Deine Duelle")+'</h2><span class="qp">'+Tx("{0} Siege · {1} Niederlagen",w,l)+'</span></div>'+(D.length?D.slice(-5).reverse().map(x=>'<div class="pmr rcr" style="cursor:default"><span><b>'+esc(x.n)+'</b><small>'+esc(x.f||Tx("Freund"))+' · '+esc(String(x.th))+' / '+esc(String(x.me))+'</small></span><span class="rcv'+(x.w>0?'':' none')+'">'+(x.w>0?Tx("Sieg"):x.w<0?Tx("Niederlage"):Tx("Gleichstand"))+'</span></div>').join(''):'<div class="empty">'+Tx("Noch keine Duelle. Nimm eine Herausforderung an oder fordere einen Freund heraus.")+'</div>')+'</section>';
+  let h='<section class="win"><div class="sub"><h2>'+Tx("Freunde herausfordern")+'</h2></div><p class="dim" style="margin-bottom:6px">'+Tx("Tippe auf eine Übung und fordere einen Freund heraus. Wer mehr schafft, gewinnt.")+'</p>'+viewRec()+'</section>';
+  if(!online)h+='<section class="win"><p class="dim">'+Tx("Melde dich an, um Freunde hinzuzufügen und herauszufordern.")+'</p></section>';
   return h;
 }
 function viewArena(){
   if(profId){const pp=peers.find(x=>x.id===profId);if(pp)return viewProfile(pp);profId=null}
   const me=myCard(),pl=places();
   const shown=peers.filter(p=>showAll||isFriend(p));
-  let h=viewDuels();
+  let h=(online?chalHtml()+plInboxHtml():'')+viewDuels();
   if(online){
     h+='<section class="win"><div class="sub"><h2>'+(showAll?Tx("Spieler in der Arena"):Tx("Freunde in der Arena"))+'</h2></div>'+
       (shown.length?shown.map(p=>{const c=cleanCard(p);
@@ -9053,11 +9031,6 @@ function viewArena(){
       :'<div class="empty">'+(peersLoaded?Tx("Noch keine Freunde in der Liste. Schick deinen Einladungs-Link oder füge oben einen Freundescode hinzu."):Tx("Lade ..."))+'</div>')+
       '</section>';
     h+=wkSection();
-    const inc=duelsIn;
-    const dw=inc.filter(d=>!d.fw).length,dl=inc.length-dw;
-    h+=Tx("<section id=\"duel-in\" class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Postfach</div><h2>Duelle gegen dich</h2></div>{0}</div>{1}</section>",inc.length?Tx("<span class=\"qp\">verteidigt {0} · verloren {1}</span>",dw,dl):'',inc.length?inc.slice(0,15).map(d=>{const nw=d.t>arenaSince;return Tx("<div class=\"item\"><span class=\"nm\">{0} hat dich herausgefordert</span>{1}<span class=\"chip {2}\" style=\"{3}\">{4}</span><span class=\"dim\" style=\"font-size:12px\">{5}</span></div>",esc(d.fn),nw?'<span class="chip sys">NEU</span>':'',d.fw?'':'sys',d.fw?'color:var(--bad);border-color:#ff546877':'',d.fw?Tx("Du hast verloren"):Tx("Du hast gewonnen"),esc(new Date(d.t).toLocaleDateString('de-CH')))}).join('')
-       :Tx("<div class=\"empty\">Noch keine Duelle. Wenn ein Freund dich im Duell herausfordert, siehst du hier das Ergebnis.</div>"));
-    h+=recRankSection();
     h+=Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Freunde</div><h2>Einladen und hinzufügen</h2></div></div><div class=\"kv\" style=\"margin-bottom:10px\"><div><span class=\"lbl\">Dein Freundescode</span><span class=\"num\" style=\"letter-spacing:.15em\">{0}</span></div><div><span class=\"lbl\">Freunde</span><span class=\"num\">{1}</span></div></div><div class=\"acts\"><button class=\"btn\" data-act=\"invite\">Einladungs-Link kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin:8px 0 12px\">Wer deinen Link öffnet, ist sofort mit dir befreundet. Ihr seht euch dann gegenseitig in der Liste und könnt euch herausfordern.</p><div class=\"acts\"><input type=\"text\" id=\"friendIn\" maxlength=\"8\" placeholder=\"Freundescode eingeben\" style=\"flex:1 1 160px;text-transform:uppercase\"><button class=\"btn ok\" data-act=\"addfriend\">Hinzufügen</button></div><label class=\"item\" style=\"cursor:pointer;margin-top:10px\"><input type=\"checkbox\" data-act=\"toggleall\" style=\"width:20px;height:20px\"{2}><span class=\"nm dim\" style=\"font-weight:400\">Alle Spieler anzeigen, nicht nur Freunde</span></label></section>",esc(me.fc),shown.filter(p=>isFriend(p)).length,showAll?' checked':'');
   }else{
   }
@@ -9416,6 +9389,9 @@ document.addEventListener('click',e=>{
         plShare(planPack(S.tp,nm),nm);return}
       const x=libL().find(y=>y.id===id);if(!x)return;
       plShare(x.p,x.n);return}
+    case 'pl-tofriend':plToFriend();return;
+    case 'pl-inbox':{const x=plInbox.find(y=>y.id===id);const pl=x&&planUnpack(x.code);if(!pl){toast(Tx("Der Code ist ungültig"));return}plInModal(planCode(x.code),pl);return}
+    case 'pl-inbox-del':{(async()=>{try{await sb.from('plan_shares').delete().eq('id',id)}catch(e){}plInbox=plInbox.filter(y=>y.id!==id);render()})();return}
     case 'pl-send':{
       if(!plSh)return;
       const link=webBase()+'?plan='+plSh.code,txt=Tx("Mein Trainingsplan «{0}» aus Step Up: SOLO. Öffne den Link, um ihn anzusehen.",plSh.name);
@@ -9483,7 +9459,6 @@ document.addEventListener('click',e=>{
     }
     case 'duelcode':{
       const rv=(document.getElementById('friendCode')||{}).value||'';
-      const ro=recDecode(rv);if(ro){recDuel(ro);return}
       const c=decodeCode(rv);
       if(!c){toast(Tx("Der Code ist ungültig"));return}
       dlPick(c,null);return;
@@ -9576,8 +9551,9 @@ document.addEventListener('click',e=>{
     case 'pm-rec':recV=!recV;render();return;
     case 'pm-pl':plV=!plV;render();return;
     case 'rec-p':recPOpen(id);return;
-    case 'rcd-save':recSave(id);return;
-    case 'cam-go':{document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());camStart(id,v=>{const p=REC_PRE.find(x=>x.id===id);const b=recApply(id,v,true);toast(b?Tx("Neuer Rekord!"):Tx("Dein Rekord bleibt: {0}",recTxt(p,recBest(p))));render();setTimeout(()=>recPOpen(id),400)});return}
+    case 'cam-go':{document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());camStart(id,v=>{const r=setRecord(id,v);if(r){S.pr[id].cam=1;save();toast(r.best||r.first?Tx("Neuer Bestwert!"):Tx("Werte gespeichert"));placeNote([r]);offerRetarget([id])}render()});return}
+    case 'rc-test':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>openTest([id]),50);return;
+    case 'rc-ch':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());if(!online){toast(Tx("Melde dich an, um Freunde herauszufordern"));return}recSel=id;setTimeout(()=>chNewModal(),50);return;
     case 'tp-setgo':{tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
     case 'kd':kOpen=kOpen===id?'':id;render();return;
     case 'sug-all':sugAll=true;break;
@@ -9782,8 +9758,7 @@ document.addEventListener('click',e=>{
     case 'fb-send':fbSend();return;
     case 'st-sub':stSub=id;break;
     case 'v-sub':vSub=id;gForm=false;gArm=null;break;
-    case 'v-ex':recOpen(id);return;
-    case 'rec-share':recShare(id);return;
+    case 'v-ex':recPOpen('x:'+id);return;
     case 'v-all':vAll=!vAll;break;
     case 'mu-per':mPer=id==='m'?'m':'w';break;
     case 'mu-sel':mSel=(mSel===id)?'':id;if(mSel)jump='mm-det';break;
