@@ -2136,6 +2136,9 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 .mmlg{justify-content:center;font-size:12px}
 .pmx .sub .lbl{display:none}
 .pmx .mmcap{font-size:13px;color:var(--dim)}
+#achrow .pmx .win{background:none;padding:0}
+#achrow .pmr{border-top:0}
+#achrow .pmx .sub,#achrow .pmx .bar{display:none}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2302,7 +2305,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v77-test';
+const APP_V='v78-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -6008,6 +6011,11 @@ function achOpen(id){
   const fm=n=>n>=1000?(Math.round(n/100)/10)+'k':Math.round(n);
   modal({title:un?a[2]:Tx("Noch gesperrt"),nobtn:true,body:Tx("<div class=\"hxbig\">{0}</div><p>{1}</p>{2}<div class=\"btnrow\">{3}<button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",achBadge(a,150,un),esc(a[3]),un?Tx("<p class=\"dim\">Freigeschaltet am {0}{1}</p>",esc(String(S.ach[id]).split('-').reverse().join('.')),a[4]?Tx(". Titel: <b style=\"color:var(--warn)\">{0}</b>",esc(a[4])):''):'<div class="bar"><i style="width:'+pct+'%"></i></div><p class="dim">'+fm(v)+' / '+fm(a[6])+'</p>',un?'<button class="btn '+(S.title===id?'ghost':'ok')+'" data-act="ach-tm" data-id="'+id+'">'+(S.title===id?Tx("Titel ablegen"):Tx("Titel tragen"))+'</button>':'')});
 }
+let achTg=false;
+function achRow(){
+  const n=ACH.filter(a=>S.ach&&S.ach[a[0]]).length;
+  return '<section class="win" id="achrow"><button type="button" class="pmr" data-act="ach-tg" aria-expanded="'+achTg+'"><span><b>'+Tx("Erfolge")+'</b><small>'+Tx("{0} von {1} freigeschaltet",n,ACH.length)+'</small></span><i aria-hidden="true">'+(achTg?'–':'+')+'</i></button>'+(achTg?'<div class="pmx pmv">'+achSection()+'</div>':'')+'</section>';
+}
 function achSection(){
   const un=ACH.filter(a=>S.ach&&S.ach[a[0]]);
   const isU=a=>S.ach&&S.ach[a[0]]?1:0,list=(achF==='all'?ACH:ACH.filter(a=>a[7]===achF)).slice().sort((a,b)=>isU(b)-isU(a));
@@ -6212,6 +6220,35 @@ function spark(L){
   const lo=Math.min(...v),hi=Math.max(...v),W=70,H=26,r=hi-lo||1;
   const P=v.map((y,i)=>[3+i*(W-6)/(v.length-1),H-3-(y-lo)/r*(H-6)]);
   return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'"/><circle cx="'+P[P.length-1][0].toFixed(1)+'" cy="'+P[P.length-1][1].toFixed(1)+'" r="2.6"/></svg>';
+}
+const REC_P='SOLOREC1:';
+function recCode(p){
+  const e=p.e;
+  return REC_P+b64e(JSON.stringify({i:p.id,n:e.n,m:e.m,s:p.cur.sc,t:exVal(e,p.cur),p:S.name||''}));
+}
+function recDecode(t){
+  try{t=String(t).trim();const k=t.indexOf(REC_P);if(k<0)return null;const o=JSON.parse(b64d(t.slice(k+REC_P.length).split(/\s/)[0]));
+    if(!o||typeof o.s!=='number'||!o.n)return null;return o}catch(e){return null}
+}
+function recOpen(id){
+  const p=exProg().find(x=>x.id===id);if(!p)return;
+  modal({title:p.e.n,nobtn:true,body:Tx("<div class=\"big\">{0}</div><p class=\"dim\" style=\"margin:6px 0 14px\">Dein bester Wert</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"rec-share\" data-id=\"{1}\">Freund herausfordern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",exVal(p.e,p.cur),esc(id))});
+}
+function recShare(id){
+  const p=exProg().find(x=>x.id===id);if(!p)return;
+  const txt=Tx("Schlag meinen Rekord bei {0}: {1}. Füge den Code in Step Up: SOLO bei Freunde ein.\n{2}",p.e.n,exVal(p.e,p.cur),recCode(p));
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
+  else{try{navigator.clipboard.writeText(txt).then(()=>toast(Tx("Herausforderung kopiert")),()=>prompt('',txt))}catch(x){prompt('',txt)}}
+}
+function recDuel(o){
+  const mine=exProg().find(x=>x.id===o.i)||exProg().find(x=>x.e&&x.e.n===o.n);
+  let res,mv='';
+  if(!mine)res=Tx("Du hast diese Übung noch nicht trainiert. Trainiere sie, dann kannst du den Rekord angreifen.");
+  else{
+    mv=exVal(mine.e,mine.cur);
+    res=mine.cur.sc>o.s?Tx("Du liegst vorn. Gib den Rekord zurück."):mine.cur.sc===o.s?Tx("Gleichstand. Ein Satz mehr entscheidet."):Tx("Dir fehlt noch etwas. Steigere dich und fordere zurück.");
+  }
+  modal({title:o.n,nobtn:true,body:Tx("<div class=\"kv\"><div><span class=\"lbl\">{0}</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Du</span><span class=\"num\">{2}</span></div></div><p style=\"margin:12px 0\">{3}</p><div class=\"acts\">{4}<button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",esc(o.p||Tx("Freund")),esc(String(o.t||o.s)),mv?esc(mv):'–',res,mine?'<button class="btn ok" data-act="rec-share" data-id="'+esc(mine.id)+'">'+Tx("Zurückfordern")+'</button>':'')});
 }
 function exCard(p){
   const e=p.e,kg=e.m==='kg',u=kg?'kg':unitOf(e).replace(/\.$/,'');
@@ -6612,7 +6649,7 @@ function kAcc(h){
 /* Status in Unterreiter */
 function stSplit(str){
   const p=str.split(/[\u0001-\u0005]/);
-  return stSub==='konto'?betaSection()+kAcc(premSection()+coachSection()+remsSection()+p[2]+p[5]+backupSection())+'<p class="pfoot">Step Up: SOLO · '+APP_V+'</p>':p[0]+p[4];
+  return stSub==='konto'?betaSection()+kAcc(premSection()+coachSection()+remsSection()+p[2]+p[5]+backupSection())+'<p class="pfoot">Step Up: SOLO · '+APP_V+'</p>':p[0]+p[4]+achRow();
 }
 
 /* ---------- v20: Gefährten-Karten, Team, Pausen-Spiel, Backup, Wochenrückblick ---------- */
@@ -9152,6 +9189,7 @@ document.addEventListener('click',e=>{
     case 'auth-reset':authAct('reset');return;
     case 'pw-change':pwModal();return;
     case 'pw-save':pwSave();return;
+    case 'ach-tg':achTg=!achTg;break;
     case 'ach-all':achAll=!achAll;break;
     case 'ach-open':achOpen(id);return;
     case 'ach-f':achF=id;break;
@@ -9274,7 +9312,9 @@ document.addEventListener('click',e=>{
       return;
     }
     case 'duelcode':{
-      const c=decodeCode((document.getElementById('friendCode')||{}).value||'');
+      const rv=(document.getElementById('friendCode')||{}).value||'';
+      const ro=recDecode(rv);if(ro){recDuel(ro);return}
+      const c=decodeCode(rv);
       if(!c){toast(Tx("Der Code ist ungültig"));return}
       dlPick(c,null);return;
     }
@@ -9567,7 +9607,8 @@ document.addEventListener('click',e=>{
     case 'fb-send':fbSend();return;
     case 'st-sub':stSub=id;break;
     case 'v-sub':vSub=id;gForm=false;gArm=null;break;
-    case 'v-ex':vEx=id;jump='v-det';break;
+    case 'v-ex':recOpen(id);return;
+    case 'rec-share':recShare(id);return;
     case 'v-all':vAll=!vAll;break;
     case 'mu-per':mPer=id==='m'?'m':'w';break;
     case 'mu-sel':mSel=(mSel===id)?'':id;if(mSel)jump='mm-det';break;
