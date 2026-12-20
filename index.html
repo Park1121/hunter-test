@@ -2306,6 +2306,8 @@ body.qsopen{overflow:hidden}
 .qsa{display:flex;flex-direction:column;gap:4px}
 .qsa .btn.ok{min-height:50px;font-size:16px}
 @media (prefers-reduced-motion:reduce){.qsh.up{animation:none}}
+
+.q.big.arm .tagrow{opacity:0;transition:opacity .15s}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2505,7 +2507,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v93-test';
+const APP_V='v94-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7292,7 +7294,7 @@ function daysHtml(f){
 }
 function offHtml(off){
   if(!off.length)return '';
-  return Tx("<details class=\"offd\"><summary>Heute nicht dran ({0})</summary>{1}</details>",off.length,off.map(q=>Tx("<div class=\"item\"><span class=\"nm\">{0} <span class=\"dim\">{1}{2}</span></span><span class=\"chip\">{3}</span><button class=\"btn ghost sm ic\" data-act=\"edit\" data-id=\"{4}\" aria-label=\"Ändern\">✎</button><button class=\"btn {5} sm{6}\" data-act=\"del\" data-id=\"{7}\" aria-label=\"Löschen\">{8}</button></div>",esc(q.name),fmtN(q.target),q.unit?' '+esc(q.unit):'',dayTxt(q.days),q.id,armed===q.id?'bad':'ghost',armed===q.id?'':' ic',q.id,armed===q.id?Tx("Sicher?"):'✕')).join(''));
+  return Tx("<details class=\"offd\"{2}><summary>Heute nicht dran ({0})</summary>{1}</details>",off.length,off.map(q=>'<div class="item"><span class="nm">'+esc(q.name)+' <span class="dim">'+fmtN(q.target)+(q.unit?' '+esc(q.unit):'')+'</span></span><span class="chip">'+dayTxt(q.days)+'</span>'+(armed===q.id?'':'<button type="button" class="btn ghost sm ic" data-act="edit" data-id="'+q.id+'" aria-label="'+Tx("Ändern")+'">✎</button>')+delBtns(q)+'</div>').join(''),(offOpen||armed&&off.some(q=>q.id===armed))?' open':'');
 }
 /* Fähigkeit passend zum Namen vorschlagen */
 const STAT_KW={
@@ -8630,6 +8632,7 @@ async function addFriendByCode(code,silent){
 }
 
 /* ---------- UI state ---------- */
+let armW=0,offOpen=false;
 let tab='quests',form=null,armed=null,penArmed=false,B=null,aiMsg='',planOpen=false,planRes=null,planBusy=false;
 const mq=[];let modalOpen=false;
 
@@ -9091,7 +9094,7 @@ function qRow0(q,big){
     }
   }
   if((q.type==='daily'&&!S.auto)||q.type==='dungeon'){
-    tools=Tx("<div class=\"tools\">{0}<button class=\"btn {1} sm{2}\" data-act=\"del\" data-id=\"{3}\" aria-label=\"Löschen\" title=\"Löschen\">{4}</button></div>",q.type==='daily'?Tx("<button class=\"btn ghost sm ic\" data-act=\"edit\" data-id=\"{0}\" aria-label=\"Ändern\" title=\"Ändern\">✎</button>",q.id):'',armed===q.id?'bad':'ghost',armed===q.id?'':' ic',q.id,armed===q.id?Tx("Sicher?"):'✕');
+    tools='<div class="tools">'+(armed===q.id?'':(q.type==='daily'?Tx("<button class=\"btn ghost sm ic\" data-act=\"edit\" data-id=\"{0}\" aria-label=\"Ändern\" title=\"Ändern\">✎</button>",q.id):''))+delBtns(q)+'</div>';
   }
   const chips=((q.type==='dungeon'||q.type==='boss')?Tx("<span class=\"chip rk\">{0}-Rang</span>",q.rank):'')+(q.type==='weekly'?Tx("<span class=\"chip sys\">Woche</span>"):'')+(q.type==='boss'?Tx("<span class=\"chip sys\">Boss</span>"):'')+(q.type==='dungeon'&&q.exp?'<span class="chip">'+expTxt(q.exp)+'</span>':'')+(q.type==='system'?Tx("<span class=\"chip sys\">System</span>"):'')+(q.type==='daily'&&Array.isArray(q.days)&&q.days.length&&q.days.length<7?'<span class="chip">'+dayTxt(q.days)+'</span>':'')+(q.type==='plan'?Tx("<span class=\"chip sys\">Plan</span>"):'')+'<span class="chip xp">+'+q.xp+' XP</span><span class="chip g">+'+q.gold+' G</span>'+(q.stat?'<span class="chip">'+statName(q.stat)+'</span>':'');
   if(big==='parts')return {chips,acts,tools};
@@ -9099,7 +9102,7 @@ function qRow0(q,big){
   const c=(q.type==='dungeon'||q.type==='boss')?RK_COL[Math.max(0,RANKS.indexOf(q.rank))]:(STAT_C[q.stat]||'#2a5bff');
   const img=(sm)=>'<img alt="" loading="lazy" src="'+qImgSrc(q,sm)+'" onerror="this.remove()">';
   if(big&&!q.done){
-    return '<div class="q big"><div class="pic'+mon+'" style="--c:'+c+'">'+img(false)+'<div class="tagrow">'+chips+'</div><div class="cap"><div class="qn">'+esc(q.name)+'</div>'+prog+'</div></div>'+
+    return '<div class="q big'+(armed===q.id?' arm':'')+'"><div class="pic'+mon+'" style="--c:'+c+'">'+img(false)+'<div class="tagrow">'+chips+'</div><div class="cap"><div class="qn">'+esc(q.name)+'</div>'+prog+'</div></div>'+
       '<div class="qb">'+(q.target>1?'<div class="bar ok"><i style="width:'+pct+'%"></i></div>':'')+'<div class="acts">'+acts+'</div></div>'+tools+'</div>';
   }
   return '<div class="q '+(q.done?'done':'')+(armed===q.id?' arm':'')+'"><div class="qt"><div class="pic'+mon+'" style="--c:'+c+'">'+img(true)+'</div><div class="qm"><div class="qh"><span class="qn">'+esc(q.name)+'</span>'+prog+'</div>'+
@@ -9172,6 +9175,11 @@ function planHtml(){
     h+=Tx("<div style=\"margin-top:14px\"><p class=\"dim\" style=\"margin-bottom:6px\">{0}</p>{1}<div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn ok\" data-act=\"plan-apply\">Als tägliche Quests übernehmen</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:8px\">Allgemeine Anregung, kein ärztlicher Rat. Bei Beschwerden oder Vorerkrankungen vorher mit einer Ärztin oder einem Arzt sprechen.</p></div>",esc(planRes.hint),planRes.qs.map((q,i)=>'<label class="item" style="cursor:pointer"><input type="checkbox" id="pl-'+i+'" checked style="width:20px;height:20px"><span class="nm">'+esc(q.name)+' <span class="dim">'+q.target+(q.unit?' '+esc(q.unit):'')+'</span></span><span class="chip">'+HINT[q.stat]+'</span><span class="chip xp">+'+q.xp+' XP</span></label>').join(''));
   }
   return h+'</section>';
+}
+function delBtns(q){
+  return armed===q.id
+    ?'<button type="button" class="btn ghost sm" data-act="del-no" data-id="'+q.id+'">'+Tx("Zurück")+'</button><button type="button" class="btn bad sm" data-act="del" data-id="'+q.id+'">'+Tx("Löschen")+'</button>'
+    :'<button type="button" class="btn ghost sm ic" data-act="del" data-id="'+q.id+'" aria-label="'+Tx("Löschen")+'" title="'+Tx("Löschen")+'">✕</button>';
 }
 function viewQuests(){
   const d=dailyOn(),rq=reqDaily(),off=S.quests.filter(q=>q.type==='daily'&&!dOn(q)),dn=rq.filter(q=>q.done).length;
@@ -9280,6 +9288,17 @@ function goldMig(){
   (S.quests||[]).forEach(q=>{if(q&&q.type!=='dungeon'&&q.gold>0&&!q.done)q.gold=Math.round(q.gold*.9)});
   save();
 }
+function armAny(){return !!(armed||penArmed||tpArm||gArm||disArm||fuseArm||frArm||outArm||plDelArm)}
+function armWatch(){
+  if(armW||!armAny())return;
+  armW=setTimeout(function chk(){
+    armW=0;if(!armAny())return;
+    const ae=document.activeElement,typ=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    if(typ){armW=setTimeout(chk,5000);return}
+    armed=null;penArmed=false;tpArm=null;gArm=null;disArm=null;fuseArm=null;frArm=null;outArm=false;plDelArm=null;
+    render();
+  },5000);
+}
 function render(){
   goldMig();unlCheck();trialWarn();
   if(tab==='shadows')tab='dungeon';
@@ -9291,7 +9310,7 @@ function render(){
   const m=document.getElementById('main');
   const seg=subSeg();
   m.innerHTML=seg+({quests:viewQuests,plan:viewPlan,dungeon:viewDungeon,status:()=>{stSub='ueber';return viewStatus()},konto:()=>{stSub='konto';return viewStatus()},shop:viewShop,arena:viewArena,verlauf:viewVerlauf})[tab]();
-  markLang();tickCd();ensureLook();try{aiPro();aiFab()}catch(e){}cpRender();pmRender();qsRender();coachWatch();tourTick();
+  markLang();tickCd();ensureLook();try{aiPro();aiFab()}catch(e){}cpRender();pmRender();qsRender();armWatch();coachWatch();tourTick();
 }
 function tickCd(){
   const el=document.getElementById('cd');
@@ -9317,6 +9336,7 @@ setInterval(remTickWeb,20000);
 
 /* ---------- intro ---------- */
 /* ---------- events ---------- */
+document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('offd'))offOpen=e.target.open},true);
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
@@ -9482,6 +9502,7 @@ document.addEventListener('click',e=>{
     case 'qdone-tog':qDoneOpen=!qDoneOpen;break;
     case 'del':
       if(armed===id){S.quests=S.quests.filter(x=>x.id!==id);S.rems=remsList().filter(r=>!(r.k==='quest'&&r.q===id));armed=null;save();remKick()}else armed=id;break;
+    case 'del-no':break;
     case 'newq':if(S.auto)return;form=newForm(id);break;
     case 'edit':if(q)form={id:q.id,name:q.name,type:q.type,rank:q.rank||'E',target:q.target,unit:q.unit||'',newUnit:false,stat:q.stat||'dis',statManual:true,days:Array.isArray(q.days)&&q.days.length?q.days.slice():DAYSALL.slice(),xp:q.xp,gold:q.gold,rt:qRemOf(q.id)};break;
     case 'fday':{const f=readForm();const ss=new Set(Array.isArray(f.days)?f.days:DAYSALL);const i=Number(id);if(ss.has(i))ss.delete(i);else ss.add(i);f.days=[...ss].sort((a,b)=>a-b);form=f;break}
