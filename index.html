@@ -2139,6 +2139,11 @@ main .scene:not(.ob-sc),.gbanner{display:none}
 #achrow .pmx .win{background:none;padding:0}
 #achrow .pmr{border-top:0}
 #achrow .pmx .sub,#achrow .pmx .bar{display:none}
+.rcr{display:flex;justify-content:space-between;align-items:center}
+.rcv{font-family:var(--f-d);font-size:20px;font-weight:700;color:var(--sky)}
+.rcv.none{color:var(--dim);font-weight:500}
+#rec-in{max-width:150px}
+.rcv{margin-left:auto}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2305,7 +2310,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v78-test';
+const APP_V='v79-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4669,7 +4674,7 @@ function dayTools(d){
   else h+=Tx("<button type=\"button\" class=\"btn ghost sm wide\" data-act=\"dl-open\">Gespeicherte Tage ({0})</button>",n);
   return h+'</div>';
 }
-let libOpen=false,dtOpen=false,muOpen=false;
+let libOpen=false,dtOpen=false,muOpen=false,recV=false;
 function planBarHtml2(){
   return '';
 }
@@ -4677,11 +4682,51 @@ function dayTools2(d){
   let h='<button type="button" class="dtm" data-act="dt-more" aria-expanded="'+dtOpen+'">'+Tx("Weitere Optionen für diesen Tag")+'<i aria-hidden="true">'+(dtOpen?'–':'+')+'</i></button>';
   return h+(dtOpen?dayTools(d):'');
 }
+const REC_PRE=[
+ {id:'r_push',n:'Liegestütze',u:'Wdh.',re:/liegest|push/i},
+ {id:'r_pull',n:'Klimmzüge',u:'Wdh.',re:/klimmz|pull/i},
+ {id:'r_sit',n:'Sit-ups',u:'Wdh.',re:/sit.?up|bauchpresse|crunch/i},
+ {id:'r_plank',n:'Planke',u:'Sek.',re:/plank/i},
+ {id:'r_squat',n:'Kniebeugen',u:'Wdh.',re:/kniebeug|squat/i},
+ {id:'r_run',n:'Laufen 5 km',u:'Min.',low:1}];
+function recBest(p){
+  const man=S.recs&&S.recs[p.id]?S.recs[p.id].v:0;
+  let auto=0;
+  if(p.re)exProg().forEach(x=>{if(x.e&&x.e.m!=='kg'&&(p.re.test(x.id)||p.re.test(x.e.n)))x.L.forEach(y=>{if(y.sc>auto)auto=y.sc})});
+  const v=p.low?man:Math.max(man,auto);
+  return v>0?v:0;
+}
+function recTxt(p,v){return v?fmtN(v)+' '+Tx(p.u):'–'}
+function viewRec(){
+  let h='';
+  REC_PRE.forEach(p=>{const v=recBest(p);
+    h+='<button type="button" class="pmr rcr" data-act="rec-p" data-id="'+p.id+'"><span><b>'+Tx(p.n)+'</b></span><span class="rcv'+(v?'':' none')+'">'+esc(recTxt(p,v))+'</span></button>';
+  });
+  return h;
+}
+function recPOpen(id){
+  const p=REC_PRE.find(x=>x.id===id);if(!p)return;const v=recBest(p);
+  modal({title:Tx(p.n),nobtn:true,body:Tx("<div class=\"big\">{0}</div><p class=\"dim\" style=\"margin:6px 0 10px\">Dein Rekord</p><div class=\"acts\" style=\"margin-bottom:12px\"><input type=\"number\" inputmode=\"decimal\" step=\"any\" min=\"0\" id=\"rec-in\" placeholder=\"{1}\" aria-label=\"Neuer Rekord\"><button class=\"btn\" data-act=\"rcd-save\" data-id=\"{2}\">Speichern</button></div><div class=\"acts\"><button class=\"btn ok\" data-act=\"rec-share\" data-id=\"{2}\">Freund herausfordern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",esc(recTxt(p,v)),esc(Tx(p.u)),p.id)});
+}
+function recSave(id){
+  const p=REC_PRE.find(x=>x.id===id),el=document.getElementById('rec-in'),n=Number(el&&el.value);
+  if(!p||!(n>0)){toast(Tx("Gib eine Zahl ein"));return}
+  const cur=recBest(p);
+  S.recs=S.recs||{};
+  const better=!cur||(p.low?n<cur:n>cur);
+  S.recs[p.id]={v:better?n:cur,d:dayKey()};
+  save();
+  if(better){toast(cur?Tx("Neuer Rekord!"):Tx("Rekord gespeichert"))}else toast(Tx("Dein Rekord bleibt: {0}",recTxt(p,cur)));
+  document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());
+  render();
+}
 function planManage(){
   const s=S.tp.set,L=libL(),has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
   const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true">'+(open?'–':'+')+'</i></button>';
   const cy=s.cyc&&s.cyc.on?Tx("{0} an, {1} Pause",s.cyc.on,s.cyc.off):Tx("{0} Tage pro Woche",s.days);
   let h='<section class="win" id="pllib">';
+  h+=row('pm-rec',Tx("Rekorde"),Tx("Deine Bestwerte und Duelle"),recV);
+  if(recV)h+='<div class="pmx pmv">'+viewRec()+'</div>';
   h+=row('pb-lib',Tx("Fortschritt"),Tx("Einheiten der letzten Wochen"),libOpen);
   if(libOpen)h+='<div class="pmx pmv">'+viewTrain()+'</div>';
   h+=row('pm-mu',Tx("Muskeln"),Tx("Was du trainierst und was zu kurz kommt"),muOpen);
@@ -6235,20 +6280,28 @@ function recOpen(id){
   modal({title:p.e.n,nobtn:true,body:Tx("<div class=\"big\">{0}</div><p class=\"dim\" style=\"margin:6px 0 14px\">Dein bester Wert</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"rec-share\" data-id=\"{1}\">Freund herausfordern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",exVal(p.e,p.cur),esc(id))});
 }
 function recShare(id){
+  const pre=REC_PRE.find(x=>x.id===id);let txt;
+  if(pre){const v=recBest(pre);if(!v){toast(Tx("Trage zuerst deinen Rekord ein"));return}
+    const nm=Tx(pre.n);
+    txt=Tx("Schlag meinen Rekord bei {0}: {1}. Füge den Code in Step Up: SOLO bei Freunde ein.\n{2}",nm,recTxt(pre,v),REC_P+b64e(JSON.stringify({i:pre.id,n:nm,s:v,t:recTxt(pre,v),l:pre.low?1:0,p:S.name||''})));
+  }else{
   const p=exProg().find(x=>x.id===id);if(!p)return;
-  const txt=Tx("Schlag meinen Rekord bei {0}: {1}. Füge den Code in Step Up: SOLO bei Freunde ein.\n{2}",p.e.n,exVal(p.e,p.cur),recCode(p));
+  txt=Tx("Schlag meinen Rekord bei {0}: {1}. Füge den Code in Step Up: SOLO bei Freunde ein.\n{2}",p.e.n,exVal(p.e,p.cur),recCode(p));}
   if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
   else{try{navigator.clipboard.writeText(txt).then(()=>toast(Tx("Herausforderung kopiert")),()=>prompt('',txt))}catch(x){prompt('',txt)}}
 }
 function recDuel(o){
-  const mine=exProg().find(x=>x.id===o.i)||exProg().find(x=>x.e&&x.e.n===o.n);
+  const pre=REC_PRE.find(x=>x.id===o.i);
+  let mine=exProg().find(x=>x.id===o.i)||exProg().find(x=>x.e&&x.e.n===o.n),mid=mine&&mine.id,msc=mine&&mine.cur.sc;
+  if(pre){const v=recBest(pre);mine=v?{id:pre.id}:null;mid=pre.id;msc=v}
   let res,mv='';
   if(!mine)res=Tx("Du hast diese Übung noch nicht trainiert. Trainiere sie, dann kannst du den Rekord angreifen.");
   else{
-    mv=exVal(mine.e,mine.cur);
-    res=mine.cur.sc>o.s?Tx("Du liegst vorn. Gib den Rekord zurück."):mine.cur.sc===o.s?Tx("Gleichstand. Ein Satz mehr entscheidet."):Tx("Dir fehlt noch etwas. Steigere dich und fordere zurück.");
+    mv=pre?recTxt(pre,msc):exVal(mine.e,mine.cur);
+    const ahead=o.l?msc<o.s:msc>o.s;
+    res=ahead?Tx("Du liegst vorn. Gib den Rekord zurück."):msc===o.s?Tx("Gleichstand. Ein Satz mehr entscheidet."):Tx("Dir fehlt noch etwas. Steigere dich und fordere zurück.");
   }
-  modal({title:o.n,nobtn:true,body:Tx("<div class=\"kv\"><div><span class=\"lbl\">{0}</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Du</span><span class=\"num\">{2}</span></div></div><p style=\"margin:12px 0\">{3}</p><div class=\"acts\">{4}<button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",esc(o.p||Tx("Freund")),esc(String(o.t||o.s)),mv?esc(mv):'–',res,mine?'<button class="btn ok" data-act="rec-share" data-id="'+esc(mine.id)+'">'+Tx("Zurückfordern")+'</button>':'')});
+  modal({title:o.n,nobtn:true,body:Tx("<div class=\"kv\"><div><span class=\"lbl\">{0}</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Du</span><span class=\"num\">{2}</span></div></div><p style=\"margin:12px 0\">{3}</p><div class=\"acts\">{4}<button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",esc(o.p||Tx("Freund")),esc(String(o.t||o.s)),mv?esc(mv):'–',res,mine?'<button class="btn ok" data-act="rec-share" data-id="'+esc(mid)+'">'+Tx("Zurückfordern")+'</button>':'')});
 }
 function exCard(p){
   const e=p.e,kg=e.m==='kg',u=kg?'kg':unitOf(e).replace(/\.$/,'');
@@ -9403,6 +9456,9 @@ document.addEventListener('click',e=>{
       return}
     case 'pb-lib':libOpen=!libOpen;render();return;
     case 'pm-mu':muOpen=!muOpen;render();return;
+    case 'pm-rec':recV=!recV;render();return;
+    case 'rec-p':recPOpen(id);return;
+    case 'rcd-save':recSave(id);return;
     case 'tp-setgo':{tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
     case 'kd':kOpen=kOpen===id?'':id;render();return;
     case 'sug-all':sugAll=true;break;
