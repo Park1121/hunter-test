@@ -6791,7 +6791,7 @@ function fbInfo(){
 }
 function betaSection(){
   if(!BETA)return '';
-  return Tx("<section class=\"win vio\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Beta-Test</div><h2>Feedback senden</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Du testest eine frühe Version ({0}). Alle Funktionen sind freigeschaltet. Fehler, Ideen oder holprige Texte? Sag es uns, das hilft am meisten.</p><div class=\"acts\"><button class=\"btn\" data-act=\"fb-open\">Feedback schreiben</button></div></section>",APP_V);
+  return (Tx("<section class=\"win vio\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Beta-Test</div><h2>Feedback senden</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Du testest eine frühe Version ({0}). Alle Funktionen sind freigeschaltet. Fehler, Ideen oder holprige Texte? Sag es uns, das hilft am meisten.</p><div class=\"acts\"><button class=\"btn\" data-act=\"fb-open\">Feedback schreiben</button></div></section>",APP_V))+'<div class="acts" style="margin:-6px 0 0"><button class="btn ghost" data-act="beta-lvl">Level 7 setzen (Test)</button></div>';
 }
 function fbModal(){
   modal({title:Tx("Beta-Feedback"),nobtn:true,body:Tx("<p class=\"dim\" style=\"font-size:14px;margin-bottom:8px\">Was ist dir aufgefallen? Schreib kurz, was passiert ist und was du erwartet hast. Gerät und Version hängen wir automatisch an.</p><div class=\"seg c4\" id=\"fbT\" role=\"tablist\" style=\"margin-bottom:10px\">{0}</div><textarea id=\"fbTxt\" rows=\"5\" style=\"width:100%\" placeholder=\"Zum Beispiel: Beim Tippen auf Dungeon passiert nichts\"></textarea><div class=\"btnrow\" style=\"margin-top:10px\"><button class=\"btn\" data-act=\"fb-send\">Senden</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",FBT.map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(k===fbType)+'" data-act="fb-t" data-id="'+k+'">'+l+'</button>').join(''))});
@@ -9559,6 +9559,7 @@ document.addEventListener('click',e=>{
     }
     case 'cal-day':calSel=id;break;
     case 'pw-tier':pwTier=id==='ai'?'ai':'p';pwRefresh();return;
+    case 'beta-lvl':if(BETA){S.level=Math.max(S.level,7);S.xp=0;save();toast('Level '+S.level);render()}return;
     case 'ai-test':S.aiTest=1;save();aiRender();return;
     case 'goal-new':gForm=gForm?false:{tp:'',dl:0};break;
     case 'goal-tpl':gReadForm();{const prev=typeof gForm==='object'?gForm:null;gForm={tp:id,dl:prev?prev.dl:0};if(prev&&prev.tp&&prev.tp!==id)gForm.v=null;else if(prev)gForm.v=prev.v}break;
