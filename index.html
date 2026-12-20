@@ -2369,7 +2369,8 @@ const PEN_T=[
  {k:'jsq',n:Tx("Sprungkniebeugen"),u:'Wdh.',b:[10,20,35],x:['knee']},
  {k:'legr',n:Tx("Beinheben"),u:'Wdh.',b:[12,22,36],x:['back']},
  {k:'bridge',n:Tx("Beckenheben"),u:'Wdh.',b:[20,35,55],x:[]},
- {k:'shadow',n:Tx("Schattenboxen"),u:'Min.',b:[2,3,5],x:[]}
+ {k:'shadow',n:Tx("Schattenboxen"),u:'Min.',b:[2,3,5],x:[]},
+ {k:'run',n:Tx("Joggen"),u:'Min.',b:[6,12,20],x:['knee'],r:'run',rf:6,rm:.6,mn:5}
 ];
 /* Belohnungen kommen vom System, nicht vom Spieler */
 function effortMin(target,unit){
@@ -2407,10 +2408,10 @@ function shopMinTier(name){
 function penAmount(e){
   const P=S.prof||{},li=Math.max(0,['anf','mid','adv'].indexOf(P.level||'anf'));
   const rk=e.r&&S.pr&&S.pr[e.r]&&S.pr[e.r].b>0?S.pr[e.r].b:0;
-  let n=rk>0?Math.max(e.b[0]*.8,Math.min(e.b[2]*1.6,rk*.8)):e.b[li]*Math.min(1.4,1+(S.level||1)*.01);
+  let n=rk>0?Math.max(e.b[0]*.8,Math.min(e.b[2]*1.6,rk*(e.rf||1)*(e.rm||.8))):e.b[li]*Math.min(1.4,1+(S.level||1)*.01);
   const age=typeof bAge==='function'?bAge():0;if(age>=65)n*=.7;else if(age>=50)n*=.85;
   const step=(e.u==='Sek.'||n>=20)?5:1;
-  return Math.max(e.u==='Min.'?2:e.u==='Stockwerke'?3:5,Math.round(n/step)*step);
+  return Math.max(e.mn||(e.u==='Min.'?2:e.u==='Stockwerke'?3:5),Math.round(n/step)*step);
 }
 function genPenalty(used){
   const lim=(S.prof&&S.prof.limits)||[],hist=Array.isArray(S.penHist)?S.penHist:[],u=used||new Set();
@@ -2468,7 +2469,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v91-test';
+const APP_V='v92-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
