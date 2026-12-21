@@ -2594,7 +2594,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v96-test';
+const APP_V='v97-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5347,7 +5347,7 @@ function sesExHtml(x,i){
     h+='<div class="sx-b"><div class="exw">'+exBanner(e)+'<button type="button" class="exh" data-act="ex-hist" data-id="'+esc(x.e)+'" aria-label="'+esc(Tx("Verlauf von {0}",e.n))+'">'+Tx("Verlauf")+'</button></div>'+(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':'');
     if(L&&L.s&&L.s.length)h+=Tx("<p class=\"last\">Letztes Mal: {0}{1}</p>",e.m==='kg'?L.s.map(a=>a[0]>0?fmtW(a[0])+' kg × '+a[1]:a[1]+' '+unit).join(', '):L.s.map(a=>a[1]).join(', ')+' '+unit,L.up?Tx(" · <b>Diesmal etwas mehr</b>"):'');
     h+=x.sets.map((t,j)=>Tx("<div class=\"sr{0}{1}{2}\"><span class=\"n\">{3}</span>{4}<label><input type=\"number\" inputmode=\"{5}\" step=\"{6}\" min=\"0\" data-si=\"{7}:{8}:r\" value=\"{9}\" placeholder=\"0\" aria-label=\"{10} Satz {11}\"><i>{12}</i></label>{13}<button type=\"button\" class=\"sc\" data-act=\"ses-set\" data-id=\"{14}:{15}\" aria-pressed=\"{16}\" aria-label=\"Satz {17}{18}\">{19}</button></div>",t.d?' d':'',e.m==='kg'?'':' nk',!t.d&&(e.m==='sec'||e.m==='min')?' hs':'',j+1,e.m==='kg'?Tx("<label><input type=\"number\" inputmode=\"decimal\" step=\"0.5\" min=\"0\" data-si=\"{0}:{1}:w\" value=\"{2}\" placeholder=\"0\" aria-label=\"Gewicht Satz {3}\"><i>kg</i></label>",i,j,t.w===''?'':t.w,j+1):'',e.m==='km'?'decimal':'numeric',e.m==='km'?'0.1':'1',i,j,t.r,unit,j+1,unit,t.d?'':swBtn('s:'+i+':'+j,MODE[e.m].u),i,j,!!t.d,j+1,t.d?Tx(" zurücknehmen"):Tx(" abhaken"),'✓')).join('');
-    h+=Tx("<div class=\"tp-acts\">{0}<button type=\"button\" class=\"btn ghost sm\" data-act=\"ses-skip\" data-id=\"{1}\">Überspringen</button></div></div>",(e.m==='kg'||e.m==='bw'||e.m==='sec')?Tx("<button type=\"button\" class=\"btn ghost sm\" data-act=\"ses-add\" data-id=\"{0}\">+ Satz</button>",i):'',i);
+    h+=Tx("<div class=\"tp-acts\">{0}<button type=\"button\" class=\"btn ghost sm\" data-act=\"ses-skip\" data-id=\"{1}\">Überspringen</button></div></div>",(e.m==='kg'||e.m==='bw'||e.m==='sec')?Tx("<button type=\"button\" class=\"btn ghost sm\" data-act=\"ses-add\" data-id=\"{0}\">+ Satz</button>",i)+(x.sets.length>1?Tx("<button type=\"button\" class=\"btn ghost sm\" data-act=\"ses-del\" data-id=\"{0}\">− Satz</button>",i):''):'',i);
   }
   if(x.sk)h+=Tx("<div class=\"sx-b\" style=\"padding-top:0\"><button type=\"button\" class=\"btn ghost sm\" data-act=\"ses-skip\" data-id=\"{0}\">Wieder aufnehmen</button></div>",i);
   return h+'</div>';
@@ -10018,6 +10018,15 @@ document.addEventListener('click',e=>{
     case 'ses-add':{
       const x=S.ses&&S.ses.ex[Number(id)];
       if(x&&x.sets.length<10){const l=x.sets[x.sets.length-1];x.sets.push({w:l?l.w:'',r:l?l.r:x.tg,d:0});save();sesRender()}
+      return;
+    }
+    case 'ses-del':{
+      const i=Number(id),x=S.ses&&S.ses.ex[i];
+      if(x&&x.sets.length>1){
+        x.sets.pop();
+        if(x.sets.every(a=>a.d)){const nx=S.ses.ex.findIndex((y,k)=>k>i&&!y.sk&&y.sets.some(a=>!a.d));if(nx>=0)S.ses.cur=nx}
+        save();sesRender();
+      }
       return;
     }
     case 'ses-skip':{
