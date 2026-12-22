@@ -2487,6 +2487,15 @@ body.qsopen{overflow:hidden}
 .wk7 button .d{border-radius:99px;padding:2px 7px;line-height:1.2}
 .wk7 button.today .d{background:var(--sakura);color:#0b0b12;font-weight:700}
 .wk7 button.on.today .d{background:#0b0b12;color:#fff}
+
+/* Rekorde */
+.rcr>.rcv{flex:none;margin-left:auto;text-align:right;white-space:nowrap}
+.rcv.none{font-size:14px;font-family:var(--f-b);color:var(--dim)}
+.rtf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rtf input{width:100%;box-sizing:border-box}
+#modal input[type=number]{background:var(--panel2);border:0;border-radius:16px;color:var(--fg);padding:12px 14px;font-size:17px;-moz-appearance:textfield;appearance:textfield}
+#modal input[type=number]::-webkit-inner-spin-button{display:none}
+#modal .rtf input{text-align:center;font-size:22px;font-weight:700}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2686,7 +2695,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v104-test';
+const APP_V='v105-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5108,26 +5117,46 @@ function dayTools2(d){
   return h+(dtOpen?dayTools(d):'');
 }
 function recBestOf(r){const o=S.pr&&S.pr[r.k];return o&&o.b>0?o.b:0}
-function xBest(p){let b=p.L[0];p.L.forEach(y=>{if(y.sc>b.sc)b=y});return b}
-function xList(){
-  const all=exProg();
-  return all.filter(p=>p.e&&!REC.some(r=>r.re.test(p.e.n)||r.re.test(p.id))).sort((a,b)=>(b.last||'')>(a.last||'')?1:-1).slice(0,6);
-}
 function recRow(k,img,nm,val,sub,cam){
-  return '<button type="button" class="pmr rcr" data-act="rec-p" data-id="'+esc(k)+'">'+(img||'')+'<span><b>'+esc(nm)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="rcv'+(val?'':' none')+'">'+(val?esc(val):'–')+(cam?'<em class="cmk" title="'+Tx("Kamera-geprüft")+'">✓</em>':'')+'</span></button>';
+  return '<button type="button" class="pmr rcr" data-act="rec-p" data-id="'+esc(k)+'">'+(img||'')+'<span><b>'+esc(nm)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="rcv'+(val?'':' none')+'">'+(val?esc(val):Tx("Eintragen"))+(cam?'<em class="cmk" title="'+Tx("Kamera-geprüft")+'">✓</em>':'')+'</span></button>';
 }
 function viewRec(){
   let h='';
   REC.forEach(r=>{const o=S.pr&&S.pr[r.k],v=recBestOf(r);
     h+=recRow(r.k,qico(r.img,36),r.n,v?fmtRec(r,v)+' '+r.u:'',o&&o.at?agoTxt(o.at):'',!!(o&&o.cam&&o.v===o.b))});
-  xList().forEach(p=>{const b=xBest(p);h+=recRow('x:'+p.id,'',p.e.n,exVal(p.e,b),p.last?agoTxt(p.last):'',false)});
-  return h;
+  const L=rtAll().sort((a,b)=>a.o.at<b.o.at?1:-1)[0];
+  return h+recRow('t',qico('run',36),Tx("Lauf auf Zeit"),L?fmtRec(L.r,L.o.b)+' '+L.r.u:'',L?L.km+' km · '+agoTxt(L.o.at):'',false);
+}
+/* ---------- Lauf auf Zeit: feste Strecke, schnellste Zeit gewinnt. Gespeichert in Sekunden unter t:<km> ---------- */
+const RT_KM=[1,2,3,5,10,15,21];
+function rtRec(k){const km=Number(String(k).slice(2));return RT_KM.includes(km)?{k:'t:'+km,km,n:Tx("{0} km auf Zeit",km),u:'Min.',s:'vit',img:'run',max:36000,low:1,how:Tx("Laufe {0} km am Stück und stoppe die Zeit.",km),re:/^$/}:null}
+function rtAll(){return RT_KM.map(km=>({km,r:rtRec('t:'+km),o:S.pr&&S.pr['t:'+km]})).filter(x=>x.o&&x.o.b>0)}
+const rtKmSel=(id,km)=>'<select id="'+id+'">'+RT_KM.map(x=>'<option value="'+x+'"'+(x===km?' selected':'')+'>'+x+' km</option>').join('')+'</select>';
+const rtFields=()=>'<div class="rtf"><label class="f">'+Tx("Minuten")+'<input type="number" inputmode="numeric" min="0" max="600" step="1" id="rtM" placeholder="0"></label><label class="f">'+Tx("Sekunden")+'<input type="number" inputmode="numeric" min="0" max="59" step="1" id="rtS" placeholder="0"></label></div>';
+/* liest Minuten und Sekunden; schneller als 2:00 pro km ist ein Tippfehler */
+function rtRead(km){
+  const g=i=>{const e=document.getElementById(i);return Number((e&&e.value)||0)},m=g('rtM'),s=g('rtS'),v=m*60+s;
+  if(!(v>0)){toast(Tx("Trage zuerst deine Zeit ein"));return null}
+  if(m<0||s<0||s>59||m%1||s%1||v<km*120||v>36000){toast(Tx("Prüfe deine Zeit"));return null}
+  return v;
+}
+function rtOpen(){
+  const L=rtAll();
+  modal({title:Tx("Lauf auf Zeit"),nobtn:true,body:(L.length?L.map(x=>'<div class="item"><span class="nm">'+x.km+' km<small class="dim" style="display:block;font-weight:400">'+agoTxt(x.o.at)+'</small></span><span class="rcv">'+fmtRec(x.r,x.o.b)+' '+Dx(x.r.u)+'</span></div>').join(''):'<p class="dim">'+Tx("Wähle eine Strecke und halte deine schnellste Zeit fest.")+'</p>')+'<div class="acts" style="margin:14px 0 10px"><button class="btn" data-act="rt-new">'+Tx("Zeit eintragen")+'</button></div><div class="acts"><button class="btn" data-act="rc-ch" data-id="t">'+Tx("Freund herausfordern")+'</button><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button></div>'});
+}
+function rtNew(){
+  modal({title:Tx("Zeit eintragen"),act:'rt-save',btn:Tx("Speichern"),body:'<label class="f">'+Tx("Strecke")+rtKmSel('rtK',3)+'</label>'+rtFields()+'<div class="btnrow"><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button></div>'});
+}
+function rtSave(){
+  const km=Number((document.getElementById('rtK')||{}).value),v=rtRead(km);if(!v)return;
+  const r=setRecord('t:'+km,v);nextModal();save();
+  toast(r&&(r.best||r.first)?Tx("Neuer Bestwert!"):Tx("Werte gespeichert"));render();
 }
 function recPOpen(k){
+  if(k==='t'){rtOpen();return}
   const r=recOf(k);if(!r)return;
   let val='–',cam=false,btn='';
-  if(k.startsWith('x:')){const p=exProg().find(x=>x.id===k.slice(2));if(p)val=exVal(p.e,xBest(p))}
-  else{const o=S.pr&&S.pr[k],v=recBestOf(r);if(v)val=fmtRec(r,v)+' '+r.u;cam=!!(o&&o.cam&&o.v===o.b);
+  {const o=S.pr&&S.pr[k],v=recBestOf(r);if(v)val=fmtRec(r,v)+' '+r.u;cam=!!(o&&o.cam&&o.v===o.b);
     btn=(CAM_KINDS[k]?'<button class="btn" data-act="cam-go" data-id="'+k+'">'+Tx("Mit Kamera messen")+'</button>':'')+'<button class="btn" data-act="rc-test" data-id="'+k+'">'+Tx("Wert eintragen")+'</button>'}
   modal({title:r.n,nobtn:true,body:'<div class="big">'+esc(val)+'</div><p class="dim" style="margin:6px 0 14px">'+(cam?Tx("Dein Rekord · Kamera-geprüft"):Tx("Dein Rekord"))+'</p><div class="acts" style="margin-bottom:10px">'+btn+'</div><div class="acts"><button class="btn" data-act="rc-ch" data-id="'+esc(k)+'">'+Tx("Freund herausfordern")+'</button><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button></div>'});
 }
@@ -5788,10 +5817,10 @@ function xRec(k){
   const kg=e.m==='kg';
   return {k:k,n:e.n,u:kg?'kg':e.m==='sec'?'Sek.':e.m==='min'?'Min.':e.m==='km'?'km':'Wdh.',s:'str',img:'',max:kg?1000:2000,dec:kg?1:0,how:'',re:/^$/};
 }
-const recOf=k=>REC.find(r=>r.k===k)||(String(k).startsWith('x:')?xRec(k):null);
+const recOf=k=>REC.find(r=>r.k===k)||(String(k).startsWith('x:')?xRec(k):String(k).startsWith('t:')?rtRec(k):null);
 const qico=(k,sz)=>'<img class="gq" alt="" loading="lazy" src="img/quest-'+k+'-s.webp" style="--gs:'+(sz||36)+'px" onerror="this.remove()">';
 const ico2=(f,sz)=>f.startsWith('quest-')?qico(f.slice(6),sz):gico(f,sz);
-const fmtRec=(r,v)=>String(r&&r.dec?Math.round(v*10)/10:Math.round(v)).replace('.',DS);
+const fmtRec=(r,v)=>r&&r.low?Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0'):String(r&&r.dec?Math.round(v*10)/10:Math.round(v)).replace('.',DS);
 const sgn=d=>(d>0?'+':'')+String(Math.round(d*10)/10).replace('.',DS);
 function nice(x){x=Number(x)||0;if(x<20)return Math.max(1,Math.round(x));if(x<100)return Math.round(x/5)*5;return Math.round(x/10)*10}
 /* Tagesziel aus dem Max-Wert: Gesamtmenge, verteilt auf mehrere Sätze */
@@ -5809,9 +5838,9 @@ function setRecord(k,v){
   if(!(v>0))return null;
   if(!S.pr||typeof S.pr!=='object')S.pr={};
   const o=S.pr[k]||{v:0,b:0,h:[]},prev=o.v||0,t=dayKey();
-  const best=v>(o.b||0)&&(o.b||0)>0;
+  const best=(o.b||0)>0&&(r.low?v<o.b:v>o.b);
   o.h=(o.h||[]).filter(x=>x[0]!==t);o.h.push([t,v]);o.h=o.h.slice(-30);
-  o.prev=prev;o.v=v;o.b=Math.max(o.b||0,v);o.at=t;S.pr[k]=o;
+  o.prev=prev;o.v=v;o.b=r.low?Math.min(o.b||v,v):Math.max(o.b||0,v);o.at=t;S.pr[k]=o;
   return {k,v,prev,best,first:!prev};
 }
 function recVals(){
@@ -6592,7 +6621,7 @@ const ACH=[
  ['st7','bronze',Tx("Wochenwächter"),Tx("7 Tage Serie"),Tx("Wochenwächter"),()=>S.bestStreak,7,Tx("Quests")],
  ['st30','silver',Tx("Monatsmeister"),Tx("30 Tage Serie"),Tx("Monatsmeister"),()=>S.bestStreak,30,Tx("Quests")],
  ['st100','gold',Tx("Unbeugsam"),Tx("100 Tage Serie"),Tx("Der Unbeugsame"),()=>S.bestStreak,100,Tx("Quests")],
- ['rec6','silver',Tx("Messmeister"),Tx("Alle 6 Rekorde einmal testen"),Tx("Messmeister"),()=>Object.keys(S.pr||{}).length,6,Tx("Quests")],
+ ['rec6','silver',Tx("Messmeister"),Tx("Alle 6 Rekorde einmal testen"),Tx("Messmeister"),()=>REC.filter(r=>S.pr&&S.pr[r.k]).length,6,Tx("Quests")],
  ['chw1','bronze',Tx("Herausforderer"),Tx("Eine Herausforderung gewinnen"),Tx("Herausforderer"),()=>S.chw||0,1,Tx("Kampf")],
  ['chw5','silver',Tx("Rivale"),Tx("5 Herausforderungen gewinnen"),Tx("Rivale"),()=>S.chw||0,5,Tx("Kampf")],
  ['chw15','gold',Tx("Erzrivale"),Tx("15 Herausforderungen gewinnen"),Tx("Erzrivale"),()=>S.chw||0,15,Tx("Kampf")],
@@ -8460,7 +8489,7 @@ function chInfo(c){
     else if(left<=0)st=(c.fv!=null||c.tv!=null)?'done':'void';
   }
   if(st==='done'){
-    if(c.fv!=null&&c.tv!=null)win=c.fv>c.tv?'from':c.tv>c.fv?'to':'draw';
+    if(c.fv!=null&&c.tv!=null){const lo=String(c.k).startsWith('t:')?-1:1,df=(c.fv-c.tv)*lo;win=df>0?'from':df<0?'to':'draw'}
     else win=c.fv!=null?'from':'to';
   }
   return {st,win,me,myV:myV==null?null:Number(myV),oV:oV==null?null:Number(oV),left,other:me==='from'?c.to_name:c.from_name,forfeit:st==='done'&&(c.fv==null||c.tv==null)};
@@ -8525,12 +8554,12 @@ function chalHtml(){
 function chNewModal(pre){
   const fr=peers.filter(isFriend);
   if(!fr.length){toast(Tx("Füge zuerst Freunde hinzu"));return}
-  const k0=recOf(recSel)?recSel:REC[0].k;
+  const k0=recSel==='t'||REC.some(r=>r.k===recSel)?recSel:REC[0].k;
   modal({title:Tx("Freund herausfordern"),act:'ch-send',btn:Tx("Senden"),body:
-    Tx("<label class=\"f\">Freund<select id=\"chF\">{0}</select></label><label class=\"f\">Disziplin<select id=\"chK\">{1}</select></label><label class=\"f\">Einsatz<select id=\"chS\">{2}</select></label><p class=\"dim\" style=\"font-size:13px\">Dein Freund hat 3 Tage zum Annehmen. Danach hat jeder 3 Tage Zeit, sein Ergebnis einzutragen. Wer mehr schafft, gewinnt {3} G plus den Einsatz.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",fr.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===pre?' selected':'')+'>'+esc(p.name)+'</option>').join(''),REC.concat(xList().map(p=>recOf('x:'+p.id)).filter(Boolean)).map(r=>'<option value="'+esc(r.k)+'"'+(r.k===k0?' selected':'')+'>'+esc(r.n)+' ('+esc(r.u)+')</option>').join(''),CH_STAKES.map(s=>'<option value="'+s+'"'+(s>S.gold?' disabled':'')+'>'+(s?Tx("{0} Gold",s):Tx("Kein Einsatz"))+'</option>').join(''),CH_REW)});
+    Tx("<label class=\"f\">Freund<select id=\"chF\">{0}</select></label><label class=\"f\">Übung<select id=\"chK\" onchange=\"document.getElementById('chDw').style.display=this.value==='t'?'':'none'\">{1}</select></label>{4}<label class=\"f\">Einsatz<select id=\"chS\">{2}</select></label><p class=\"dim\" style=\"font-size:13px\">Dein Freund hat 3 Tage zum Annehmen. Danach hat jeder 3 Tage Zeit, sein Ergebnis einzutragen. Wer besser ist, gewinnt {3} G plus den Einsatz.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",fr.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===pre?' selected':'')+'>'+esc(p.name)+'</option>').join(''),REC.map(r=>'<option value="'+esc(r.k)+'"'+(r.k===k0?' selected':'')+'>'+esc(r.n)+' ('+esc(r.u)+')</option>').join('')+'<option value="t"'+(k0==='t'?' selected':'')+'>'+Tx("Lauf auf Zeit")+'</option>',CH_STAKES.map(s=>'<option value="'+s+'"'+(s>S.gold?' disabled':'')+'>'+(s?Tx("{0} Gold",s):Tx("Kein Einsatz"))+'</option>').join(''),CH_REW,'<label class="f" id="chDw"'+(k0==='t'?'':' style="display:none"')+'>'+Tx("Strecke")+rtKmSel('chD',3)+'</label>')});
 }
 async function chSend(){
-  const fid=(document.getElementById('chF')||{}).value,k=(document.getElementById('chK')||{}).value,stake=Number((document.getElementById('chS')||{}).value)||0;
+  const fid=(document.getElementById('chF')||{}).value,k0=(document.getElementById('chK')||{}).value,k=k0==='t'?'t:'+(document.getElementById('chD')||{}).value:k0,stake=Number((document.getElementById('chS')||{}).value)||0;
   const p=peers.find(x=>x.id===fid);
   if(!p||!recOf(k)){toast(Tx("Bitte Freund und Disziplin wählen"));return}
   if(stake>S.gold){toast(Tx("Zu wenig Gold für den Einsatz"));return}
@@ -8577,18 +8606,20 @@ function chResModal(id){
   const c=chal.find(x=>x.id===id);if(!c)return;
   const r=recOf(c.k);if(!r)return;
   chSel=id;
+  if(r.low){modal({title:Tx("Ergebnis: {0}",r.n),act:'ch-save',btn:Tx("Speichern"),body:'<p class="dim" style="font-size:14px">'+esc(r.how)+' '+Tx("Wer schneller ist, gewinnt.")+'</p>'+rtFields()+'<p class="dim" style="font-size:13px">'+Tx("Trag ehrlich ein. Dein Freund sieht das Ergebnis erst, wenn ihr beide eingetragen habt.")+'</p><div class="btnrow"><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button></div>'});return}
   modal({title:Tx("Ergebnis: {0}",r.n),act:'ch-save',btn:Tx("Speichern"),body:Tx("<p class=\"dim\" style=\"font-size:14px\">{0}</p><label class=\"f\">Dein Ergebnis ({1})<input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"{2}\" data-cv></label><p class=\"dim\" style=\"font-size:13px\">Trag ehrlich ein. Dein Freund sieht das Ergebnis erst, wenn ihr beide eingetragen habt.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",esc(r.how),esc(r.u),r.dec?'0.1':'1')});
 }
 async function chSave(){
   const c=chal.find(x=>x.id===chSel);if(!c||chBusy)return;
-  const inp=document.querySelector('#modal [data-cv]'),v=chParse(c.k,inp&&inp.value);
+  const rc=recOf(c.k),inp=document.querySelector('#modal [data-cv]'),v=rc&&rc.low?rtRead(rc.km):chParse(c.k,inp&&inp.value);
+  if(!v&&rc&&rc.low)return;
   if(!v){toast(Tx("Trage zuerst dein Ergebnis ein"));return}
   const i=chInfo(c);if(i.st!=='active'||i.myV!=null){nextModal();render();return}
   nextModal();chBusy=true;
   if(await chPatch(c.id,i.me==='from'?{fv:v}:{tv:v},'active')){
     toast(Tx("Ergebnis gespeichert"));
     const cur=(S.pr&&S.pr[c.k]&&S.pr[c.k].v)||0;
-    if(v>cur){const rr=setRecord(c.k,v);save();if(rr)placeNote([rr])}
+    if(rc.low?!cur||v<S.pr[c.k].b:v>cur){const rr=setRecord(c.k,v);save();if(rr)placeNote([rr])}
   }
   await loadChal();chBusy=false;render();
 }
@@ -10089,6 +10120,8 @@ document.addEventListener('click',e=>{
     case 'pm-pl':plV=!plV;render();return;
     case 'rec-p':recPOpen(id);return;
     case 'cam-go':{document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());camStart(id,v=>{const r=setRecord(id,v);if(r){S.pr[id].cam=1;save();toast(r.best||r.first?Tx("Neuer Bestwert!"):Tx("Werte gespeichert"));placeNote([r]);offerRetarget([id])}render()});return}
+    case 'rt-new':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(rtNew,50);return;
+    case 'rt-save':rtSave();return;
     case 'rc-test':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>openTest([id]),50);return;
     case 'rc-ch':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());if(!online){toast(Tx("Melde dich an, um Freunde herauszufordern"));return}recSel=id;setTimeout(()=>chNewModal(),50);return;
     case 'tp-setgo':{tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
@@ -10305,7 +10338,7 @@ document.addEventListener('click',e=>{
     case 'fb-send':fbSend();return;
     case 'st-sub':stSub=id;break;
     case 'v-sub':vSub=id;gForm=false;gArm=null;break;
-    case 'v-ex':recPOpen('x:'+id);return;
+    case 'v-ex':exHistOpen(id);return;
     case 'ex-hist':exHistOpen(id);return;
     case 'v-all':vAll=!vAll;break;
     case 'mu-per':mPer=id==='m'?'m':'w';break;
