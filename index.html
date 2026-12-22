@@ -2607,6 +2607,31 @@ body.qsopen{overflow:hidden}
 .pvl0{font-size:13.5px;text-align:center;color:var(--ok);margin:0 0 10px}
 .pvl0.w{color:var(--warn)}
 .pvd li .lw{display:inline;width:auto;font-size:12px;font-weight:600;color:var(--warn);margin-left:4px}
+
+/* Bewegtes Gewicht */
+.pmv .mu{cursor:pointer}
+.kgh{font-size:13.5px;text-align:center;margin:10px 0 0}
+.kgs{background:var(--panel2);border-radius:20px;padding:14px 16px 6px;margin-top:14px}
+.kgsh{display:flex;align-items:center;gap:10px}
+.kgsh>b{font-size:18px;font-weight:700;flex:1}
+.kgsh button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:var(--dim);font-size:14px}
+.kgs p{font-size:14px;color:var(--dim);margin:4px 0 8px}
+.kgs p strong{color:var(--fg)}
+.kgs .exr{padding:10px 0}
+.kgs .exr:last-child{border-bottom:0}
+.kgt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:26px 0 14px}
+.kgt span{display:block;font-size:14px;color:var(--dim)}
+.kgt b{display:block;font-family:var(--f-d);font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kgt small{text-align:right;font-size:13px;line-height:1.35;color:var(--dim)}
+.kgl{display:grid;gap:14px}
+.kgl>div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.kgl em{font-style:normal;font-weight:600}
+.kgl i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.kgl u{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.kgn{font-size:13px;margin:14px 0 0}
+.kgb{background:var(--panel2);border-radius:18px;padding:14px;margin-top:16px}
+.kgb p{font-size:14px;margin:0 0 10px}
+.kgb input{flex:1;min-width:0;background:var(--panel);border:0;border-radius:14px;color:var(--fg);padding:10px 14px;font:inherit;font-size:16px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2806,7 +2831,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v110-test';
+const APP_V='v111-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7415,10 +7440,42 @@ function monthCard(){
   if(a.units<2)return '';
   return Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Monatsrückblick</div><h2>{0}</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin:6px 0 10px\">{1} Einheiten, {2} Sätze{3}. Dein Rückblick ist fertig.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"mo-go\">Rückblick ansehen</button><button class=\"btn vio\" data-act=\"rep-open\">PDF</button><button class=\"btn ghost\" data-act=\"mo-ok\">Schließen</button></div></section>",mkName(pm),a.units,fmtN(a.sets),a.prs.length?', '+(a.prs.length===1?Tx("ein neuer Bestwert"):Tx("{0} neue Bestwerte",a.prs.length)):'');
 }
+/* Bewegtes Gewicht. Jede Uebung zaehlt genau einmal bei ihrer Hauptgruppe, damit die Summe stimmt.
+   Koerpergewicht: geschaetzter Anteil, den man bei der Uebung wirklich bewegt */
+const BWF={klimmzuege:1,chin_ups:1,neg_klimm:1,dips:1,liegestuetze:.64,knie_liegestuetze:.49,diamond:.64,enge_ls:.64,archer:.64,decline_ls:.74,pike:.7,pike_erh:.75,australian:.6,tischrudern:.6,bankdips:.6,kniebeuge:.7,pistol:.85,ausfallschritte:.7,ausfall_seit:.7,ausfall_rueck:.7,curtsy:.7,sprung_kb:.7};
+function kgStats(from,to){
+  const o={kg:0,bw:0,mu:{},c:{}},bw=Number(BODY.w)||0;
+  (S.tlog||[]).forEach(t=>{
+    if(!t.ex||t.d<from||t.d>to)return;
+    t.ex.forEach(x=>{
+      const e=exOf(x[0]);if(!e||e.m==='min'||e.m==='km')return;
+      const st=x[1]||[],f=e.m==='bw'?BWF[e.id]||0:0,g=o.c[e.c]||(o.c[e.c]={kg:0,n:0});g.n+=st.length;
+      if(f&&st.length)o.bw=1;
+      if(e.m==='sec')return;
+      const v=st.reduce((a,s)=>a+((Number(s[0])||0)+f*bw)*(Number(s[1])||0),0);
+      if(!(v>0))return;
+      o.kg+=v;g.kg+=v;
+      const w=muW(e);Object.keys(w).forEach(k=>{if(w[k]>=1)o.mu[k]=(o.mu[k]||0)+v});
+    });
+  });
+  return o;
+}
+const kgT=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u202f')+' kg';
 function viewMuskel(){
-  const st=muStats(),has=(S.tlog||[]).some(t=>t.ex&&t.ex.length);
-  const seg='<div class="seg c2" role="tablist" style="margin-bottom:12px">'+[['w',Tx("Diese Woche")],['m',Tx("4 Wochen")]].map(([k,l])=>'<button role="tab" aria-selected="'+(mPer===k)+'" data-act="mu-per" data-id="'+k+'">'+l+'</button>').join('')+'</div>';
-  let h=Tx("{0}<section class=\"win\"><div class=\"mmf\"><div><div class=\"mmcap\">Vorne</div>{1}</div><div><div class=\"mmcap\">Hinten</div>{2}</div></div><div class=\"mmlg\"><span class=\"l0\">Nicht trainiert</span><span class=\"l1\">Wenig</span><span class=\"l2\">Gut</span><span class=\"l3\">Stark</span></div><p class=\"dim\" style=\"font-size:12.5px;text-align:center;margin-top:6px\">Gezählt werden Sätze pro Woche. Die Farbe zeigt, wie nah du an der empfohlenen Satzzahl bist: rot weit darunter, gelb darunter, grün im Ziel. Männlich oder weiblich stellst du unter Spieler > Status > Konto ein.</p>{3}</section>",seg,muFig('front',st),muFig('back',st),has?'':Tx("<p class=\"dim\" style=\"text-align:center;margin-top:8px\">Noch keine Einheit mit Übungen protokolliert. Sobald du im Training-Tab trainierst, färbt sich die Karte.</p>"));
+  const st=muStats(),wk=mPer==='w',a=wk?weekStart():addDays(dayKey(),-27),K=kgStats(a,dayKey()),V=wk?kgStats(addDays(a,-7),addDays(a,-1)):kgStats(addDays(a,-28),addDays(a,-1));
+  const has=(S.tlog||[]).some(t=>t.ex&&t.ex.length);
+  let h='<div class="seg c2" role="tablist" style="margin-bottom:12px">'+[['w',Tx("Diese Woche")],['m',Tx("4 Wochen")]].map(([k,l])=>'<button role="tab" aria-selected="'+(mPer===k)+'" data-act="mu-per" data-id="'+k+'">'+l+'</button>').join('')+'</div>';
+  h+='<section class="win"><div class="mmf"><div><div class="mmcap">'+Tx("Vorne")+'</div>'+muFig('front',st)+'</div><div><div class="mmcap">'+Tx("Hinten")+'</div>'+muFig('back',st)+'</div></div><div class="mmlg"><span class="l0">'+Tx("Nicht trainiert")+'</span><span class="l1">'+Tx("Wenig")+'</span><span class="l2">'+Tx("Gut")+'</span><span class="l3">'+Tx("Stark")+'</span></div></section>';
+  if(!has)return h+'<p class="dim kgh">'+Tx("Nach deinem ersten Training färbt sich die Figur und du siehst dein bewegtes Gewicht.")+'</p>';
+  if(mSel&&MU[mSel]){
+    const k=mSel,lv=muLv(st.pts[k]||0,k),n=Math.round(muAvg(st.pts[k]||0)*10)/10,dl=Object.values(st.det[k]||{}).sort((x,y)=>y.pw-x.pw||y.n-x.n).slice(0,4);
+    h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div><p>'+(K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong> · ':'')+Tx("{0} von {1} Sätzen pro Woche",fmtN(n),MU_REC[k][0])+'</p>'+(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"><span><b>'+esc(r.e.n)+'</b></span><em>'+Tx("{0} Sätze",r.n)+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
+  }else h+='<p class="dim kgh">'+Tx("Tippe auf einen Muskel für Details.")+'</p>';
+  const C=Object.keys(CATN).filter(c=>K.c[c]&&K.c[c].n).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n),mx=Math.max(1,...C.map(c=>K.c[c].kg));
+  h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
+  h+=C.length?'<div class="kgl">'+C.map(c=>{const g=K.c[c];return '<div><span>'+esc(CATN[c])+'</span><em>'+(g.kg?kgT(g.kg):Tx("{0} Sätze",g.n))+'</em><i><u style="width:'+(g.kg?Math.max(3,Math.round(g.kg/mx*100)):0)+'%"></u></i></div>'}).join('')+'</div>':'<p class="dim">'+(wk?Tx("Diese Woche noch kein Training."):Tx("In den letzten 4 Wochen kein Training."))+'</p>';
+  if(K.bw)h+=BODY.w?'<p class="dim kgn">'+Tx("Übungen mit Körpergewicht sind geschätzt, mit deinen {0} kg.",fmtK(BODY.w,1))+'</p>'
+    :'<div class="kgb"><p>'+Tx("Wie schwer bist du? Dann zählen auch Liegestütze und Klimmzüge mit.")+'</p><div class="acts"><input type="number" inputmode="decimal" step="0.1" id="bw-quick" placeholder="kg" aria-label="'+esc(Tx("Dein Gewicht in kg"))+'"><button type="button" class="btn ok sm" data-act="body-w">'+Tx("Eintragen")+'</button></div></div>';
   return h;
 }
 
