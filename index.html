@@ -2496,6 +2496,34 @@ body.qsopen{overflow:hidden}
 #modal input[type=number]{background:var(--panel2);border:0;border-radius:16px;color:var(--fg);padding:12px 14px;font-size:17px;-moz-appearance:textfield;appearance:textfield}
 #modal input[type=number]::-webkit-inner-spin-button{display:none}
 #modal .rtf input{text-align:center;font-size:22px;font-weight:700}
+
+/* Fortschritt */
+.pg2{padding:2px 0 16px}
+.pgt{display:flex;gap:28px;margin-bottom:18px}
+.pgt b{display:block;font-family:var(--f-d);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pgt span{font-size:13px;color:var(--dim)}
+.pgw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end}
+.pgw>div{display:grid;justify-items:center;gap:5px}
+.pgw em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--dim)}
+.pgw i{display:block;width:100%;max-width:34px;border-radius:8px;background:#34344a}
+.pgw .full i{background:var(--grad)}
+.pgw .now em{color:var(--fg)}
+.pgw small{font-size:11px;color:var(--dim);height:14px;white-space:nowrap}
+.pgw .now small{color:var(--sakura);font-weight:600}
+.pgh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 2px}
+.pgh b{font-size:17px;font-weight:700}
+.pgh span{font-size:13px;color:var(--dim)}
+.pge{font-size:14px;margin:6px 0 0}
+.exr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.exr[hidden]{display:none}
+.exr span{min-width:0}
+.exr b{display:block;font-size:15.5px;font-weight:600}
+.exr small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.exr em{font-style:normal;flex:none;font-weight:600;font-size:15px}
+.exr em.up{color:var(--ok)}
+.pga{width:100%;margin-top:14px;background:var(--panel2);color:var(--fg)}
+.exl{max-height:52vh;overflow-y:auto;margin-top:8px}
+.exq{width:100%;box-sizing:border-box;background:var(--panel2);border:0;border-radius:16px;color:var(--fg);padding:12px 16px;font:inherit;font-size:16px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2695,7 +2723,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v105-test';
+const APP_V='v106-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5275,7 +5303,7 @@ function planManage(){
   if(recV)h+='<div class="pmx pmv">'+viewRec()+'</div>';
   h+=row('pm-pl',Tx("Plan teilen"),Tx("Sende deinen Plan an einen Freund"),plV);
   if(plV)h+='<div class="pmx"><div class="acts"><button class="btn ok" data-act="pl-share" data-id="cur"'+(has?'':' disabled')+'>'+Tx("Plan senden")+'</button></div>'+plPasteRow()+'</div>';
-  h+=row('pb-lib',Tx("Fortschritt"),Tx("Einheiten der letzten Wochen"),libOpen);
+  h+=row('pb-lib',Tx("Fortschritt"),Tx("Deine Wochen und Steigerungen"),libOpen);
   if(libOpen)h+='<div class="pmx pmv">'+viewTrain()+'</div>';
   h+=row('pm-mu',Tx("Muskeln"),Tx("Was du trainierst und was zu kurz kommt"),muOpen);
   if(muOpen)h+='<div class="pmx pmv">'+viewMuskel()+'</div>';
@@ -6732,7 +6760,7 @@ async function pwSave(){
 }
 
 /* ---------- v19: Shop im Spiel, Vorschläge, Sprünge, Grafiken, Wunschziele ---------- */
-let sugOpen=false,vAll=false,stSub='ueber',vSub='kal',vEx='',gForm=false,gArm=null,tpOffArm=false,jump=null;
+let sugOpen=false,stSub='ueber',vSub='kal',vEx='',gForm=false,gArm=null,tpOffArm=false,jump=null;
 const SHOPI=[
  {id:'shield',n:Tx("Straf-Schild"),d:Tx("Fängt die nächste Strafe von selbst ab und rettet deine Serie."),b:300,max:3,ic:'item-shield'},
  {id:'potion',n:Tx("Trank"),d:Tx("Heilt dich im Dungeon-Kampf um 40 %."),b:60,max:20,ic:'item-potion'},
@@ -6906,36 +6934,36 @@ function exHistOpen(id){
   modal({title:e.n,nobtn:true,body:body+'<div class="btnrow"><button class="btn ok" data-act="modal-ok">'+Tx("Schließen")+'</button></div>'});
 }
 function exVal(e,x){return e.m==='kg'?fmtW(x.w)+' kg × '+x.r:fmtN(x.sc)+' '+unitOf(e).replace(/\.$/,'')}
-function spark(L){
-  const v=L.slice(-8).map(x=>x.sc);if(v.length<2)return '';
-  const lo=Math.min(...v),hi=Math.max(...v),W=70,H=26,r=hi-lo||1;
-  const P=v.map((y,i)=>[3+i*(W-6)/(v.length-1),H-3-(y-lo)/r*(H-6)]);
-  return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'"/><circle cx="'+P[P.length-1][0].toFixed(1)+'" cy="'+P[P.length-1][1].toFixed(1)+'" r="2.6"/></svg>';
+/* Steigerungen der letzten 4 Wochen: Vergleich mit dem Stand davor (oder der ersten Einheit in der Zeit) */
+function exGains(){
+  const from=addDays(dayKey(),-28),out=[];
+  exProg().forEach(p=>{
+    const w=p.L.filter(x=>x.d>=from),old=p.L.filter(x=>x.d<from);if(!w.length||p.n<2)return;
+    const s=old.length?old[old.length-1]:w[0],c=w.reduce((m,x)=>x.sc>m.sc?x:m,w[0]),kg=p.e.m==='kg',u=unitOf(p.e).replace(/\.$/,'');
+    if(!(c.sc>s.sc))return;
+    if(kg&&c.w>s.w)out.push({p,g:c.sc/s.sc,a:fmtW(s.w)+' → '+fmtW(c.w)+' kg',d:'+'+fmtW(c.w-s.w)+' kg'});
+    else if(!kg||c.w===s.w)out.push({p,g:c.sc/s.sc,a:(kg?fmtW(c.w)+' kg · ':'')+fmtN(s.r)+' → '+fmtN(c.r)+' '+(kg?Tx("Wdh."):u),d:'+'+fmtN(Math.round((c.r-s.r)*10)/10)+' '+(kg?Tx("Wdh."):u)});
+  });
+  return out.sort((x,y)=>y.g-x.g).slice(0,3);
 }
-function exCard(p){
-  const e=p.e,kg=e.m==='kg',u=kg?'kg':unitOf(e).replace(/\.$/,'');
-  let tag;
-  if(p.diff==null)tag=Tx("<span class=\"pgd n\">Erste Einheit</span>");
-  else if(p.diff>0)tag='<span class="pgd up">+'+fmtW(p.diff)+' '+u+'</span>';
-  else if(p.diff<0)tag='<span class="pgd dn">'+fmtW(p.diff).replace('-','−')+' '+u+'</span>';
-  else tag=Tx("<span class=\"pgd n\">gleich</span>");
-  const ago=dayNum(dayKey())-dayNum(p.last),agoT=ago<=0?Tx("heute"):ago===1?Tx("gestern"):Tx("vor {0} Tagen",ago);
-  return Tx("<button type=\"button\" class=\"pgc{0}\" data-act=\"v-ex\" data-id=\"{1}\" aria-label=\"{2}: Verlauf anzeigen\"><span class=\"pgn\">{3}</span>{4}<span class=\"pgv num\">{5}{6}</span>{7}<span class=\"pgs dim\">{8}{9} · {10}×</span></button>",vEx===p.id?' on':'',esc(p.id),esc(e.n),esc(e.n),tag,exVal(e,p.cur),p.pr?Tx("<b class=\"pgb\">Neuer Bestwert</b>"):'',spark(p.L),p.prev?Tx("zuletzt {0} · ",exVal(e,p.prev)):'',agoT,p.n);
+function exAllOpen(){
+  const P=exProg();
+  modal({title:Tx("Alle Übungen"),nobtn:true,body:(P.length>8?'<input type="search" class="exq" placeholder="'+esc(Tx("Übung suchen"))+'" aria-label="'+esc(Tx("Übung suchen"))+'" oninput="const q=this.value.trim().toLowerCase();document.querySelectorAll(\'#modal .exr\').forEach(b=>{b.hidden=!b.dataset.n.includes(q)})">':'')
+    +'<div class="exl">'+P.map(p=>'<button type="button" class="exr" data-act="ex-from" data-id="'+esc(p.id)+'" data-n="'+esc(p.e.n.toLowerCase())+'"><span><b>'+esc(p.e.n)+'</b><small>'+agoTxt(p.last)+'</small></span><em>'+exVal(p.e,p.cur)+'</em></button>').join('')+'</div><div class="btnrow"><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button></div>'});
 }
 function viewTrain(){
   const tl=S.tlog||[];
-  if(!tl.length)return Tx("<section class=\"win\"><div class=\"empty\">Noch keine Einheit protokolliert. Sobald du im Training-Tab ein Training abschließt, siehst du hier deine Entwicklung.</div></section>");
-  const wk=weekKeys(12),cnt=wk.map(w=>tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).length),vol=wk.map(w=>Math.round(tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).reduce((a,e)=>a+(e.vol||0),0)/10)/100);
-  const sets=cntOf('sets'),vt=cntOf('vol'),pl=trainDays();
-  let ws=0;for(let i=11;i>=0;i--){if(cnt[i]>0)ws++;else if(i<11)break;else continue}
-  let h=Tx("<section class=\"win\"><div class=\"kv\"><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{0}</span></div><div><span class=\"lbl\">Diese Woche</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Wochen in Folge</span><span class=\"num\">{2}</span></div></div><div class=\"wks\" role=\"img\" aria-label=\"Einheiten pro Woche, letzte 12 Wochen\">{3}</div></section>",tl.length,cnt[11],ws,cnt.map((n,i)=>'<div class="wkn'+(n>0?' l'+Math.min(3,n):'')+(pl>0&&n>=pl?' full':'')+(i===11?' now':'')+'"></div>').join(''));
-  const P=exProg().filter(p=>p.e);
-  if(P.length){
-    const t0=dayNum(dayKey()),rec=P.filter(p=>t0-dayNum(p.last)<=14),up=rec.filter(p=>p.diff>0).length,prs=rec.filter(p=>p.pr).length;
-    const show=vAll?P:P.slice(0,5);
-    h+=Tx("<section class=\"win\"><div class=\"sub\"><div><h2>Deine Übungen</h2></div></div><div class=\"pgl\">{0}</div>{1}</section>",show.map(exCard).join(''),P.length>5?'<div class="acts" style="margin-top:10px"><button class="btn ghost sm" data-act="v-all">'+(vAll?Tx("Weniger zeigen"):Tx("Alle {0} zeigen",P.length))+'</button></div>':'');
-  }
-  return h;
+  if(!tl.length)return '<p class="dim" style="margin:4px 0 14px">'+Tx("Nach deinem ersten Training siehst du hier deine Entwicklung.")+'</p>';
+  const N=8,wk=weekKeys(N),cnt=wk.map(w=>tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).length),pl=trainDays(),now=cnt[N-1],mx=Math.max(pl,3,...cnt);
+  const all=weekKeys(52).map(w=>tl.some(e=>e.d>=w&&e.d<=addDays(w,6)));
+  let ws=0;for(let i=51;i>=0;i--){if(all[i])ws++;else if(i<51)break}
+  let h='<div class="pg2"><div class="pgt"><div><b>'+(pl?Tx("{0} von {1}",now,pl):now)+'</b><span>'+Tx("Trainings diese Woche")+'</span></div>'+(ws>1?'<div><b>'+ws+'</b><span>'+Tx("Wochen in Folge")+'</span></div>':'')+'</div>'
+    +'<div class="pgw" role="img" aria-label="'+esc(Tx("Trainings pro Woche: {0}",cnt.join(', ')))+'">'+cnt.map((n,i)=>'<div class="'+(n&&(!pl||n>=pl)?'full':'')+(i===N-1?' now':'')+'"><em>'+(n||'')+'</em><i style="height:'+Math.max(4,Math.round(n/mx*64))+'px"></i><small>'+(i===N-1?Tx("Jetzt"):i%2?shortD(wk[i]):'')+'</small></div>').join('')+'</div>';
+  const G=exGains(),n=exProg().length;
+  h+='<div class="pgh"><b>'+Tx("Stärker geworden")+'</b><span>'+Tx("Letzte 4 Wochen")+'</span></div>'
+    +(G.length?G.map(o=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(o.p.id)+'"><span><b>'+esc(o.p.e.n)+'</b><small>'+o.a+'</small></span><em class="up">'+o.d+'</em></button>').join(''):'<p class="dim pge">'+Tx("Sobald du dich bei einer Übung steigerst, erscheint sie hier.")+'</p>');
+  if(n)h+='<button type="button" class="btn ghost pga" data-act="ex-all">'+Tx("Alle Übungen ({0})",n)+'</button>';
+  return h+'</div>';
 }
 const weekKeys=n=>{const w=weekStart();return Array.from({length:n},(_,i)=>addDays(w,-7*(n-1-i)))};
 /* Wunschziele */
@@ -10340,7 +10368,8 @@ document.addEventListener('click',e=>{
     case 'v-sub':vSub=id;gForm=false;gArm=null;break;
     case 'v-ex':exHistOpen(id);return;
     case 'ex-hist':exHistOpen(id);return;
-    case 'v-all':vAll=!vAll;break;
+    case 'ex-all':exAllOpen();return;
+    case 'ex-from':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>exHistOpen(id),50);return;
     case 'mu-per':mPer=id==='m'?'m':'w';break;
     case 'mu-sel':mSel=(mSel===id)?'':id;if(mSel)jump='mm-det';break;
     case 'mu-ex':{
