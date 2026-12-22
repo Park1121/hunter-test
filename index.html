@@ -2835,7 +2835,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v112-test';
+const APP_V='v113-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -2967,7 +2967,8 @@ function migrate(){
     if(g>0){S.gold=(S.gold||0)+g;S.gearNote=g}
     delete S.gear;delete S.bag;
     S.v=16;ch=true}
-  if(S.xk!==4){
+  /* nur einmal: Staende ab Stufe 4 sind schon umgerechnet (sonst schrumpfen die XP bei jedem Start) */
+  if(!(Number(S.xk)>=4)){
     const L0=Math.max(1,Math.floor(Number(S.level))||1),o0=Math.round((100+(L0-1)*50)*(S.xk===3?0.6:S.xk===2?1.1:2.5)),n0=need(L0);
     S.xp=Math.max(0,Math.min(n0-1,Math.round((Number(S.xp)||0)*n0/o0)));S.xk=4;ch=true}
   if(S.xk===4){const L1=Math.max(1,Math.floor(Number(S.level))||1),o1=Math.round(100+(L1-1)*21.7),n1=need(L1);S.xp=Math.max(0,Math.min(n1-1,Math.round((Number(S.xp)||0)*n1/o1)));S.xk=5;ch=true}
