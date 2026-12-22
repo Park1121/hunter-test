@@ -2463,6 +2463,11 @@ body.qsopen{overflow:hidden}
 .tip.ok{background:rgba(79,214,168,.10)}
 .tip.ok i{background:#4fd6a8;color:#0b0b12}
 .tip.hold i{color:var(--sky)}
+
+/* Quest-Wechsel */
+.q.big.sw{animation:qsw .24s ease-out}
+@keyframes qsw{from{opacity:.35;transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){.q.big.sw{animation:none}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2662,7 +2667,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v100-test';
+const APP_V='v101-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -9308,7 +9313,20 @@ function renderTabs(){
   }).join('');
 }
 function bestStep(t){const c=[1,5,10,25,50];let b=1;c.forEach(v=>{if(v<=t/4)b=v});return b}
-let qOpen=null,qDoneOpen=false;
+let qOpen=null,qBig=null,qDoneOpen=false;
+/* grosse Karte: Rundgang-Quest, sonst die angetippte, sonst die erste offene */
+function bigQ(op){const T=S.tour,tq=T&&T.st==='run'?T.q:null;return op.find(x=>x.id===tq)||op.find(x=>x.id===qBig)||op[0]}
+function qSwap(id){
+  const el=[...document.querySelectorAll('.qmain [data-act=qx]')].find(b=>b.dataset.id===id),y0=el?el.closest('.q').getBoundingClientRect().top:null;
+  qBig=id;armed=null;render();
+  const c=document.querySelector('.qmain .q.big');if(!c)return;
+  c.classList.add('sw');
+  if(y0===null)return;
+  window.scrollBy(0,c.getBoundingClientRect().top-y0);
+  const r=c.getBoundingClientRect(),lo=innerHeight-110;
+  let dy=r.bottom>lo?r.bottom-lo:0;if(r.top-dy<60)dy=r.top-60;
+  if(Math.abs(dy)>1)window.scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
 function qRow(q,big){
   if(!big)return qRowC(q);
   return qRow0(q,big);
@@ -9438,7 +9456,7 @@ function viewQuests(){
     h+=Tx("<section class=\"win bad\" id=\"pen-zone\"><div class=\"banner\"><img alt=\"\" src=\"img/ui-penalty.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><h2>Strafzone{0}</h2><span class=\"lbl\">{1} offen</span></div>{2}</section>",helpBtn('strafzone'),S.penalties.length,S.penalties.map(p=>Tx("<div class=\"item\"><div class=\"pic pth red\" style=\"--c:#ff5468\"><img alt=\"\" loading=\"lazy\" src=\"img/quest-{0}-s.webp\" onerror=\"this.remove()\"></div><span class=\"nm\">{1}</span>{2}<button class=\"btn bad sm\" data-act=\"pen\" data-id=\"{3}\">Abgeleistet</button></div>",qKey({name:p.text}),esc(penTxt(p.text)),hasIt('pardon')?Tx("<button class=\"btn ghost sm\" data-act=\"pen-erlass\" data-id=\"{0}\" title=\"Strafen-Erlass einsetzen\">Erlass ({1})</button>",p.id,hasIt('pardon')):'',p.id)).join(''));
   }
   const cxp=capState().xp,ccap=dayCap();
-  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(rq.length&&dn>=rq.length?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+dn+'<small>/'+rq.length+'</small></b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(rq.length?dn/rq.length*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),f=op[0];return op.map(x=>qRow(x,x===f)).join('')+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?Tx("Heute ist ein freier Tag. Es steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
+  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(rq.length&&dn>=rq.length?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+dn+'<small>/'+rq.length+'</small></b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(rq.length?dn/rq.length*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),f=bigQ(op);return op.map(x=>qRow(x,x===f)).join('')+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?Tx("Heute ist ein freier Tag. Es steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
   let hq='';
   if(S.auto)hq+=autoCard();
   else hq+=sugOpen?sugHtml():'<button class="btn qadd" data-act="sug-toggle" aria-expanded="false">'+Tx("+ Quest hinzufügen")+'</button>';
@@ -9747,7 +9765,7 @@ document.addEventListener('click',e=>{
       return}
     case 'add':{const i=document.getElementById('amt-'+id);delete cnt['q:'+id];if(sw&&sw.key==='q:'+id)sw=null;if(q)addProgress(q,Number(i&&i.value));save();break}
     case 'done':if(q){completeQuest(q);if(qOpen===id)qOpen=null;save()}break;
-    case 'qx':qOpen=qOpen===id?null:id;break;
+    case 'qx':if(q&&!q.done&&dailyOn().includes(q)){qSwap(id);return}qOpen=qOpen===id?null:id;break;
     case 'addq':{delete cnt['q:'+id];if(sw&&sw.key==='q:'+id)sw=null;if(q)addProgress(q,bestStep(q.target));save();break}
     case 'qdone-tog':qDoneOpen=!qDoneOpen;break;
     case 'del':
