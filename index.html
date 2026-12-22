@@ -2468,6 +2468,15 @@ body.qsopen{overflow:hidden}
 .q.big.sw{animation:qsw .24s ease-out}
 @keyframes qsw{from{opacity:.35;transform:scale(.985)}}
 @media (prefers-reduced-motion:reduce){.q.big.sw{animation:none}}
+
+/* Quest hinzufuegen: Gruppen-Titel und Plus */
+#sugbox .sugh{font-family:var(--f-d);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-transform:none;color:var(--fg);margin:26px 0 6px}
+#sugbox p+.sugh{margin-top:18px}
+#sugbox .item .nm{font-size:15.5px;font-weight:500}
+#sugbox .item .btn{color:var(--sakura);font-size:21px;font-weight:600;line-height:1}
+#sugbox>.sub{flex-wrap:nowrap;align-items:center;gap:8px}
+#sugbox>.sub h2{font-size:24px;min-width:0}
+#sugbox>.sub .btn{flex:none;padding-left:10px;padding-right:4px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2667,7 +2676,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v101-test';
+const APP_V='v102-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -6762,7 +6771,7 @@ function sugHtml(){
   STATS.forEach(([k,l])=>{
     let g=L.filter(t=>t.s===k);if(!g.length)return;
     const g0=g;if(!sugAll)g=g.slice(0,3);if(g0.length>g.length)sugMore=true;
-    h+='<div class="lbl" style="margin:12px 0 2px">'+l+'</div>'+g.map(t=>{const i=SYS_T.indexOf(t),idx=i>=0?i:'x',w=(t.x||[]).filter(x=>lim.includes(x)).length;
+    h+='<h3 class="sugh">'+l+'</h3>'+g.map(t=>{const i=SYS_T.indexOf(t),idx=i>=0?i:'x',w=(t.x||[]).filter(x=>lim.includes(x)).length;
       return Tx("<div class=\"item\"><span class=\"nm\">{0}<small class=\"dim\" style=\"display:block;font-weight:400\">{1}{2}</small></span><span class=\"chip xp\">+{3} XP</span><button class=\"btn ok sm\" data-act=\"sug-add\" data-id=\"{4}\" aria-label=\"{5} hinzufügen\">+</button></div>",esc(t.n),t.b>1||t.u?t.b+(t.u?' '+esc(t.u):''):Tx("einmal am Tag"),w?Tx(" · belastet deine Gelenke"):'',calcXP(t.b,t.u,'daily'),esc(t.n),esc(t.n))}).join('');
   });
   if(sugMore)h+='<button class="btn ghost sm" data-act="sug-all" style="margin-top:10px">'+Tx("Alle Vorschläge zeigen")+'</button>';
