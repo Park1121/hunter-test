@@ -2598,6 +2598,15 @@ body.qsopen{overflow:hidden}
 .pmap svg{display:block;width:100%;height:auto}
 .pmlo{font-size:13px;color:var(--dim);text-align:center;margin-top:8px}
 .pvn{font-size:14px;color:var(--sky);margin:14px 0 0}
+
+.tpm{margin-top:22px;padding:16px}
+.tpm small{font-size:13.5px}
+.tpm em{font-style:normal;flex:none;font-size:14px;font-weight:600;color:var(--sakura)}
+#plnew .plh+.ob-grp{margin-top:18px!important}
+#plnew .pvb{margin-top:18px}
+.pvl0{font-size:13.5px;text-align:center;color:var(--ok);margin:0 0 10px}
+.pvl0.w{color:var(--warn)}
+.pvd li .lw{display:inline;width:auto;font-size:12px;font-weight:600;color:var(--warn);margin-left:4px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2797,7 +2806,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v109-test';
+const APP_V='v110-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3257,7 +3266,7 @@ let tpDay=wdToday(),tpEdit=false,plsOpen=false,tpOpenEx=null,tpFocus=false,tpSet
 
 const exOf=id=>EXM[id]||((S.cx||[]).find(x=>x.id===id))||null;
 const unitOf=e=>Dx(MODE[e.m].u);
-const limsOf=()=>((S.prof&&S.prof.limits)||[]);
+const limsOf=()=>((S.prof?S.prof.limits:S.lims)||[]);
 const restOf=e=>e.m==='kg'?(e.t==='c'?120:75):e.m==='bw'?(e.t==='c'?75:45):e.m==='sec'?45:0;
 const fmtW=w=>String(Math.round(w*10)/10).replace('.',DS);
 const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -4702,7 +4711,9 @@ function setForm(){
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Trainingstage pro Woche</span><div class=\"pick\">{0}</div></div>",[2,3,4,5,6,7].map(n=>chipBtn('tps-days',n,d.days===n,n)).join(''));
   const hc=[];{const cy=d.cyc&&d.cyc.on?d.cyc.on+'-'+d.cyc.off:'0';hc[0]='<div class="ob-grp"><span class="lbl">'+Tx("Rhythmus")+'</span><div class="pick">'+[['0',Tx("Feste Wochentage")],['2-1',Tx("2 Tage an, 1 Pause")],['3-1',Tx("3 Tage an, 1 Pause")],['2-2',Tx("2 an, 2 Pause")],['1-1',Tx("Jeden 2. Tag")]].map(a=>chipBtn('tps-cyc',a[0],cy===a[0],a[1])).join('')+'</div><p class="ob-note">'+Tx("Fortlaufend heißt: Deine Einheiten laufen der Reihe nach weiter, unabhängig vom Wochentag. Gestartet wird heute.")+'</p></div>'}
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Zeit pro Einheit</span><div class=\"pick\">{0}</div></div>",[15,30,45,60].map(n=>chipBtn('tps-time',n,d.time===n,n===60?Tx("60+ Min."):Tx("{0} Min.",n))).join(''));
-  h+='<button type="button" class="dtm" data-act="tps-more" aria-expanded="'+tpMore+'">'+Tx("Mehr Einstellungen")+'<i aria-hidden="true">'+(tpMore?'–':'+')+'</i></button>';
+  const lm=limsOf();
+  h+='<div class="ob-grp"><span class="lbl">'+Tx("Beschwerden?")+'</span><div class="pick">'+chipBtn('tps-lim','none',!lm.length,Tx("Keine"))+Object.keys(LIMN).map(k=>chipBtn('tps-lim',k,lm.includes(k),LIMN[k])).join('')+'</div>'+(lm.length?'<p class="ob-note">'+Tx("Übungen, die hier stark belasten, lässt das System weg. Das gilt auch für neue Quests.")+'</p>':'')+'</div>';
+  h+='<button type="button" class="pch tpm" data-act="tps-more" aria-expanded="'+tpMore+'"><span><b>'+Tx("Ziel und Aufbau")+'</b><small>'+[FOCN[d.foc||'bal'][0],({anf:Tx("Anfänger"),mid:Tx("Fortgeschritten"),adv:Tx("Erfahren")})[d.level]||'',(SPLITS[d.split]||SPLITS.fb).n].filter(Boolean).join(' · ')+'</small></span><em>'+(tpMore?Tx("Schließen"):Tx("Ändern"))+'</em></button>';
   if(!tpMore)return h;
   h+=hc[0];
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Erfahrung</span><div class=\"pick\">{0}</div></div>",[['anf',Tx("Anfänger")],['mid',Tx("Fortgeschritten")],['adv',Tx("Erfahren")]].map(a=>chipBtn('tps-lvl',a[0],d.level===a[0],a[1])).join(''));
@@ -4712,8 +4723,6 @@ function setForm(){
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Aufbau</span><div class=\"oc-list\">{0}</div></div>",Object.keys(SPLITS).map(k=>obCard('tps-split',k,d.split===k,'',SPLITS[k].n+(k===rec?Tx(" <span class=\"chip sys\" style=\"vertical-align:middle\">Empfohlen</span>"):''),SPLITS[k].d)).join(''));
   const sv=SPLITS[d.split]||SPLITS.fb,rv=recVar(d);
   if(sv.vs)h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Variante</span><div class=\"oc-list\">{0}</div></div>",sv.vs.map((v,i)=>obCard('tps-var',i,(d.vr|0)===i,'',v.n+(i===rv?Tx(" <span class=\"chip sys\" style=\"vertical-align:middle\">Empfohlen</span>"):''),v.d)).join(''));
-  const lim=limsOf();
-  if(lim.length)h+=Tx("<p class=\"ob-note\">Aus deinem Fragebogen: Übungen mit Belastung für {0} meidet das System.</p>",lim.map(x=>LIMN[x]).join(', '));
   return h;
 }
 function weekStrip0(){
@@ -4966,10 +4975,13 @@ function planMap(days,cx,set){
 }
 function planBody(days,cx,set){
   const nm={};cx.forEach(e=>{nm[e.id]=e});const eo=k=>hasOwn(EXM,k)?EXM[k]:nm[k]||exOf(k),cy=set&&set.cyc&&set.cyc.on;
-  return planMap(days,cx,set)+'<div class="pvl">'+days.map((d,i)=>{
+  const lm=limsOf(),hit=e=>(e&&e.x||[]).filter(k=>lm.includes(k)&&LIMN[k]),bad=new Set();
+  if(lm.length)days.forEach(d=>{if(isTrain(d))d.ex.forEach(a=>{if(hit(eo(a.e)).length)bad.add(a.e)})});
+  const ln=lm.map(k=>LIMN[k]).filter(Boolean).join(', ');
+  return planMap(days,cx,set)+(ln?'<p class="pvl0'+(bad.size?' w':'')+'">'+(bad.size?(bad.size===1?Tx("Achtung, 1 Übung belastet: {0}",ln):Tx("Achtung, {0} Übungen belasten: {1}",bad.size,ln)):Tx("Rücksicht genommen auf: {0}",ln))+'</p>':'')+'<div class="pvl">'+days.map((d,i)=>{
     const l=cy?Tx("T{0}",i+1):WD[i];
     if(!isTrain(d))return cy?'':'<div class="pvd off"><em>'+l+'</em><span>'+Tx("Ruhetag")+'</span></div>';
-    return '<details class="pvd"><summary><em>'+l+'</em><span><b>'+esc(d.n)+'</b><small>'+Tx("{0} Übungen",d.ex.length)+'</small></span><i aria-hidden="true"></i></summary><ul>'+d.ex.map(a=>{const e=eo(a.e);return e?'<li><span>'+esc(e.n)+'</span><small>'+esc(tgtTxt(e,a))+'</small></li>':''}).join('')+'</ul></details>';
+    return '<details class="pvd"><summary><em>'+l+'</em><span><b>'+esc(d.n)+'</b><small>'+Tx("{0} Übungen",d.ex.length)+'</small></span><i aria-hidden="true"></i></summary><ul>'+d.ex.map(a=>{const e=eo(a.e);return e?'<li><span>'+esc(e.n)+(hit(e).length?' <em class="lw">'+hit(e).map(k=>LIMN[k]).join(', ')+'</em>':'')+'</span><small>'+esc(tgtTxt(e,a))+'</small></li>':''}).join('')+'</ul></details>';
   }).join('')+'</div>';
 }
 const plMeta=(x,pl)=>{const s=x.st||pl.set;return [pl.nt===1?Tx("1 Trainingstag"):Tx("{0} Trainingstage",pl.nt)].concat(x.ow?[]:[s.place==='gym'?Tx("Studio"):Tx("Zu Hause"),FOCN[s.foc]?FOCN[s.foc][0]:'']).filter(Boolean).join(' · ')};
@@ -10226,6 +10238,9 @@ document.addEventListener('click',e=>{
       if(dayBusy(tpDay)){toast(Tx("Beende zuerst dein laufendes Training"));return}
       if(!dlApply(id)){toast(Tx("Beschädigt"));return}
       tpEdit=false;nextModal();toast(Tx("Training übernommen"));break}
+    case 'tps-lim':{
+      let l=limsOf().slice();if(id==='none')l=[];else if(LIMN[id])tog(l,id);
+      if(S.prof)S.prof.limits=l;else S.lims=l;save();break}
     case 'tps-more':tpMore=!tpMore;break;
     case 'tp-focus':{
       if(!S.tp||!FOC[id])break;
