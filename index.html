@@ -2538,6 +2538,58 @@ body.qsopen{overflow:hidden}
 .pga{width:100%;margin-top:14px;background:var(--panel2);color:var(--fg)}
 .exl{max-height:52vh;overflow-y:auto;margin-top:8px}
 .exq{width:100%;box-sizing:border-box;background:var(--panel2);border:0;border-radius:16px;color:var(--fg);padding:12px 16px;font:inherit;font-size:16px}
+
+/* Plaene und Tage */
+.plon{font-style:normal;font-size:12px;font-weight:600;background:rgba(79,214,168,.16);color:var(--ok);border-radius:99px;padding:3px 9px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+.pvb{width:100%;margin-top:12px}
+.pvb+.pvb{margin-top:8px}
+.pvx{background:none!important;color:var(--dim)!important}
+.plback{background:none;border:0;color:var(--sakura);font:inherit;font-weight:600;padding:8px 8px 8px 0}
+.plh3{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:4px 0 4px;text-transform:none}
+.pvl{text-align:left;display:grid;gap:6px}
+.pvd{background:var(--panel2);border-radius:16px}
+.pvd>summary,.pvd.off{display:flex;align-items:center;gap:12px;padding:11px 14px;list-style:none;cursor:pointer}
+.pvd>summary::-webkit-details-marker{display:none}
+.pvd.off{background:none;cursor:default;color:var(--dim);padding:5px 14px;font-size:14px}
+.pvd em{font-style:normal;flex:none;width:28px;font-weight:600;font-size:14px;color:var(--dim)}
+.pvd summary span{flex:1;min-width:0}
+.pvd summary b{display:block;font-size:15.5px;font-weight:600}
+.pvd summary small{font-size:13px;color:var(--dim)}
+.pvd summary i{width:8px;height:8px;border-right:2px solid var(--sakura);border-bottom:2px solid var(--sakura);transform:rotate(45deg);margin:-4px 4px 0 0}
+.pvd[open] summary i{transform:rotate(-135deg);margin-top:4px}
+.pvd ul{list-style:none;margin:0;padding:0 14px 10px 54px}
+.pvd li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}
+.pvd li small{flex:none;color:var(--dim);font-size:13px}
+.pv3{display:flex;gap:8px;margin-top:10px}
+.pv3 button,.tpla button{flex:1;min-width:0;background:var(--panel2);border:0;border-radius:14px;padding:11px 4px;color:var(--fg);font:inherit;font-size:14px;font-weight:500}
+.pv3 .del,.tpla .del{color:var(--bad)}
+.pvq{font-size:17px;font-weight:600;margin:18px 0 12px}
+.pvq small{display:block;font-size:13.5px;font-weight:400;color:var(--dim);margin-top:5px}
+#plvA .btn.bad{background:var(--bad);color:#1a0709;border:0}
+.tpla{display:flex;gap:6px;flex:none}
+.tpla button{background:rgba(255,255,255,.07);padding:8px 11px;font-size:13px}
+.tplh{display:flex;justify-content:space-between;align-items:center}
+.tplh button{background:none;border:0;color:var(--sakura);font:inherit;font-weight:600;padding:4px}
+#tpick{text-align:left}
+.pch[role=button]{cursor:pointer}
+.pch span{min-width:0;flex:1}
+.tplc{justify-content:flex-start;padding:10px 14px 10px 10px}
+.tplc .gq,.tplc .gi,.tplc img{border-radius:12px;flex:none}
+.dyp{font-size:14.5px;margin:0 0 14px}
+.dyn{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:left}
+.dyn svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--sakura);stroke-width:2;stroke-linejoin:round}
+.pkr.nu{box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pkc{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#0b0b12;display:grid;place-items:center;font-weight:700}
+/* Auswahlkarten im Formular */
+.oc{background:var(--panel2);border:0;border-radius:16px}
+.oc b,.oc-list.two .oc b{font-family:var(--f-b);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.25}
+.oc.on{background:var(--panel2);box-shadow:inset 0 0 0 2px var(--sakura)}
+.oc.on::after{color:var(--sakura)}
+.ob-grp>.lbl{font-size:14px;font-weight:600;color:var(--fg);text-transform:none;letter-spacing:0}
+#plnew .dtm{margin-top:20px}
+.pick button.cl{flex:1 1 0;width:auto;min-width:0}
+.pick button.cl span{font-size:12px;overflow-wrap:anywhere;hyphens:auto}
+#plnew .pick:has(.cl){flex-wrap:nowrap}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2737,7 +2789,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v107-test';
+const APP_V='v108-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4097,7 +4149,7 @@ const TOUR=[
  {id:'t-pk',sec:'train',p:1,info:1,opt:1,ses:1,sel:'#pk-q',skipIf:()=>!document.querySelector('#pk'),t:Tx("Suche eine Übung oder filtere nach Kategorie. Tippe auf eine Übung, um sie zu wählen.")},
  {id:'t-pkn',sec:'train',p:1,info:1,opt:1,sel:'#pk [data-act=pk-new]',skipIf:()=>!document.querySelector('#pk'),t:Tx("Fehlt eine Übung? Lege sie hier selbst an.")},
  {id:'t-pkx',sec:'train',p:1,opt:1,sel:'#pk [data-act=pk-close]',skipIf:()=>!document.querySelector('#pk'),t:Tx("Für die Tour schließen wir die Liste. Tippe auf Schließen.")},
- {id:'t-set',sec:'train',p:1,info:1,opt:1,sel:'[data-act=tp-setopen]',t:Tx("In den Einstellungen baust du den ganzen Plan neu auf: Ort, Tage, Dauer, Fokus und Aufbau mit Varianten.")},
+ {id:'t-set',sec:'train',p:1,info:1,opt:1,sel:'[data-act=pm-pls]',t:Tx("Unter Meine Pläne siehst du alle Pläne, wechselst sie oder erstellst einen neuen.")},
  {id:'t-ses',sec:'train',p:1,opt:1,sel:'[data-act=ses-open]',t:Tx("Heute ist Trainingstag. Tippe auf Training starten.")},
  {id:'s-set',sec:'train',p:1,info:1,opt:1,ses:1,sel:'[data-act=ses-set]',skipIf:()=>!(S.ses&&sesOn),t:Tx("Trage Gewicht und Wiederholungen ein, dann hakst du den Satz ab. Danach läuft die Pause.")},
  {id:'s-end',sec:'train',p:1,info:1,opt:1,ses:1,sel:'[data-act=ses-end]',skipIf:()=>!(S.ses&&sesOn),t:Tx("Mit Beenden speicherst du das Training und bekommst deine XP.")},
@@ -4632,6 +4684,7 @@ function gymCard0(){
   h+=Tx("<div class=\"acts\"><button class=\"btn ok\" data-act=\"ses-open\">{0}</button><button class=\"btn ghost\" data-act=\"gym-check\" title=\"Ohne Protokoll: 60 % der Belohnung\">Abhaken</button></div></section>",S0?Tx("Fortsetzen ({0} / {1} Sätze)",dn,tt):Tx("Training starten"));
   return h;
 }
+let tpMore=false,tplEd=false,tplArm=null;
 function tpDraft(){if(!tpd)tpd=S.tp?Object.assign({},S.tp.set,{eq:(S.tp.set.eq||[]).slice()}):tpDefaults();return tpd}
 function setForm(){
   const d=tpDraft(),rec=recSplit(d);
@@ -4639,8 +4692,11 @@ function setForm(){
   let h=Tx("<div class=\"ob-grp\" style=\"margin-top:6px\"><span class=\"lbl\">Wo trainierst du?</span><div class=\"oc-list two\">{0}{1}</div></div>",obCard('tps-place','gym',d.place==='gym',gico('eq-machine',34),Tx("Studio"),Tx("Alle Geräte"),'sm'),obCard('tps-place','home',d.place==='home',gico('eq-body',34),Tx("Zuhause"),Tx("Dein Equipment"),'sm'));
   if(d.place==='home')h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Was hast du zu Hause?</span><div class=\"pick\">{0}</div><p class=\"ob-note\">Ohne Geräte trainierst du mit dem Körpergewicht. Mit Stange oder Band wird das Rückentraining besser.</p></div>",[['bar',Tx("Klimmzugstange"),'eq-bar'],['db',Tx("Kurzhanteln"),'eq-dumbbell'],['bd',Tx("Widerstandsband"),'eq-band']].map(a=>'<button type="button" class="cl'+(d.eq.includes(a[0])?' on':'')+'" aria-pressed="'+d.eq.includes(a[0])+'" data-act="tps-eq" data-id="'+a[0]+'">'+gico(a[2],46)+'<span>'+a[1]+'</span></button>').join(''));
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Trainingstage pro Woche</span><div class=\"pick\">{0}</div></div>",[2,3,4,5,6,7].map(n=>chipBtn('tps-days',n,d.days===n,n)).join(''));
-  {const cy=d.cyc&&d.cyc.on?d.cyc.on+'-'+d.cyc.off:'0';h+='<div class="ob-grp"><span class="lbl">'+Tx("Rhythmus")+'</span><div class="pick">'+[['0',Tx("Feste Wochentage")],['2-1',Tx("2 Tage an, 1 Pause")],['3-1',Tx("3 Tage an, 1 Pause")],['2-2',Tx("2 an, 2 Pause")],['1-1',Tx("Jeden 2. Tag")]].map(a=>chipBtn('tps-cyc',a[0],cy===a[0],a[1])).join('')+'</div><p class="ob-note">'+Tx("Fortlaufend heißt: Deine Einheiten laufen der Reihe nach weiter, unabhängig vom Wochentag. Gestartet wird heute.")+'</p></div>'}
+  const hc=[];{const cy=d.cyc&&d.cyc.on?d.cyc.on+'-'+d.cyc.off:'0';hc[0]='<div class="ob-grp"><span class="lbl">'+Tx("Rhythmus")+'</span><div class="pick">'+[['0',Tx("Feste Wochentage")],['2-1',Tx("2 Tage an, 1 Pause")],['3-1',Tx("3 Tage an, 1 Pause")],['2-2',Tx("2 an, 2 Pause")],['1-1',Tx("Jeden 2. Tag")]].map(a=>chipBtn('tps-cyc',a[0],cy===a[0],a[1])).join('')+'</div><p class="ob-note">'+Tx("Fortlaufend heißt: Deine Einheiten laufen der Reihe nach weiter, unabhängig vom Wochentag. Gestartet wird heute.")+'</p></div>'}
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Zeit pro Einheit</span><div class=\"pick\">{0}</div></div>",[15,30,45,60].map(n=>chipBtn('tps-time',n,d.time===n,n===60?Tx("60+ Min."):Tx("{0} Min.",n))).join(''));
+  h+='<button type="button" class="dtm" data-act="tps-more" aria-expanded="'+tpMore+'">'+Tx("Mehr Einstellungen")+'<i aria-hidden="true">'+(tpMore?'–':'+')+'</i></button>';
+  if(!tpMore)return h;
+  h+=hc[0];
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Erfahrung</span><div class=\"pick\">{0}</div></div>",[['anf',Tx("Anfänger")],['mid',Tx("Fortgeschritten")],['adv',Tx("Erfahren")]].map(a=>chipBtn('tps-lvl',a[0],d.level===a[0],a[1])).join(''));
   const rf=recFoc(d);
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Fokus</span><div class=\"oc-list\">{0}</div><p class=\"ob-note\">Empfehlung: {1}. {2}</p></div>",Object.keys(FOCN).map(k=>obCard('tps-foc',k,(d.foc||'bal')===k,'',FOCN[k][0]+(k===rf.k?Tx(" <span class=\"chip sys\" style=\"vertical-align:middle\">Empfohlen</span>"):''),FOCN[k][1])).join(''),FOCN[rf.k][0],rf.why);
@@ -4687,7 +4743,7 @@ function exRow(x,i,n){
   const e=exOf(x.e);if(!e)return '';
   const open=tpOpenEx===x.id,L=S.exl&&S.exl[x.e];
   let h='<div class="tx'+(open?' open':'')+'"><button type="button" class="th" data-act="tp-ex" data-id="'+x.id+'" aria-expanded="'+open+'">'+exThumb(e,46)+'<span class="tm"><b>'+esc(e.n)+'</b><small>'+tgtTxt(e,x)+(L&&L.w?Tx(" · zuletzt {0} kg",fmtW(L.w)):'')+'</small></span><span class="chev" aria-hidden="true">'+(open?'▴':'▾')+'</span></button>';
-  if(open)h+=(tpEdit||!(S.tp&&S.tp.days[tpDay]&&S.tp.days[tpDay].ex.length))?exEdit(x,i,n,e):exView(x,e,L);
+  if(open)h+=tpEdit?exEdit(x,i,n,e):exView(x,e,L);
   return h+'</div>';
 }
 function dayEditor0(){
@@ -4831,19 +4887,82 @@ function planApply(pl){
   syncTraining();save();
   try{remSchedule(true)}catch(e){}
 }
-function plGo(pl,keep){
-  if(S.ses&&S.ses.ex&&S.ses.ex.some(x=>x.sets.some(a=>a.d))){toast(Tx("Beende zuerst dein laufendes Training"));return false}
-  if(keep&&S.tp&&S.tp.days.some(isTrain))libSave(plDefName(),planPack(S.tp,plDefName()));
-  S.ses=null;sesOn=false;sesRender();
-  planApply(pl);
-  toast(Tx("Plan übernommen"));
+/* Der aktive Plan (S.tp) gehoert ueber S.tp.lid zu einem Eintrag in S.lib und wird dort laufend nachgefuehrt */
+const plSig=days=>JSON.stringify(days.map(d=>isTrain(d)?d.ex.map(x=>[x.e,x.s,x.r]):0));
+const plActive=()=>S.tp&&S.tp.lid?libL().find(x=>x.id===S.tp.lid):null;
+function plFree(n){
+  n=String(n||'').trim().slice(0,30)||Tx("Mein Plan");const has=k=>libL().some(x=>x.n===k);
+  if(!has(n))return n;let i=2;while(has(n.slice(0,27)+' '+i))i++;return n.slice(0,27)+' '+i;
+}
+const plGenName=s=>((SPLITS[s.split]||SPLITS.fb).n+' · '+Tx("{0} Tage",s.days)).slice(0,30);
+function plSync(){
+  if(!S.tp||!S.tp.days)return true;
+  const tp=Object.assign({},S.tp,{days:S.tp.days.map(d=>Object.assign({},d,{ex:(d.ex||[]).filter(x=>!x.once)}))});
+  if(!tp.days.some(isTrain))return true;
+  const L=libL();let x=plActive();
+  if(!x){const sg=plSig(tp.days);x=L.find(y=>{const q=planUnpack(y.p);return q&&plSig(q.days)===sg})}
+  if(!x){
+    if(L.length>=PL_MAX)return false;
+    x={id:uid(),n:plFree(S.tp.nm||(S.tp.blank?Tx("Mein Plan"):plGenName(S.tp.set))),at:dayKey(),p:''};L.unshift(x);
+  }
+  S.tp.lid=x.id;x.p=planPack(tp,x.n);x.st=clone(S.tp.set);
   return true;
+}
+/* vor jedem Wechsel: laufendes Training schuetzen und den alten Plan sichern */
+function plReady(){
+  if(S.ses&&S.ses.ex&&S.ses.ex.some(x=>x.sets.some(a=>a.d))){toast(Tx("Beende zuerst dein laufendes Training"));return false}
+  if(!plSync()){toast(Tx("Du hast schon {0} Pläne. Lösche zuerst einen.",PL_MAX));return false}
+  S.ses=null;sesOn=false;sesRender();return true;
+}
+function plShow(){
+  S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;plsOpen=false;plV=false;tpEdit=false;tpOpenEx=null;tpFocus=false;tab='plan';tpDay=tpIdxOf(dayKey());if(!(tpDay>=0&&tpDay<7))tpDay=0;
+  syncTraining();save();render();setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),40);
 }
 function plUse(pl){
   if(!premOn()){modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody('plan'):premModalBody('plan'),nobtn:true});return}
-  if(!(S.tp&&S.tp.days&&S.tp.days.some(isTrain))){if(plGo(pl,false)){plInDrop();render()}return}
-  plAsk=pl;
-  modal({title:Tx("Aktuellen Plan ersetzen?"),nobtn:true,body:Tx("<p>Dein aktueller Plan wird durch den neuen ersetzt. Gewichte, Bestwerte und Verlauf bleiben erhalten.</p><div class=\"acts\" style=\"margin-top:12px\">{0}<button class=\"btn warn\" data-act=\"pl-go\" data-id=\"rep\">Nur ersetzen</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",libL().length<PL_MAX?Tx("<button class=\"btn ok\" data-act=\"pl-go\" data-id=\"keep\">Aktuellen Plan sichern und ersetzen</button>"):'')});
+  if(!plReady())return;
+  planApply(pl);S.tp.nm=pl.name||Tx("Plan von einem Freund");plSync();plInDrop();plShow();
+  toast(Tx("„{0}“ ist jetzt dein Plan",(plActive()||{}).n||S.tp.nm));
+}
+function plActivate(id){
+  const x=libL().find(y=>y.id===id),pl=x&&planUnpack(x.p);
+  if(!pl){toast(Tx("Dieser Plan ist beschädigt"));return false}
+  if(S.tp&&S.tp.lid===id)return true;
+  if(!plReady())return false;
+  if(x.st)pl.set=clone(x.st);
+  planApply(pl);S.tp.lid=id;return true;
+}
+function plAuto(){
+  const set=tpDraft(),tp=genPlan(set),sg=plSig(tp.days);
+  if(S.tp&&S.tp.days&&plSig(S.tp.days)===sg){S.tp.set=tp.set;plShow();toast(Tx("Diesen Plan hast du schon"));return}
+  if(!plReady())return;
+  const same=libL().find(y=>{const q=planUnpack(y.p);return q&&plSig(q.days)===sg});
+  S.tp=tp;S.tp.nm=plGenName(tp.set);if(same)S.tp.lid=same.id;
+  plSync();plShow();toast(Tx("„{0}“ ist jetzt dein Plan",(plActive()||{}).n||S.tp.nm));
+}
+/* Fenster ersetzen statt anstellen */
+function sheet(m){if(modalOpen){mq.unshift(m);nextModal()}else modal(m)}
+function plView(id){
+  plSync();
+  const x=libL().find(y=>y.id===id);if(!x)return;
+  const pl=planUnpack(x.p),on=!!(S.tp&&S.tp.lid===id);
+  const nm={};if(pl)pl.cx.forEach(e=>{nm[e.id]=e});
+  const eo=k=>hasOwn(EXM,k)?EXM[k]:nm[k]||exOf(k);
+  const cy=pl&&x.st&&x.st.cyc&&x.st.cyc.on;
+  let b=pl?'<p class="dim" style="margin-bottom:12px">'+(on?'<span class="plon">'+Tx("Aktiv")+'</span> ':'')+Tx("{0} Trainingstage",pl.nt)+'</p><div class="pvl">'+pl.days.map((d,i)=>{
+    const l=cy?Tx("T{0}",i+1):WD[i];
+    if(!isTrain(d))return cy?'':'<div class="pvd off"><em>'+l+'</em><span>'+Tx("Ruhetag")+'</span></div>';
+    return '<details class="pvd"><summary><em>'+l+'</em><span><b>'+esc(d.n)+'</b><small>'+Tx("{0} Übungen",d.ex.length)+'</small></span><i aria-hidden="true"></i></summary><ul>'+d.ex.map(a=>{const e=eo(a.e);return e?'<li><span>'+esc(e.n)+'</span><small>'+esc(tgtTxt(e,a))+'</small></li>':''}).join('')+'</ul></details>';
+  }).join('')+'</div>':'<p class="dim">'+Tx("Dieser Plan ist beschädigt")+'</p>';
+  b+='<div id="plvA">'+(pl?'<button type="button" class="btn ok pvb" data-act="'+(on?'pl-edit':'pl-act')+'" data-id="'+esc(id)+'">'+(on?Tx("Bearbeiten"):Tx("Diesen Plan verwenden"))+'</button>'+(on?'':'<button type="button" class="btn ghost pvb" data-act="pl-edit" data-id="'+esc(id)+'">'+Tx("Verwenden und bearbeiten")+'</button>'):'')
+    +'<div class="pv3">'+(pl?'<button type="button" data-act="pl-ren" data-id="'+esc(id)+'">'+Tx("Umbenennen")+'</button><button type="button" data-act="pl-share" data-id="'+esc(id)+'">'+Tx("Teilen")+'</button>':'')+'<button type="button" class="del" data-act="pl-del" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button></div>';
+  sheet({title:x.n,nobtn:true,body:b});
+}
+function plDelAsk(id){
+  const el=document.getElementById('plvA');if(!el)return;
+  const on=S.tp&&S.tp.lid===id;
+  el.innerHTML='<p class="pvq">'+Tx("Diesen Plan wirklich löschen?")+'<small>'+(on?Tx("Es ist dein aktiver Plan. Danach startest du mit einem leeren. Gewichte und Verlauf bleiben."):Tx("Gewichte und Verlauf bleiben."))+'</small></p><div class="btnrow"><button type="button" class="btn ghost" data-act="pl-view" data-id="'+esc(id)+'">'+Tx("Zurück")+'</button><button type="button" class="btn bad" data-act="pl-del-go" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div>';
+  el.scrollIntoView({block:'nearest'});
 }
 function copyTxt(t,msg){
   const tmp=document.createElement('textarea');tmp.value=t;tmp.style.position='fixed';tmp.style.opacity='0';document.body.appendChild(tmp);
@@ -5003,27 +5122,37 @@ function dayTools0(d){
   return Tx("{0}<button type=\"button\" class=\"btn ghost sm\" data-act=\"dl-open\">Gespeicherte Tage ({1})</button></div>",h,dlL().length);
 }
 function dayEditor(){
-  const d=S.tp.days[tpDay],t=tpIdxOf(dayKey()),train=isTrain(d);
-  const ed=train&&(tpEdit||!d.ex.length);
-  let h='<section class="win dyc'+(ed?' ed':'')+'"><div class="sub"><div><div class="lbl">'+wdL(tpDay)+(tpDay===t?Tx(" · heute"):'')+'</div><h2>'+(train?esc(d.n):Tx("Ruhetag"))+'</h2></div>'+(train&&d.ex.length?'<button type="button" class="btn ghost sm tpe" data-act="tp-edit" aria-pressed="'+!!tpEdit+'">'+(tpEdit?Tx("Fertig"):Tx("Bearbeiten"))+'</button>':'')+'</div>';
+  const d=S.tp.days[tpDay],t=tpIdxOf(dayKey()),train=isTrain(d),ed=train&&tpEdit,empty=!!d.t&&!train,any=S.tp.days.some(isTrain);
+  const ch=(act,ti,su,id)=>'<button type="button" class="pch" data-act="'+act+'"'+(id?' data-id="'+id+'"':'')+'><span><b>'+ti+'</b><small>'+su+'</small></span><i aria-hidden="true">›</i></button>';
+  const ti=train?esc(d.n):empty||!any?Tx("Noch kein Training"):Tx("Ruhetag");
+  let h='<section class="win dyc'+(ed?' ed':'')+'"><div class="sub"><div><div class="lbl">'+wdL(tpDay)+(tpDay===t?Tx(" · heute"):'')+'</div><h2>'+(ed?'<button type="button" class="dyn" data-act="rn-open" data-id="day" aria-label="'+esc(Tx("Umbenennen"))+'">'+ti+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19z"/></svg></button>':ti)+'</h2></div>'+(train?'<button type="button" class="btn ghost sm tpe" data-act="tp-edit" aria-pressed="'+!!tpEdit+'">'+(tpEdit?Tx("Fertig"):Tx("Bearbeiten"))+'</button>':'')+'</div>';
   if(!train){
-    h+=Tx("<div class=\"gr\" style=\"margin:4px 0 12px\">{0}<p class=\"dim\" style=\"font-size:14px\">An Ruhetagen wächst du. Schlafen, genug essen und locker bewegen reichen. Die Quests laufen normal weiter.</p></div>{1}",gico('ico-rest',64),tpFocus?focusPick():Tx("<div class=\"acts\"><button class=\"btn ok\" data-act=\"tp-kind\" data-id=\"own\">Eigenes Training</button><button class=\"btn ghost\" data-act=\"tp-focus-open\">Vorschlag wählen</button></div>"));
-    h+='</section>';
-  }else{
-    if(ed&&tpFocus)h+=focusPick();
-    if(ed&&d.ex.length)h+='<p class="edh">'+Tx("Tippe auf eine Übung, um sie zu ändern.")+'</p>';
-    h+=d.ex.length?d.ex.map((x,i)=>exRow(x,i,d.ex.length)).join(''):Tx("<div class=\"empty\">Noch keine Übung. Füge unten die erste hinzu.</div>");
-    if(ed){
-      h+=Tx("<div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn{0}\" data-act=\"tp-add\"{1}>+ Übung hinzufügen</button><button class=\"btn ghost\" data-act=\"tp-focus-open\">{2}</button></div>",d.ex.length?'':' ok',d.ex.length>=10?' disabled':'',d.ex.length?Tx("Fokus ändern"):Tx("Vorschlag laden"));
-      if(d.ex.length>=10)h+=Tx("<p class=\"dim\" style=\"font-size:13px;margin-top:6px\">Höchstens 10 Übungen pro Tag.</p>");
-      h+=dayTools(d);
-      h+='<div class="acts" style="margin-top:10px"><button type="button" class="btn '+(tpArm==='rest'?'bad':'ghost')+' sm" data-act="tp-kind" data-id="rest">'+(tpArm==='rest'?Tx("Sicher? Ruhetag"):Tx("Zum Ruhetag machen"))+'</button></div>';
-    }
-    h+='</section>';
+    h+=!any?'<p class="dim dyp">'+Tx("Wähle oben einen Tag und füge hier dein Training hinzu. Tage ohne Training sind Ruhetage.")+'</p>'
+      :empty?'<p class="dim dyp">'+Tx("Dieser Tag hat noch keine Übungen.")+'</p>'
+      :'<div class="gr" style="margin:4px 0 14px">'+gico('ico-rest',64)+'<p class="dim" style="font-size:14px">'+Tx("An Ruhetagen wächst du. Schlafen, genug essen und locker bewegen reichen.")+'</p></div>';
+    if(any&&!empty)h+='<div class="pl-l">'+Tx("Doch trainieren?")+'</div>';
+    h+='<div class="pch-l">'+(!d.t&&d.ex.length?ch('tp-kind',Tx("Training zurückholen"),esc(d.n)+' · '+Tx("{0} Übungen",d.ex.length),'own'):'')+ch('tp-add',Tx("Selbst zusammenstellen"),Tx("Übungen aus der Liste wählen"))+ch('tp-focus-open',Tx("Fertiges Training wählen"),Tx("Zum Beispiel Push, Beine oder Arme"))+(empty&&any?ch('tp-kind',Tx("Ruhetag"),Tx("An diesem Tag kein Training"),'rest'):'')+'</div>';
+    return h+'</section>';
   }
-  if(S.tp&&S.tp.days&&!S.tp.days.some(x=>x&&x.t))h=Tx("<div class=\"empty\" style=\"margin-bottom:10px\">Dein Plan ist leer. Wähle oben einen Wochentag und tippe auf „Eigenes Training“.</div>{0}",h);
+  h+=d.ex.map((x,i)=>exRow(x,i,d.ex.length)).join('');
+  if(ed){
+    h+='<button type="button" class="btn ok pvb" data-act="tp-add"'+(d.ex.length>=10?' disabled':'')+'>+ '+Tx("Übung hinzufügen")+'</button>';
+    if(d.ex.length>=10)h+='<p class="dim" style="font-size:13px;margin-top:6px">'+Tx("Höchstens 10 Übungen pro Tag")+'</p>';
+    h+='<div class="pl-l">'+Tx("Ganzer Tag")+'</div><div class="pch-l">'+ch('tp-focus-open',Tx("Anderes Training wählen"),Tx("Ersetzt die Übungen von diesem Tag"))+ch('dc-open',Tx("Auf andere Tage kopieren"),Tx("Gleiches Training zum Beispiel auch am Freitag"))+ch('dl-save-open',Tx("Als Vorlage merken"),Tx("Dann kannst du es an jedem Tag auswählen"))+ch('tp-kind',tpArm==='rest'?Tx("Nochmal tippen zum Bestätigen"):Tx("Ruhetag daraus machen"),Tx("An diesem Tag kein Training"),'rest')+'</div>';
+  }
+  return h+'</section>';
+}
+/* Fertiges Training waehlen: eigene Vorlagen zuerst, dann die Vorschlaege */
+function tplHtml(){
+  const L=dlL(),d=S.tp.days[tpDay];let h='';
+  if(L.length)h+='<div class="pl-l tplh"><span>'+Tx("Meine Vorlagen")+'</span><button type="button" data-act="tpl-ed">'+(tplEd?Tx("Fertig"):Tx("Verwalten"))+'</button></div><div class="pch-l">'+L.map(x=>'<div class="pch"'+(tplEd?'':' role="button" tabindex="0" data-act="tpl-use" data-id="'+esc(x.id)+'"')+'><span><b>'+esc(x.n)+'</b><small>'+Tx("{0} Übungen",Number(x.c)||0)+'</small></span>'+(tplEd?'<div class="tpla">'+(tplArm===x.id?'<button type="button" data-act="tpl-arm" data-id="">'+Tx("Zurück")+'</button><button type="button" class="del" data-act="dl-del" data-id="'+esc(x.id)+'">'+Tx("Löschen")+'</button>':'<button type="button" data-act="rn-open" data-k="dl" data-id="'+esc(x.id)+'">'+Tx("Umbenennen")+'</button><button type="button" class="del" data-act="tpl-arm" data-id="'+esc(x.id)+'">'+Tx("Löschen")+'</button>')+'</div>':'<i aria-hidden="true">›</i>')+'</div>').join('')+'</div><div class="pl-l">'+Tx("Vorschläge")+'</div>';
+  h+='<div class="pch-l">'+Object.keys(FOC).filter(k=>!FOC[k].v&&k!=='custom').map(k=>'<button type="button" class="pch tplc" data-act="tp-focus" data-id="'+k+'">'+focThumb(k,44)+'<span><b>'+FOC[k].n+'</b><small>'+FOC[k].d+'</small></span><i aria-hidden="true">›</i></button>').join('')+'</div>';
   return h;
 }
+function tplOpen(){sheet({title:Tx("Training für {0}",wdL(tpDay)),nobtn:true,body:(isTrain(S.tp.days[tpDay])?'<p class="dim" style="margin-bottom:10px">'+Tx("Ersetzt die Übungen von diesem Tag. Gewichte und Verlauf bleiben.")+'</p>':'')+'<div id="tpick">'+tplHtml()+'</div><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button>'})}
+function tplRe(){const e=document.getElementById('tpick');if(e)e.innerHTML=tplHtml();else tplOpen()}
+/* Aus Ruhetag wird Trainingstag, sobald eine Uebung dazukommt */
+function dayOn(d){if(d.t)return;d.t=1;d.ex=[];d.f='custom';d.n=Tx("Eigenes Training")}
 function cloneDay(d){return Object.assign({},d,{ex:(d.ex||[]).filter(x=>!x.once).map(x=>({id:uid(),e:x.e,s:x.s,r:x.r}))})}
 function cxMerge(list){
   if(!Array.isArray(S.cx))S.cx=[];
@@ -5056,7 +5185,7 @@ function rnOpen(k,id){
 }
 function dlSaveOpen(){
   const d=S.tp&&S.tp.days[tpDay];if(!isTrain(d))return;
-  modal({title:Tx("Tag speichern"),nobtn:true,body:Tx("<p class=\"dim\" style=\"font-size:13.5px;margin-bottom:8px\">Speichere diesen Trainingstag, um ihn später in jeden Wochentag zu laden.</p><input type=\"text\" id=\"dl-name\" maxlength=\"30\" placeholder=\"Name des Tages\" autocomplete=\"off\" aria-label=\"Name des Tages\" value=\"{0}\"><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"dl-save\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",esc(d.n))});
+  modal({title:Tx("Als Vorlage merken"),act:'dl-save',btn:Tx("Speichern"),body:'<p class="dim" style="margin-bottom:10px">'+Tx("Du findest sie danach unter „Fertiges Training wählen“.")+'</p><input type="text" id="dl-name" maxlength="30" placeholder="'+esc(Tx("Name"))+'" autocomplete="off" aria-label="'+esc(Tx("Name"))+'" value="'+esc(d.n)+'"><div class="btnrow"><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button></div>'});
 }
 function dlBlock(x){try{const pl=planUnpack(x.p);return pl?muBlock(dayMuPts(pl.days[0],pl.cx),2.5,.9):''}catch(e){return ''}}
 function dlOpen(){
@@ -5089,8 +5218,8 @@ function pkRows(){
   const all=EXD.concat(S.cx||[]).filter(e=>(pk.cat==='all'||e.c===pk.cat)&&(!pk.mine||av.has(e.q)||e.cx)&&(!q||e.n.toLowerCase().includes(q)));
   if(!all.length)return Tx("<div class=\"empty\">Keine Übung gefunden. Schalte „Nur mein Equipment“ aus oder lege eine eigene Übung an.</div>{0}",q?Tx("<button type=\"button\" class=\"btn ghost pknew\" data-act=\"pk-new\">„{0}“ als eigene Übung anlegen</button>",esc(pk.q.trim())):'');
   const row=e=>{
-    const w=(e.x||[]).filter(x=>lim.includes(x)),inn=d&&d.ex.some(x=>x.e===e.id);
-    return '<button type="button" class="pkr" data-act="pk-pick" data-id="'+esc(e.id)+'">'+exThumb(e,46)+'<span class="tm"><b>'+esc(e.n)+'</b><small>'+muNames(e,2)+' · '+EQN[e.q][0]+' · '+((e.m==='min'||e.m==='km')?e.r+' '+unitOf(e):e.s+' × '+e.r+' '+unitOf(e))+'</small></span>'+(w.length?'<span class="chip warn">'+w.map(x=>LIMN[x]).join(', ')+'</span>':'')+(inn?Tx("<span class=\"chip sys\">im Plan</span>"):'')+'</button>';
+    const w=(e.x||[]).filter(x=>lim.includes(x)),nu=!!(pk.ad&&pk.ad[e.id]),inn=!nu&&d&&d.t&&d.ex.some(x=>x.e===e.id);
+    return '<button type="button" class="pkr'+(nu?' nu':'')+'" aria-pressed="'+nu+'" data-act="pk-pick" data-id="'+esc(e.id)+'">'+exThumb(e,46)+'<span class="tm"><b>'+esc(e.n)+'</b><small>'+muNames(e,2)+' · '+EQN[e.q][0]+' · '+((e.m==='min'||e.m==='km')?e.r+' '+unitOf(e):e.s+' × '+e.r+' '+unitOf(e))+'</small></span>'+(w.length?'<span class="chip warn">'+w.map(x=>LIMN[x]).join(', ')+'</span>':'')+(inn?Tx("<span class=\"chip sys\">im Plan</span>"):'')+(nu?'<span class="pkc" aria-hidden="true">✓</span>':'')+'</button>';
   };
   if(pk.cat!=='all'||q)return all.map(row).join('');
   const gr=[['eigen',Tx("Eigene Übungen")]].concat(CATS).map(g=>({k:g[0],n:g[1],r:all.filter(e=>g[0]==='eigen'?e.cx:(!e.cx&&e.c===g[0]))})).filter(g=>g.r.length);
@@ -5133,6 +5262,7 @@ function pkPost(el){
     if(pk.ed){const s=el.querySelector('.ov-brand span');if(s)s.textContent=Tx("Übung bearbeiten")}
     return;
   }
+  {const n=pk.ad?Object.keys(pk.ad).length:0,x=el.querySelector('.ov-brand [data-act=pk-close]');if(n&&x){x.textContent=Tx("Fertig ({0})",n);x.className='btn ok sm'}}
   el.querySelectorAll('[data-act="pk-new"]').forEach(b=>{if(!b.classList.contains('pknew'))b.remove()});
   const q=ino.querySelector('#pk-q');
   if(q&&!ino.querySelector('.pknew'))q.insertAdjacentHTML('afterend',Tx("<button type=\"button\" class=\"btn ghost sm pknew\" data-act=\"pk-new\">+ Eigene Übung</button>"));
@@ -5292,38 +5422,29 @@ async function camStart(id,onDone){
   }
 }
 function plansBody(){
-  const L=libL(),has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain)),nd=dlL().length;
-  const ch=(act,ti,su)=>'<button type="button" class="pch" data-act="'+act+'"><span><b>'+ti+'</b><small>'+su+'</small></span><i aria-hidden="true">›</i></button>';
-  let h='<div class="pmx"><div class="pl-l">'+Tx("Neuen Plan beginnen")+'</div><div class="pch-l">'+ch('pb-auto-ask',Tx("Plan erstellen lassen"),Tx("Das System baut ihn aus deinen Angaben"))+ch('pb-blank-ask',Tx("Selbst erstellen"),Tx("Leerer Plan, du wählst die Übungen"))+'</div>';
-  h+='<div class="pl-l">'+Tx("Gespeicherte Pläne")+'</div>';
-  if(L.length)h+=L.map(x=>{
-    const pl=planUnpack(x.p),k=String(x.at||'');
-    const meta=pl?Tx("{0} Trainingstage · {1}",pl.nt,k.length===10?fmtDM(k.slice(8),k.slice(5,7)):''):Tx("Beschädigt");
-    return '<div class="plr"><div class="plm"><b>'+esc(x.n)+'</b><small>'+esc(meta)+'</small></div><div class="acts">'+(pl?'<button type="button" class="btn ok sm" data-act="pl-act" data-id="'+esc(x.id)+'">'+Tx("Aktivieren")+'</button><button type="button" class="btn ghost sm" data-act="pl-share" data-id="'+esc(x.id)+'">'+Tx("Teilen")+'</button>':'')+'<button type="button" class="btn '+(plDelArm===x.id?'bad':'ghost')+' sm" data-act="pl-del" data-id="'+esc(x.id)+'">'+(plDelArm===x.id?Tx("Sicher? Löschen"):Tx("Löschen"))+'</button></div></div>';
-  }).join('');
-  else h+='<p class="dim plh">'+(has?Tx("Noch kein Plan gespeichert. Speichere deinen aktuellen Plan, um später zu ihm zurückzukehren."):Tx("Noch kein Plan gespeichert."))+'</p>';
-  if(has)h+='<div class="acts" style="margin-top:10px"><button type="button" class="btn ghost" data-act="pb-save-open">'+Tx("Aktuellen Plan speichern")+'</button></div>';
-  if(nd)h+='<div class="acts" style="margin-top:10px"><button type="button" class="btn ghost sm" data-act="dl-open">'+Tx("Gespeicherte Tage ({0})",nd)+'</button></div>';
+  const ch=(act,ti,su,at)=>'<button type="button" class="pch" data-act="'+act+'"'+(at||'')+'><span><b>'+ti+'</b><small>'+su+'</small></span><i aria-hidden="true">›</i></button>';
+  if(tpSetOpen)return '<div class="pmx" id="plnew"><button type="button" class="plback" data-act="tp-setopen">‹ '+Tx("Zurück")+'</button><h3 class="plh3">'+Tx("Plan erstellen lassen")+'</h3><p class="dim plh">'+Tx("Sag kurz, wie du trainieren willst. Deine anderen Pläne bleiben gespeichert.")+'</p>'+setForm()+'<button type="button" class="btn ok pvb" data-act="tp-gen">'+Tx("Plan erstellen")+'</button></div>';
+  const L=libL().slice(),act=S.tp&&S.tp.lid;L.sort((a,b)=>(b.id===act)-(a.id===act));
+  let h='<div class="pmx">';
+  if(L.length)h+='<div class="pch-l">'+L.map(x=>{const pl=planUnpack(x.p),on=x.id===act;
+    return ch('pl-view',esc(x.n)+(on?' <em class="plon">'+Tx("Aktiv")+'</em>':''),pl?Tx("{0} Trainingstage",pl.nt):Tx("Beschädigt"),' data-id="'+esc(x.id)+'"')}).join('')+'</div>';
+  h+='<div class="pl-l">'+Tx("Neuer Plan")+'</div><div class="pch-l">'+ch('tp-setopen',Tx("Plan erstellen lassen"),Tx("Ort, Tage und Zeit wählen, fertig"))+ch('pb-blank',Tx("Selbst erstellen"),Tx("Du wählst für jeden Tag die Übungen"))+ch('pm-pl',Tx("Plan von einem Freund"),Tx("Code oder Link einfügen"),' aria-expanded="'+plV+'"')+'</div>';
+  if(plV)h+='<div class="acts" style="margin-top:10px"><input type="text" id="pl-code" maxlength="12000" placeholder="'+esc(Tx("Code oder Link einfügen"))+'" autocomplete="off" aria-label="'+esc(Tx("Code oder Link einfügen"))+'"><button type="button" class="btn ok" data-act="pl-paste">'+Tx("Ansehen")+'</button></div>';
   return h+'</div>';
 }
 function planManage(){
-  const s=S.tp.set,L=libL(),has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
+  plSync();const ac=plActive();
   const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true">'+(open?'–':'+')+'</i></button>';
-  const cy=s.cyc&&s.cyc.on?Tx("{0} an, {1} Pause",s.cyc.on,s.cyc.off):Tx("{0} Tage pro Woche",s.days);
   let h='<section class="win" id="pllib">';
-  h+=row('pm-pls',Tx("Meine Pläne"),Tx("Neu erstellen, speichern, wechseln"),plsOpen);
+  h+=row('pm-pls',Tx("Meine Pläne"),ac?Tx("Aktiv: {0}",esc(ac.n)):Tx("Ansehen, wechseln, neu erstellen"),plsOpen);
   if(plsOpen)h+=plansBody();
   h+=row('pm-rec',Tx("Rekorde"),Tx("Deine Bestwerte und Duelle"),recV);
   if(recV)h+='<div class="pmx pmv">'+viewRec()+'</div>';
-  h+=row('pm-pl',Tx("Plan teilen"),Tx("Sende deinen Plan an einen Freund"),plV);
-  if(plV)h+='<div class="pmx"><div class="acts"><button class="btn ok" data-act="pl-share" data-id="cur"'+(has?'':' disabled')+'>'+Tx("Plan senden")+'</button></div>'+plPasteRow()+'</div>';
   h+=row('pb-lib',Tx("Fortschritt"),Tx("Deine Wochen und Steigerungen"),libOpen);
   if(libOpen)h+='<div class="pmx pmv">'+viewTrain()+'</div>';
   h+=row('pm-mu',Tx("Muskeln"),Tx("Was du trainierst und was zu kurz kommt"),muOpen);
   if(muOpen)h+='<div class="pmx pmv">'+viewMuskel()+'</div>';
 
-  h+=row('tp-setopen',Tx("Einstellungen"),[s.place==='gym'?Tx("Studio"):Tx("Zu Hause"),cy,(s.time===60?'60+':s.time)+' '+Tx("Min."),FOCN[s.foc||'bal'][0]].join(' · '),tpSetOpen);
-  if(tpSetOpen)h+='<div class="pmx">'+setForm()+'<div class="acts" style="margin-top:14px"><button class="btn '+(tpArm==='gen'?'bad':'warn')+'" data-act="tp-gen">'+(tpArm==='gen'?Tx("Sicher? Alle Tage werden ersetzt"):Tx("Plan neu erstellen"))+'</button></div><p class="ob-note">'+Tx("Eigene Änderungen an den Tagen gehen dabei verloren. Deine Gewichte und Bestwerte bleiben erhalten.")+'</p><div class="acts" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="pb-blank-ask">'+Tx("Leerer Plan")+'</button><button class="btn '+(tpArm==='off'?'bad':'ghost')+' sm" data-act="tp-off">'+(tpArm==='off'?Tx("Sicher? Plan und Tages-GYM-Quest verschwinden"):Tx("Keinen Trainingsplan mehr"))+'</button></div></div>';
   return h+'</section>';
 }
 function planBarHtml(){
@@ -5335,33 +5456,10 @@ function weekStrip(){
   try{const j=h.lastIndexOf('</section>');if(j>0)h=h.slice(0,j)+planBarHtml2()+h.slice(j)}catch(e){}
   return h;
 }
-function pbSaveOpen(){
-  if(!(S.tp&&S.tp.days&&S.tp.days.some(isTrain))){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
-  if(libL().length>=PL_MAX){toast(Tx("Höchstens {0} Pläne",PL_MAX));return}
-  modal({title:Tx("Plan speichern"),nobtn:true,body:Tx("<p class=\"dim\" style=\"font-size:13.5px;margin-bottom:8px\">Speichere den ganzen Plan, um ihn später wieder zu aktivieren.</p><input type=\"text\" id=\"pb-name\" maxlength=\"30\" placeholder=\"Name des Plans\" autocomplete=\"off\" aria-label=\"Name des Plans\" value=\"{0}\"><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"pb-save\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",esc(plDefName()))});
-}
-function pbBlankAsk(){
-  const has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
-  if(!has){doBlank(false);render();return}
-  modal({title:Tx("Leeren Plan starten?"),nobtn:true,body:Tx("<p>Dein aktueller Plan wird durch einen leeren Plan ersetzt. Gewichte, Bestwerte und Verlauf bleiben erhalten.</p><div class=\"acts\" style=\"margin-top:12px\">{0}<button class=\"btn warn\" data-act=\"pb-blank\" data-id=\"rep\">Nur leeren</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",libL().length<PL_MAX?Tx("<button class=\"btn ok\" data-act=\"pb-blank\" data-id=\"keep\">Aktuellen Plan sichern und leeren</button>"):'')});
-}
-function doBlank(keep){
-  if(keep&&S.tp&&S.tp.days.some(isTrain)){const nm=plDefName();libSave(nm,planPack(S.tp,nm))}
-  S.tp=blankPlan();S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;plsOpen=false;tpEdit=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());
-  syncTraining();save();toast(Tx("Leerer Plan bereit. Wähle einen Tag und starte dein Training."));
-  setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),40);
-}
-function doAuto(keep){
-  if(keep&&S.tp&&S.tp.days.some(isTrain)){const nm=plDefName();libSave(nm,planPack(S.tp,nm))}
-  S.tp=genPlan(S.tp&&S.tp.set?Object.assign({},S.tp.set,{eq:(S.tp.set.eq||[]).slice()}):tpDefaults());
-  S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;plsOpen=false;tpEdit=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());
-  syncTraining();save();toast(Tx("Neuer Plan erstellt."));
-  setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),40);
-}
-function pbAutoAsk(){
-  const has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
-  if(!has){doAuto(false);render();return}
-  modal({title:Tx("Plan erstellen lassen?"),nobtn:true,body:Tx("<p>Dein aktueller Plan wird durch einen neuen Vorschlag ersetzt. Gewichte, Bestwerte und Verlauf bleiben erhalten.</p><div class=\"acts\" style=\"margin-top:12px\">{0}<button class=\"btn warn\" data-act=\"pb-auto\" data-id=\"rep\">Nur ersetzen</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",libL().length<PL_MAX?Tx("<button class=\"btn ok\" data-act=\"pb-auto\" data-id=\"keep\">Aktuellen Plan sichern und ersetzen</button>"):'')});
+function doBlank(){
+  if(S.tp&&S.tp.days&&!S.tp.days.some(isTrain)){plShow();return}
+  if(!plReady())return;
+  S.tp=blankPlan();S.tp.nm=Tx("Mein Plan");plShow();toast(Tx("Leerer Plan bereit. Stell dir den ersten Tag zusammen."));
 }
 /* ---------- v52: Erinnerungen ---------- */
 const REM_MAX=8;
@@ -5480,7 +5578,7 @@ function rmOpen(kind,id){
 }
 function viewPlan(){
   if(!premOn())return lockView('plan');
-  if(!S.tp)return planIntro0()+blankCard();
+  if(!S.tp)return planIntro0()+(tpSetOpen?'':'<section class="win" id="pllib">'+plansBody()+'</section>');
   return (S.tp.days.some(x=>x&&x.t)?gymCard():'')+weekStrip()+dayEditor()+planManage()+'<p class="pfoot">'+HEALTH+'</p>';
 }
 
@@ -5508,10 +5606,17 @@ function pkPick(id){
   if(!e||!d||!pk)return false;
   if(pk.mode==='rep'){const x=d.ex.find(y=>y.id===pk.id);if(x){x.e=e.id;x.s=scaleSets(e,S.tp.set);x.r=e.r;tpOpenEx=x.id}}
   else{
-    if(d.ex.length>=10){toast(Tx("Höchstens 10 Übungen pro Tag"));return false}
-    const x={id:uid(),e:e.id,s:scaleSets(e,S.tp.set),r:e.r};d.ex.push(x);tpOpenEx=x.id;
+    const ad=pk.ad||(pk.ad={});
+    if(ad[id]){d.ex=d.ex.filter(y=>y.id!==ad[id]);delete ad[id]}
+    else{
+      if(d.t&&d.ex.some(y=>y.e===id)){toast(Tx("Ist schon dabei"));return false}
+      if(d.t&&d.ex.length>=10){toast(Tx("Höchstens 10 Übungen pro Tag"));return false}
+      dayOn(d);
+      const x={id:uid(),e:e.id,s:scaleSets(e,S.tp.set),r:e.r};d.ex.push(x);ad[id]=x.id;
+    }
+    syncTraining();save();pkRender();return false;
   }
-  toast((pk.mode==='rep'?Tx("Ersetzt: "):Tx("Hinzugefügt: "))+e.n);
+  toast(Tx("Ersetzt: ")+e.n);
   pk=null;pkRender();syncTraining();save();
   return true;
 }
@@ -9984,18 +10089,13 @@ document.addEventListener('click',e=>{
       S.rem={t:v,on:1};save();
       remSchedule(true).then(r=>{if(r==='ok')toast(Tx("Erinnerung ist eingeschaltet"));else if(r==='none')toast(Tx("Dein Plan hat keinen Trainingstag"));else if(r==='denied'){S.rem.on=0;save();render();toast(Tx("Benachrichtigungen sind in den Einstellungen deines Geräts ausgeschaltet"))}else toast(Tx("Das hat nicht geklappt"))});render();return}
     case 'rem-off':S.rem=Object.assign({},S.rem,{on:0});save();remOff().then(()=>remSchedule(true));toast(Tx("Erinnerung ausgeschaltet"));break;
-    case 'pl-save':{
-      if(!(S.tp&&S.tp.days.some(isTrain))){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
-      const nm=((document.getElementById('pl-name')||{}).value||'').trim().slice(0,30)||plDefName();
-      if(libSave(nm,planPack(S.tp,nm))){plDelArm=null;toast(Tx("In Meine Pläne gespeichert"));render()}
-      return}
     case 'pl-share':{
       if(id==='cur'){
         if(!(S.tp&&S.tp.days.some(isTrain))){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
         const nm=((document.getElementById('pl-name')||{}).value||'').trim().slice(0,30)||plDefName();
         plShare(planPack(S.tp,nm),nm);return}
       const x=libL().find(y=>y.id===id);if(!x)return;
-      plShare(x.p,x.n);return}
+      if(modalOpen)nextModal();plShare(x.p,x.n);return}
     case 'pl-tofriend':plToFriend();return;
     case 'pl-inbox':{const x=plInbox.find(y=>y.id===id);const pl=x&&planUnpack(x.code);if(!pl){toast(Tx("Der Code ist ungültig"));return}plInModal(planCode(x.code),pl);return}
     case 'pl-inbox-del':{(async()=>{try{await sb.from('plan_shares').delete().eq('id',id)}catch(e){}plInbox=plInbox.filter(y=>y.id!==id);render()})();return}
@@ -10006,17 +10106,19 @@ document.addEventListener('click',e=>{
       copyTxt(txt+'\n'+link,Tx("Link kopiert"));return}
     case 'pl-copyl':{if(plSh)copyTxt(webBase()+'?plan='+plSh.code,Tx("Link kopiert"));return}
     case 'pl-copyc':{if(plSh)copyTxt(plSh.code,Tx("Code kopiert"));return}
-    case 'pl-act':{
-      const x=libL().find(y=>y.id===id),pl=x&&planUnpack(x.p);
-      if(!pl){toast(Tx("Dieser Plan ist beschädigt"));return}
-      plUse(pl);return}
-    case 'pl-go':{
-      const pl=plAsk;plAsk=null;nextModal();
-      if(pl&&plGo(pl,id==='keep'))plInDrop();
-      render();return}
-    case 'pl-del':{
-      if(plDelArm!==id){plDelArm=id;break}
-      S.lib=libL().filter(y=>y.id!==id);plDelArm=null;save();toast(Tx("Plan gelöscht"));break}
+    case 'pl-view':plView(id);return;
+    case 'pl-act':if(!premOn()){nextModal();plUse({});return}if(!plActivate(id))return;nextModal();plShow();toast(Tx("„{0}“ ist jetzt dein Plan",(plActive()||{}).n||''));return;
+    case 'pl-edit':{
+      if(!premOn()){nextModal();plUse({});return}
+      const was=S.tp&&S.tp.lid===id;if(!plActivate(id))return;nextModal();plShow();
+      if(!isTrain(S.tp.days[tpDay])){const i=S.tp.days.findIndex(isTrain);if(i>=0)tpDay=i}
+      tpEdit=true;render();if(!was)toast(Tx("„{0}“ ist jetzt dein Plan",(plActive()||{}).n||''));return}
+    case 'pl-ren':nextModal();rnOpen('pl',id);return;
+    case 'pl-del':plDelAsk(id);return;
+    case 'pl-del-go':{
+      const on=S.tp&&S.tp.lid===id;
+      if(on){if(!plReady())return;S.tp=blankPlan();S.tp.nm=Tx("Mein Plan");tpEdit=false;tpOpenEx=null;tpDay=tpIdxOf(dayKey());syncTraining()}
+      S.lib=libL().filter(y=>y.id!==id);nextModal();save();toast(Tx("Plan gelöscht"));break}
     case 'pl-paste':{
       const raw=(document.getElementById('pl-code')||{}).value||'',pl=planUnpack(raw);
       if(!pl){toast(Tx("Der Code ist ungültig"));return}
@@ -10086,14 +10188,24 @@ document.addEventListener('click',e=>{
     case 'tp-kind':{
       if(!S.tp)break;
       const d=S.tp.days[tpDay];
-      if(id==='rest'){if(tpArm!=='rest'){tpArm='rest';break}tpArm=null;d.t=0;tpFocus=false;tpOpenEx=null;tpEdit=false}
+      if(dayBusy(tpDay)){toast(Tx("Beende zuerst dein laufendes Training"));return}
+      if(id==='rest'){if(d.ex.length&&tpArm!=='rest'){tpArm='rest';break}tpArm=null;d.t=0;tpFocus=false;tpOpenEx=null;tpEdit=false}
       else{d.t=1;if(!d.ex.length){d.f=d.f||'custom';d.n=(d.n&&d.n!=='Ruhetag')?d.n:Tx("Training");tpFocus=false}}
       syncTraining();save();break;
     }
-    case 'tp-focus-open':tpFocus=!tpFocus;break;
+    case 'tp-focus-open':if(!S.tp)return;tplEd=false;tplArm=null;tplOpen();return;
+    case 'tpl-ed':tplEd=!tplEd;tplArm=null;tplRe();return;
+    case 'tpl-arm':tplArm=id||null;tplRe();return;
+    case 'tpl-use':{
+      if(dayBusy(tpDay)){toast(Tx("Beende zuerst dein laufendes Training"));return}
+      if(!dlApply(id)){toast(Tx("Beschädigt"));return}
+      tpEdit=false;nextModal();toast(Tx("Training übernommen"));break}
+    case 'tps-more':tpMore=!tpMore;break;
     case 'tp-focus':{
       if(!S.tp||!FOC[id])break;
-      S.tp.days[tpDay]=mkDay(id,S.tp.set);tpFocus=false;tpOpenEx=null;syncTraining();save();toast(Tx("Fokus: {0}",FOC[id].n));break;
+      if(dayBusy(tpDay)){toast(Tx("Beende zuerst dein laufendes Training"));return}
+      if(modalOpen)nextModal();tpEdit=false;
+      S.tp.days[tpDay]=mkDay(id,S.tp.set);tpFocus=false;tpOpenEx=null;syncTraining();save();toast(Tx("Training übernommen"));break;
     }
     case 'tp-ex':tpOpenEx=tpOpenEx===id?null:id;break;
     case 'tp-step':{
@@ -10147,16 +10259,7 @@ document.addEventListener('click',e=>{
       dcSel.forEach(i=>{S.tp.days[i]=cloneDay(d)});
       const n=dcSel.length;dcSel=[];
       nextModal();syncTraining();save();toast(n===1?Tx("Tag kopiert"):Tx("Tag kopiert nach {0} Tagen",n));break}
-    case 'pb-blank':nextModal();doBlank(id==='keep');break;
-    case 'pb-blank-ask':pbBlankAsk();return;
-    case 'pb-auto-ask':pbAutoAsk();return;
-    case 'pb-auto':nextModal();doAuto(id==='keep');break;
-    case 'pb-save-open':pbSaveOpen();return;
-    case 'pb-save':{
-      if(!(S.tp&&S.tp.days.some(isTrain))){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
-      const nm=((document.getElementById('pb-name')||{}).value||'').trim().slice(0,30)||plDefName();
-      if(libSave(nm,planPack(S.tp,nm))){plDelArm=null;nextModal();toast(Tx("In Meine Pläne gespeichert"));render()}
-      return}
+    case 'pb-blank':doBlank();return;
     case 'pb-lib':libOpen=!libOpen;render();return;
     case 'pm-mu':muOpen=!muOpen;render();return;
     case 'pm-pls':plsOpen=!plsOpen;render();return;
@@ -10168,7 +10271,7 @@ document.addEventListener('click',e=>{
     case 'rt-save':rtSave();return;
     case 'rc-test':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>openTest([id]),50);return;
     case 'rc-ch':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());if(!online){toast(Tx("Melde dich an, um Freunde herauszufordern"));return}recSel=id;setTimeout(()=>chNewModal(),50);return;
-    case 'tp-setgo':{tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
+    case 'tp-setgo':{plsOpen=true;tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
     case 'kd':kOpen=kOpen===id?'':id;render();return;
     case 'sug-less':{sugAll=false;render();const b=document.getElementById('sugbox');if(b)window.scrollBy(0,b.getBoundingClientRect().top-60);return}
     case 'sug-all':sugAll=true;break;
@@ -10181,10 +10284,10 @@ document.addEventListener('click',e=>{
       const nm=((document.getElementById('rn-name')||{}).value||'').trim().slice(0,30);
       if(!nm){toast(Tx("Gib einen Namen ein"));return}
       if(rnT.k==='day'){const d=S.tp&&S.tp.days[tpDay];if(isTrain(d))d.n=nm}
-      else if(rnT.k==='pl'){const x=libL().find(y=>y.id===rnT.id);if(x)x.n=nm}
+      else if(rnT.k==='pl'){const x=libL().find(y=>y.id===rnT.id);if(x){x.n=nm;try{const o=JSON.parse(b64d(x.p));o.w=nm;x.p=b64e(JSON.stringify(o))}catch(e){}}}
       else if(rnT.k==='dl'){const x=dlL().find(y=>y.id===rnT.id);if(x)x.n=nm}
-      const k=rnT.k;rnT=null;
-      nextModal();syncTraining();save();toast(Tx("Umbenannt"));if(k==='dl')dlOpen();break}
+      const k=rnT.k,rid=rnT.id;rnT=null;
+      nextModal();syncTraining();save();toast(Tx("Umbenannt"));if(k==='dl'){tplEd=true;tplOpen()}if(k==='pl')plView(rid);break}
     case 'dl-save':{
       const d=S.tp&&S.tp.days[tpDay];
       if(!isTrain(d))return;
@@ -10192,11 +10295,9 @@ document.addEventListener('click',e=>{
       const nm=((document.getElementById('dl-name')||{}).value||'').trim().slice(0,30)||d.n;
       const st=dayStats(d);
       dlL().unshift({id:uid(),n:nm,at:dayKey(),c:st.n,s:st.sets,mu:dayMuKeys(d).slice(0,4),p:planPack({set:S.tp.set,days:[d].concat([1,2,3,4,5,6].map(restDay))},nm)});
-      nextModal();save();toast(Tx("Tag gespeichert"));break}
-    case 'dl-open':dlArm=null;dlOpen();return;
-    case 'dl-del':{
-      if(dlArm!==id){dlArm=id;nextModal();dlOpen();return}
-      dlArm=null;S.dl=dlL().filter(y=>y.id!==id);save();nextModal();dlOpen();toast(Tx("Tag gelöscht"));return}
+      nextModal();save();toast(Tx("Vorlage gespeichert"));break}
+    case 'dl-open':tplEd=true;tplArm=null;tplOpen();return;
+    case 'dl-del':tplArm=null;S.dl=dlL().filter(y=>y.id!==id);if(!S.dl.length)tplEd=false;save();tplRe();toast(Tx("Vorlage gelöscht"));return;
     case 'dl-load':{
       const x=dlL().find(y=>y.id===id);if(!x||!S.tp)return;
       if(!planUnpack(x.p)){toast(Tx("Beschädigt"));return}
@@ -10223,7 +10324,7 @@ document.addEventListener('click',e=>{
       const d=S.tp&&S.tp.days[tpDay],x=d&&d.ex.find(y=>y.id===id),e=x&&exOf(x.e);
       pk={mode:'rep',id,cat:e?e.c:'all',mine:true,q:'',nw:false};pkRender();break;
     }
-    case 'pk-close':pk=null;pkRender();break;
+    case 'pk-close':if(pk&&pk.ad&&Object.keys(pk.ad).length){tpEdit=true;tpOpenEx=null}pk=null;pkRender();break;
     case 'pk-cat':if(!pk)return;pk.cat=id;pkRender();return;
     case 'pk-place':{if(!pk||!S.tp||!S.tp.set)return;if(!PLACES.some(p=>p[0]===id))return;S.tp.set.place=id;pk.mine=true;pk.og=null;save();pkRender();return}
     case 'pk-eq':if(!pk)return;pk.mine=!pk.mine;pkRender();return;
@@ -10253,6 +10354,7 @@ document.addEventListener('click',e=>{
       const w=f.m==='kg'?Number(String(f.w).replace(',','.')):0;
       if(w>0&&w<=1000){if(!S.exl)S.exl={};S.exl[e.id]=Object.assign({s:[],up:0,at:dayKey()},S.exl[e.id]||{},{w:Math.round(w*10)/10})}
       if(ed){pk=null;pkRender();syncTraining();save();toast(Tx("Gespeichert"));break}
+      if(pk.mode==='add'){pk.nw=false;pk.f=null;pk.q='';pkPick(e.id);const dd=S.tp.days[tpDay],xx=dd.ex.find(y=>pk.ad&&y.id===pk.ad[e.id]);if(xx){xx.s=s;xx.r=r;syncTraining();save()}pkRender();return}
       if(!pkPick(e.id))return;
       {const dd=S.tp.days[tpDay],xx=dd&&dd.ex[dd.ex.length-1];if(xx&&xx.e===e.id){xx.s=s;xx.r=r;syncTraining();save()}}
       break;
@@ -10281,12 +10383,8 @@ document.addEventListener('click',e=>{
     case 'tps-mg':{const d=tpDraft();if(!MG[id])break;d.mg=d.mg||[];const i=d.mg.indexOf(id);if(i>=0)d.mg.splice(i,1);else{if(d.mg.length>=2)d.mg.shift();d.mg.push(id)}d.vr=recVar(d);break}
     case 'tps-var':{const d=tpDraft(),sv=SPLITS[d.split]||SPLITS.fb;d.vr=sv.vs&&sv.vs[Number(id)]?Number(id):0;break}
     case 'tps-split':{const d=tpDraft();if(!SPLITS[id])break;d.split=id;d.vr=recVar(d);break}
-    case 'tp-setopen':tpSetOpen=!tpSetOpen;tpd=null;break;
-    case 'tp-gen':{
-      if(S.tp&&tpArm!=='gen'){tpArm='gen';break}
-      S.tp=genPlan(tpDraft());tpd=null;tpArm=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());
-      syncTraining();save();toast(Tx("Plan erstellt"));break;
-    }
+    case 'tp-setopen':tpSetOpen=!tpSetOpen;tpMore=false;tpd=null;render();{const e=document.getElementById(tpSetOpen?'plnew':'pllib');if(e)window.scrollBy(0,e.getBoundingClientRect().top-70)}return;
+    case 'tp-gen':plAuto();return;
     case 'help':{const hp=HELP[id];if(hp)modal({title:hp[0],body:'<p>'+esc(hp[1])+'</p>',btn:Tx("Verstanden")});return}
     case 'wk-toggle':wkOpen=!wkOpen;break;
     case 'go-konto':tab='konto';form=null;profId=null;break;
