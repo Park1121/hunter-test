@@ -2499,15 +2499,29 @@ body.qsopen{overflow:hidden}
 
 /* Fortschritt */
 .pg2{padding:2px 0 16px}
-.pgt{display:flex;gap:28px;margin-bottom:18px}
-.pgt b{display:block;font-family:var(--f-d);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.pgt span{font-size:13px;color:var(--dim)}
-.pgw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end}
-.pgw>div{display:grid;justify-items:center;gap:5px}
-.pgw em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--dim)}
-.pgw i{display:block;width:100%;max-width:34px;border-radius:8px;background:#34344a}
-.pgw .full i{background:var(--grad)}
-.pgw .now em{color:var(--fg)}
+.pgt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.pgk{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:20px;padding:14px;min-width:0}
+.pgk svg{flex:none;width:50px;height:50px}
+.pgk>div{min-width:0}
+.pgk b{display:block;font-family:var(--f-d);font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.pgk b small{font-size:17px;font-weight:600;color:var(--dim)}
+.pgk span{display:block;font-size:12.5px;line-height:1.2;color:var(--dim);margin-top:3px}
+.pgr circle{fill:none;stroke:#34344a;stroke-width:6}
+.pgr .v{stroke:url(#pgG);stroke-linecap:round}
+.pgr path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.pgf .o{fill:#3a3a50}.pgf .n{fill:#55556e}
+.hot .pgf .o{fill:url(#pgF)}.hot .pgf .n{fill:#ffe08a}
+.pgk.hot{background:linear-gradient(135deg,rgba(255,140,90,.16),rgba(255,107,138,.07)),var(--panel2)}
+.hot .pgf{transform-origin:50% 100%;animation:pgf .6s ease-out}
+@keyframes pgf{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hot .pgf{animation:none}}
+.pgw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.pgw>div{display:grid;justify-items:center;gap:6px}
+.pgw i{display:flex;align-items:flex-end;width:100%;max-width:36px;height:76px;border-radius:12px;background:#23232f;overflow:hidden}
+.pgw u{display:flex;align-items:flex-start;justify-content:center;width:100%;border-radius:12px;text-decoration:none;font-style:normal;font-size:13px;font-weight:700;padding-top:4px;box-sizing:border-box;color:#0b0b12}
+.pgw .part u{background:#8fd0ff73;color:#fff}
+.pgw .full u{background:var(--grad)}
+.pgw .now i{box-shadow:0 0 0 1.5px var(--sakura)}
 .pgw small{font-size:11px;color:var(--dim);height:14px;white-space:nowrap}
 .pgw .now small{color:var(--sakura);font-weight:600}
 .pgh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 2px}
@@ -2723,7 +2737,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v106-test';
+const APP_V='v107-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -6957,8 +6971,10 @@ function viewTrain(){
   const N=8,wk=weekKeys(N),cnt=wk.map(w=>tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).length),pl=trainDays(),now=cnt[N-1],mx=Math.max(pl,3,...cnt);
   const all=weekKeys(52).map(w=>tl.some(e=>e.d>=w&&e.d<=addDays(w,6)));
   let ws=0;for(let i=51;i>=0;i--){if(all[i])ws++;else if(i<51)break}
-  let h='<div class="pg2"><div class="pgt"><div><b>'+(pl?Tx("{0} von {1}",now,pl):now)+'</b><span>'+Tx("Trainings diese Woche")+'</span></div>'+(ws>1?'<div><b>'+ws+'</b><span>'+Tx("Wochen in Folge")+'</span></div>':'')+'</div>'
-    +'<div class="pgw" role="img" aria-label="'+esc(Tx("Trainings pro Woche: {0}",cnt.join(', ')))+'">'+cnt.map((n,i)=>'<div class="'+(n&&(!pl||n>=pl)?'full':'')+(i===N-1?' now':'')+'"><em>'+(n||'')+'</em><i style="height:'+Math.max(4,Math.round(n/mx*64))+'px"></i><small>'+(i===N-1?Tx("Jetzt"):i%2?shortD(wk[i]):'')+'</small></div>').join('')+'</div>';
+  const C=2*Math.PI*22,pc=pl?Math.min(1,now/pl):(now?1:0),on=ws>0;
+  let h='<div class="pg2"><div class="pgt"><div class="pgk"><svg class="pgr" viewBox="0 0 54 54" aria-hidden="true"><defs><linearGradient id="pgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec4"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient></defs><circle cx="27" cy="27" r="22"/>'+(pc?'<circle class="v" cx="27" cy="27" r="22" stroke-dasharray="'+(C*pc).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 27 27)"/>':'')+(pc>=1?'<path d="M19 27.5l5.500 5.500 11-12"/>':'')+'</svg><div><b>'+now+(pl?'<small>/'+pl+'</small>':'')+'</b><span>'+Tx("Diese Woche")+'</span></div></div>'
+    +'<div class="pgk'+(on?' hot':'')+'"><svg class="pgf" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="pgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b8a"/><stop offset="1" stop-color="#ffa14a"/></linearGradient></defs><path class="o" d="M25 2c2 10 17 16 17 32a18 18 0 0 1-36 0c0-8 4-13 8-17 0 5 2 8 5 9 1-9 1-16 6-24z"/><path class="n" d="M25 27c1 5 8 8 8 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 2 1 4 3 4 1-4 1-8 3-12z"/></svg><div><b>'+ws+'</b><span>'+(ws===1?Tx("Woche in Folge"):Tx("Wochen in Folge"))+'</span></div></div></div>'
+    +'<div class="pgw" role="img" aria-label="'+esc(Tx("Trainings pro Woche: {0}",cnt.join(', ')))+'">'+cnt.map((n,i)=>'<div class="'+(n?(!pl||n>=pl?'full':'part'):'')+(i===N-1?' now':'')+'"><i><u style="height:'+(n?Math.max(30,Math.round(n/mx*100)):0)+'%">'+(n||'')+'</u></i><small>'+(i===N-1?Tx("Jetzt"):i%2?shortD(wk[i]):'')+'</small></div>').join('')+'</div>';
   const G=exGains(),n=exProg().length;
   h+='<div class="pgh"><b>'+Tx("Stärker geworden")+'</b><span>'+Tx("Letzte 4 Wochen")+'</span></div>'
     +(G.length?G.map(o=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(o.p.id)+'"><span><b>'+esc(o.p.e.n)+'</b><small>'+o.a+'</small></span><em class="up">'+o.d+'</em></button>').join(''):'<p class="dim pge">'+Tx("Sobald du dich bei einer Übung steigerst, erscheint sie hier.")+'</p>');
