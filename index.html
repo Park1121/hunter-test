@@ -2848,7 +2848,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v117-test';
+const APP_V='v118-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5066,7 +5066,10 @@ function planMap(days,cx,set){
   const fm=focMus(set),sh=a=>a.length>4?a.slice(0,3).concat(Tx("{0} weitere",a.length-3)):a;
   const lw=Object.keys(MU_REC).filter(k=>MU[k]&&!MU_MIN[k]&&lv(k)<2).sort((a,b)=>(p[a]||0)/muRec(a,set)[0]-(p[b]||0)/muRec(b,set)[0]||muRec(b,set)[0]-muRec(a,set)[0]);
   const low=sh(lw.filter(k=>!fm||fm.has(k)).map(k=>MU[k])),off=sh(lw.filter(k=>fm&&!fm.has(k)).map(k=>MU[k]));
-  const tx=[fm?Tx("Fokus: {0}",focTxt(set)):'',low.length?Tx("Kommt zu kurz: {0}",low.join(', ')):'',off.length?Tx("Durch den Fokus kaum dabei: {0}",off.join(', ')):'',!low.length&&!off.length?Tx("Alle Muskeln sind dabei"):''].filter(Boolean);
+  /* eigener Plan: nur zeigen, was drin ist, nichts bemaengeln */
+  const top=Object.keys(MU_REC).filter(k=>MU[k]&&!MU_MIN[k]&&lv(k)>=2).sort((a,b)=>(p[b]||0)-(p[a]||0)).map(k=>MU[k]);
+  const tx=set&&set.own?[top.length?Tx("Trainiert vor allem: {0}",sh(top).join(', ')):'',lw.length?Tx("Kaum dabei: {0}",sh(lw.map(k=>MU[k])).join(', ')):Tx("Alle Muskeln sind dabei")].filter(Boolean)
+    :[fm?Tx("Fokus: {0}",focTxt(set)):'',low.length?Tx("Kommt zu kurz: {0}",low.join(', ')):'',off.length?Tx("Durch den Fokus kaum dabei: {0}",off.join(', ')):'',!low.length&&!off.length?Tx("Alle Muskeln sind dabei"):''].filter(Boolean);
   return '<div class="pmap" role="img" aria-label="'+esc(tx.join('. '))+'"><div class="mmf"><div>'+fig('front')+'</div><div>'+fig('back')+'</div></div><div class="mmlg"><span class="l0">'+Tx("Nicht trainiert")+'</span><span class="l1">'+Tx("Wenig")+'</span><span class="l2">'+Tx("Gut")+'</span><span class="l3">'+Tx("Stark")+'</span></div><div class="pmlo">'+tx.join('<br>')+'</div></div>';
 }
 function planBody(days,cx,set){
@@ -7466,6 +7469,13 @@ const MU_MIN={trap:1,uruecken:1,unterarm:1,seite:1};
 const MU_REC={brust:1,lat:1,schulter:1,bizeps:1,trizeps:1,bauch:1,quad:1,hamstring:1,gesaess:1,wade:1,uruecken:1,trap:1,unterarm:1,seite:1};
 const muGoal=set=>({anf:10,mid:12,adv:14})[(set&&set.level)||(S.prof&&S.prof.level)]||10;
 const muSet=()=>S.tp&&S.tp.set?(S.tp.blank||(plActive()||{}).ow?Object.assign({},S.tp.set,{own:1}):S.tp.set):null;
+/* true, wenn der eigene Plan diesen Muskel kaum trainiert */
+function muOff(k){
+  const s=muSet();if(!s||!s.own||!S.tp.days.some(isTrain))return false;
+  let v=0;S.tp.days.forEach(d=>{if(isTrain(d))v+=dayMuPts(d)[k]||0});
+  const c=s.cyc,nt=S.tp.days.filter(isTrain).length;if(c&&c.on>0&&c.off>0)v=v*7*c.on/(c.on+c.off)/nt;
+  return v<muRec(k,s)[0]*.4;
+}
 function muRec(k,set){
   if(MU_MIN[k])return [5,12];
   set=set||muSet();const g=muGoal(set),f=focMus(set),n=f&&!f.has(k)?Math.round(g/2):g;return [n,n+8];
@@ -7595,7 +7605,7 @@ function viewMuskel(){
     const k=mSel,lv=muLv(st.pts[k]||0,k),av=muAvg(st.pts[k]||0),gl=muRec(k)[0],dl=Object.values(st.det[k]||{}).sort((x,y)=>(y.pw>=.7)-(x.pw>=.7)||y.n-x.n),n=dl.filter(r=>r.pw>=.7).reduce((q,r)=>q+r.n,0);
     const mn=MU_MIN[k],rest=Math.ceil(gl-av-.01),ok=rest<=0;
     h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div>'
-      +(wk&&!mn?'<div class="kgg'+(ok?' ok':'')+'"><i><u style="width:'+Math.max(av>0?4:0,Math.min(100,Math.round(av/gl*100)))+'%"></u></i><span>'+(ok?Tx("Wochenziel erreicht")+' ✓':rest===1?Tx("Noch 1 Satz bis zum Wochenziel"):Tx("Noch {0} Sätze bis zum Wochenziel",rest))+'</span></div>':'')
+      +(wk&&!mn&&!ok&&muOff(k)?'<p class="kgo">'+Tx("Nicht in deinem Plan")+'</p>':wk&&!mn?'<div class="kgg'+(ok?' ok':'')+'"><i><u style="width:'+Math.max(av>0?4:0,Math.min(100,Math.round(av/gl*100)))+'%"></u></i><span>'+(ok?Tx("Wochenziel erreicht")+' ✓':rest===1?Tx("Noch 1 Satz bis zum Wochenziel"):Tx("Noch {0} Sätze bis zum Wochenziel",rest))+'</span></div>':'')
       +'<p>'+[K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong>':'',!wk&&n?(n===1?Tx("1 Satz"):Tx("{0} Sätze",n)):'',mn?Tx("arbeitet meist nebenbei mit"):''].filter(Boolean).join(' · ')+'</p>'
       +(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.q?'<small>'+(r.q===r.n?Tx("aus Quests"):Tx("davon {0} aus Quests",r.q))+'</small>':'')+'</span><em'+(r.pw<.7?' class="hm">'+Tx("hilft mit"):'>'+(r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n)))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
   }else h+='<p class="dim kgh">'+Tx("Tippe auf einen Muskel für Details.")+'</p>';
