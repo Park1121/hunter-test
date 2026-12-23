@@ -2501,6 +2501,10 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .pgr path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .pgf .o{fill:#3a3a50}.pgf .n{fill:#55556e}
 .hot .pgf .o{fill:url(#pgF)}.hot .pgf .n{fill:#ffe08a}
+.pgy{margin-top:10px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.pgy div{background:var(--panel2);border-radius:20px;padding:14px 16px}
+.pgy b{display:block;font-family:var(--f-d);font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.pgy span{display:block;font-size:13px;color:var(--dim);margin-top:3px}
 .pgk.hot{background:linear-gradient(135deg,rgba(255,140,90,.16),rgba(255,107,138,.07)),var(--panel2)}
 .hot .pgf{transform-origin:50% 100%;animation:pgf .6s ease-out}
 @keyframes pgf{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:none}}
@@ -2890,7 +2894,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v129-test';
+const APP_V='v130-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7279,6 +7283,20 @@ function exAllOpen(){
   modal({title:Tx("Alle Übungen"),nobtn:true,body:(P.length>8?'<input type="search" class="exq" placeholder="'+esc(Tx("Übung suchen"))+'" aria-label="'+esc(Tx("Übung suchen"))+'" oninput="const q=this.value.trim().toLowerCase();document.querySelectorAll(\'#modal .exr\').forEach(b=>{b.hidden=!b.dataset.n.includes(q)})">':'')
     +'<div class="exl">'+P.map(p=>'<button type="button" class="exr" data-act="ex-from" data-id="'+esc(p.id)+'" data-n="'+esc(p.e.n.toLowerCase())+'"><span><b>'+esc(p.e.n)+'</b><small>'+agoTxt(p.last)+'</small></span><em>'+exVal(p.e,p.cur)+'</em></button>').join('')+'</div><div class="btnrow"><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button></div>'});
 }
+/* Volle Wochen: am Wochenende festgehalten, mit dem Ziel von damals. Alte Wochen einmalig aus dem Verlauf, mit dem heutigen Ziel */
+function fwInit(){
+  if(Array.isArray(S.fw))return;
+  const pl=trainDays();if(!pl){return}
+  const c={},w0=weekStart();(S.tlog||[]).forEach(e=>{const w=addDays(e.d,-wdOf(e.d));c[w]=(c[w]||0)+1});
+  S.fw=Object.keys(c).filter(w=>w<w0&&c[w]>=pl).sort();
+}
+function yearHtml(tl,now,pl){
+  fwInit();
+  const y=dayKey().slice(0,4),n=tl.filter(e=>e.d.slice(0,4)===y).length,yr=w=>addDays(w,3).slice(0,4);
+  const f=(S.fw||[]).filter(w=>yr(w)===y).length+(pl&&now>=pl&&yr(weekStart())===y?1:0);
+  const t=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
+  return '<div class="pgh"><b>'+Tx("Dein Jahr")+'</b><span>'+y+'</span></div><div class="pgy">'+t(n,n===1?Tx("Training"):Tx("Trainings"))+(pl||f?t(f,f===1?Tx("volle Woche"):Tx("volle Wochen")):'')+'</div>';
+}
 function viewTrain(){
   const tl=S.tlog||[];
   if(!tl.length)return '<p class="dim" style="margin:4px 0 14px">'+Tx("Nach deinem ersten Training siehst du hier deine Entwicklung.")+'</p>';
@@ -7294,7 +7312,7 @@ function viewTrain(){
   h+='<div class="pgh"><b>'+Tx("Stärker geworden")+'</b><span>'+Tx("Letzte 4 Wochen")+'</span></div>'
     +(G.length?G.map(o=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(o.p.id)+'"><span><b>'+esc(o.p.e.n)+'</b><small>'+o.a+'</small></span><em class="up">'+o.d+'</em></button>').join(''):'<p class="dim pge">'+Tx("Sobald du dich bei einer Übung steigerst, erscheint sie hier.")+'</p>');
   if(n)h+='<button type="button" class="btn ghost pga" data-act="ex-all">'+Tx("Alle Übungen ({0})",n)+'</button>';
-  return h+'</div>';
+  return h+yearHtml(tl,now,pl)+'</div>';
 }
 const weekKeys=n=>{const w=weekStart();return Array.from({length:n},(_,i)=>addDays(w,-7*(n-1-i)))};
 /* Wunschziele */
@@ -9745,7 +9763,7 @@ function rollover(){
     if(!S.cnt)S.cnt={};
     {
       const w0=addDays(S.lastDay,-wdOf(S.lastDay)),w1=addDays(w0,6);
-      if(t>w1&&trainDays()>0&&(S.tlog||[]).filter(e=>e.d>=w0&&e.d<=w1).length>=trainDays())S.cnt.pw=(S.cnt.pw||0)+1;
+      if(t>w1&&trainDays()>0&&(S.tlog||[]).filter(e=>e.d>=w0&&e.d<=w1).length>=trainDays()){S.cnt.pw=(S.cnt.pw||0)+1;fwInit();if(!S.fw.includes(w0))S.fw.push(w0)}
     }
     let amulet=0;
     if(failed>0&&S.items&&S.items.shield>0){amulet=Math.min(failed,S.items.shield);S.items.shield-=amulet;failed-=amulet}
