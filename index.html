@@ -2848,7 +2848,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v116-test';
+const APP_V='v117-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3361,6 +3361,52 @@ function pickEx(f,set){
   if(fo==='str'){let k=0;out.forEach(x=>{const e=EXM[x.e];if(e.m==='kg'&&e.t==='c'){x.r=k<2?5:6;x.s=set.level==='anf'?(k<2?4:3):(k<2?5:4);k++}})}
   return out;
 }
+/* ---------- Fokus: diese Muskeln haben das volle Wochenziel, die anderen das halbe ---------- */
+function focMus(set){
+  if(!set||set.own)return null;
+  const o=new Set(),ad=a=>a.forEach(k=>o.add(k));
+  if(set.foc==='aes')ad(['schulter','bizeps','trizeps','gesaess']);
+  else if(set.foc==='str')ad(['brust','lat','schulter','quad','hamstring','gesaess']);
+  else if(set.foc==='mus')(set.mg||[]).forEach(g=>{if(MG[g])ad(MG[g].mu)});
+  if(set.split==='bro'&&(set.vr|0)===1)ad(['brust','lat','schulter','bizeps','trizeps']);
+  if(set.split==='bro'&&(set.vr|0)===2)ad(['quad','hamstring','gesaess','wade']);
+  Object.keys(MU_MIN).forEach(k=>o.delete(k));
+  return o.size?o:null;
+}
+/* Nach dem Bauen: Luecken schliessen, ohne dass die Einheit laenger wird. Erst Saetze erhoehen, dann ergaenzen, sonst Ueberfluessiges tauschen */
+const FILLX={wade:['wade_maschine','wadenheben','wade_einbein'],hamstring:['beinbeuger','rdl_kh','rdl_ein'],quad:['beinstrecker','goblet','kniebeuge','wandsitzen'],gesaess:['hip_thrust','glute_bridge','einbein_bridge'],trizeps:['trizeps_druecken','trizeps_kh','band_trizeps','bankdips','enge_ls','diamond'],bizeps:['bizeps_kh','kabel_curl','band_curl','chin_ups'],schulter:['seitheben','band_seitheben','schulter_kh','pike'],bauch:['crunches','beinheben','plank','deadbug'],lat:['latzug','rudern_kh','band_latzug','australian','tischrudern'],brust:['kh_bankdruecken','fliegende','liegestuetze','knie_liegestuetze']};
+const FILLD={wade:/^(legs|lower|fb)/,hamstring:/^(legs|lower|fb)/,quad:/^(legs|lower|fb)/,gesaess:/^(legs|lower|fb)/,trizeps:/^(push|chest|arms|upper|fb)/,bizeps:/^(pull|back|arms|upper|fb)/,schulter:/^(push|delts|chest|upper|fb)/,bauch:/^(legs|lower|delts|fb|push|cardio)/,lat:/^(pull|back|upper|fb)/,brust:/^(push|chest|upper|fb)/};
+function fillPlan(days,set){
+  const fm=focMus(set),av=eqSet(set),lim=limsOf(),smax=set.level==='anf'?3:4;
+  const cap=Math.min(9,(({15:3,30:4,45:5,60:6})[set.time]||5)+(set.foc==='aes'?1:0));
+  const need={};Object.keys(FILLX).forEach(k=>{need[k]=muRec(k,set)[0]*(fm&&fm.has(k)?.8:.55)});
+  const sum=()=>{const p={};days.forEach(d=>{if(isTrain(d)){const q=dayMuPts(d);Object.keys(q).forEach(k=>{p[k]=(p[k]||0)+q[k]})}});return p};
+  const usable=id=>{const e=EXM[id];return e&&av.has(e.q)&&!(e.x||[]).some(x=>lim.includes(x))},dead=new Set();
+  for(let it=0;it<24;it++){
+    const p=sum(),k=Object.keys(need).filter(x=>!dead.has(x)&&(p[x]||0)<need[x]-.01).sort((a,b)=>(p[a]||0)/need[a]-(p[b]||0)/need[b])[0];
+    if(!k)break;
+    const D=days.filter(d=>isTrain(d)&&FILLD[k].test(d.f));let ok=false;
+    /* a) vorhandene Uebung: ein Satz mehr */
+    const up=[];D.forEach(d=>d.ex.forEach(x=>{const e=EXM[x.e];if(e&&(e.m==='kg'||e.m==='bw')&&muW(e)[k]===1&&x.s<smax+(k==='wade'?1:0))up.push(x)}));
+    if(up.length){up.sort((a,b)=>a.s-b.s)[0].s++;continue}
+    /* b) neue Uebung, wo noch Platz ist */
+    const free=id=>d=>!d.ex.some(x=>x.e===id||(k==='wade'&&muW(EXM[x.e]).wade===1&&EXM[x.e].c==='beine'));
+    for(const id of FILLX[k].filter(usable)){
+      const c=D.filter(free(id)).sort((a,b)=>a.ex.length-b.ex.length);if(!c.length)continue;
+      if(c[0].ex.length<cap){c[0].ex.push(mkEntry(id,set));ok=true;break}
+      /* c) tauschen: nur etwas, dessen Muskeln danach immer noch genug haben */
+      for(const d of c){
+        const i=d.ex.map((x,i)=>i).reverse().find(i=>{if(i<2)return false;const x=d.ex[i],e=EXM[x.e];if(!e||e.c==='ausdauer')return false;const w=muW(e);return Object.keys(w).every(m=>!need[m]||(p[m]||0)-x.s*w[m]>=need[m])});
+        if(i!=null){d.ex[i]=mkEntry(id,set);ok=true;break}
+      }
+      if(ok)break;
+    }
+    if(!ok)dead.add(k);
+  }
+  /* Waden und Bauch immer am Ende der Einheit */
+  const last=x=>{const e=EXM[x.e];if(!e||e.c==='ausdauer')return 0;const w=muW(e);return w.bauch===1&&e.c==='rumpf'?2:w.wade===1?1:0};
+  days.forEach(d=>{if(isTrain(d)&&d.f!=='cardio'&&d.f!=='mobility')d.ex=d.ex.map((x,i)=>[x,i]).sort((a,b)=>last(a[0])-last(b[0])||a[1]-b[1]).map(a=>a[0])});
+}
 const restDay=()=>({t:0,f:'',n:'Ruhetag',ex:[]});
 const mkDay=(f,set)=>({t:1,f,n:FOC[f].n,ex:pickEx(f,set)});
 function genPlan(set){
@@ -3369,6 +3415,7 @@ function genPlan(set){
   const days=[];for(let i=0;i<7;i++)days.push(restDay());
   seq.forEach((f,i)=>{days[pos[i]]=mkDay(f,set)});
   if(set.foc==='mus')applyMus(days,set);
+  if(set.foc!=='str')fillPlan(days,set);
   return {v:1,set,days,at:dayKey()};
 }
 /* Alten Wochenplan (Quests pro Tag) in den neuen Plan übernehmen */
@@ -5009,14 +5056,18 @@ function plTake(){
   plShow();toast(Tx("„{0}“ ist jetzt dein Plan",(plActive()||{}).n||S.tp.nm));
 }
 /* Muskelkarte eines Plans: Saetze pro Woche, gleiche Stufen und Farben wie unter Muskeln */
+const focTxt=set=>{const f=focMus(set);return f?[...f].map(k=>MU[k]).join(', '):''};
 function planMap(days,cx,set){
   const p={};let f=1;const c=set&&set.cyc,nt=days.filter(isTrain).length;
   if(c&&c.on>0&&c.off>0&&nt)f=7*c.on/(c.on+c.off)/nt;
   days.forEach(d=>{if(isTrain(d)){const q=dayMuPts(d,cx);Object.keys(q).forEach(k=>{p[k]=(p[k]||0)+q[k]*f})}});
-  const lv=k=>{const v=p[k]||0,r=muRec(k)[0];return v<=0?0:v<r*.4?1:v<r?2:3},sx=bView()==='f'?'f':'m',w=MU_VB[0],hh=MU_VB[1];
+  const lv=k=>{const v=p[k]||0,r=muRec(k,set)[0];return v<=0?0:v<r*.4?1:v<r?2:3},sx=bView()==='f'?'f':'m',w=MU_VB[0],hh=MU_VB[1];
   const fig=s=>'<svg class="mmap" viewBox="0 0 '+w+' '+hh+'" aria-hidden="true"><defs><clipPath id="pcl-'+s+sx+'"><path d="'+MU_S[sx][s]+'"/></clipPath></defs><image class="mbi" href="img/body-'+s+(sx==='f'?'-f':'')+'.webp" x="0" y="0" width="'+w+'" height="'+hh+'"/>'+MU_P[sx][s].map(m=>'<g clip-path="url(#pcl-'+s+sx+')" class="mu l'+lv(m[0])+'"><path d="'+m[1]+'"/><path d="'+m[2]+'"/></g>').join('')+'</svg>';
-  const lw=Object.keys(MU_REC).filter(k=>MU[k]&&!MU_MIN[k]&&lv(k)<2).sort((a,b)=>(p[a]||0)/muRec(a)[0]-(p[b]||0)/muRec(b)[0]||muRec(b)[0]-muRec(a)[0]).map(k=>MU[k]),low=lw.length>4?lw.slice(0,3).concat(Tx("{0} weitere",lw.length-3)):lw;
-  return '<div class="pmap" role="img" aria-label="'+esc(low.length?Tx("Kommt zu kurz: {0}",low.join(', ')):Tx("Alle Muskeln sind dabei"))+'"><div class="mmf"><div>'+fig('front')+'</div><div>'+fig('back')+'</div></div><div class="mmlg"><span class="l0">'+Tx("Nicht trainiert")+'</span><span class="l1">'+Tx("Wenig")+'</span><span class="l2">'+Tx("Gut")+'</span><span class="l3">'+Tx("Stark")+'</span></div><div class="pmlo">'+(low.length?Tx("Kommt zu kurz: {0}",low.join(', ')):Tx("Alle Muskeln sind dabei"))+'</div></div>';
+  const fm=focMus(set),sh=a=>a.length>4?a.slice(0,3).concat(Tx("{0} weitere",a.length-3)):a;
+  const lw=Object.keys(MU_REC).filter(k=>MU[k]&&!MU_MIN[k]&&lv(k)<2).sort((a,b)=>(p[a]||0)/muRec(a,set)[0]-(p[b]||0)/muRec(b,set)[0]||muRec(b,set)[0]-muRec(a,set)[0]);
+  const low=sh(lw.filter(k=>!fm||fm.has(k)).map(k=>MU[k])),off=sh(lw.filter(k=>fm&&!fm.has(k)).map(k=>MU[k]));
+  const tx=[fm?Tx("Fokus: {0}",focTxt(set)):'',low.length?Tx("Kommt zu kurz: {0}",low.join(', ')):'',off.length?Tx("Durch den Fokus kaum dabei: {0}",off.join(', ')):'',!low.length&&!off.length?Tx("Alle Muskeln sind dabei"):''].filter(Boolean);
+  return '<div class="pmap" role="img" aria-label="'+esc(tx.join('. '))+'"><div class="mmf"><div>'+fig('front')+'</div><div>'+fig('back')+'</div></div><div class="mmlg"><span class="l0">'+Tx("Nicht trainiert")+'</span><span class="l1">'+Tx("Wenig")+'</span><span class="l2">'+Tx("Gut")+'</span><span class="l3">'+Tx("Stark")+'</span></div><div class="pmlo">'+tx.join('<br>')+'</div></div>';
 }
 function planBody(days,cx,set){
   const nm={};cx.forEach(e=>{nm[e.id]=e});const eo=k=>hasOwn(EXM,k)?EXM[k]:nm[k]||exOf(k),cy=set&&set.cyc&&set.cyc.on;
@@ -5036,7 +5087,7 @@ function plView(id){
   plSync();
   const x=libL().find(y=>y.id===id);if(!x)return;
   const pl=planUnpack(x.p),on=!!(S.tp&&S.tp.lid===id);
-  let b=pl?'<p class="dim" style="margin-bottom:10px">'+(on?'<span class="plon">'+Tx("Aktiv")+'</span> ':'')+plMeta(x,pl)+'</p>'+planBody(pl.days,pl.cx,x.st||pl.set):'<p class="dim">'+Tx("Dieser Plan ist beschädigt")+'</p>';
+  let b=pl?'<p class="dim" style="margin-bottom:10px">'+(on?'<span class="plon">'+Tx("Aktiv")+'</span> ':'')+plMeta(x,pl)+'</p>'+planBody(pl.days,pl.cx,x.ow?Object.assign({},x.st||pl.set,{own:1}):x.st||pl.set):'<p class="dim">'+Tx("Dieser Plan ist beschädigt")+'</p>';
   b+='<div id="plvA">'+(pl?'<button type="button" class="btn ok pvb" data-act="'+(on?'pl-edit':'pl-act')+'" data-id="'+esc(id)+'">'+(on?Tx("Bearbeiten"):Tx("Diesen Plan verwenden"))+'</button>'+(on?'':'<button type="button" class="btn ghost pvb" data-act="pl-edit" data-id="'+esc(id)+'">'+Tx("Verwenden und bearbeiten")+'</button>'):'')
     +'<div class="pv3">'+(pl?'<button type="button" data-act="pl-ren" data-id="'+esc(id)+'">'+Tx("Umbenennen")+'</button><button type="button" data-act="pl-share" data-id="'+esc(id)+'">'+Tx("Teilen")+'</button>':'')+'<button type="button" class="del" data-act="pl-del" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button></div>';
   sheet({title:x.n,nobtn:true,body:b});
@@ -7413,8 +7464,12 @@ function muDetail(st){
 /* ---------- v39: Analyse ---------- */
 const MU_MIN={trap:1,uruecken:1,unterarm:1,seite:1};
 const MU_REC={brust:1,lat:1,schulter:1,bizeps:1,trizeps:1,bauch:1,quad:1,hamstring:1,gesaess:1,wade:1,uruecken:1,trap:1,unterarm:1,seite:1};
-const muGoal=()=>({anf:10,mid:12,adv:14})[(S.tp&&S.tp.set&&S.tp.set.level)||(S.prof&&S.prof.level)]||10;
-function muRec(k){if(MU_MIN[k])return [5,12];const g=muGoal();return [g,g+8]}
+const muGoal=set=>({anf:10,mid:12,adv:14})[(set&&set.level)||(S.prof&&S.prof.level)]||10;
+const muSet=()=>S.tp&&S.tp.set?(S.tp.blank||(plActive()||{}).ow?Object.assign({},S.tp.set,{own:1}):S.tp.set):null;
+function muRec(k,set){
+  if(MU_MIN[k])return [5,12];
+  set=set||muSet();const g=muGoal(set),f=focMus(set),n=f&&!f.has(k)?Math.round(g/2):g;return [n,n+8];
+}
 const MU_ORD=['brust','lat','schulter','trap','bizeps','trizeps','unterarm','bauch','seite','uruecken','gesaess','quad','hamstring','wade'];
 const MU_RS=[Tx("Nicht trainiert"),Tx("Zu wenig"),Tx("Im Ziel"),Tx("Viel")];
 const muRs=(v,k)=>{const r=muRec(k);return v<.5?0:v<r[0]?1:v>r[1]?3:2};
@@ -7547,7 +7602,7 @@ function viewMuskel(){
   const C=Object.keys(CATN).filter(c=>K.c[c]&&K.c[c].n).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n);
   h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
   h+=C.length?'<div class="kgl">'+C.map(c=>{const g=K.c[c],pc=K.kg?g.kg/K.kg*100:0;return '<div><span>'+esc(CATN[c])+'</span><em>'+(g.kg?kgT(g.kg)+'<small>'+(pc<1?'<1':Math.round(pc))+' %</small>':g.n===1?Tx("1 Satz"):Tx("{0} Sätze",g.n))+'</em>'+(g.kg?'<i><u style="width:'+Math.max(2,Math.round(pc))+'%"></u></i>':'')+'</div>'}).join('')+'</div>':'<p class="dim">'+(wk?Tx("Diese Woche noch kein Training."):Tx("In den letzten 4 Wochen kein Training."))+'</p>';
-  if(wk)h+='<p class="dim kgn">'+Tx("Wochenziel: {0} Sätze pro Muskel, passend zu deiner Erfahrung. Hilft ein Muskel bei einer Übung mit, rechnet die App das automatisch ein.",muGoal())+'</p>';
+  if(wk)h+='<p class="dim kgn">'+(focTxt(muSet())?Tx("Wochenziel: {0} Sätze für deinen Fokus ({1}), {2} für die anderen Muskeln.",muGoal(muSet()),focTxt(muSet()),Math.round(muGoal(muSet())/2)):Tx("Wochenziel: {0} Sätze pro Muskel, passend zu deiner Erfahrung.",muGoal(muSet())))+' '+Tx("Hilft ein Muskel bei einer Übung mit, rechnet die App das automatisch ein.")+'</p>';
   if(C.length)h+='<p class="dim kgn">'+Tx("Gezählt werden abgehakte Sätze aus dem Training und die Übungen aus deinen Quests.")+'</p>';
   if(K.bw)h+=BODY.w?'<p class="dim kgn">'+Tx("Übungen mit Körpergewicht sind geschätzt, mit deinen {0} kg.",fmtK(BODY.w,1))+'</p>'
     :'<div class="kgb"><p>'+Tx("Wie schwer bist du? Dann zählen auch Liegestütze und Klimmzüge mit.")+'</p><div class="acts"><input type="number" inputmode="decimal" step="0.1" id="bw-quick" placeholder="kg" aria-label="'+esc(Tx("Dein Gewicht in kg"))+'"><button type="button" class="btn ok sm" data-act="body-w">'+Tx("Eintragen")+'</button></div></div>';
