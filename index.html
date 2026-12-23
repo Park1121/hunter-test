@@ -2853,7 +2853,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v121-test';
+const APP_V='v122-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3885,7 +3885,21 @@ function cbColl(){
 function cbDeckIds(){
   const C=cbColl(),ids=new Set(C.map(c=>c.id));
   if(!Array.isArray(S.deck)){const tm=new Set(S.team||[]);return C.filter(c=>c.g!=='sh'||tm.has(c.id.slice(2))).map(c=>c.id).slice(0,DECK_MAX)}
-  return S.deck.filter(id=>ids.has(id));
+  return S.deck.filter(id=>ids.has(id)).slice(0,DECK_MAX);
+}
+/* Der laufende Dungeon spielt immer mit dem gewaehlten Deck. Vor der ersten Karte sofort, sonst ab dem naechsten Kampf */
+const cbDeckSig=()=>cbDeckIds().join();
+function cbSync(){
+  const R=S.cb;if(!R||R.st!=='fight'||R.ds===cbDeckSig()||cbDeckIds().length<DECK_MIN)return;
+  const p=cbPlayer();
+  if(R.turn===1&&!R.disc.length&&!R.exh.length&&!R.sum.length&&R.en===p.en&&R.hand.length===p.hand){cbDeal();cbSel=null;save()}
+  else toast(Tx("Dein neues Deck gilt ab dem nächsten Kampf."));
+}
+function cbDeal(){
+  const R=S.cb;
+  if(cbDeckIds().length>=DECK_MIN){R.deck=cbDeck().concat(R.add||[]);R.ds=cbDeckSig()}
+  R.draw=cbShuffle(R.deck.map(c=>Object.assign({},c)));R.hand=[];R.disc=[];R.exh=[];
+  cbDrawN(cbPlayer().hand);
 }
 function cbSumSt(k,r){return {hp:10+6*r,v:k==='kraft'?2+r:k==='beweglichkeit'?1+Math.ceil(r/2):k==='disziplin'?2+r:k==='geist'?1+Math.floor(r/2):2+Math.floor(r/2)}}
 function cbSumTx(k,v){const b='<b>'+v+'</b>';return k==='kraft'?Tx("{0} Schaden",b):k==='beweglichkeit'?Tx("{0} Schaden",b)+' ×2':k==='disziplin'?Tx("{0} Block",b):k==='geist'?Tx("{0} Gift",b):Tx("+{0} Leben",b)}
@@ -3935,7 +3949,7 @@ function cbIntent0(e){
 }
 function vfxPre(){Object.keys(VFX).forEach(k=>{const i=new Image();i.src='img/vfx/'+k+'.webp'})}
 function cbStart(){vfxPre();
-  if(S.cb)return cbOpen();
+  if(S.cb){cbSync();return cbOpen()}
   if((S.keys||0)<1){toast(Tx("Du brauchst einen Schlüssel. Schlüssel gibt es für erledigte Quests."));return}
   const dk=cbDeckIds();if(dk.length<DECK_MIN){toast(Tx("Dein Deck braucht mindestens {0} Karten.",DECK_MIN));return}
   const ri=Math.max(0,Math.min(maxGate(),S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=Math.max(0,Math.min(2,S.cbDf||0));
@@ -3947,8 +3961,8 @@ function cbStart(){vfxPre();
 function cbFight(){
   const R=S.cb,p=cbPlayer();
   R.sum=[];R.e=cbEnemy(R.n);R.e.int=cbIntent(R.e);
-  R.draw=cbShuffle(R.deck.map(c=>Object.assign({},c)));R.hand=[];R.disc=[];R.exh=[];R.blk=0;R.str=0;R.en=p.en;R.turn=1;R.st='fight';R.log='';
-  cbDrawN(p.hand);
+  R.blk=0;R.str=0;R.en=p.en;R.turn=1;R.st='fight';R.log='';
+  cbDeal();
 }
 function cbDrawN(n){const R=S.cb;for(let i=0;i<n;i++){if(!R.draw.length){if(!R.disc.length)break;R.draw=cbShuffle(R.disc);R.disc=[]}R.hand.push(R.draw.pop())}}
 function cbFx(cls,txt,who){const st=document.getElementById('cb-stage');if(!st)return;const f=document.createElement('div');f.className='cbf '+cls+' '+(who||'');f.textContent=txt||'';CBF.push(f);st.appendChild(f);setTimeout(()=>{f.remove();const i=CBF.indexOf(f);if(i>=0)CBF.splice(i,1)},1000)}
@@ -4050,12 +4064,12 @@ function cbAfter(){
 }
 function cbBossPick(i){
   const R=S.cb;if(!R||R.st!=='bosscard')return;
-  const c=R.offer&&R.offer[i];if(c){cbBase();const nc={id:'c'+uid(),k:c.k,r:c.r};S.cards.push(nc);if(Array.isArray(S.deck)&&S.deck.length<DECK_MAX)S.deck.push(nc.id);R.won=c}
+  const c=R.offer&&R.offer[i];if(c){cbBase();const nc={id:'c'+uid(),k:c.k,r:c.r};S.cards.push(nc);R.won=c}
   R.st='won';R.offer=null;save();cbRender();cbVfx('win','pl');
 }
 function cbPick(i){
   const R=S.cb;if(!R||R.st!=='reward')return;
-  if(i>=0&&R.offer[i])R.deck.push(R.offer[i]);else R.hp=Math.min(cbPlayer().max,R.hp+Math.round(cbPlayer().max*.25));
+  if(i>=0&&R.offer[i])(R.add=R.add||[]).push(R.offer[i]);else R.hp=Math.min(cbPlayer().max,R.hp+Math.round(cbPlayer().max*.25));
   R.n++;R.offer=null;cbFight();save();cbRender();
 }
 function cbPvHtml(){
@@ -4086,7 +4100,8 @@ function dkToggle(id){
   let d=cbDeckIds().slice();const C=cbColl(),c=C.find(x=>x.id===id);if(!c)return;
   if(d.includes(id)){if(d.length<=DECK_MIN){toast(Tx("Mindestens {0} Karten im Deck.",DECK_MIN));return}d=d.filter(x=>x!==id)}
   else{if(d.length>=DECK_MAX){toast(Tx("Höchstens {0} Karten im Deck.",DECK_MAX));return}if(c.k==='sum'&&d.filter(x=>x.startsWith('m:')).length>=DECK_SUM){toast(Tx("Höchstens {0} Beschwörungen im Deck.",DECK_SUM));return}d.push(id)}
-  S.deck=d;save();vib(6);dkRender();if(dkvId)dkvRender();
+  const aw=(S.deck||[]).filter(x=>!C.some(c=>c.id===x)&&S.shadows.some(h=>x.slice(2)===h.id));
+  S.deck=d.concat(aw);save();vib(6);dkRender();if(dkvId)dkvRender();
 }
 let dkvId=null;
 const CB_SRC={base:Tx("Grundkarte"),skill:Tx("Fähigkeit, freigeschaltet durch dein Level"),boss:Tx("Belohnung für einen Endboss"),sh:Tx("Karte deines Gefährten")};
@@ -4158,10 +4173,10 @@ function cbRender(){
   if(R.st==='bosscard'){
     mid='<div class="cbov"><h2>'+Tx("Boss besiegt!")+'</h2><p>'+Tx("Wähle eine Karte. Sie bleibt für immer in deiner Sammlung.")+'</p><div class="cbhand pick">'+R.offer.map((c,i)=>cbCardHtml(c,'data-act="cb-bpick" data-id="'+i+'"').replace('class="cbc ','data-d="'+i+'" class="cbc rv'+(c.r>=2?' rare':'')+' ')).join('')+'</div></div>';
   }else if(R.st==='reward'){
-    mid='<div class="cbov"><h2>'+Tx("Sieg!")+'</h2><p>'+Tx("Wähle eine Karte für dein Deck.")+'</p><div class="cbhand pick">'+R.offer.map((c,i)=>cbCardHtml(c,'data-act="cb-pick" data-id="'+i+'"').replace('class="cbc ','data-d="'+i+'" class="cbc rv'+(c.r>=2?' rare':'')+' ')).join('')+'</div><button class="btn ghost" data-act="cb-pick" data-id="-1">'+Tx("Keine Karte, dafür +25 % Leben")+'</button></div>';
+    mid='<div class="cbov"><h2>'+Tx("Sieg!")+'</h2><p>'+Tx("Wähle eine Extra-Karte. Sie hilft dir nur in diesem Dungeon.")+'</p><div class="cbhand pick">'+R.offer.map((c,i)=>cbCardHtml(c,'data-act="cb-pick" data-id="'+i+'"').replace('class="cbc ','data-d="'+i+'" class="cbc rv'+(c.r>=2?' rare':'')+' ')).join('')+'</div><button class="btn ghost" data-act="cb-pick" data-id="-1">'+Tx("Keine Karte, dafür +25 % Leben")+'</button></div>';
   }else if(R.st==='won'||R.st==='lost'){
     const won=R.st==='won';
-    mid='<div class="cbov"><h2>'+(won?Tx("Dungeon geschafft!"):Tx("Niederlage"))+'</h2><p>'+(won?Tx("+{0} Gold, +{1} Erfahrung",R.g,R.xp)+(R.key?' '+Tx("und ein Schlüssel"):''):Tx("Du behältst die Hälfte deiner Beute: +{0} Gold.",R.g))+'</p>'+(won&&R.won?'<p class="cbnew">'+Tx("Neue Karte in deiner Sammlung: {0}",esc(CB_T[R.won.k].n)+' · '+esc((SRAR[R.won.r]||SRAR[0]).n))+'</p>':'')+((R.ext||[]).length?'<p class="cbnew">'+Tx("{0} neue Gefährten",(R.ext||[]).length)+'</p>':'')+'<button class="btn ok" data-act="cb-done">'+Tx("Weiter")+'</button></div>';
+    mid='<div class="cbov"><h2>'+(won?Tx("Dungeon geschafft!"):Tx("Niederlage"))+'</h2><p>'+(won?Tx("+{0} Gold, +{1} Erfahrung",R.g,R.xp)+(R.key?' '+Tx("und ein Schlüssel"):''):Tx("Du behältst die Hälfte deiner Beute: +{0} Gold.",R.g))+'</p>'+(won&&R.won?'<p class="cbnew">'+Tx("Neue Karte in deiner Sammlung: {0}",esc(CB_T[R.won.k].n)+' · '+esc((SRAR[R.won.r]||SRAR[0]).n))+(Array.isArray(S.deck)?'<br>'+Tx("Unter Deck kannst du sie einsetzen."):'')+'</p>':'')+((R.ext||[]).length?'<p class="cbnew">'+Tx("{0} neue Gefährten",(R.ext||[]).length)+'</p>':'')+'<button class="btn ok" data-act="cb-done">'+Tx("Weiter")+'</button></div>';
   }
   const steps=[0,1,2,3].map(i=>'<i class="'+(i<R.n?'d':i===R.n?'c':'')+(i===3?' b':'')+'"></i>').join('');
   el.innerHTML='<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pause")+'</button><div class="cbsteps">'+steps+'</div><span class="qp num">'+fmtN(R.g)+' G</span></div>'+
@@ -10241,7 +10256,7 @@ document.addEventListener('click',e=>{
     case 'cb-ri':S.cbRi=Number(id);save();break;
     case 'cb-df':S.cbDf=Number(id);save();break;
     case 'dk-open':dkOpen=true;dkRender();return;
-    case 'dk-close':dkvId=null;dkvRender();dkOpen=false;dkRender();render();return;
+    case 'dk-close':dkvId=null;dkvRender();dkOpen=false;dkRender();cbSync();render();return;
     case 'dk-f':dkF=id;dkRender();return;
     case 'dk-tg':dkToggle(id);return;
     case 'dk-view':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds());dkvId=g.ids.find(x=>inD.has(x))||g.ids[0];vib(4);dkvRender();return}
