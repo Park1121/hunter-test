@@ -2636,6 +2636,8 @@ body.qsopen{overflow:hidden}
 .kgl em small{font-weight:500;font-size:13px;color:var(--dim);display:inline-block;min-width:40px;text-align:right;margin-left:6px}
 .kgs .ok{color:var(--ok)}
 .kgn+.kgn{margin-top:6px}
+
+.exr[disabled]{color:var(--fg);opacity:1;cursor:default}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2835,7 +2837,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v113-test';
+const APP_V='v114-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -2981,6 +2983,8 @@ function migrate(){
       S.tp.days.forEach(d=>{if(!d||!Array.isArray(d.ex))return;const k=d.ex.filter(x=>!(x&&CHQ[x.e]&&!av.has(CHQ[x.e])));if(k.length&&k.length!==d.ex.length)d.ex=k});
     }
     S.xe=1;ch=true}
+  /* v114: heute schon eingetragene Quest-Uebungen einmalig uebernehmen */
+  if(!S.qmv||typeof S.qmv!=='object'){S.qmv={};if(S.lastDay===dayKey())(S.quests||[]).forEach(q=>qmvAdd(q,Number(q.cur)||0));ch=true}
   {const SPFIX={irrlicht:'lilu',pyrax:'pyra',brutus:'',lysandra:''};
    (S.shadows||[]).forEach(s=>{if(s.sp&&!spOf(s.sp)){const n=SPFIX[s.sp];if(n){const c=spOf(n),m=/ \d+$/.exec(s.name||'');s.sp=n;s.t=c.t;s.name=c.n+(m?m[0]:'')}else delete s.sp;ch=true}})}
   return ch;
@@ -7289,9 +7293,39 @@ function muW(e){
   return o;
 }
 let mPer='w',mSel='';
+/* ---------- Quest-Uebungen zaehlen bei den Muskeln mit ----------
+   S.qmv = {Tag:{Uebung:Menge}}. Bewusst getrennt von S.tlog: Trainingszahl, Bestwerte und Kurven bleiben unberuehrt. */
+const QMV=[[/knie-?liegest/i,'knie_liegestuetze'],[/liegest|push-?up|팔굽혀/i,'liegestuetze'],[/kniebeug|squat|스쿼트/i,'kniebeuge'],[/plank|플랭크/i,'plank'],[/klimm|pull-?up|턱걸이/i,'klimmzuege'],[/sit-?up|윗몸/i,'situps'],[/crunch/i,'crunches'],[/ausfallschritt|lunge|런지/i,'ausfallschritte'],[/^dips/i,'dips'],[/mountain/i,'mountain'],[/burpee/i,'burpees'],[/wandsitz|wall ?sit/i,'wandsitzen'],[/glute|beckenheb|hüftbrücke/i,'glute_bridge'],[/hampelm|jumping jack/i,'hampel'],[/seilspring|jump(ing)? ?rope|줄넘기/i,'seilspringen'],[/zügiges gehen|spazier|brisk walk/i,'gehen'],[/^lauf|jogg|^run|달리기/i,'laufen'],[/radfahr|cycling|자전거/i,'radfahren'],[/schwimm|swim|수영/i,'schwimmen'],[/treppen|stairs|계단/i,'treppen']];
+function qmvId(q){
+  if(!q||!q.unit||(q.type!=='daily'&&q.type!=='system'))return null;
+  const n=String(q.name||q.n||'').trim(),u=q.unit;let id=null;
+  const ex=EXD.find(e=>e.n.toLowerCase()===n.toLowerCase());
+  if(ex)id=ex.id;else{const i=SYS_T.findIndex(s=>s.n===n),m=QMV.find(r=>r[0].test(n));id=m?m[1]:i>=0&&SYS_T[i].n===Tx("Mountain Climbers")?'mountain':i>=0&&SYS_T[i].n===Tx("Glute-Brücke")?'glute_bridge':i>=0&&SYS_T[i].n===Tx("Wandsitzen")?'wandsitzen':i>=0&&SYS_T[i].n===Tx("Zügiges Gehen")?'gehen':null}
+  if(id==='dips'&&S.prof&&S.prof.place!=='gym'&&!hasBar())id='bankdips';
+  const e=id&&EXM[id];if(!e||e.m==='kg')return null;
+  if(e.m==='min'||e.m==='km')return u==='Min.'||u==='km'||u==='Stockwerke'?id:null;
+  if(e.m==='bw')return u==='Wdh.'?id:null;
+  return u==='Sek.'||u==='Min.'||(id==='mountain'&&u==='Wdh.')?id:null;
+}
+function qmvAdd(q,n){
+  try{
+    const id=n>0&&qmvId(q);if(!id)return;
+    if(!S.qmv||typeof S.qmv!=='object')S.qmv={};
+    const k=dayKey(),d=S.qmv[k]||(S.qmv[k]={});
+    d[id]=Math.round(((d[id]||0)+(EXM[id].m==='sec'&&q.unit==='Min.'?n*60:n))*10)/10;
+    const lim=addDays(k,-60);Object.keys(S.qmv).forEach(x=>{if(x<lim)delete S.qmv[x]});
+  }catch(e){}
+}
+/* Trainings plus Quests in derselben Form. Bei Quests werden die Saetze aus der Gesamtmenge geschaetzt */
+function moveLog(){
+  const o=(S.tlog||[]).filter(t=>t.ex&&t.ex.length),m=S.qmv||{};
+  return o.concat(Object.keys(m).map(d=>({d,q:1,ex:Object.keys(m[d]).filter(i=>EXM[i]&&m[d][i]>0).map(i=>{
+    const e=EXM[i],a=m[d][i],n=e.m==='min'||e.m==='km'?1:Math.max(1,Math.min(8,Math.round(a/(e.r||12))));
+    return [i,Array.from({length:n},()=>[0,a/n])]})})).filter(t=>t.ex.length));
+}
 function muStats(per){
   const from=(per||mPer)==='w'?weekStart():addDays(dayKey(),-27),pts={},det={};
-  (S.tlog||[]).forEach(t=>{
+  moveLog().forEach(t=>{
     if(!t.ex||t.d<from)return;
     t.ex.forEach(x=>{
       const e=exOf(x[0]);if(!e)return;
@@ -7299,7 +7333,7 @@ function muStats(per){
       Object.keys(w).forEach(k=>{
         pts[k]=(pts[k]||0)+n*w[k];
         const d=det[k]||(det[k]={}),r=d[e.id]||(d[e.id]={e,n:0,last:'',pw:w[k]});
-        r.n+=n;if(t.d>r.last)r.last=t.d;
+        r.n+=n;if(t.q)r.q=(r.q||0)+n;if(t.d>r.last)r.last=t.d;
       });
     });
   });
@@ -7307,7 +7341,7 @@ function muStats(per){
 }
 /* 4 Wochen: nur durch die Wochen teilen, seit denen wirklich trainiert wird */
 function muWks(){
-  const a=addDays(dayKey(),-27),f=(S.tlog||[]).filter(t=>t.ex&&t.ex.length).reduce((m,t)=>!m||t.d<m?t.d:m,'');
+  const a=addDays(dayKey(),-27),f=moveLog().reduce((m,t)=>!m||t.d<m?t.d:m,'');
   if(!f||f<=a)return 4;
   let n=1;while(n<4&&addDays(f,n*7)<=dayKey())n++;return n;
 }
@@ -7456,7 +7490,7 @@ function monthCard(){
 const BWF={klimmzuege:1,chin_ups:1,neg_klimm:1,dips:1,liegestuetze:.64,knie_liegestuetze:.49,diamond:.64,enge_ls:.64,archer:.64,decline_ls:.74,pike:.7,pike_erh:.75,australian:.6,tischrudern:.6,bankdips:.6,kniebeuge:.7,pistol:.85,ausfallschritte:.7,ausfall_seit:.7,ausfall_rueck:.7,curtsy:.7,sprung_kb:.7};
 function kgStats(from,to){
   const o={kg:0,bw:0,mu:{},c:{}},bw=Number(BODY.w)||0;
-  (S.tlog||[]).forEach(t=>{
+  moveLog().forEach(t=>{
     if(!t.ex||t.d<from||t.d>to)return;
     t.ex.forEach(x=>{
       const e=exOf(x[0]);if(!e||e.m==='min'||e.m==='km')return;
@@ -7474,18 +7508,18 @@ function kgStats(from,to){
 const kgT=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u202f')+' kg';
 function viewMuskel(){
   const st=muStats(),wk=mPer==='w',a=wk?weekStart():addDays(dayKey(),-27),K=kgStats(a,dayKey()),V=wk?kgStats(addDays(a,-7),addDays(a,-1)):kgStats(addDays(a,-28),addDays(a,-1));
-  const has=(S.tlog||[]).some(t=>t.ex&&t.ex.length);
+  const has=moveLog().length>0;
   let h='<div class="seg c2" role="tablist" style="margin-bottom:12px">'+[['w',Tx("Diese Woche")],['m',Tx("4 Wochen")]].map(([k,l])=>'<button role="tab" aria-selected="'+(mPer===k)+'" data-act="mu-per" data-id="'+k+'">'+l+'</button>').join('')+'</div>';
   h+='<section class="win"><div class="mmf"><div><div class="mmcap">'+Tx("Vorne")+'</div>'+muFig('front',st)+'</div><div><div class="mmcap">'+Tx("Hinten")+'</div>'+muFig('back',st)+'</div></div><div class="mmlg"><span class="l0">'+Tx("Nicht trainiert")+'</span><span class="l1">'+Tx("Wenig")+'</span><span class="l2">'+Tx("Gut")+'</span><span class="l3">'+Tx("Stark")+'</span></div></section>';
   if(!has)return h+'<p class="dim kgh">'+Tx("Nach deinem ersten Training färbt sich die Figur und du siehst dein bewegtes Gewicht.")+'</p>';
   if(mSel&&MU[mSel]){
     const k=mSel,lv=muLv(st.pts[k]||0,k),av=muAvg(st.pts[k]||0),gl=MU_REC[k][0],dl=Object.values(st.det[k]||{}).sort((x,y)=>(y.pw>=.7)-(x.pw>=.7)||y.n-x.n),n=dl.filter(r=>r.pw>=.7).reduce((q,r)=>q+r.n,0);
-    h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div><p>'+(K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong> · ':'')+(n?(n===1?Tx("1 Satz"):Tx("{0} Sätze",n))+' · ':'')+(wk?(av>=gl-.01?'<span class="ok">'+Tx("Wochenziel erreicht")+' ✓</span>':Tx("noch {0} bis zum Wochenziel",Math.ceil(gl-av-.01))):Tx("etwa {0} pro Woche, Ziel {1}",Math.round(av),gl))+'</p>'+(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"><span><b>'+esc(r.e.n)+'</b>'+(r.pw<.7?'<small>'+Tx("arbeitet nebenbei mit")+'</small>':'')+'</span><em>'+(r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
+    h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div><p>'+(K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong> · ':'')+(n?(n===1?Tx("1 Satz"):Tx("{0} Sätze",n))+' · ':'')+(wk?(av>=gl-.01?'<span class="ok">'+Tx("Wochenziel erreicht")+' ✓</span>':Tx("noch {0} bis zum Wochenziel",Math.ceil(gl-av-.01))):Tx("etwa {0} pro Woche, Ziel {1}",Math.round(av),gl))+'</p>'+(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.pw<.7||r.q?'<small>'+[r.q?(r.q===r.n?Tx("aus Quests"):Tx("davon {0} aus Quests",r.q)):'',r.pw<.7?Tx("arbeitet nebenbei mit"):''].filter(Boolean).join(' · ')+'</small>':'')+'</span><em>'+(r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
   }else h+='<p class="dim kgh">'+Tx("Tippe auf einen Muskel für Details.")+'</p>';
   const C=Object.keys(CATN).filter(c=>K.c[c]&&K.c[c].n).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n);
   h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
   h+=C.length?'<div class="kgl">'+C.map(c=>{const g=K.c[c],pc=K.kg?g.kg/K.kg*100:0;return '<div><span>'+esc(CATN[c])+'</span><em>'+(g.kg?kgT(g.kg)+'<small>'+(pc<1?'<1':Math.round(pc))+' %</small>':g.n===1?Tx("1 Satz"):Tx("{0} Sätze",g.n))+'</em>'+(g.kg?'<i><u style="width:'+Math.max(2,Math.round(pc))+'%"></u></i>':'')+'</div>'}).join('')+'</div>':'<p class="dim">'+(wk?Tx("Diese Woche noch kein Training."):Tx("In den letzten 4 Wochen kein Training."))+'</p>';
-  if(C.length)h+='<p class="dim kgn">'+Tx("Gezählt werden nur Sätze, die du im Training abgehakt hast. Quests zählen hier nicht.")+'</p>';
+  if(C.length)h+='<p class="dim kgn">'+Tx("Gezählt werden abgehakte Sätze aus dem Training und die Übungen aus deinen Quests.")+'</p>';
   if(K.bw)h+=BODY.w?'<p class="dim kgn">'+Tx("Übungen mit Körpergewicht sind geschätzt, mit deinen {0} kg.",fmtK(BODY.w,1))+'</p>'
     :'<div class="kgb"><p>'+Tx("Wie schwer bist du? Dann zählen auch Liegestütze und Klimmzüge mit.")+'</p><div class="acts"><input type="number" inputmode="decimal" step="0.1" id="bw-quick" placeholder="kg" aria-label="'+esc(Tx("Dein Gewicht in kg"))+'"><button type="button" class="btn ok sm" data-act="body-w">'+Tx("Eintragen")+'</button></div></div>';
   return h;
@@ -9281,6 +9315,7 @@ function recordDay(k){
 }
 function completeQuest(q){
   if(q.done)return;
+  qmvAdd(q,q.target-(Number(q.cur)||0));
   q.done=true;q.cur=q.target;
   const c=capState();let gx=q.xp,gg=q.gold,capWhy=null;
   if(q.type==='dungeon'){if(c.dg>=1){gx=0;gg=0}else c.dg++}
@@ -9323,7 +9358,7 @@ function completeQuest(q){
 }
 function addProgress(q,n){
   if(q.done||!(n>0))return;
-  q.cur=Math.min(q.target,q.cur+n);
+  const c0=Number(q.cur)||0;q.cur=Math.min(q.target,q.cur+n);qmvAdd(q,q.cur-c0);
   if(q.cur>=q.target)completeQuest(q);
 }
 function genSys(){
