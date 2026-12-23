@@ -2638,6 +2638,8 @@ body.qsopen{overflow:hidden}
 .kgn+.kgn{margin-top:6px}
 
 .exr[disabled]{color:var(--fg);opacity:1;cursor:default}
+
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:46;display:flex;align-items:center;gap:14px;background:#2a2a3a;border-radius:99px;padding:8px 8px 8px 18px;box-shadow:0 8px 30px #000a;font-size:14.5px;font-weight:600;white-space:nowrap}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2837,7 +2839,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v114-test';
+const APP_V='v115-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7514,7 +7516,7 @@ function viewMuskel(){
   if(!has)return h+'<p class="dim kgh">'+Tx("Nach deinem ersten Training färbt sich die Figur und du siehst dein bewegtes Gewicht.")+'</p>';
   if(mSel&&MU[mSel]){
     const k=mSel,lv=muLv(st.pts[k]||0,k),av=muAvg(st.pts[k]||0),gl=MU_REC[k][0],dl=Object.values(st.det[k]||{}).sort((x,y)=>(y.pw>=.7)-(x.pw>=.7)||y.n-x.n),n=dl.filter(r=>r.pw>=.7).reduce((q,r)=>q+r.n,0);
-    h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div><p>'+(K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong> · ':'')+(n?(n===1?Tx("1 Satz"):Tx("{0} Sätze",n))+' · ':'')+(wk?(av>=gl-.01?'<span class="ok">'+Tx("Wochenziel erreicht")+' ✓</span>':Tx("noch {0} bis zum Wochenziel",Math.ceil(gl-av-.01))):Tx("etwa {0} pro Woche, Ziel {1}",Math.round(av),gl))+'</p>'+(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.pw<.7||r.q?'<small>'+[r.q?(r.q===r.n?Tx("aus Quests"):Tx("davon {0} aus Quests",r.q)):'',r.pw<.7?Tx("arbeitet nebenbei mit"):''].filter(Boolean).join(' · ')+'</small>':'')+'</span><em>'+(r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
+    h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div><p>'+(K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong> · ':'')+(n?(n===1?Tx("1 Satz"):Tx("{0} Sätze",n))+' · ':'')+(wk?(av>=gl-.01?'<span class="ok">'+Tx("Wochenziel ({0}) erreicht",gl)+' ✓</span>':Tx("noch {0} bis zum Wochenziel ({1})",Math.ceil(gl-av-.01),gl)):Tx("etwa {0} pro Woche, Ziel {1}",Math.round(av),gl))+'</p>'+(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.pw<.7||r.q?'<small>'+[r.q?(r.q===r.n?Tx("aus Quests"):Tx("davon {0} aus Quests",r.q)):'',r.pw<.7?Tx("arbeitet nebenbei mit"):''].filter(Boolean).join(' · ')+'</small>':'')+'</span><em>'+(r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
   }else h+='<p class="dim kgh">'+Tx("Tippe auf einen Muskel für Details.")+'</p>';
   const C=Object.keys(CATN).filter(c=>K.c[c]&&K.c[c].n).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n);
   h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
@@ -7852,6 +7854,27 @@ function viewShadows(){
 }
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+/* Neue Version da? Beim Start und bei jeder Rueckkehr in die App pruefen */
+let updN=0,updAt=0;
+const verN=s=>Number((/v(\d+)/.exec(String(s))||[])[1])||0;
+function updCheck(){
+  if(!/^https?:/.test(location.protocol)||Date.now()-updAt<30000)return;updAt=Date.now();
+  fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{
+    const m=/const CACHE='([^']+)'/.exec(x),n=m?verN(m[1]):0;
+    if(n>verN(APP_V)&&!document.getElementById('upd')){
+      updN=n;const e=document.createElement('div');e.id='upd';e.setAttribute('role','status');
+      e.innerHTML='<span>'+Tx("Neue Version bereit")+'</span><button type="button" class="btn ok sm">'+Tx("Aktualisieren")+'</button>';
+      e.querySelector('button').onclick=updGo;document.body.appendChild(e);
+    }
+  }).catch(()=>{});
+}
+function updGo(){
+  const b=document.querySelector('#upd button');if(b){b.disabled=true;b.textContent=Tx("Lädt …")}
+  try{save()}catch(e){}
+  Promise.all(['./','index.html','lang-en.js','lang-ko.js'].map(f=>fetch(f,{cache:'reload'}).catch(()=>{}))).then(()=>location.reload());
+}
+window.addEventListener('load',()=>setTimeout(updCheck,1500));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 /* ---------- v21: Einheiten, Wochentage, Fähigkeiten, Boss, Profile ---------- */
