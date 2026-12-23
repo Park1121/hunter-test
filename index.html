@@ -2670,13 +2670,19 @@ body.qsopen{overflow:hidden}
 .spn{font-size:14px;color:var(--dim);margin:10px 4px 0}
 
 /* Herausforderung vom Trainer */
-.chq .lbl{color:var(--warn)}
 .chq h2{font-size:22px;margin:4px 0 0}
 .chq h2 small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-top:2px}
-.chsay{display:flex;gap:12px;align-items:center;margin:14px 0}
-.chsay img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
-.chsay p{margin:0;font-size:15.5px;line-height:1.4;color:var(--fg)}
-.chsay span{color:var(--dim)}
+.chh{display:flex;align-items:center;gap:14px}
+.chh img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.chh div{flex:1;min-width:0}
+.chh b{display:block;font-size:18px;font-weight:700;color:var(--fg)}
+.chh span{font-size:14px;color:var(--warn)}
+.chh span i{font-style:normal;white-space:nowrap}
+.chh+h2{margin-top:16px}
+.chq .chips{margin-top:12px}
+.chc{display:block;margin:10px 0 0;padding-left:0}
+.chsay{position:relative;background:var(--panel2);border-radius:18px;padding:12px 16px;margin:14px 0 18px;font-size:16px;line-height:1.4;color:var(--fg)}
+.chsay:before{content:"";position:absolute;left:26px;top:-7px;width:16px;height:16px;border-radius:3px;background:inherit;transform:rotate(45deg)}
 .chhow{font-size:15px;line-height:1.45;color:var(--fg);margin:12px 0 0}
 .chq .acts{margin-top:14px}
 </style>
@@ -2878,7 +2884,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v125-test';
+const APP_V='v126-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -9616,18 +9622,19 @@ function sysTick(){
   S.sys={q,st:'open',day:t,until:addDays(t,2),nx:addDays(t,6+Math.floor(Math.random()*4))};
 }
 const sysNew=()=>({q:null,st:'none',nx:addDays(dayKey(),2)});
-const chWho=()=>COACH[S.coach]?S.coach:'';
+/* Ohne gewaehlten Trainer springt Kaito ein, damit immer klar ist, von wem die Herausforderung kommt */
+const chWho=()=>COACH[S.coach]?S.coach:'kaito';
 function sysLeft(){const n=dayNum(S.sys.until||dayKey())-dayNum(dayKey());return n<=0?Tx("nur noch heute"):n===1?Tx("noch bis morgen"):Tx("noch {0} Tage",n+1)}
-const chHead=()=>{const c=chWho();return '<div class="lbl">'+(c?Tx("Herausforderung von {0}",COACH[c].n):Tx("Herausforderung"))+' · '+sysLeft()+'</div>'};
+const chHead=m=>{const c=chWho();return '<div class="chh"><img alt="" src="'+coachImg(c,m||'encourage',1)+'" onerror="this.remove()"><div><b>'+esc(COACH[c].n)+'</b><span>'+Tx("fordert dich heraus")+' · <i>'+sysLeft()+'</i></span></div>'+'</div>'};
 function chCard(){
   const s=S.sys.q,sq=S.quests.filter(q=>q.type==='system');
   if(s&&S.sys.st==='open'){
-    const c=chWho(),say=(CH_SAY[c||'kaito'][s.k]||'').replace('{0}',esc(s.b||''));
-    return '<section class="win sysq chq">'+chHead()+'<h2>'+esc(s.k==='neu'?Tx("Etwas Neues: {0}",s.n):s.n)+(s.k==='neu'&&s.u?'<small>'+s.target+' '+esc(s.u)+'</small>':'')+'</h2>'
-     +'<div class="chsay">'+(c?'<img alt="" src="'+coachImg(c,s.k==='rec'?'cheer':'encourage',1)+'" onerror="this.remove()">':'')+'<p>'+say+(s.test&&s.k!=='neu'?' <span>'+Tx("Am besten ausgeruht, vor dem Training.")+'</span>':'')+'</p></div>'
-     +'<div class="chips"><span class="chip xp">+'+s.xp+' XP</span><span class="chip g">+'+s.gold+' G</span><span class="chip">'+Tx("1 Schlüssel")+'</span></div><div class="acts"><button class="btn ok" data-act="sys-accept">'+Tx("Annehmen")+'</button><button class="btn ghost" data-act="sys-decline">'+Tx("Nein danke")+'</button></div></section>';
+    const say=(CH_SAY[chWho()][s.k]||'').replace('{0}',esc(s.b||''));
+    return '<section class="win sysq chq">'+chHead(s.k==='rec'?'cheer':'encourage')+'<p class="chsay">'+say+'</p>'
+     +'<h2>'+esc(s.k==='neu'?Tx("Etwas Neues: {0}",s.n):s.n)+(s.k==='neu'?(s.u?'<small>'+s.target+' '+esc(s.u)+'</small>':''):'<small>'+Tx("Am besten ausgeruht, vor dem Training.")+'</small>')+'</h2>'
+     +'<div class="chips"><span class="chip xp">+'+s.xp+' XP</span><span class="chip g">+'+s.gold+' G</span><span class="chip">'+Tx("1 Schlüssel")+'</span></div><div class="acts"><button class="btn ok" data-act="sys-accept">'+Tx("Annehmen")+'</button><button class="btn ghost" data-act="sys-decline">'+Tx("Nein danke")+'</button></div>'+(COACH[S.coach]?'':'<button type="button" class="btn ghost sm chc" data-act="coach-change">'+Tx("Trainer wählen")+'</button>')+'</section>';
   }
-  return sq.length?'<section class="win sysq chq">'+(sq.some(q=>!q.done)?chHead():'<div class="lbl">'+Tx("Herausforderung")+'</div>')+sq.map(x=>{
+  return sq.length?'<section class="win sysq chq">'+(sq.some(q=>!q.done)?chHead():'<div class="chh"><img alt="" src="'+coachImg(chWho(),'proud',1)+'" onerror="this.remove()"><div><b>'+esc(COACH[chWho()].n)+'</b><span>'+Tx("Herausforderung geschafft")+'</span></div></div>')+sq.map(x=>{
     const r=x.test&&!x.done?recOf(x.test):null;if(!r)return qRow(x,false);
     const v=recBestOf(r);
     return '<h2>'+esc(x.name)+(v?'<small>'+Tx("Dein Rekord: {0}",fmtRec(r,v)+' '+esc(r.u))+'</small>':'')+'</h2><p class="chhow">'+esc(r.how)+'</p><div class="acts">'+qRow0(x,'parts').acts+'</div>';
