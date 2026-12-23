@@ -2668,6 +2668,17 @@ body.qsopen{overflow:hidden}
 .spf.on i{transform:rotate(90deg)}
 .spl{margin-top:10px}
 .spn{font-size:14px;color:var(--dim);margin:10px 4px 0}
+
+/* Herausforderung vom Trainer */
+.chq .lbl{color:var(--warn)}
+.chq h2{font-size:22px;margin:4px 0 0}
+.chq h2 small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-top:2px}
+.chsay{display:flex;gap:12px;align-items:center;margin:14px 0}
+.chsay img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.chsay p{margin:0;font-size:15.5px;line-height:1.4;color:var(--fg)}
+.chsay span{color:var(--dim)}
+.chhow{font-size:15px;line-height:1.45;color:var(--fg);margin:12px 0 0}
+.chq .acts{margin-top:14px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2867,7 +2878,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v124-test';
+const APP_V='v125-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -6180,21 +6191,6 @@ function recVals(){
 }
 function lastTestDay(){let m='';Object.values(S.pr||{}).forEach(o=>{if(o&&o.at&&o.at>m)m=o.at});if(S.testQ&&S.testQ>m)m=S.testQ;return m}
 function hasBar(){return !S.prof||S.prof.place==='gym'||(S.prof.equip||[]).includes('bar')}
-/* Gelegentlich bittet das System um einen neuen Max-Wert */
-function pickTest(){
-  if(!S.started||(S.totalDone||0)<5)return null;
-  const t=dayKey(),ref=lastTestDay(),gap=ref?dayNum(t)-dayNum(ref):99;
-  /* Etwa einmal im Monat: Rekorde, die älter als 30 Tage sind (oder noch nie getestet), nicht öfter als alle 10 Tage */
-  const bar0=hasBar();
-  const stale=REC.filter(r=>(!r.bar||bar0)&&(()=>{const a=S.pr&&S.pr[r.k]&&S.pr[r.k].at;return !a||dayNum(t)-dayNum(a)>=30})());
-  if(!stale.length||gap<10)return null;
-  const bar=hasBar(),pool=REC.filter(r=>!r.bar||bar);
-  const at=r=>(S.pr&&S.pr[r.k]&&S.pr[r.k].at)||'';
-  const old=pool.reduce((m,r)=>at(r)<m?at(r):m,'9');
-  const c=pool.filter(r=>at(r)===old),r=c[Math.floor(Math.random()*c.length)];
-  S.testQ=t;
-  return {n:Tx("Max-Test: {0}",r.n),u:r.u,s:r.s,target:1,xp:45+Math.round(S.level*1.5),gold:22,weak:false,test:r.k};
-}
 function agoTxt(at){if(!at)return '';const d=dayNum(dayKey())-dayNum(at);return d<=0?Tx("heute"):d===1?Tx("gestern"):Tx("vor {0} Tagen",d)}
 function testBody(keys){
   return Tx("<p class=\"dim\" style=\"font-size:13.5px;text-align:left\">Nur Wiederholungen und Zeit, keine Gewichte. Trage nur ein, was du wirklich getestet hast.</p>{0}<div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",keys.map(k=>{const r=recOf(k),o=S.pr&&S.pr[k];
@@ -6497,7 +6493,7 @@ function obCurve(){
   const dots=RR.filter(r=>at[r]).map(r=>{const lv=RANK_AT[RANKS.indexOf(r)];return '<circle cx="'+X(at[r]).toFixed(1)+'" cy="'+Y(lv).toFixed(1)+'" r="5" class="cd"/>'}).join('');
   const fmt=n=>n<60?Tx("etwa {0} Tage",n):Tx("etwa {0} Monate",Math.round(n/30.4));
   const row=r=>at[r]?'<div class="item"><span class="nm">'+Tx("Rang {0}",r)+'</span><span class="num rv">'+fmt(at[r])+'</span></div>':'';
-  return obHead(Tx("Dein Weg nach oben"),Tx("So schnell steigst du auf, wenn du jeden Tag durchziehst: alle Quests, die System-Quest und dein Training."))+'<svg class="ob-curve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+Tx("Aufstiegskurve")+'">'+grid+'<path d="'+path+'" class="cl"/>'+dots+'</svg>'+RR.map(row).join('')+'<p class="ob-note" style="text-align:center">'+Tx("Schätzung aus deinem Plan. Deine Ziele steigen mit der Zeit, Pausen machen es langsamer. Nach Rang S warten noch verborgene Ränge.")+'</p>';
+  return obHead(Tx("Dein Weg nach oben"),Tx("So schnell steigst du auf, wenn du jeden Tag durchziehst: alle Quests und dein Training."))+'<svg class="ob-curve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+Tx("Aufstiegskurve")+'">'+grid+'<path d="'+path+'" class="cl"/>'+dots+'</svg>'+RR.map(row).join('')+'<p class="ob-note" style="text-align:center">'+Tx("Schätzung aus deinem Plan. Deine Ziele steigen mit der Zeit, Pausen machen es langsamer. Nach Rang S warten noch verborgene Ränge.")+'</p>';
 }
 function obFootN(k){
   const L=obSeq(),last=L.indexOf(k)===L.length-1;
@@ -6682,7 +6678,7 @@ function obFinishOld(){
   if(redo)S.quests=qs.concat(S.quests.filter(q=>q.type!=='daily'));
   else{
     S.name=(ob.name||'').trim()||Tx("Spieler");S.cls=clsOk(ob.cls,1)?ob.cls:'';
-    S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys={day:S.lastDay,q:genSys(),st:'open'};S.prem=null;S.pmPick=BETA?0:1;S.coachPick=1;
+    S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys=sysNew();S.prem=null;S.pmPick=BETA?0:1;S.coachPick=1;
   }
   if(!S.tp&&!S.tpHide){try{S.tp=genPlan(tpDefaults());tpd=null;tpDay=tpIdxOf(dayKey());syncTraining()}catch(e){}}
   ensureLive();ob=null;obRender();save();render();
@@ -8184,7 +8180,7 @@ function subSeg(){
 const HELP={
  dungeon:[Tx("Dungeon"),Tx("Ein Lauf kostet 1 Schlüssel: drei Gegner und ein Endboss. Tippe eine Karte an und spiele sie mit „Spielen“. Der Gegner zeigt seinen nächsten Zug an. Bei einer Niederlage behältst du die Hälfte der Beute.")],
  energie:[Tx("Energie"),Tx("Jede erledigte Quest lädt Energie auf, bis 100. Im Kampf kosten Fähigkeiten Energie. Angriff und Deckung laden etwas nach. Gefährten brauchen keine Energie, sie haben Abkühlzeit.")],
- system:[Tx("System-Quest"),Tx("Eine freiwillige Zusatzaufgabe für heute. Ablehnen kostet nichts.")],
+ system:[Tx("Herausforderung"),Tx("Etwa einmal pro Woche fordert dich dein Trainer heraus: ein Rekord oder etwas Neues. Freiwillig, du hast 3 Tage Zeit.")],
  wochenziel:[Tx("Wochenziel"),Tx("Ein großes Ziel für die ganze Woche. Du trägst deinen Fortschritt nach und nach ein.")],
  schluessel:[Tx("Schlüssel"),Tx("Mit einem Schlüssel startest du einen Dungeon-Lauf. Du findest Schlüssel bei Quests und bekommst garantiert einen an jedem Tag, an dem du alle Tagesquests schaffst.")],
  strafzone:[Tx("Strafzone"),Tx("Für jeden verpassten Tag gibt es eine Strafquest, jedes Mal eine andere. Sie passt zu deiner Fitness, ist aber fordernd.")],
@@ -8669,7 +8665,7 @@ function sumCard(){
 function startCard(){
   const n=S.keys;
   return Tx("<section id=\"doors\" class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Dungeon</div><h2>Kurzer Lauf{0}</h2></div><span class=\"lbl ic\" style=\"color:var(--warn)\"><img class=\"mi\" alt=\"\" src=\"img/item-key.webp\" onerror=\"this.remove()\">Schlüssel: {1}{2}</span></div><p class=\"dim\" style=\"font-size:13.5px;margin-bottom:10px\">{3} Räume. Vor jedem Raum wählst du zwischen zwei Türen: Kampf, Elite, Schatzraum, Rast oder Ereignis. Am Ende wartet ein Wächter. Gegner zeigen ihren nächsten Zug an. Deine Gefährten kämpfen mit: Tippe sie an, sobald sie bereit sind.</p>{4}<p class=\"dim\" style=\"font-size:13px;margin:8px 0 12px\">Energie lädst du mit echten Quests: Jede erledigte Quest bringt Energie. Im Kampf zünden Fähigkeiten damit.</p>{5}<p class=\"dim\" style=\"font-size:12.5px;margin-top:10px\">Tränke: {6}</p><p class=\"dim\" style=\"font-size:12.5px;margin-top:10px\">Rückzug zwischen den Räumen sichert deine Beute. Bei Niederlage bleibt die Hälfte von Erfahrung und Gold.</p></section>",helpBtn('dungeon'),n,helpBtn('schluessel'),ROOMS,enBar(),n>0?(dgLimited()?Tx("<div class=\"empty\">Dein Gratis-Dungeon für heute ist verbraucht. Morgen geht es weiter, mit Premium sofort.</div><div class=\"acts\" style=\"margin-top:10px\">{0}<button class=\"btn vio\" data-act=\"prem-open\" data-id=\"dungeon\">Premium ansehen</button></div>",premTrialOk()?Tx("<button class=\"btn ok\" data-act=\"prem-trial\">{0} Tage gratis testen</button>",PREM_DAYS):''):Tx("<button class=\"btn lg\" data-act=\"run-start\">Lauf starten (1 Schlüssel)</button>{0}",premOn()?'':Tx("<p class=\"dim\" style=\"font-size:12.5px;margin-top:8px\">Gratis ist ein Dungeon pro Tag möglich. Premium hebt das Limit auf.</p>")))
-    :Tx("<div class=\"empty\">Kein Schlüssel. Du findest sie bei Quests (15 %), bei System-Quests und garantiert an jedem Tag mit allen Tagesquests. Auch Wächter und Expeditionen bringen manchmal einen mit.</div>"),S.potions);
+    :Tx("<div class=\"empty\">Kein Schlüssel. Du findest sie bei Quests (15 %), bei jeder Herausforderung und garantiert an jedem Tag mit allen Tagesquests. Auch Wächter und Expeditionen bringen manchmal einen mit.</div>"),S.potions);
 }
 function monBlock(){
   const m=B.mon,p=B.p,r=S.run;
@@ -9547,7 +9543,7 @@ function completeQuest(q){
     const eg=Math.round(6+gx/8);addEn(eg);
     toast(Tx("Quest abgeschlossen: +{0} XP, +{1} G, +{2} Energie{3}",gx,gg,eg,gx<q.xp?Tx(" (Tageslimit)"):''));
     grantXP(gx);
-    const kc=q.type==='dungeon'||q.type==='weekly'||q.type==='boss'?1:q.type==='gym'?0.35:q.type==='system'?0.4:0.15;
+    const kc=q.type==='dungeon'||q.type==='weekly'||q.type==='boss'?1:q.type==='system'?1:q.type==='gym'?0.35:0.15;
     if(Math.random()<kc)giveKey(q.type==='dungeon'?Tx("Dungeon"):'');
     shadowXp(Math.max(1,Math.round(gx/10)),q.stat);
     if(S.totalDone%SHADOW_EVERY===0){
@@ -9577,21 +9573,65 @@ function addProgress(q,n){
   const c0=Number(q.cur)||0;q.cur=Math.min(q.target,q.cur+n);qmvAdd(q,q.cur-c0);
   if(q.cur>=q.target)completeQuest(q);
 }
+/* ---------- Herausforderung vom Trainer: etwa einmal pro Woche, 3 Tage Zeit, freiwillig ----------
+   Entweder ein Rekord (alt genug oder noch keiner) oder etwas, das man noch nicht macht */
+const CH_X={pushup:['shoulder','wrist'],squat:['knee'],plank:[],pullup:['shoulder'],situp:['back'],run:['knee']};
+const CH_NEW=['Treppensteigen','Seilspringen','Radfahren','Schwimmen',Tx("Burpees"),'Dips',Tx("Mountain Climbers"),Tx("Wandsitzen"),Tx("Mobility-Flow"),'Yoga',Tx("Vokabeln lernen"),Tx("Tagebuch schreiben"),Tx("Kalte Dusche"),Tx("Meditieren")];
+const CH_SAY={
+ kaito:{rec:Tx("Dein Rekord liegt bei {0}. Zeig mir, dass mehr geht."),first:Tx("Deine Grenze kenne ich noch nicht. Finde sie heraus."),neu:Tx("Neues macht dich stark. Probier das aus.")},
+ rex:{rec:Tx("{0}? Das war letztes Mal! Heute knackst du das!"),first:Tx("Wie viel steckt in dir? Zeig es mir!"),neu:Tx("Immer das Gleiche ist langweilig. Probier das mal!")},
+ mira:{rec:Tx("{0} war stark. Ich glaube, da geht noch ein bisschen mehr."),first:Tx("Lass uns herausfinden, was du schon kannst. Ganz ohne Druck."),neu:Tx("Magst du etwas Neues ausprobieren? Vielleicht wird es dein Liebling.")}
+};
 function genSys(){
-  const tq=pickTest();if(tq)return tq;
-  const lv=S.level,P=S.prof||null,lim=(P&&P.limits)||[],bar=!P||P.place==='gym'||(P.equip||[]).includes('bar');
-  const ok=SYS_T.filter(t=>!(t.x||[]).some(x=>lim.includes(x))&&(!t.bar||bar)&&t.n!==S.sysLast);
-  const weakest=STATS.map(s=>s[0]).sort((a,b)=>S.stats[a]-S.stats[b])[0];
-  const gs=P&&P.goals?P.goals.map(g=>GSTAT[g]).filter(Boolean):[];
-  const r=Math.random();
-  const st=r<0.4?weakest:(r<0.8&&gs.length?gs[Math.floor(Math.random()*gs.length)]:null);
-  let pool=st?ok.filter(t=>t.s===st):ok;
-  if(!pool.length)pool=ok;if(!pool.length)pool=SYS_T;
-  const t=pool[Math.floor(Math.random()*pool.length)];
-  const lm=P?({anf:.85,mid:1,adv:1.2})[P.level]||1:1;
-  const target=t.b===1?1:Math.max(1,Math.round(t.b*lm*(1+lv*0.03)));
-  S.sysLast=t.n;
-  return {n:t.n,u:t.u,s:t.s,target,xp:35+Math.round(lv*1.5),gold:18,weak:t.s===weakest};
+  const t=dayKey(),P=S.prof||null,lim=(P&&P.limits)||[],bar=hasBar(),free=x=>!(x||[]).some(l=>lim.includes(l));
+  const at=r=>(S.pr&&S.pr[r.k]&&S.pr[r.k].at)||'';
+  const rec=REC.filter(r=>(!r.bar||bar)&&free(CH_X[r.k])&&(!at(r)||dayNum(t)-dayNum(at(r))>=21)&&r.k!==S.chR);
+  const have=new Set(S.quests.map(q=>String(q.name).toLowerCase())),fresh=x=>{if(have.has(x.n.toLowerCase()))return false;const e=qmvId({type:'system',name:x.n,unit:x.u});return !(e&&S.exl&&S.exl[e])};
+  const base=SYS_T.filter(x=>CH_NEW.includes(x.n)&&free(x.x)&&fresh(x)),seen=S.chS||[];
+  let neu=base.filter(x=>!seen.includes(SYS_T.indexOf(x)));if(!neu.length&&base.length){S.chS=[];neu=base}
+  const pick=a=>a[Math.floor(Math.random()*a.length)],xp=60+S.level*2,isR=rec.length&&(!neu.length||S.chK!=='rec');
+  if(isR){
+    /* Bestehende Rekorde zuerst, der aelteste ist dran */
+    const old=rec.filter(at).sort((a,b)=>at(a)<at(b)?-1:1),r=old[0]||pick(rec),b=recBestOf(r);
+    S.chK='rec';S.chR=r.k;
+    return {n:(b?Tx("Rekord brechen: {0}",r.n):Tx("Erster Rekord: {0}",r.n)),u:r.u,s:r.s,target:1,xp,gold:40,test:r.k,k:b?'rec':'first',b:b?fmtRec(r,b)+' '+r.u:''};
+  }
+  if(!neu.length)return null;
+  const x=pick(neu),lm=P?({anf:.7,mid:.9,adv:1.1})[P.level]||.8:.8;
+  S.chK='neu';S.chS=(S.chS||[]).concat(SYS_T.indexOf(x));
+  return {n:x.n,u:x.u,s:x.s,target:x.b===1?1:Math.max(1,nice(x.b*lm)),xp,gold:40,k:'neu'};
+}
+function sysTick(){
+  const t=dayKey(),y=S.sys||(S.sys={});
+  if(!y.nx){
+    /* alter Spielstand: die taegliche Bonus-Quest endet, angenommene laeuft heute noch */
+    if(y.st==='accepted'){y.nx=addDays(t,1);y.until=t;return}
+    S.sys={q:null,st:'none',nx:t};
+  }
+  const z=S.sys;
+  if(z.q&&z.until>=t)return;
+  z.q=null;z.st='none';
+  if(t<z.nx||(S.totalDone||0)<5||S.penalties.length)return;
+  const q=genSys();if(!q){z.nx=addDays(t,3);return}
+  S.sys={q,st:'open',day:t,until:addDays(t,2),nx:addDays(t,6+Math.floor(Math.random()*4))};
+}
+const sysNew=()=>({q:null,st:'none',nx:addDays(dayKey(),2)});
+const chWho=()=>COACH[S.coach]?S.coach:'';
+function sysLeft(){const n=dayNum(S.sys.until||dayKey())-dayNum(dayKey());return n<=0?Tx("nur noch heute"):n===1?Tx("noch bis morgen"):Tx("noch {0} Tage",n+1)}
+const chHead=()=>{const c=chWho();return '<div class="lbl">'+(c?Tx("Herausforderung von {0}",COACH[c].n):Tx("Herausforderung"))+' · '+sysLeft()+'</div>'};
+function chCard(){
+  const s=S.sys.q,sq=S.quests.filter(q=>q.type==='system');
+  if(s&&S.sys.st==='open'){
+    const c=chWho(),say=(CH_SAY[c||'kaito'][s.k]||'').replace('{0}',esc(s.b||''));
+    return '<section class="win sysq chq">'+chHead()+'<h2>'+esc(s.k==='neu'?Tx("Etwas Neues: {0}",s.n):s.n)+(s.k==='neu'&&s.u?'<small>'+s.target+' '+esc(s.u)+'</small>':'')+'</h2>'
+     +'<div class="chsay">'+(c?'<img alt="" src="'+coachImg(c,s.k==='rec'?'cheer':'encourage',1)+'" onerror="this.remove()">':'')+'<p>'+say+(s.test&&s.k!=='neu'?' <span>'+Tx("Am besten ausgeruht, vor dem Training.")+'</span>':'')+'</p></div>'
+     +'<div class="chips"><span class="chip xp">+'+s.xp+' XP</span><span class="chip g">+'+s.gold+' G</span><span class="chip">'+Tx("1 Schlüssel")+'</span></div><div class="acts"><button class="btn ok" data-act="sys-accept">'+Tx("Annehmen")+'</button><button class="btn ghost" data-act="sys-decline">'+Tx("Nein danke")+'</button></div></section>';
+  }
+  return sq.length?'<section class="win sysq chq">'+(sq.some(q=>!q.done)?chHead():'<div class="lbl">'+Tx("Herausforderung")+'</div>')+sq.map(x=>{
+    const r=x.test&&!x.done?recOf(x.test):null;if(!r)return qRow(x,false);
+    const v=recBestOf(r);
+    return '<h2>'+esc(x.name)+(v?'<small>'+Tx("Dein Rekord: {0}",fmtRec(r,v)+' '+esc(r.u))+'</small>':'')+'</h2><p class="chhow">'+esc(r.how)+'</p><div class="acts">'+qRow0(x,'parts').acts+'</div>';
+  }).join('')+'</section>':'';
 }
 
 /* ---------- v23h: Quests vom System ---------- */
@@ -9683,11 +9723,11 @@ function rollover(){
     }
   }
   if(S.auto)S.quests=autoDaily().concat(S.quests.filter(q=>q.type!=='daily'));
-  S.quests=S.quests.filter(q=>q.type!=='system'&&q.type!=='plan'&&q.type!=='gym');
+  S.quests=S.quests.filter(q=>(q.type!=='system'||(!q.done&&S.sys&&S.sys.until>=t))&&q.type!=='plan'&&q.type!=='gym');
   S.quests.forEach(q=>{if(q.type==='daily'){q.cur=0;q.done=false}});
   if(S.ses&&(S.ses.day!==t||Date.now()-S.ses.t0>10*3600e3)){S.ses=null;sesOn=false;sesRender()}
   syncTraining();
-  S.sys={day:t,q:genSys(),st:'open'};
+  sysTick();
   ensureLive();
   S.lastDay=t;spCheck();save();
 }
@@ -10040,12 +10080,7 @@ function viewQuests(){
   h+=chalHtml();
   h+=S.tp&&!pl?gymCard():'';
   if(false)h+=(S.tpHide?'':gymCard().replace(Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"go-plan\">Anpassen</button></div>"),Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"go-plan\">Anpassen</button><button class=\"btn ghost\" data-act=\"tp-hide\">Ausblenden</button></div>")));
-  const sq=S.quests.filter(q=>q.type==='system');
-  if(S.sys.q&&S.sys.st==='open'){
-    const s=S.sys.q;
-    h+='<section class="win gold sysq"><div class="sub"><div><div class="lbl" style="color:var(--warn)">'+Tx("Bonus-Quest für heute")+'</div><h2 style="font-size:20px">'+esc(s.n)+(s.test?'':': '+s.target+(s.u?' '+esc(s.u):''))+'</h2></div></div><div class="chips" style="margin:6px 0 10px"><span class="chip xp">+'+s.xp+' XP</span><span class="chip g">+'+s.gold+' G</span></div><div class="acts"><button class="btn ok" data-act="sys-accept">'+Tx("Annehmen")+'</button><button class="btn ghost" data-act="sys-decline">'+Tx("Nein danke")+'</button></div></section>';
-  }
-  if(sq.length)h+=Tx("<section class=\"win gold\"><div class=\"sub\"><div class=\"lbl\" style=\"color:var(--warn)\">System-Quest (heute)</div></div>{0}</section>",sq.map(x=>qRow(x,false)).join(''));
+  h+=chCard();
   h+=defCard()+premCard();
   h+=weekHtml();
   h+=reviewCard()+monthCard()+growCard();
@@ -10278,6 +10313,7 @@ document.addEventListener('click',e=>{
       const r=setRecord(q.test,inp&&inp.value);
       if(!r){toast(Tx("Trage zuerst dein Ergebnis ein"));return}
       completeQuest(q);save();
+      if(!r.best&&!r.first){const rr=recOf(r.k);toast(Tx("Stark versucht. Dein Rekord bleibt bei {0} {1}.",fmtRec(rr,S.pr[r.k].b),rr.u))}
       if(r.best)toast(Tx("Neuer Bestwert: {0} {1}",fmtRec(recOf(r.k),r.v),recOf(r.k).u));
       placeNote([r]);offerRetarget([r.k]);
       break;
@@ -10841,7 +10877,7 @@ document.addEventListener('click',e=>{
       save();toast(Tx("Gespeichert"));break;
     }
     case 'reset':
-      if(penArmed){wipeBody();S=defaults();S.started=true;S.unl={};S.unlQ=[];S.coachPick=1;S.pmPick=BETA?0:1;S.lastDay=dayKey();S.sys={day:S.lastDay,q:genSys(),st:'open'};ensureLive();penArmed=false;tab='quests';B=null;save();toast(Tx("Neu gestartet"))}else penArmed=true;break;
+      if(penArmed){wipeBody();S=defaults();S.started=true;S.unl={};S.unlQ=[];S.coachPick=1;S.pmPick=BETA?0:1;S.lastDay=dayKey();S.sys=sysNew();ensureLive();penArmed=false;tab='quests';B=null;save();toast(Tx("Neu gestartet"))}else penArmed=true;break;
     case 'buy':if(!buyItem(id))return;save();break;
     case 'pen-erlass':if(!usePardon(id))return;save();break;
     case 'decree':if(!useDecree())return;save();break;
@@ -10973,8 +11009,7 @@ document.addEventListener('change',e=>{
   }
 });
 
-if(S.started&&S.sys.st==='none'){S.sys={day:dayKey(),q:genSys(),st:'open'}}
-if(S.started){wkRoll();rollover();syncTraining();ensureLive();save()}
+if(S.started){wkRoll();rollover();sysTick();syncTraining();ensureLive();save()}
 if(S.started&&S.seenW!=='ui2'&&!navigator.webdriver){
   S.seenW='ui2';S.seenV=APP_V;save();
   modal({title:Tx("Das ist neu"),btn:Tx("Los geht’s"),body:Tx("<ul class=\"wn\"><li><b>Neues Design:</b> ruhig, klar und überall gleich.</li><li><b>Kartenkampf:</b> Kampffiguren mit Effekten, Gefährten als Karten.</li><li><b>Quests:</b> Bearbeiten in einem eigenen Fenster, mit Erinnerung zur Uhrzeit.</li><li><b>Strafen:</b> Eine pro verpasstem Tag, passend zu deiner Fitness.</li></ul>")});
