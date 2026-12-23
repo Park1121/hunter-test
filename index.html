@@ -2654,6 +2654,13 @@ body.qsopen{overflow:hidden}
 .spg{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:20px 4px 8px}
 .spg b{font-size:17px;font-weight:700;color:var(--fg)}
 .spg span{font-size:14px;color:var(--dim)}
+
+/* Eigene Werte vor dem Dungeon */
+.dgme{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.dgme div{background:var(--panel2);border-radius:16px;padding:10px 4px;text-align:center}
+.dgme b{display:block;font-size:20px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.dgme span{font-size:12.5px;color:var(--dim)}
+.dgmn{font-size:13.5px;color:var(--dim);margin:8px 2px 0}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2853,7 +2860,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v122-test';
+const APP_V='v123-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5989,16 +5996,18 @@ function sesFinish(direct){
   }
   const ms=s?Date.now()-s.t0:0;
   S.ses=null;sesOn=false;sesArm=false;sesRender();
+  statUp=direct?null:[];
   if(dfi){
     xp=Math.round(xp*.8);
     const dq=S.dq;if(dq)dq.done=1;
     completeQuest({id:uid(),type:'gym',name:Tx("Schwächen-Quest"),target:1,cur:0,done:false,xp,gold:Math.round(xp*GOLD_K),stat:gymStat({ex:(dq&&dq.ex)||[]}),rank:'E',day:dayKey()});
   }else if(q){q.xp=xp;q.gold=Math.round(xp*GOLD_K);completeQuest(q)}
-  else{S.gold+=Math.round(xp*GOLD_K);grantXP(xp);toast(Tx("Training: +{0} XP",xp))}
+  else{S.gold+=Math.round(xp*GOLD_K);if(s&&S.tlog.filter(e=>e.d===dayKey()).length===1)skillGain(gymStat({ex:s.ex.filter(x=>!x.sk)}),xp);grantXP(xp);toast(Tx("Training: +{0} XP",xp))}
+  const su=statUp||[];statUp=null;
   if(lg){dayHold=true;try{qf=sesToQ(lg)}finally{dayHold=false}}
   const fr=dailyOn().some(x=>!x.done&&isSportQ(x));
   if(!direct){
-    modal({pic:'victory',title:Tx("Training geschafft"),body:Tx("<div class=\"big\">+{0} XP</div><div class=\"kv\"><div><span class=\"lbl\">Sätze</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Volumen</span><span class=\"num\">{2}</span></div><div><span class=\"lbl\">Dauer</span><span class=\"num\">{3} Min.</span></div></div>{4}{5}<p class=\"dim\">Dein Körper baut jetzt auf. Iss gut und schlaf genug.</p>",xp,sets,vol?vol+' kg':'–',Math.max(1,Math.round(ms/60000)),prs.length?prs.map(p=>Tx("<p style=\"color:var(--warn);font-family:var(--f-d);font-size:19px;letter-spacing:.05em\">Neuer Bestwert: {0}{1} {2}{3}</p>",esc(p.e.n),p.e.m==='kg'&&p.w?' '+fmtW(p.w)+' kg ×':'',p.r,p.e.m==='kg'||p.e.m==='bw'?'':' '+unitOf(p.e))).join(''):'',vol||!s||!s.ex.some(x=>{const e=exOf(x.e);return e&&e.m==='kg'&&!x.sk&&x.sets.some(t=>t.d)})?'':Tx("<p class=\"dim\">Du hast kein Gewicht eingetragen, darum ist das Volumen leer. Trage die kg ein, dann siehst du es.</p>"))+(qf.length?'<div class="sqf"><span class="lbl">'+Tx("Zählt auch für deine Quests")+'</span>'+qf.map(x=>'<div><span>'+esc(x.n)+'</span><b'+(x.d?' class="ok"':'')+'>'+x.c+' / '+x.t+(x.d?' ✓':'')+'</b></div>').join('')+'</div>':'')+(fr?'<p class="dim">'+Tx("Das war dein Sport für heute. Offene Sport-Quests sind jetzt freiwillig.")+'</p>':''),btn:Tx("Weiter")});
+    modal({pic:'victory',title:Tx("Training geschafft"),body:Tx("<div class=\"big\">+{0} XP</div><div class=\"kv\"><div><span class=\"lbl\">Sätze</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Volumen</span><span class=\"num\">{2}</span></div><div><span class=\"lbl\">Dauer</span><span class=\"num\">{3} Min.</span></div></div>{4}{5}<p class=\"dim\">Dein Körper baut jetzt auf. Iss gut und schlaf genug.</p>",xp,sets,vol?vol+' kg':'–',Math.max(1,Math.round(ms/60000)),prs.length?prs.map(p=>Tx("<p style=\"color:var(--warn);font-family:var(--f-d);font-size:19px;letter-spacing:.05em\">Neuer Bestwert: {0}{1} {2}{3}</p>",esc(p.e.n),p.e.m==='kg'&&p.w?' '+fmtW(p.w)+' kg ×':'',p.r,p.e.m==='kg'||p.e.m==='bw'?'':' '+unitOf(p.e))).join(''):'',vol||!s||!s.ex.some(x=>{const e=exOf(x.e);return e&&e.m==='kg'&&!x.sk&&x.sets.some(t=>t.d)})?'':Tx("<p class=\"dim\">Du hast kein Gewicht eingetragen, darum ist das Volumen leer. Trage die kg ein, dann siehst du es.</p>"))+(su.length?'<div class="sqf"><span class="lbl">'+Tx("Du wirst stärker")+'</span>'+su.map(x=>'<div><b class="ok">'+esc(x)+'</b></div>').join('')+'</div>':'')+(qf.length?'<div class="sqf"><span class="lbl">'+Tx("Zählt auch für deine Quests")+'</span>'+qf.map(x=>'<div><span>'+esc(x.n)+'</span><b'+(x.d?' class="ok"':'')+'>'+x.c+' / '+x.t+(x.d?' ✓':'')+'</b></div>').join('')+'</div>':'')+(fr?'<p class="dim">'+Tx("Das war dein Sport für heute. Offene Sport-Quests sind jetzt freiwillig.")+'</p>':''),btn:Tx("Weiter")});
   }
   dayCheck();
   save();render();
@@ -8038,7 +8047,7 @@ function unitSel(f){
 const DAYSALL=[0,1,2,3,4,5,6];
 const dOn=(q,k)=>{const d=q.days;return !Array.isArray(d)||!d.length||d.length>=7||d.includes(wdOf(k||dayKey()))};
 const dailyOn=k=>S.quests.filter(q=>q.type==='daily'&&dOn(q,k));
-const isRestDate=k=>{const d=S.tp&&S.tp.days&&S.tp.days[tpIdxOf(k||dayKey())];return !!(d&&!isTrain(d))};
+const isRestDate=k=>{const d=premOn()&&S.tp&&S.tp.days&&S.tp.days[tpIdxOf(k||dayKey())];return !!(d&&!isTrain(d))};
 const isSportQ=q=>q.type==='daily'&&(q.stat==='str'||q.stat==='vit');
 /* Das Training ist der Sport des Tages: danach sind offene Sport-Quests freiwillig. Ohne Training bleiben sie Pflicht */
 const trainedOn=k=>{const d=k||dayKey(),L=S.tlog||[];for(let i=L.length-1;i>=0&&L[i].d>=d;i--)if(L[i].d===d)return true;return false};
@@ -8076,8 +8085,21 @@ function guessStat(name){
 }
 /* Fähigkeiten: jede Quest stärkt genau ihre eigene */
 const statCap=()=>Math.round(dayCap()*0.45);
+/* Was ein gestiegener Wert im Kampf bringt, in Worten */
+let statUp=null;
+function cbGainTx(a,b){
+  if(!isUnl('fight'))return '';
+  const o=[],pc=x=>Math.round(x*100);
+  if(b.str>a.str)o.push(Tx("+{0} Schaden im Kampf",b.str-a.str));
+  if(b.max>a.max)o.push(Tx("+{0} Leben im Kampf",b.max-a.max));
+  if(b.en>a.en)o.push(Tx("+{0} Energie im Kampf",b.en-a.en));
+  if(b.hand>a.hand)o.push(Tx("+{0} Karte pro Zug",b.hand-a.hand));
+  if(pc(b.dodge)>pc(a.dodge))o.push(Tx("+{0} % Ausweichen im Kampf",pc(b.dodge)-pc(a.dodge)));
+  return o.join(', ');
+}
 function skillGain(st,gx,m){
   if(!st||S.stats[st]==null)return;
+  const p0=cbPlayer();
   if(!S.sx||typeof S.sx!=='object')S.sx={};
   S.sx[st]=(S.sx[st]||0)+gx;
   m=m||1;
@@ -8086,7 +8108,10 @@ function skillGain(st,gx,m){
   S.prog[st]=(S.prog[st]||0)+pts;
   let up=0;
   while(S.prog[st]>=statNeed(S.stats[st])){S.prog[st]-=statNeed(S.stats[st]);S.stats[st]++;up++}
-  if(up)toast(Tx("{0} steigt auf Stufe {1}",statName(st),S.stats[st]));
+  if(up){
+    const g=cbGainTx(p0,cbPlayer()),t=g?statName(st)+' '+S.stats[st]+': '+g:Tx("{0} steigt auf Stufe {1}",statName(st),S.stats[st]);
+    if(statUp)statUp.push(t);else toast(t);
+  }
 }
 const skillSum=()=>STATS.reduce((a,[k])=>a+((S.sx&&S.sx[k])||0),0);
 /* Profil eines Freundes */
@@ -8658,6 +8683,10 @@ function monBlock(){
   return Tx("<div id=\"stg\" class=\"stage{0}{1}{2}\" style=\"--bc:{3}\"><img class=\"bg\" alt=\"\" src=\"img/dungeon-{4}.webp\" onerror=\"this.remove()\"><div class=\"top\"><div class=\"who\"><span>{5}</span><small>{6}Rang {7}{8}{9}</small></div><div class=\"bar red\"><i style=\"width:{10}%\"></i></div><div class=\"qp\">{11} / {12} LP</div>{13}</div><img class=\"mimg{14}{15}\" alt=\"{16}\" src=\"{17}\"{18}>{19}<div class=\"bot\"><div><div class=\"who\">{20}</div><div class=\"bar ok\"><i style=\"width:{21}%\"></i></div><div class=\"qp\">{22} / {23}{24}{25}</div></div><div><div class=\"who dim\">Energie</div><div class=\"bar en\"><i style=\"width:{26}%\"></i></div><div class=\"qp\">{27} / {28}</div></div></div></div><section class=\"win fightp\">{29}<div class=\"acts\">{30}</div></section>",B.door==='red'?' red':'',pain?' pain':'',B.over==='win'?' won':'',B.door==='red'?'#d81f3c':RK_COL[B.ri],B.door==='red'?'lava':RK_BG[B.ri],esc(m.name),B.k==='boss'?Tx("Wächter · "):B.k==='elite'?Tx("Elite · "):'',RANKS[B.ri],m.trait?' · '+TRAIT[m.trait].n:'',m.rage?Tx(" · Rage"):'',m.hp/m.max*100,m.hp,m.max,intent.slice(0,0),hurt?' hurt':'',B.over==='win'?' dead':'',esc(m.name),m.src||'img/mon-'+m.img+'.webp',m.fb?' data-fb="'+m.fb+'" data-fx="'+esc(m.fx||'')+'" onerror="imgFb(this)"':' style="--mf:'+(m.fx||'')+'" onerror="this.remove()"',fx,esc(S.name),p.hp/p.max*100,p.hp,p.max,HPL,st,Math.min(100,(S.en||0)/EN_MAX*100),Math.round(S.en||0),EN_MAX,B.over?'':intent+'<div class="log" aria-live="polite">'+log+'</div>',acts);
 }
 function viewDungeon(){return S.run||B?viewDungeon0():dgCard()}
+function dgMe(){
+  const p=cbPlayer(),c=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
+  return '<div class="dgme">'+c(p.max,Tx("Leben"))+c('+'+p.str,Tx("Schaden"))+c(p.en,Tx("Energie"))+c(p.hand,Tx("Karten"))+'</div><p class="dgmn">'+Tx("Sport und Quests machen dich im Kampf stärker.")+'</p>';
+}
 function dgCard(){
   if(!isUnl('fight'))return '';
   const mg=maxGate(),ri=Math.max(0,Math.min(mg,S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=S.cbDf||0,n=cbDeckIds().length,k=S.keys||0,rw=DUNGEON_REWARD[RANKS[ri]];
@@ -8665,7 +8694,7 @@ function dgCard(){
   const dfs=CB_DF.map((d,i)=>'<button type="button" class="dgd'+(i===df?' on':'')+' d'+i+'" data-act="cb-df" data-id="'+i+'"><b>'+d.n+'</b><small>'+(i?Tx("Belohnung ×{0}",String(d.rw).replace('.',DS)):Tx("Standard"))+'</small></button>').join('');
   return '<section class="win dgx" style="--bg:url(img/dungeon-'+RK_BG[ri]+'.webp)"><div class="dgxh"><div><div class="lbl">'+Tx("Dungeon")+'</div><h2>'+Tx("Rang {0}",RANKS[ri])+'</h2></div><span class="dgk"><img alt="" src="img/item-key.webp" onerror="this.remove()">'+k+'</span></div>'
    +'<p class="dgxs">'+Tx("4 Kämpfe mit deinem Deck: 2 Gegner, eine Elite und der Endboss. Für den Boss bekommst du eine Karte für immer.")+'</p>'
-   +'<div class="dgl">'+Tx("Dungeon-Rang")+'</div><div class="dgrs">'+rk+'</div>'
+   +dgMe()+'<div class="dgl">'+Tx("Dungeon-Rang")+'</div><div class="dgrs">'+rk+'</div>'
    +'<div class="dgl">'+Tx("Schwierigkeit")+'</div><div class="dgds">'+dfs+'</div>'
    +'<div class="dgrw">'+Tx("Boss: bis {0} XP und {1} Gold, dazu eine Karte und vielleicht ein Gefährte",Math.round(rw[0]*DG_XP*CB_DF[df].rw),Math.round((60+40*ri)*CB_DF[df].rw))+'</div>'
    +'<button type="button" class="dggo" data-act="cb-start"'+(!S.cb&&k<1?' disabled':'')+'>'+(S.cb?Tx("Kampf fortsetzen"):Tx("Dungeon betreten · 1 Schlüssel"))+'</button>'
