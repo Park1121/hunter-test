@@ -2884,7 +2884,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v126-test';
+const APP_V='v127-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -8066,16 +8066,33 @@ const trainedOn=k=>{const d=k||dayKey(),L=S.tlog||[];for(let i=L.length-1;i>=0&&
 const optQ=(q,k)=>isSportQ(q)&&(isRestDate(k)||(!q.done&&trainedOn(k)));
 /* Erledigt / noetig an einem Tag. Hat das Training alle Quests ersetzt, zaehlt der Tag als geschafft */
 const dayCount=k=>{const a=dailyOn(k),sp=a.filter(isSportQ);
+  /* Kein einziger Quest an dem Tag: dann zaehlt das Training allein (s:1) */
+  if(!a.length)return trainedOn(k)?{d:1,t:1,s:1}:isTrainDate(k)?{d:0,t:1,s:1}:null;
   /* Trainingstag: Sport zaehlt als ein Punkt, egal ob Training oder Quests */
   if(sp.length&&isTrainDate(k)){const hb=a.filter(q=>!isSportQ(q));return {d:hb.filter(q=>q.done).length+(trainedOn(k)||sp.every(q=>q.done)?1:0),t:hb.length+1}}
   const d=reqDaily(k);return d.length?{d:d.filter(q=>q.done).length,t:d.length}:dailyOn(k).length&&trainedOn(k)?{d:1,t:1}:null};
 const gymOpen=()=>S.quests.some(q=>q.type==='gym'&&!q.done&&q.day===dayKey());
 const reqDaily=k=>dailyOn(k).filter(q=>!optQ(q,k));
 const dayTxt=d=>!Array.isArray(d)||!d.length||d.length>=7?Tx("Täglich"):d.slice().sort((a,b)=>a-b).map(i=>WD[i]).join(' ');
+/* Verpasstes Training an einem Tag ohne Quests. Nachholen geht an den Ruhetagen bis zum naechsten Trainingstag */
+function trainMiss(k){
+  if(dailyOn(k).length||!isTrainDate(k)||trainedOn(k))return false;
+  for(let i=1,t=dayKey();i<=14;i++){const j=addDays(k,i);if(j>t||isTrainDate(j))return true;if(trainedOn(j))return false}
+  return true;
+}
+/* Letzter Tag vor heute, der fuer die Serie zaehlt. Freie Tage und Ruhetage werden uebersprungen */
 function prevActive(){
   const t=dayKey();
-  for(let i=1;i<=7;i++){const k=addDays(t,-i);if(reqDaily(k).length)return k}
-  return addDays(t,-1);
+  for(let i=1;i<=7;i++){const k=addDays(t,-i);if(reqDaily(k).length||trainMiss(k)||(!dailyOn(k).length&&trainedOn(k)))return k}
+  return addDays(t,-7);
+}
+/* Training endgueltig verpasst (der naechste Trainingstag ist da): Serie beginnt neu, ohne Strafe */
+function streakCheck(){
+  const t=dayKey();if(!S.streak||!S.lastComplete)return;
+  for(let k=addDays(S.lastComplete,1),n=0;k<t&&n<60;k=addDays(k,1),n++){
+    if(!trainMiss(k))continue;
+    for(let i=1;i<=14;i++){const j=addDays(k,i);if(j>t)break;if(isTrainDate(j)){S.streak=0;return}}
+  }
 }
 function daysHtml(f){
   const sel=Array.isArray(f.days)?f.days:DAYSALL;
@@ -8190,7 +8207,7 @@ const HELP={
  wochenziel:[Tx("Wochenziel"),Tx("Ein großes Ziel für die ganze Woche. Du trägst deinen Fortschritt nach und nach ein.")],
  schluessel:[Tx("Schlüssel"),Tx("Mit einem Schlüssel startest du einen Dungeon-Lauf. Du findest Schlüssel bei Quests und bekommst garantiert einen an jedem Tag, an dem du alle Tagesquests schaffst.")],
  strafzone:[Tx("Strafzone"),Tx("Für jeden verpassten Tag gibt es eine Strafquest, jedes Mal eine andere. Sie passt zu deiner Fitness, ist aber fordernd.")],
- serie:[Tx("Serie"),Tx("Tage in Folge, an denen du alle Tagesquests geschafft hast. An freien Tagen zählt die Quest nicht und die Serie bleibt. Nach einem Training und an Ruhetagen sind Sport-Quests freiwillig.")],
+ serie:[Tx("Serie"),Tx("Tage in Folge, an denen du alles geschafft hast: deine Quests, oder dein Training, wenn keine Quests anstehen. Ruhetage und freie Tage unterbrechen die Serie nicht.")],
  konstanz:[Tx("Konstanz"),Tx("Wie viel du in den letzten 30 Tagen geschafft hast, in Prozent. Im Duell wirkt sie als Bonus oder Abzug von bis zu 25 %.")],
  fairness:[Tx("Fairness im Duell"),Tx("Im Duell zählen Werte, Gefährten und Konstanz, nicht das Level. Wer dranbleibt, bekommt bis zu +25 %, wer schludert bis zu −25 %. Dieselben Werte ergeben immer dasselbe Duell.")],
  haltung:[Tx("Haltung"),Tx("So kämpfst du, wenn Freunde dich herausfordern, auch wenn du offline bist. Angriff schlägt Ausgleich, Ausgleich schlägt Verteidigung, Verteidigung schlägt Angriff (+15 % Schaden). Wer dich herausfordert, kennt deine Haltung nicht.")],
@@ -9570,7 +9587,7 @@ function dayCheck(){
       const p0=prestigeOf();S.lastComplete=dayKey();S.bestStreak=Math.max(S.bestStreak,S.streak);if(prestigeOf()>p0){const pz=PRESTIGE[prestigeOf()-1];modal({kind:'vio',title:Tx("Prestige"),body:Tx("{0}<div class=\"big stars\">{1}</div><p>{2}-Siegel: {3} Tage Serie am Stück</p><p class=\"dim\">Es steht jetzt neben deinem Namen, auch für deine Freunde.</p>",sealFx(prestigeOf()),'★'.repeat(prestigeOf()),pz.n,pz.d),btn:Tx("Stolz tragen")})}spCheck();
       const bx=Math.min(100,30+S.streak*5),bg=18;
       S.gold+=bg;S.keys++;addEn(20);
-      modal({pic:'daily',title:Tx("Tagesquest geschafft"),body:Tx("<div class=\"big\">{0} 🔥</div><p>Serie: {1} Tag{2} in Folge</p><p>Bonus: +{3} XP, +{4} G und ein Schlüssel</p>",S.streak,S.streak,S.streak>1?PLS('e'):'',bx,bg),btn:Tx("Weiter")});
+      modal({pic:'daily',title:c.s?Tx("Tag geschafft"):Tx("Tagesquest geschafft"),body:Tx("<div class=\"big\">{0} 🔥</div><p>Serie: {1} Tag{2} in Folge</p><p>Bonus: +{3} XP, +{4} G und ein Schlüssel</p>",S.streak,S.streak,S.streak>1?PLS('e'):'',bx,bg),btn:Tx("Weiter")});
       grantXP(bx);
     }
 }
@@ -9697,7 +9714,7 @@ function rollover(){
     const diff=dayNum(t)-dayNum(S.lastDay);
     const dAll=S.quests.filter(q=>q.type==='daily'),dailies=reqDaily(S.lastDay);
     recordDay(S.lastDay);
-    for(let i=1;i<Math.min(diff,8);i++){const kk=addDays(S.lastDay,i),nn=reqDaily(kk).length;if(nn)S.hist[kk]={d:0,t:nn}}
+    for(let i=1;i<Math.min(diff,8);i++){const kk=addDays(S.lastDay,i),nn=reqDaily(kk).length;if(nn)S.hist[kk]={d:0,t:nn};else if(!dailyOn(kk).length&&isTrainDate(kk))S.hist[kk]={d:0,t:1,s:1}}
     let failed=0,shielded=0;
     if(dAll.length){
       const miss=[];
@@ -9729,6 +9746,7 @@ function rollover(){
       modal({kind:'bad',title:Tx("Strafe"),body:Tx("<p>Die täglichen Quests wurden nicht abgeschlossen.</p><p style=\"color:var(--bad);font-family:var(--f-d);font-size:20px\">−{0} XP, −{1} G</p><p>Strafquest{2}:<br>{3}</p><p class=\"dim\">Die Serie ist zurückgesetzt. Leiste die Strafe ab. Ein Straf-Schild aus dem Shop fängt die nächste ab.</p>",lx,lg,failed>1?'s':'',ptx.map(esc).join('<br>')),btn:Tx("Verstanden")});
     }
   }
+  streakCheck();
   if(S.auto)S.quests=autoDaily().concat(S.quests.filter(q=>q.type!=='daily'));
   S.quests=S.quests.filter(q=>(q.type!=='system'||(!q.done&&S.sys&&S.sys.until>=t))&&q.type!=='plan'&&q.type!=='gym');
   S.quests.forEach(q=>{if(q.type==='daily'){q.cur=0;q.done=false}});
@@ -9896,7 +9914,7 @@ function renderHdr(){
 }
 function renderWarn(){
   const el=document.getElementById('warn');
-  const dc=dayCount(),open=dc?dc.t-dc.d:0;
+  const dc=dayCount(),open=dc&&!dc.s?dc.t-dc.d:0;
   const n=new Date(),e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
   const s=Math.max(0,Math.floor((e-n)/1000));
   if(!S.started||!open||s>4*3600){if(!el.hidden){el.hidden=true}return}
@@ -10078,7 +10096,7 @@ function viewQuests(){
   }
   const cxp=capState().xp,ccap=dayCap();
   const pl=hasPlan(),opA=d.filter(x=>!x.done),fq=bigQ(pl?opA.filter(x=>!isSportQ(x)).concat(opA.filter(isSportQ)):qSort(opA));
-  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(dc&&dc.d>=dc.t?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+(dc?dc.d+'<small>/'+dc.t+'</small>':'0<small>/0</small>')+'</b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(dc?dc.d/dc.t*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=pl?opA.filter(x=>!isSportQ(x)):opA,dn2=d.filter(x=>x.done);return qGroups(op,fq)+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?Tx("Heute ist ein freier Tag. Es steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
+  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(dc&&dc.d>=dc.t?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+(dc?dc.d+'<small>/'+dc.t+'</small>':'0<small>/0</small>')+'</b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(dc?dc.d/dc.t*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=pl?opA.filter(x=>!isSportQ(x)):opA,dn2=d.filter(x=>x.done);return qGroups(op,fq)+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?(pl&&isTrainDate()?Tx("Heute sind keine Quests dran. Für deine Serie zählt dein Training."):Tx("Heute ist ein freier Tag. Es steht nichts an.")):pl?Tx("Du hast keine Quests. Für deine Serie zählt dein Training."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
   if(pl)h+=sportSec(fq);
   let hq='';
   if(S.auto)hq+=autoCard();
@@ -10156,7 +10174,7 @@ function viewKalender(){
     cols+='<div class="cal-col">'+col+'</div>';wk.push(wt?Math.round(wd/wt*100):null);
   }
   const sk=calSel||today,sh=calInfo(sk);
-  const det='<div class="cal-det"><b>'+new Date(+sk.slice(0,4),+sk.slice(5,7)-1,+sk.slice(8)).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+'</b><span>'+(sh&&sh.t?Tx("{0} von {1} Quests erledigt",sh.d,sh.t):Tx("Keine Quests an diesem Tag"))+'</span></div>';
+  const det='<div class="cal-det"><b>'+new Date(+sk.slice(0,4),+sk.slice(5,7)-1,+sk.slice(8)).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+'</b><span>'+(sh&&sh.s?(sh.d?Tx("Training geschafft"):Tx("Training nicht gemacht")):sh&&sh.t?Tx("{0} von {1} Quests erledigt",sh.d,sh.t):Tx("Keine Quests an diesem Tag"))+'</span></div>';
   const WL=[Tx("Mo"),'',Tx("Mi"),'',Tx("Fr"),'',Tx("So")];
   const bars=wk.map((v,i)=>'<div class="cal-b'+(i===11?' now':'')+'"><i style="height:'+(v==null?0:Math.max(4,v))+'%"></i><span>'+(v==null?'':v)+'</span></div>').join('');
   const pc=c.days?c.pct:null,r=34,C=2*Math.PI*r;
