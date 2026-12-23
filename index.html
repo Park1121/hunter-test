@@ -2490,6 +2490,7 @@ body.qsopen{overflow:hidden}
 .pg2{padding:2px 0 16px}
 .pgt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .pgk{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:20px;padding:14px;min-width:0}
+button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .pgk svg{flex:none;width:50px;height:50px}
 .pgk>div{min-width:0}
 .pgk b{display:block;font-family:var(--f-d);font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
@@ -2889,7 +2890,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v128-test';
+const APP_V='v129-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7282,11 +7283,12 @@ function viewTrain(){
   const tl=S.tlog||[];
   if(!tl.length)return '<p class="dim" style="margin:4px 0 14px">'+Tx("Nach deinem ersten Training siehst du hier deine Entwicklung.")+'</p>';
   const N=8,wk=weekKeys(N),cnt=wk.map(w=>tl.filter(e=>e.d>=w&&e.d<=addDays(w,6)).length),pl=trainDays(),now=cnt[N-1],mx=Math.max(pl,3,...cnt);
-  const all=weekKeys(52).map(w=>tl.some(e=>e.d>=w&&e.d<=addDays(w,6)));
-  let ws=0;for(let i=51;i>=0;i--){if(all[i])ws++;else if(i<51)break}
+  /* Wochen in Folge mit mindestens einem Training, ohne Obergrenze. Die laufende Woche darf noch leer sein */
+  const wset=new Set(tl.map(e=>addDays(e.d,-wdOf(e.d))));
+  let ws=0,wx=weekStart();if(!wset.has(wx))wx=addDays(wx,-7);while(wset.has(wx)){ws++;wx=addDays(wx,-7)}
   const C=2*Math.PI*22,pc=pl?Math.min(1,now/pl):(now?1:0),on=ws>0;
   let h='<div class="pg2"><div class="pgt"><div class="pgk"><svg class="pgr" viewBox="0 0 54 54" aria-hidden="true"><defs><linearGradient id="pgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec4"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient></defs><circle cx="27" cy="27" r="22"/>'+(pc?'<circle class="v" cx="27" cy="27" r="22" stroke-dasharray="'+(C*pc).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 27 27)"/>':'')+(pc>=1?'<path d="M19 27.5l5.500 5.500 11-12"/>':'')+'</svg><div><b>'+now+(pl?'<small>/'+pl+'</small>':'')+'</b><span>'+Tx("Diese Woche")+'</span></div></div>'
-    +'<div class="pgk'+(on?' hot':'')+'"><svg class="pgf" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="pgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b8a"/><stop offset="1" stop-color="#ffa14a"/></linearGradient></defs><path class="o" d="M25 2c2 10 17 16 17 32a18 18 0 0 1-36 0c0-8 4-13 8-17 0 5 2 8 5 9 1-9 1-16 6-24z"/><path class="n" d="M25 27c1 5 8 8 8 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 2 1 4 3 4 1-4 1-8 3-12z"/></svg><div><b>'+ws+'</b><span>'+(ws===1?Tx("Woche in Folge"):Tx("Wochen in Folge"))+'</span></div></div></div>'
+    +'<button type="button" class="pgk'+(on?' hot':'')+'" data-act="help" data-id="wochen"><svg class="pgf" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="pgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b8a"/><stop offset="1" stop-color="#ffa14a"/></linearGradient></defs><path class="o" d="M25 2c2 10 17 16 17 32a18 18 0 0 1-36 0c0-8 4-13 8-17 0 5 2 8 5 9 1-9 1-16 6-24z"/><path class="n" d="M25 27c1 5 8 8 8 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 2 1 4 3 4 1-4 1-8 3-12z"/></svg><div><b>'+ws+'</b><span>'+(ws===1?Tx("Woche in Folge"):Tx("Wochen in Folge"))+'</span></div></button></div>'
     +'<div class="pgw" role="img" aria-label="'+esc(Tx("Trainings pro Woche: {0}",cnt.join(', ')))+'">'+cnt.map((n,i)=>'<div class="'+(n?(!pl||n>=pl?'full':'part'):'')+(i===N-1?' now':'')+'"><i><u style="height:'+(n?Math.max(30,Math.round(n/mx*100)):0)+'%">'+(n||'')+'</u></i><small>'+(i===N-1?Tx("Jetzt"):i%2?shortD(wk[i]):'')+'</small></div>').join('')+'</div>';
   const G=exGains(),n=exProg().length;
   h+='<div class="pgh"><b>'+Tx("Stärker geworden")+'</b><span>'+Tx("Letzte 4 Wochen")+'</span></div>'
@@ -8224,6 +8226,7 @@ const HELP={
  wochenziel:[Tx("Wochenziel"),Tx("Ein großes Ziel für die ganze Woche. Du trägst deinen Fortschritt nach und nach ein.")],
  schluessel:[Tx("Schlüssel"),Tx("Mit einem Schlüssel startest du einen Dungeon-Lauf. Du findest Schlüssel bei Quests und bekommst garantiert einen an jedem Tag, an dem du alle Tagesquests schaffst.")],
  strafzone:[Tx("Strafzone"),Tx("Für jeden verpassten Tag gibt es eine Strafquest, jedes Mal eine andere. Sie passt zu deiner Fitness, ist aber fordernd.")],
+ wochen:[Tx("Wochen in Folge"),Tx("Ein Training pro Woche reicht, und deine Flamme brennt weiter. Quests zählen hier nicht.")],
  serie:[Tx("Serie"),Tx("Tage in Folge, an denen du alles geschafft hast: deine Quests, oder dein Training, wenn keine Quests anstehen. Ruhetage und freie Tage unterbrechen die Serie nicht.")],
  konstanz:[Tx("Konstanz"),Tx("Wie viel du in den letzten 30 Tagen geschafft hast, in Prozent. Im Duell wirkt sie als Bonus oder Abzug von bis zu 25 %.")],
  fairness:[Tx("Fairness im Duell"),Tx("Im Duell zählen Werte, Gefährten und Konstanz, nicht das Level. Wer dranbleibt, bekommt bis zu +25 %, wer schludert bis zu −25 %. Dieselben Werte ergeben immer dasselbe Duell.")],
