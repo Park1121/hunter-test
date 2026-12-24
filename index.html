@@ -1085,7 +1085,6 @@ html:lang(ko) h1,html:lang(ko) h2,html:lang(ko) h3,html:lang(ko) .btn,html:lang(
 #coach button{flex:none;width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:var(--dim);font-size:22px;line-height:1}
 @media (prefers-reduced-motion:reduce){#coach{animation:none}}
 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}
-#tour.zm .tb,#tour.zm .tring,#tour.zm .tarrow{display:none!important}
 .exbig.eqfb{object-fit:contain;background:#000}
 .gq.eqfb{object-fit:contain;background:#000}
 .win.gym .gbanner,.win.gym.rest .gbanner,.win.gym.done .gbanner{height:auto;min-height:164px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:52px}
@@ -1127,27 +1126,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
 .dcp .pick button small{font-size:11px}
 .dmu+.plv{max-height:30vh!important}
 #modal .dmu{margin:8px 0 4px;padding:8px}
-/* v37: Rundgang */
-#tour{position:fixed;inset:0;z-index:55;pointer-events:none}
-#tour[hidden]{display:none}
-#tour .tb{position:fixed;pointer-events:auto;touch-action:none;background:transparent}
-#tour.dim .tb[data-p=t]{background:#02040bcc}
-#tour .tring{position:fixed;display:none;border:3px solid var(--glow);border-radius:14px;box-shadow:0 0 0 100vmax #02040bb8,0 0 18px 2px var(--glow);pointer-events:none;animation:tpulse 1.4s ease-in-out infinite}
 @keyframes tpulse{50%{box-shadow:0 0 0 100vmax #02040bb8,0 0 30px 6px var(--glow);border-color:#fff}}
-#tour .tbox{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));pointer-events:auto;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#14214f,#0b1230);border:1px solid var(--line2);box-shadow:0 14px 40px #000c}
-#tour .tbox .cav{width:92px;height:92px;border-radius:16px}
-#tour .tarrow{position:fixed;display:none;width:36px;height:36px;margin-left:-18px;pointer-events:none;z-index:2;animation:tbob .8s ease-in-out infinite}
-#tour .tarrow::before{content:'';position:absolute;left:4px;top:4px;border:14px solid transparent}
-#tour .tarrow.up::before{border-bottom:20px solid var(--glow);border-top:0}
-#tour .tarrow.dn::before{border-top:20px solid var(--glow);border-bottom:0}
 @keyframes tbob{50%{transform:translateY(7px)}}
-#tour .tourx{flex:1;min-width:0}
-#tour .tourx b{display:block;font-family:var(--f-d);letter-spacing:.05em;font-size:18px;color:var(--glow)}
-#tour .tt{display:block;font-size:16.5px;line-height:1.4}
-#tour .tbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
-#tour .tbtn .btn{min-height:38px;padding:6px 14px;font-size:15px}
-#tour .tbtn .lnk{background:none;border:0;color:var(--dim);font-size:13px;text-decoration:underline;padding:8px 4px;min-height:36px}
-@media (prefers-reduced-motion:reduce){#tour .tring,#tour .tarrow{animation:none}}
 /* v39: Analyse */
 .mrl{display:grid;gap:6px;margin-top:10px}
 .mrr{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;text-align:left;padding:8px 10px;background:#0a1030;border:1px solid var(--line);border-radius:10px;color:var(--fg);font:inherit;width:100%;cursor:pointer;min-height:44px}
@@ -2320,11 +2300,6 @@ body.qsopen{overflow:hidden}
 #coach b{font-family:var(--f-b);font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
 #coach img{border-radius:14px}
 #coach button{background:#2a2a3d;border-radius:50%;width:38px;height:38px;font-size:16px}
-#tour .tbox{background:var(--panel);border:0;border-radius:22px;box-shadow:0 14px 44px #000b;padding:14px 16px}
-#tour .tourx b{font-family:var(--f-b);font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--fg)}
-#tour .tt{font-size:15.5px}
-#tour .tring{border-color:var(--sky);box-shadow:0 0 0 100vmax #02040bb8,0 0 16px 2px #8fd0ff55}
-#tour .tbtn .lnk{text-decoration:none;font-weight:600;color:var(--dim)}
 
 /* ===== Training (Session) und Übungswahl: ruhig, großes Übungsbild ===== */
 #pk,#ses{background:var(--bg)}
@@ -2789,8 +2764,8 @@ const RANKS=['E','D','C','B','A','S'];
 const RANK_AT=[1,10,20,35,50,70];
 const TITLES={E:Tx("Schwächster Spieler"),D:Tx("Aufsteiger"),C:Tx("Erprobter Spieler"),B:Tx("Elite-Spieler"),A:Tx("Nationaler Spieler"),S:'Monarch'};
 const DUNGEON_REWARD={E:[50,25],D:[100,50],C:[200,100],B:[400,200],A:[800,400],S:[1500,800]};
-const TIER_PRICE=[40,100,250,500],TIER_NAME=[Tx("Klein"),Tx("Mittel"),Tx("Groß"),Tx("Riesig")];
-const QUEST_MAX=16,GATE_MAX=3,SHOP_MAX=15;
+const TIER_PRICE=[40,100,250,500];
+const QUEST_MAX=16,GATE_MAX=3;
 /* Strafquests: pro verpassten Tag genau eine, jedes Mal eine andere, passend zur Fitness und trotzdem fordernd.
    b = Menge für Anfänger / Fortgeschrittene / Erfahrene, x = Einschränkungen, die die Übung ausschließen, r = Rekord, nach dem sich die Menge richtet */
 const PEN_T=[
@@ -2864,13 +2839,11 @@ function genPenalty(used){
   return penAmount(e)+' '+Dx(e.u)+' '+Dx(e.n);
 }
 function mkQ(name,target,unit,stat){const xp=calcXP(target,unit,'daily');return {id:uid(),name,target,unit,stat,xp,gold:calcGold(xp),type:'daily',rank:'E',cur:0,done:false}}
-function packQuests(id){return (PACKS[id]&&PACKS[id].q||[]).map(a=>mkQ(a[0],a[1],a[2],a[3]))}
 const prestigeOf=()=>PRESTIGE.filter(p=>(S.bestStreak||0)>=p.d).length;
 const validAura=a=>AURAS.some(x=>x[0]===a)?a:null;
 const auAttr=a=>validAura(a)?' style="--au:'+a+'"':'';
 const auCls=a=>validAura(a)?' au':'';
 const stars=n=>n>0?Tx("<span class=\"stars\" title=\"Prestige-Siegel\">{0}</span>",'★'.repeat(Math.min(n,PRESTIGE.length))):'';
-function pickMark(act,val){document.querySelectorAll('[data-act="'+act+'"]').forEach(b=>b.classList.toggle('on',b.dataset.id===val))}
 const EMB_C={E:[50,57.5,.4],D:[49.8,46.6,.36],C:[49.8,57.9,.3],B:[49.9,48.1,.32],A:[49.9,46.2,.3],S:[50.2,46.1,.32]};
 const EMB_L={E:'#9ec5ff',D:'#6ff3d6',C:'#b4e8ff',B:'#ffd36b',A:'#ff7a7a',S:'#e2bcff'};
 function emblem(r,sz,cls){
@@ -2898,17 +2871,12 @@ function itemIco(it,size){
   const t=k==='potion'?' pot':k==='gold'?' gold':k==='key'?' key':'';
   return '<span class="ico'+(size?' '+size:'')+cls+t+'"><img alt="" loading="lazy" src="img/item-'+k+'.webp" onerror="this.remove()"></span>';
 }
-const SH_T=['knight','assassin','beast'],SH_L={knight:Tx("Dunkelritter"),assassin:Tx("Dunkelassassine"),beast:Tx("Dunkelbestie")};
 function scene(n,cls,pos){return '<div class="scene '+(cls||'')+'"><img alt="" loading="lazy" src="img/ui-'+n+'.webp" style="object-position:'+(pos||'50% 40%')+'" onerror="this.parentNode.remove()"></div>'}
-const tierOf=pr=>Math.max(0,Math.min(3,TIER_PRICE.filter(x=>pr>=x).length-1));
-const SHOPK=[[/anime|serie|folge|film|netflix|youtube|episode|movie|\bshow\b|series/i,'anime'],[/snack|süss|süß|schoko|chips|nasch|dessert|glace|eis\b|candy|sweets|chocolate|crisps|ice ?cream/i,'snack'],[/gaming|game|zock|konsole|playstation|spiel|console|video ?game/i,'gaming'],[/abend|freier tag|frei(er)? tag|sofa|couch|chill|ausruh|ausschlaf|evening|day off|free day|relax|sleep in|lazy/i,'evening'],[/cheat|burger|pizza|döner|fast ?food|restaurant|essen gehen|pommes|kebab|fries|eat out|takeaway/i,'cheat']];
-function shopKey(i){const n=i.name||'';for(const [re,k] of SHOPK)if(re.test(n))return k;return 'tier'+tierOf(i.price)}
-function tierIco(i){const k=shopKey(i);return '<span class="ico tier"><img alt="" loading="lazy" src="img/shop-'+k+'.webp" onerror="this.remove()"></span>'}
 const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer':'schattenlaeufer','Magier':'magier','Eiserner Wächter':'waechter','Assassine':'assassine','Paladin':'paladin','Berserker':'berserker','Monarch':'monarch'};
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v131-test';
+const APP_V='v132-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -2950,14 +2918,6 @@ function spCheck(){
   }
   spReward();
   save();
-}
-function spSection(){
-  if(rankOf(S.level)!=='S')return Tx("<div class=\"spbox lock\"><div class=\"lbl\">Verborgener Rang</div><div class=\"sprow\"><span class=\"spq\">?</span><div class=\"spi\"><b>Ab Rang S</b><small>Dort wartet noch eine Stufe darüber.</small></div></div></div>");
-  const st=S.streak||0;
-  return Tx("<div class=\"spbox\"><div class=\"lbl\">Verborgene Ränge</div>{0}<p class=\"dim spw\">Reißt deine Serie, fällst du zurück auf S und beginnst von vorn. Straf-Schilde schützen sie.</p></div>",SPR.map((p,k)=>{
-    const on=(S.sp||0)>k,pct=Math.min(100,st/p.d*100);
-    return '<div class="sprow'+(on?' on':'')+'" style="--spc:'+p.c+'">'+emblem(p.r,54)+'<div class="spi"><b>'+p.r+' · '+p.n+'</b><small>'+(on?Tx("Aktiv. Bleibt, solange deine Serie nicht reißt."):Tx("{0} Tage Serie am Stück ({1} / {2})",p.d,Math.min(st,p.d),p.d))+'</small>'+(on?'':'<div class="bar"><i style="width:'+pct+'%"></i></div>')+'</div></div>';
-  }).join(''));
 }
 
 function rankSection(){
@@ -3077,8 +3037,6 @@ const ELEM_LORE={
   Licht:n=>Tx("{0} strahlt klar und hell, ein Leuchtfeuer unter den Spielern.",n),
   Stahl:n=>Tx("{0} ist hart wie Stahl und lässt sich nicht verbiegen.",n)};
 const RANK_LORE={E:Tx("Der Weg hat gerade erst begonnen."),D:Tx("Die ersten Tore sind überlebt."),C:Tx("Das System stuft diesen Spieler als erprobt ein."),B:Tx("Die Gilde respektiert diesen Namen."),A:Tx("Der Name ist im ganzen Land bekannt."),S:Tx("Eine lebende Legende.")};
-const RARITY=[Tx("Gewöhnlich"),Tx("Ungewöhnlich"),Tx("Selten"),Tx("Episch"),Tx("Legendär"),Tx("Mythisch")];
-const BAG_MAX=30;
 const WD=LANG==='de'?['Mo','Di','Mi','Do','Fr','Sa','So']:LANG==='ko'?['월','화','수','목','금','토','일']:['Mo','Tu','We','Th','Fr','Sa','Su'];
 const wdToday=()=>(new Date().getDay()+6)%7;
 /* ---------- Training: Bibliothek, Plan, Session (Schritt 3) ---------- */
@@ -3598,7 +3556,7 @@ function coachShow(m){
 function coachHide(){clearTimeout(coachTm);const el=document.getElementById('coach');if(el)el.remove()}
 function coachFlush(){
   if(!coachQ.length)return;
-  if(modalOpen||(S.tour&&S.tour.st==='run')||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
+  if(modalOpen||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
   coachShow(coachQ.shift());
 }
 setInterval(function(){try{coachFlush()}catch(e){}},1500);
@@ -3640,10 +3598,6 @@ function ownFull(){
   if(premOn()){toast(Tx("Höchstens {0} eigene Quests",OWN_PREM));return true}
   modal({kind:'vio',title:Tx("Mehr eigene Quests mit Premium"),nobtn:true,body:Tx("<p>Gratis kannst du {0} eigene Tagesquests haben. Mit Premium sind es bis zu {1}.</p><p class=\"dim\" style=\"font-size:13.5px;margin:8px 0 14px\">Alle anderen Quests wählt das System für dich anhand deines Fragebogens.</p><div style=\"display:grid;gap:8px\">{2}<button class=\"btn vio\" data-act=\"prem-open2\">Premium ansehen</button><button class=\"btn ghost sm\" data-act=\"modal-ok\">Schließen</button></div>",OWN_FREE,OWN_PREM,premTrialOk()?Tx("<button class=\"btn ok\" data-act=\"prem-trial\">{0} Tage gratis testen</button>",PREM_DAYS):'')});
   return true;
-}
-function ownHint(){
-  if(premOn()||!S.started||S.auto)return '';
-  return Tx("<p class=\"dim\" style=\"font-size:13px;margin:8px 2px 0\">Eigene Quests: {0} von {1} (gratis)</p>",ownN(),OWN_FREE);
 }
 
 /* ---------- v60: KI-Trainer ---------- */
@@ -3774,7 +3728,7 @@ function aiRender(){
 function aiFab(){
   let f=document.getElementById('aifab');
   if(f)f.remove();return;
-  const show=S.started&&!aiOpen&&!document.querySelector('#onb,#lgpick,#pmpick,#cpick')&&!(S.tour&&S.tour.st==='run')&&!(S.ses&&typeof sesOn!=='undefined'&&sesOn)&&!document.getElementById('coach')&&['quests','plan','status','verlauf'].includes(tab);
+  const show=S.started&&!aiOpen&&!document.querySelector('#onb,#lgpick,#pmpick,#cpick')&&!(S.ses&&typeof sesOn!=='undefined'&&sesOn)&&!document.getElementById('coach')&&['quests','plan','status','verlauf'].includes(tab);
   if(!show){if(f)f.remove();return}
   if(!f){f=document.createElement('button');f.id='aifab';f.type='button';f.dataset.act='ai-open';document.body.appendChild(f)}
   const w=aiWho(),u=aiSt().u||0;
@@ -3783,7 +3737,7 @@ function aiFab(){
 }
 /* --- Nachrichten von sich aus (Regeln in der App, keine KI-Kosten) --- */
 function aiPro(){
-  if(!S.started||(S.tour&&S.tour.st==='run'))return;
+  if(!S.started)return;
   const a=aiSt(),t=dayKey(),h=new Date().getHours();
   if(a.pro===0)return;
   const sent=k=>a.px[k]===t,mark=k=>{a.px[k]=t;const ks=Object.keys(a.px);if(ks.length>40)ks.slice(0,ks.length-40).forEach(x=>delete a.px[x])};
@@ -3925,7 +3879,7 @@ const CB_T={
  sk_aura:{n:Tx("Königliche Aura"),c:3,t:'atk',d:12,stn:1,ex:1,img:'disziplin',art:'img/skill-aura.webp'}
 };
 const CB_POOL=['kraft','beweglichkeit','geist','disziplin','ausdauer','rage','slash','power','steal'];
-let CBX=null,cbAnim=0,CBF=[],cbSel=null,cbHov=null,dkOpen=false,dkF='all';
+let CBX=null,cbAnim=0,CBF=[],cbSel=null,dkOpen=false,dkF='all';
 const CB_DF=[{n:Tx("Normal"),hp:1.2,atk:1.15,rw:1},{n:Tx("Schwer"),hp:1.55,atk:1.4,rw:1.5},{n:Tx("Albtraum"),hp:2,atk:1.75,rw:2.2}];
 const DECK_MIN=10,DECK_MAX=20,DECK_SUM=2;
 function cbBase(){if(!Array.isArray(S.cards)||!S.cards.length){S.cards=[];for(let i=0;i<5;i++)S.cards.push({id:'b'+i,k:'hit',r:0});for(let i=0;i<4;i++)S.cards.push({id:'b'+(5+i),k:'def',r:0});S.cards.push({id:'b9',k:'power',r:0})}
@@ -4171,23 +4125,6 @@ function cbPvHtml(){
   return '<div class="cbpv" id="cb-pv"><div class="cbpvbg" data-act="cb-unsel"></div><div class="cbpvc">'+cbCardHtml(c,'data-act="cb-go" data-id="'+c.id+'"',!ok)+'</div><div class="cbpva"><button type="button" class="btn ghost" data-act="cb-unsel">'+Tx("Zurück")+'</button><button type="button" class="btn ok" data-act="cb-go" data-id="'+c.id+'"'+(ok?'':' disabled')+'>'+(ok?Tx("Spielen"):Tx("Zu wenig Energie"))+'</button></div><p class="cbpvh">'+Tx("Nach oben wischen zum Spielen")+'</p></div>';
 }
 let cbBlk=0,cbDragOn=false,cbRP=0;
-function cbHandWire(){
-  if(!window.__cbhw){window.__cbhw=1;let on=false,last=null;
-    const at=(x,y)=>{const el=document.elementFromPoint(x,y),c=el&&el.closest&&el.closest('#cb-hand .cbc');return c?c.dataset.id:null};
-    const hov=id=>{if(id===last)return;last=id;document.querySelectorAll('#cb-hand .cbc.hov').forEach(e=>e.classList.remove('hov'));if(id){const e=document.querySelector('#cb-hand .cbc[data-id="'+id+'"]');if(e)e.classList.add('hov');vib(4)}};
-    document.addEventListener('pointerdown',ev=>{const h=ev.target&&ev.target.closest&&ev.target.closest('#cb-hand');if(!h||!S.cb||S.cb.st!=='fight')return;ev.preventDefault();on=true;cbDragOn=true;cbRP=0;last=null;hov(at(ev.clientX,ev.clientY))},true);
-    document.addEventListener('pointermove',ev=>{if(!on)return;const id=at(ev.clientX,ev.clientY);if(id)hov(id)},true);
-    const up=ev=>{if(!on)return;on=false;cbDragOn=false;const id=last||at(ev.clientX,ev.clientY);hov(null);if(id){cbBlk=Date.now()+400;cbSel=id;cbRender()}else if(cbRP)cbRender();cbRP=0};
-    document.addEventListener('pointerup',up,true);
-    document.addEventListener('pointercancel',()=>{if(!on)return;on=false;cbDragOn=false;hov(null);if(cbRP){cbRP=0;cbRender()}},true);
-  }
-  const pv=document.querySelector('#cb-pv .cbpvc');
-  if(pv&&!pv._w){pv._w=1;let y0=null;
-    pv.addEventListener('pointerdown',ev=>{y0=ev.clientY});
-    pv.addEventListener('pointermove',ev=>{if(y0==null)return;const dy=Math.min(0,ev.clientY-y0);pv.style.transform='translateY('+dy+'px)'});
-    pv.addEventListener('pointerup',ev=>{if(y0==null)return;const dy=ev.clientY-y0;y0=null;pv.style.transform='';if(dy<-60&&cbSel){const id=cbSel;cbSel=null;cbPlay(id)}});
-  }
-}
 function cbOpen(){CBX=1;cbRender()}
 function dkToggle(id){
   let d=cbDeckIds().slice();const C=cbColl(),c=C.find(x=>x.id===id);if(!c)return;
@@ -4285,11 +4222,6 @@ function cbRender(){
   figStart();
   const stg=document.getElementById('cb-stage');if(stg)CBF.forEach(f=>{if(f._t0)f.style.animationDelay='-'+Math.round(performance.now()-f._t0)+'ms';stg.appendChild(f)});
 }
-function cbEntry(){
-  if(!isUnl('fight'))return '';
-  const lim=dgLimited()&&!S.cb;
-  return '<section class="win vio cbentry"><div class="sub"><div><div class="lbl" style="color:var(--violet)">'+Tx("Neu · Test")+'</div><h2>'+Tx("Kartenkampf")+'</h2></div></div><p class="dim" style="font-size:14px;margin-bottom:10px">'+Tx("Kämpfe mit Karten statt mit Knöpfen: 3 Gegner und ein Boss. Deine Gefährten im Team werden zu Karten, deine echten Werte machen dich stärker.")+'</p><div class="acts"><button class="btn vio" data-act="cb-start"'+(lim?' disabled':'')+'>'+(S.cb?Tx("Fortsetzen"):Tx("Starten"))+'</button><button class="btn ghost" data-act="fig-open">'+Tx("Figur anpassen")+'</button>'+(lim?'<span class="dim" style="font-size:13px">'+Tx("Morgen wieder, mit Premium sofort.")+'</span>':'')+'</div></section>';
-}
 
 /* ---------- v65: Kampffigur aus Einzelteilen ---------- */
 const FIG_OPT={
@@ -4338,271 +4270,19 @@ function unlInfo(k){
   const D={fight:Tx("Im Dungeon kämpfst du mit deinen Karten gegen Gegner. Im Shop gibst du dein Gold aus."),shadows:Tx("Gefährten kämpfen im Dungeon an deiner Seite. Du bekommst sie für Quests und Siege."),arena:Tx("Füge Freunde hinzu, vergleicht eure Ränge und fordert euch zu Duellen heraus.")};
   modal({title:Tx("Ab Level {0}",UNL[k]),body:'<p><b>'+unlName(k)+'</b></p><p class="dim">'+D[k]+'</p><p class="dim">'+Tx("Du bist Level {0}. Erledige Quests, um aufzusteigen.",S.level)+'</p>',btn:Tx("Verstanden")});
 }
-/* ---------- v37: Rundgang ---------- */
-const TOUR_AUTO=true;
-const TSEC_P=['train','muskel','end','introP'];
-const tabN=n=>'#tabs [role=tab]:nth-child('+n+')';
-const tQ=a=>()=>{const T=S.tour;return T&&T.q?document.querySelector('[data-act='+a+'][data-id="'+T.q+'"]'):null};
-const tMark=()=>{const q=S.quests.filter(x=>x.type==='daily').slice(-1)[0];if(S.tour)S.tour.q=q?q.id:null;render()};
-const tGone=()=>!(S.tour&&S.tour.q&&S.quests.some(x=>x.id===S.tour.q));
-const TOUR=[
- {id:'hiU',sec:'introU',intro:1,m:'encourage',t:()=>Tx("Neu freigeschaltet: {0}. Ich zeige dir kurz, wie es geht.",unlName(S.tour&&S.tour.feat))},
- {id:'hi',sec:'intro',intro:1,m:'encourage',t:()=>S.tour&&S.tour.first?Tx("Ich zeige dir kurz das Wichtigste. Du tippst selbst, ich leuchte dir den Weg."):Tx("Ich zeige dir in ein paar Minuten alles. Du tippst selbst, ich leuchte dir den Weg.")},
- {id:'hiP',sec:'introP',intro:1,m:'encourage',t:()=>S.tour&&S.tour.first?Tx("Das ist dein Training. Ich zeige dir kurz, wie dein Plan funktioniert."):Tx("Training, Muskelanalyse und Monatsbericht sind jetzt frei. Ich zeige dir Training und Muskeln.")},
- {id:'q-tab',sec:'today',sel:tabN(1),skipIf:()=>tab==='quests',t:Tx("Das ist Heute. Hier liegen deine Tagesquests. Tippe auf Heute.")},
- {id:'q-new',sec:'today',sel:'[data-act=newq][data-id=daily]',go:()=>{tab='quests';form=null;render()},t:Tx("Eigene Quest anlegen: Tippe auf Eigene Quest.")},
- {id:'q-name',sec:'today',sel:'#fName',done:()=>{const e=document.getElementById('fName');return !!(e&&e.value.trim().length>0)},t:Tx("Gib einen Namen ein, zum Beispiel Wasser trinken.")},
- {id:'q-save',sec:'today',sel:'[data-act=fsave]',t:Tx("Tippe auf Speichern.")},
- {id:'q-del1',sec:'today',on:tMark,sel:tQ('del'),t:Tx("Jetzt löschen wir sie wieder. Tippe auf das X.")},
- {id:'q-del2',sec:'today',sel:tQ('del'),done:tGone,skipIf:tGone,t:Tx("Tippe zur Sicherheit noch einmal.")},
- {id:'q-sug',sec:'today',sel:'[data-act=sug-toggle]',skipIf:()=>!!document.querySelector('[data-act=sug-add]'),t:Tx("Du kannst dir auch Vorschläge zeigen lassen.")},
- {id:'q-add',sec:'today',sel:'[data-act=sug-add]',t:Tx("Tippe auf Plus, dann gehört die Quest dir.")},
- {id:'q-del3',sec:'today',on:tMark,sel:tQ('del'),t:Tx("Auch diese löschen wir wieder. Tippe auf das X.")},
- {id:'q-del4',sec:'today',sel:tQ('del'),done:tGone,skipIf:tGone,t:Tx("Tippe zur Sicherheit noch einmal.")},
- {id:'q-lim',sec:'today',info:1,fr:1,t:Tx("Gratis kannst du fünf eigene Quests haben. Den Rest wählt das System anhand deines Fragebogens.")},
- {id:'q-limp',sec:'today',info:1,pr:1,t:Tx("Du kannst bis zu zehn eigene Quests haben. Den Rest wählt das System anhand deines Fragebogens.")},
- {id:'nav',sec:'nav',first:1,info:1,sel:'#tabs',t:Tx("Unten liegen Training, Kampf, Spieler und Freunde. Wenn du einen Bereich zum ersten Mal öffnest, zeige ich ihn dir kurz.")},
- {id:'t-tab',sec:'train',sel:tabN(2),skipIf:()=>tab==='plan',t:Tx("Training: dein Wochenplan. Tippe auf Training.")},
- {id:'t-lock',sec:'train',np:1,info:1,t:Tx("Training ist Premium: Plan, Einheiten und Stoppuhr. Mit dem Gratis-Test siehst du alles.")},
- {id:'t-quick',sec:'train',p:1,sel:'[data-act=tp-quick]',skipIf:()=>!!S.tp,t:Tx("Tippe auf Plan erstellen. Die App baut ihn aus deinem Fragebogen.")},
- {id:'t-day',sec:'train',p:1,info:1,opt:1,on:()=>{if(S.tp&&S.tp.days){const t=tpIdxOf(dayKey());let i=isTrain(S.tp.days[t])?t:S.tp.days.findIndex(isTrain);if(i>=0&&i!==tpDay){tpDay=i;tpOpenEx=null;render()}}},sel:()=>{const e=document.querySelector('[data-act=tp-day]');return e&&e.parentElement},t:Tx("Hier wählst du den Wochentag. Jeder Tag hat sein eigenes Training oder ist frei.")},
- {id:'t-ex',sec:'train',p:1,opt:1,sel:'[data-act=tp-ex]',skipIf:()=>!!document.querySelector('[data-act=tp-step]'),t:Tx("Tippe auf eine Übung, um sie zu öffnen.")},
- {id:'t-edit',sec:'train',p:1,info:1,opt:1,sel:'[data-act=tp-edit]',t:Tx("Mit Bearbeiten änderst du den Tag: Sätze, Reihenfolge, Übungen und Ruhetag.")},
- {id:'t-step',sec:'train',p:1,info:1,opt:1,sel:()=>{const e=document.querySelector('[data-act=tp-step]');return e&&e.parentElement&&e.parentElement.parentElement},t:Tx("Mit Plus und Minus änderst du Sätze und Wiederholungen.")},
- {id:'t-acts',sec:'train',p:1,info:1,opt:1,sel:'.tp-acts',t:Tx("Pfeile ändern die Reihenfolge. Ersetzen tauscht die Übung, Entfernen nimmt sie aus dem Tag.")},
- {id:'t-add',sec:'train',p:1,opt:1,sel:'[data-act=tp-add]',skipIf:()=>!!document.querySelector('#pk'),t:Tx("Du baust dir den Plan selbst? Tippe auf Übung hinzufügen.")},
- {id:'t-pk',sec:'train',p:1,info:1,opt:1,ses:1,sel:'#pk-q',skipIf:()=>!document.querySelector('#pk'),t:Tx("Suche eine Übung oder filtere nach Kategorie. Tippe auf eine Übung, um sie zu wählen.")},
- {id:'t-pkn',sec:'train',p:1,info:1,opt:1,sel:'#pk [data-act=pk-new]',skipIf:()=>!document.querySelector('#pk'),t:Tx("Fehlt eine Übung? Lege sie hier selbst an.")},
- {id:'t-pkx',sec:'train',p:1,opt:1,sel:'#pk [data-act=pk-close]',skipIf:()=>!document.querySelector('#pk'),t:Tx("Für die Tour schließen wir die Liste. Tippe auf Schließen.")},
- {id:'t-set',sec:'train',p:1,info:1,opt:1,sel:'[data-act=pm-pls]',t:Tx("Unter Meine Pläne siehst du alle Pläne, wechselst sie oder erstellst einen neuen.")},
- {id:'t-ses',sec:'train',p:1,opt:1,sel:'[data-act=ses-open]',t:Tx("Heute ist Trainingstag. Tippe auf Training starten.")},
- {id:'s-set',sec:'train',p:1,info:1,opt:1,ses:1,sel:'[data-act=ses-set]',skipIf:()=>!(S.ses&&sesOn),t:Tx("Trage Gewicht und Wiederholungen ein, dann hakst du den Satz ab. Danach läuft die Pause.")},
- {id:'s-end',sec:'train',p:1,info:1,opt:1,ses:1,sel:'[data-act=ses-end]',skipIf:()=>!(S.ses&&sesOn),t:Tx("Mit Beenden speicherst du das Training und bekommst deine XP.")},
- {id:'s-min',sec:'train',p:1,opt:1,ses:1,sel:'[data-act=ses-min]',skipIf:()=>!(S.ses&&sesOn),t:Tx("Minimieren schließt das Fenster. Die Einheit läuft weiter, du kannst sie später fortsetzen. Tippe darauf.")},
- {id:'k-tab',sec:'fight',f:'fight',sel:tabN(3),skipIf:()=>grpOf(tab)==='fight',t:Tx("Kampf: Dungeons, Gefährten und Shop. Tippe auf Kampf.")},
- {id:'k-dg',sec:'fight',f:'fight',sel:'[data-act=sub][data-id=dungeon]',skipIf:()=>tab==='dungeon',t:Tx("Tippe auf Dungeon.")},
- {id:'k-rank',sec:'fight',f:'fight',info:1,sel:()=>{const e=document.querySelector('[data-act=cb-ri]');return e&&e.parentElement},t:Tx("Wähle Rang und Schwierigkeit. Schwerer bringt mehr Beute, kostet aber leichter einen Schlüssel.")},
- {id:'k-deck',sec:'fight',f:'fight',info:1,sel:'[data-act=dk-open]',t:Tx("Unter Deck stellst du deine Karten zusammen. Tippe dort eine Karte an, um sie groß anzusehen.")},
- {id:'k-go',sec:'fight',f:'fight',info:1,sel:'[data-act=cb-start]',t:Tx("Ein Lauf kostet einen Schlüssel: drei Gegner und ein Endboss. Im Kampf tippst du eine Karte an und spielst sie mit Spielen. Die Zahl oben links ist deine Energie.")},
- {id:'u-sh',sec:'fight',f:'shadows',sel:tabN(3),skipIf:()=>grpOf(tab)==='fight',t:Tx("Die Gefährten findest du unter Kampf. Tippe auf Kampf.")},
- {id:'k-sh',sec:'fight',f:'shadows',sel:'[data-act=sub][data-id=shadows]',skipIf:()=>tab==='shadows',t:Tx("Jetzt die Gefährten. Tippe darauf.")},
- {id:'k-shi',sec:'fight',f:'shadows',info:1,t:Tx("Quests und besiegte Gegner bringen Gefährten. Jeder bringt eigene Karten in dein Deck, ab Diamant kämpft er als Beschwörung mit.")},
- {id:'k-shop',sec:'fight',f:'fight',sel:'[data-act=sub][data-id=shop]',skipIf:()=>tab==='shop',t:Tx("Jetzt der Shop. Tippe darauf.")},
- {id:'k-buy',sec:'fight',f:'fight',on:()=>{const T=S.tour;if(T&&!T.gift){T.gift=1;const n=60-S.gold;if(n>0){S.gold+=n;save();render();toast(Tx("Startgeld von deinem Trainer: +{0} Gold",n))}}},sel:'[data-act=buy][data-id=potion]',t:Tx("Im Shop gibst du Gold aus. Kaufe einen Trank.")},
- {id:'hiH',sec:'introH',intro:1,m:'encourage',t:Tx("Das ist dein Spieler-Bereich. Ich zeige ihn dir kurz.")},
- {id:'p-tab',sec:['player','muskel'],sel:tabN(4),skipIf:()=>grpOf(tab)==='hero',t:Tx("Spieler: dein Charakter. Tippe auf Spieler.")},
- {id:'p-st',sec:'player',info:1,t:Tx("Hier siehst du Rang und Werte. Jede Quest macht dich stärker, auch im Kampf: mehr Leben, Energie und Handkarten.")},
- {id:'p-erf',sec:'player',sel:'[data-act=st-sub][data-id=erf]',skipIf:()=>tab!=='status',t:Tx("Tippe auf Erfolge.")},
- {id:'p-erfi',sec:'player',info:1,t:Tx("Erfolge und Titel bekommst du automatisch.")},
- {id:'p-konto',sec:'player',sel:'[data-act=st-sub][data-id=konto]',skipIf:()=>tab!=='status',t:Tx("Tippe auf Konto.")},
- {id:'p-kontoi',sec:'player',info:1,t:Tx("Im Konto wechselst du Trainer und Sprache und startest diesen Rundgang neu.")},
- {id:'p-ver',sec:['player','muskel'],sel:'[data-act=sub][data-id=verlauf]',skipIf:()=>tab==='verlauf',t:Tx("Tippe auf Verlauf.")},
- {id:'p-veri',sec:'player',info:1,t:Tx("Der Verlauf zeigt Kalender, Training mit Kurven und Monatsrückblick, Muskeln und Ziele.")},
- {id:'m-tab',sec:'muskel',sel:'[data-act=v-sub][data-id=muskel]',t:Tx("Tippe auf Muskeln.")},
- {id:'m-lock',sec:'muskel',np:1,info:1,t:Tx("Die Muskelanalyse ist Premium. Sie zeigt, welche Muskeln zu kurz kommen.")},
- {id:'m-info',sec:'muskel',p:1,info:1,t:Tx("Hier siehst du, welche Muskeln du trainierst und welche zu kurz kommen.")},
- {id:'m-rec',sec:'muskel',p:1,info:1,opt:1,sel:'.mrl .mrr',t:Tx("Pro Muskel siehst du deine Sätze und den empfohlenen Bereich. Tippe später auf eine Zeile für passende Übungen.")},
- {id:'m-umf',sec:'muskel',p:1,info:1,opt:1,sel:'#umf',t:Tx("Darunter siehst du deinen Umfang pro Tag und pro Muskelgruppe.")},
- {id:'a-tab',sec:'arena',f:'arena',sel:tabN(5),skipIf:()=>tab==='arena',t:Tx("Freunde: Codes, Ranglisten und Duelle. Tippe auf Freunde.")},
- {id:'a-info',sec:'arena',f:'arena',info:1,t:Tx("Teile deinen Code, füge Freunde hinzu und fordere sie zum Duell heraus.")},
- {id:'endU',sec:'endU',end:1,m:'cheer',t:Tx("Das war's. Viel Spaß damit!")},
- {id:'end',sec:'end',end:1,m:'cheer',t:Tx("Das war alles. Du kannst den Rundgang jederzeit im Konto wiederholen. Viel Erfolg!")}
-];
-let tourEnt='',tourW=0,tourT0=0,tourScr='',tourBusy=false,tourKey='',tourElm=null,tourSt=null,tourLastScroll=0;
-function tVis(e){
-  if(!e||!e.getClientRects().length)return false;
-  const r=e.getBoundingClientRect();
-  if(r.width<2||r.height<2)return false;
-  const cs=getComputedStyle(e);
-  return cs.visibility!=='hidden'&&cs.display!=='none';
-}
-function tFind(st){
-  if(!st.sel)return null;
-  if(typeof st.sel==='function'){const e=st.sel();return tVis(e)?e:null}
-  const l=document.querySelectorAll(st.sel);
-  for(let i=0;i<l.length;i++)if(tVis(l[i]))return l[i];
-  return null;
-}
-function tFixed(e){for(let n=e;n&&n!==document.body;n=n.parentElement){if(getComputedStyle(n).position==='fixed')return true}return false}
-function tScroll(el){
-  const ob=el.closest&&el.closest('.ov-body');
-  if(ob){
-    const r=el.getBoundingClientRect(),o=ob.getBoundingClientRect();
-    if(r.top<o.top+8||r.bottom>o.bottom-8){const now=performance.now();if(now-tourLastScroll<250)return;tourLastScroll=now;ob.scrollTop+=r.top+r.height/2-(o.top+o.height/2)}
-    return;
-  }
-  if(tFixed(el))return;
-  const r=el.getBoundingClientRect(),H=innerHeight;
-  if(r.top>=96&&r.bottom<=H-110)return;
-  const now=performance.now();if(now-tourLastScroll<250)return;
-  tourLastScroll=now;
-  const d=r.top+r.height/2-H*.42;
-  try{window.scrollBy({top:d,left:0,behavior:'instant'})}catch(x){window.scrollBy(0,d)}
-}
-function tourCur(){return S.tour&&TOUR.find(x=>x.id===S.tour.id)}
-function tourUse(st){
-  const T=S.tour,m=(T&&T.mode)||'F',pr=premOn(),secs=[].concat(st.sec);
-  if(st.id==='hiU'||st.id==='endU')return m==='U';
-  if(st.id==='hiH')return m==='H';
-  if(m==='H')return secs.includes('player')||st.id==='end';
-  if(st.first)return m==='F'&&!!T.first;
-  if(m==='F'&&T.first){if(!secs.some(x=>['intro','today','nav','end'].includes(x)))return false;if(['q-sug','q-add','q-del3','q-del4'].includes(st.id))return false}
-  if(m==='U'&&st.f!==T.feat)return false;
-  if(st.f&&!isUnl(st.f))return false;
-  if(st.id==='hi'&&m==='P')return false;
-  if(st.id==='hiP'&&m!=='P')return false;
-  if(m==='P'&&!secs.some(x=>TSEC_P.includes(x)))return false;
-  if(st.np&&pr)return false;
-  if(st.p&&!pr)return false;
-  if(st.fr&&pr)return false;
-  if(st.pr&&!pr)return false;
-  return true;
-}
-function tourNext(id){const i=TOUR.findIndex(x=>x.id===id);for(let j=i+1;j<TOUR.length;j++)if(tourUse(TOUR[j]))return TOUR[j];return null}
-function tourAdv(){
-  const T=S.tour;if(!T||T.st!=='run')return;
-  const nx=tourNext(T.id);
-  if(!nx){tourFinish();return}
-  T.id=nx.id;tourEnt='';tourW=0;save();tourTick();
-}
-function tourSubEnd(){
-  const T=S.tour;if(!T)return false;
-  if(T.mode!=='U'&&T.mode!=='P'&&T.mode!=='H')return false;
-  if(T.mode==='P')S.tourPD=1;
-  if(T.mode==='H')S.tourHD=1;
-  T.st=T.back||'done';T.id=T.backId||'hi';T.mode='F';delete T.feat;delete T.back;delete T.backId;
-  save();render();tourHide();return true;
-}
-function tourFinish(){
-  const T=S.tour;if(!T)return;
-  if(tourSubEnd())return;
-  S.unlQ=[];if(premOn()&&!T.first)S.tourPD=1;
-  T.st='done';T.id='hi';if(T.sesFresh&&S.ses&&!S.ses.ex.some(x=>x.sets.some(a=>a.d))){S.ses=null;sesOn=false;sesRender()}if(T.lockSeen&&!premOn())T.pPend=1;
-  tab='quests';form=null;save();render();tourHide();
-}
-function tourWho(){
-  const c=COACH[S.coach];
-  return c?{n:c.n,img:coachImg(S.coach,'neutral',1),c:S.coach}:{n:Tx("System"),img:null,c:null};
-}
-function tourDom(){
-  let d=document.getElementById('tour');
-  if(!d){
-    d=document.createElement('div');d.id='tour';d.hidden=true;
-    d.innerHTML='<div class="tb" data-p="t"></div><div class="tb" data-p="b"></div><div class="tb" data-p="l"></div><div class="tb" data-p="r"></div><div class="tring"></div><div class="tarrow"></div><div class="tbox" role="status"></div>';
-    document.body.appendChild(d);
-  }
-  return d;
-}
-function tourHide(){const d=document.getElementById('tour');if(d&&!d.hidden)d.hidden=true}
-function tourShow(st,el,wait){
-  const d=tourDom(),box=d.querySelector('.tbox'),ring=d.querySelector('.tring'),bl=d.querySelectorAll('.tb');
-  const W=innerWidth,H=innerHeight,r=el?el.getBoundingClientRect():null,full=!r||!!st.info||!!wait;
-  d.hidden=false;d.className=(!r?'dim':'');
-  const who=tourWho(),mood=st.m||'neutral';
-  const key=st.id+'|'+(wait?1:0)+'|'+who.c;
-  if(key!==tourKey){
-    tourKey=key;
-    const sk=st.intro&&S.tour&&S.tour.mode!=='F'?Tx("<button class=\"btn ok\" data-act=\"tour-go\">Los geht's</button><button class=\"lnk\" data-act=\"tour-skip\">Überspringen</button>"):st.intro?Tx("<button class=\"btn ok\" data-act=\"tour-go\">Los geht's</button><button class=\"lnk\" data-act=\"tour-later\">Später</button><button class=\"lnk\" data-act=\"tour-skip\">Überspringen</button>")
-      :st.end?Tx("<button class=\"btn ok\" data-act=\"tour-go\">Fertig</button>")
-      :(st.info||wait)?Tx("<button class=\"btn ok\" data-act=\"tour-go\">Weiter</button><button class=\"lnk\" data-act=\"tour-skip\">Beenden</button>")
-      :Tx("<button class=\"lnk\" data-act=\"tour-go\">Schritt überspringen</button><button class=\"lnk\" data-act=\"tour-skip\">Beenden</button>");
-    box.innerHTML=(who.img?'<img class="cav" alt="" src="'+coachImg(who.c,mood,0)+'">':'')+'<div class="tourx"><b>'+esc(who.n)+'</b><span class="tt">'+(typeof st.t==='function'?st.t():st.t)+'</span><div class="tbtn">'+sk+'</div></div>';
-  }
-  if(r&&!wait){
-    const x1=Math.max(0,r.left-6),y1=Math.max(0,r.top-6),x2=Math.min(W,r.right+6),y2=Math.min(H,r.bottom+6);
-    ring.style.cssText='display:block;left:'+x1+'px;top:'+y1+'px;width:'+(x2-x1)+'px;height:'+(y2-y1)+'px';
-    if(full){bl[0].style.cssText='left:0;top:0;width:'+W+'px;height:'+H+'px';for(let i=1;i<4;i++)bl[i].style.cssText='display:none'}
-    else{
-      bl[0].style.cssText='left:0;top:0;width:'+W+'px;height:'+y1+'px';
-      bl[1].style.cssText='left:0;top:'+y2+'px;width:'+W+'px;height:'+Math.max(0,H-y2)+'px';
-      bl[2].style.cssText='left:0;top:'+y1+'px;width:'+x1+'px;height:'+(y2-y1)+'px';
-      bl[3].style.cssText='left:'+x2+'px;top:'+y1+'px;width:'+Math.max(0,W-x2)+'px;height:'+(y2-y1)+'px';
-    }
-  }else{
-    ring.style.cssText='display:none';
-    bl[0].style.cssText='left:0;top:0;width:'+W+'px;height:'+H+'px';for(let i=1;i<4;i++)bl[i].style.cssText='display:none';
-  }
-  let top=!!(r&&!wait&&r.top+r.height/2>H*.5)||(st.sel==='#fName');
-  const place=t=>{if(t){box.style.top='calc(64px + env(safe-area-inset-top,0px))';box.style.bottom='auto'}else{box.style.bottom='calc(96px + env(safe-area-inset-bottom,0px))';box.style.top='auto'}};
-  if(window.visualViewport&&visualViewport.scale>1.05){d.className='zm';place(false);return}
-  place(top);
-  if(r&&!wait){
-    const b=box.getBoundingClientRect();
-    if(!(r.right<b.left||r.left>b.right||r.bottom<b.top||r.top>b.bottom)){top=!top;place(top)}
-  }
-  const ar=d.querySelector('.tarrow');
-  if(r&&!wait){
-    const b=box.getBoundingClientRect();let below=b.top<r.top;if(below&&r.bottom+48>H)below=false;else if(!below&&r.top-48<0)below=true;
-    const cx=Math.min(W-22,Math.max(22,r.left+r.width/2));
-    ar.style.cssText='display:block;left:'+cx+'px;top:'+(below?(r.bottom+8):(r.top-44))+'px';
-    ar.className='tarrow '+(below?'up':'dn');
-  }else ar.style.cssText='display:none';
-}
-function tourTick(){
-  if(tourBusy)return;
-  tourBusy=true;
-  try{tourTick2()}finally{tourBusy=false}
-}
-function tourTick2(){
-  if(!S.started){tourHide();return}
-  if(S.tour&&S.tour.st==='run'){S.tour.st='done';save()}
-  tourHide();
-  if(!S.tour){S.tour={st:'done',mode:'F',id:'hi'};save()}
-  if(!modalOpen&&!S.coachPick&&!S.pmPick&&!document.querySelector('#lgpick,#pmpick,#cpick,#onb')&&S.unl!==1&&S.unlQ&&S.unlQ.length){
-    const f=S.unlQ.shift();save();
-    if(isUnl(f)&&UNL[f]){const D={fight:Tx("Neu: Kampf. Mit Schlüsseln öffnest du Dungeons und kämpfst mit deinen Karten."),arena:Tx("Neu: Freunde. Füge Freunde hinzu und fordert euch zu Duellen heraus.")};
-      if(D[f])modal({kind:'vio',title:Tx("Freigeschaltet"),body:'<p>'+D[f]+'</p>',btn:Tx("Ansehen"),act:'unl-go'})}
-    if(f==='fight')unlGo='dungeon';else if(f==='arena')unlGo='arena';
-  }
-  return;
+/* Neu freigeschaltet: kurzer Hinweis mit direktem Weg dorthin */
+function unlTick(){
+  if(!S.started||modalOpen||S.coachPick||S.pmPick||CBX||(S.ses&&sesOn)||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
+  /* Expeditionen gibt es nicht mehr: Gefaehrten aus alten Spielstaenden kommen mit ihrer Belohnung zurueck */
+  if(S.exp&&S.exp.length){const e=S.exp.find(x=>expLeft(x)<=0);if(e){if(!expCollect(e.id)){S.exp=S.exp.filter(x=>x!==e);save()}return}}
+  if(S.unl===1||!S.unlQ||!S.unlQ.length)return;
+  const f=S.unlQ.shift();save();
+  if(isUnl(f)&&UNL[f]){const D={fight:Tx("Neu: Kampf. Mit Schlüsseln öffnest du Dungeons und kämpfst mit deinen Karten."),arena:Tx("Neu: Freunde. Füge Freunde hinzu und fordert euch zu Duellen heraus.")};
+    if(D[f])modal({kind:'vio',title:Tx("Freigeschaltet"),body:'<p>'+D[f]+'</p>',btn:Tx("Ansehen"),act:'unl-go'})}
+  if(f==='fight')unlGo='dungeon';else if(f==='arena')unlGo='arena';
 }
 let unlGo='';
-function tourTick2_old(){
-  if(!S.started){tourHide();return}
-  const cs0=S.tour&&tourCur(),blocked=modalOpen||S.coachPick||S.pmPick||(S.ses&&sesOn&&!(cs0&&cs0.ses))||document.querySelector('#lgpick,#pmpick,#cpick,#onb');
-  let T=S.tour;
-  if(!T){
-    if(!TOUR_AUTO||blocked)return;
-    T=S.tour={st:'run',mode:'F',id:'hi',first:1};coachQ.length=0;coachHide();save();
-  }
-  if(T.st!=='run'&&!blocked&&S.unl!==1){
-    const sub=(mode,id,feat)=>{T.back=T.st;T.backId=T.id;T.st='run';T.mode=mode;T.id=id;if(feat)T.feat=feat;T.pPend=0;tourEnt='';tourKey='';coachQ.length=0;coachHide();save()};
-    if(S.unlQ&&S.unlQ.length){const f=S.unlQ.shift();if(isUnl(f))sub('U','hiU',f)}
-    else if(premOn()&&!S.tourPD&&T.st!=='later'&&(!T.first||tab==='plan'))sub('P','hiP');
-    else if(T.first&&!S.tourHD&&T.st==='done'&&grpOf(tab)==='hero')sub('H','hiH');
-  }
-  if(T.st!=='run'||blocked){tourHide();return}
-  let st=tourCur();
-  if(!st){tourFinish();return}
-  if(!tourUse(st)){const nx=tourNext(st.id);if(!nx){tourFinish();return}T.id=nx.id;tourEnt='';st=nx}
-  if(tourEnt!==st.id){tourEnt=st.id;tourW=0;tourT0=performance.now();if(!premOn()&&st.np)T.lockSeen=1;if(st.on)st.on()}
-  if(st.skipIf&&st.skipIf()){tourAdv();return}
-  if(st.done&&st.done()){tourAdv();return}
-  const el=tFind(st);
-  if(st.sel&&!el){
-    tourW++;
-    if(tourW===8&&st.go)st.go();
-    if(st.opt&&performance.now()-tourT0>3500){tourAdv();return}
-    if(tourW>30){tourShow(st,null,true)}else tourHide();
-    return;
-  }
-  tourW=0;
-  if(el)tScroll(el);
-  tourShow(st,el,false);
-}
-document.addEventListener('click',e=>{
-  const T=S.tour;if(!T||T.st!=='run')return;
-  const st=tourCur();if(!st||st.info||st.done||st.intro||st.end||!st.sel)return;
-  const el=tFind(st);
-  if(el&&el.contains(e.target)){const id=st.id;if(id==='t-ses')T.sesFresh=!S.ses;setTimeout(()=>{if(S.tour&&S.tour.st==='run'&&S.tour.id===id)tourAdv()},380)}
-},true);
-setInterval(()=>{if(S.tour&&S.started)tourTick()},140);
-addEventListener('resize',()=>{tourTick()});
-addEventListener('scroll',()=>{tourTick()},true);
-function tourSection(){
-  const T=S.tour;
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Rundgang</div><h2>Alles erklärt</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Dein Trainer zeigt dir Schritt für Schritt, was die App kann. Du tippst selbst.</p><div class=\"acts\"><button class=\"btn vio\" data-act=\"tour-start\">Rundgang starten</button></div></section>");
-}
+setInterval(unlTick,400);
 /* ---------- v37c: Dungeon-Limit ---------- */
 const DG_FREE=1;
 function dgToday(){const d=S.dg;return d&&d.d===dayKey()?d.n:0}
@@ -4764,7 +4444,7 @@ function pmRender(){
   if(!(S.started&&S.pmPick&&!S.coachPick&&!ob)){if(el)el.remove();return}
   if(el)return;
   el=document.createElement('div');el.id='pmpick';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Start wählen"));
-  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\"><div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-status.webp\" style=\"object-position:50% 40%\" onerror=\"this.parentNode.remove()\"></div>{0}<div style=\"display:grid;gap:10px\">{1}{2}</div><p class=\"ob-note\">Du kannst Premium später jederzeit unter Spieler und Konto freischalten.</p>{3}</div></div></div>",obHead(Tx("Wie möchtest du starten?"),Tx("Deine Quests sind fertig. Wähle, wie du loslegst.")),obCard('pm-trial','trial',false,gico('skill-blade',44),Tx("{0} Tage gratis testen",PREM_DAYS),Tx("Alles freigeschaltet: Training mit Stoppuhr, Muskelanalyse und Monatsbericht.")),obCard('pm-free','free',false,qico('weights',46),Tx("Ohne Kauf nutzen"),Tx("Tägliche Quests passend zu deinen Antworten, dazu Level, Rang, Arena, Shop und Dungeons mit Schlüsseln. Training und Muskelanalyse sind gesperrt.")),BETA?Tx("<p class=\"ob-note\">Beta: Es wird nichts abgebucht.</p>"):'');
+  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\"><div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-status.webp\" style=\"object-position:50% 40%\" onerror=\"this.parentNode.remove()\"></div>{0}<div style=\"display:grid;gap:10px\">{1}{2}</div><p class=\"ob-note\">Du kannst Premium später jederzeit unter Spieler und Konto freischalten.</p>{3}</div></div></div>",obHead(Tx("Wie möchtest du starten?"),Tx("Deine Quests sind fertig. Wähle, wie du loslegst.")),obCard('pm-trial','trial',false,gico('skill-blade',44),Tx("{0} Tage gratis testen",PREM_DAYS),Tx("Alles freigeschaltet: Training mit Stoppuhr, Muskelanalyse und Monatsbericht.")),obCard('pm-free','free',false,qico('weights',46),Tx("Ohne Kauf nutzen"),Tx("Tägliche Quests passend zu deinen Antworten, dazu Level, Rang, Freunde, Shop und Dungeons mit Schlüsseln. Training und Muskelanalyse sind gesperrt.")),BETA?Tx("<p class=\"ob-note\">Beta: Es wird nichts abgebucht.</p>"):'');
   document.body.appendChild(el);
 }
 function lgNeed(){try{return !localStorage.getItem('huntertest-lang-ok')&&!localStorage.getItem('huntertest-lang')}catch(e){return false}}
@@ -4883,7 +4563,6 @@ const EQIMG={bw:'img/eq-body.webp',db:'img/eq-dumbbell.webp',bb:'img/eq-barbell.
 const exEq=e=>EQIMG[e.q]||EQIMG.bw;
 const exBanner=e=>exCx(e)?'<img class="exb eqfb" alt="" src="'+exEq(e)+'" onerror="this.remove()">':'<img class="exb" alt="" loading="lazy" src="img/ex-'+e.id+'.webp" data-q="'+exEq(e)+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
 const exThumb=(e,sz)=>exCx(e)?'<img class="gq eqfb" alt="" loading="lazy" src="'+exEq(e)+'" style="--gs:'+(sz||44)+'px" onerror="this.remove()">':'<img class="gq" alt="" loading="lazy" src="img/ex-'+e.id+'-s.webp" data-q="'+exEq(e)+'" style="--gs:'+(sz||44)+'px" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
-const exBig=e=>exCx(e)?'<img class="exbig eqfb" alt="" loading="lazy" src="'+exEq(e)+'" onerror="this.remove()">':'<img class="exbig" alt="" loading="lazy" src="img/ex-'+e.id+'.webp" data-q="'+exEq(e)+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
 const dayFoc=d=>d&&d.t&&d.f&&FOC[d.f]?d.f:null;
 const dayThumb=(d,sz)=>dayFoc(d)?focThumb(dayFoc(d),sz,mainCat(d)):catThumb(mainCat(d),sz);
 const catThumb=(c,sz)=>'<img class="gq" alt="" loading="lazy" src="img/cat-'+c+'-s.webp" style="--gs:'+(sz||44)+'px" onerror="this.remove()">';
@@ -4978,37 +4657,6 @@ function exRow(x,i,n){
   if(open)h+=tpEdit?exEdit(x,i,n,e):exView(x,e,L);
   return h+'</div>';
 }
-function dayEditor0(){
-  const d=S.tp.days[tpDay],t=tpIdxOf(dayKey());
-  let h=Tx("<section class=\"win\"><div class=\"gbanner sm\"><img alt=\"\" src=\"img/{0}.webp\" onerror=\"imgFb(this,'img/cat-{1}.webp')\"></div><div class=\"sub\"><div><div class=\"lbl\">{2}{3}</div><h2>{4}</h2></div><div class=\"kind\" role=\"group\" aria-label=\"Tagesart\"><button type=\"button\" class=\"{5}\" data-act=\"tp-kind\" data-id=\"train\" aria-pressed=\"{6}\">Training</button><button type=\"button\" class=\"{7}\" data-act=\"tp-kind\" data-id=\"rest\" aria-pressed=\"{8}\">Ruhetag</button></div></div>",d.t?(dayFoc(d)?'foc-'+fImg(dayFoc(d)):'cat-'+mainCat(d)):'foc-rest',d.t?mainCat(d):'beweglichkeit',wdL(tpDay),tpDay===t?Tx(" · heute"):'',d.t?esc(d.n):'Ruhetag',d.t?'on':'',!!d.t,d.t?'':'on',!d.t);
-  if(!d.t){
-    h+=Tx("<div class=\"gr\" style=\"margin:4px 0 12px\">{0}<p class=\"dim\" style=\"font-size:14px\">An Ruhetagen wächst du. Schlafen, genug essen und locker bewegen reichen. Die Quests laufen normal weiter.</p></div>{1}",gico('ico-rest',64),tpFocus?focusPick():Tx("<div class=\"acts\"><button class=\"btn ok\" data-act=\"tp-kind\" data-id=\"own\">Eigenes Training</button><button class=\"btn ghost\" data-act=\"tp-focus-open\">Vorschlag wählen</button></div>"));
-    return h+'</section>';
-  }
-  if(tpFocus)h+=focusPick();
-  const st=dayStats(d);
-  h+=Tx("<div class=\"chips\" style=\"margin-bottom:6px\"><span class=\"chip\">{0}{1}</span><span class=\"chip\">{2}{3}</span><span class=\"chip\">ca. {4} Min.</span><span class=\"chip xp\">bis +{5} XP</span></div>",st.n,st.n===1?Tx(" Übung"):Tx(" Übungen"),st.sets,st.sets===1?Tx(" Satz"):Tx(" Sätze"),st.min,st.xp);
-  h+=d.ex.length?d.ex.map((x,i)=>exRow(x,i,d.ex.length)).join(''):Tx("<div class=\"empty\">Noch keine Übung. Füge unten die erste hinzu.</div>");
-  h+=Tx("<div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn{0}\" data-act=\"tp-add\"{1}>+ Übung hinzufügen</button><button class=\"btn ghost\" data-act=\"tp-focus-open\">{2}</button></div>",d.ex.length?'':' ok',d.ex.length>=10?' disabled':'',d.ex.length?Tx("Fokus ändern"):Tx("Vorschlag laden"));
-  if(d.ex.length>=10)h+=Tx("<p class=\"dim\" style=\"font-size:13px;margin-top:6px\">Höchstens 10 Übungen pro Tag.</p>");
-  return h+'</section>';
-}
-function focusPick(){
-  return Tx("<div class=\"fpick\"><div class=\"lbl\" style=\"margin-bottom:6px\">Fokus des Tages (ersetzt die Übungen)</div><div class=\"oc-list two\">{0}</div></div>",Object.keys(FOC).filter(k=>!FOC[k].v).map(k=>obCard('tp-focus',k,false,focThumb(k,40),FOC[k].n,FOC[k].d,'sm')).join(''));
-}
-function planSettings(){
-  const s=S.tp.set;
-  let h=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Einstellungen</div><h2>Plan neu aufbauen</h2></div><button class=\"btn ghost sm\" data-act=\"tp-setopen\">{0}</button></div><div class=\"chips\"><span class=\"chip\">{1}</span><span class=\"chip\">{2} Tage</span><span class=\"chip\">{3} Min.</span><span class=\"chip\">{4}</span><span class=\"chip\">{5}</span></div>",tpSetOpen?Tx("Schließen"):Tx("Öffnen"),s.place==='gym'?Tx("Studio"):Tx("Zu Hause"),s.days,s.time===60?'60+':s.time,(SPLITS[s.split]||SPLITS.fb).n,FOCN[s.foc||'bal'][0]);
-  if(tpSetOpen)h+=Tx("{0}<div class=\"acts\" style=\"margin-top:14px\"><button class=\"btn {1}\" data-act=\"tp-gen\">{2}</button></div><p class=\"ob-note\">Eigene Änderungen an den Tagen gehen dabei verloren. Deine Gewichte und Bestwerte bleiben erhalten.</p>",setForm(),tpArm==='gen'?'bad':'warn',tpArm==='gen'?Tx("Sicher? Alle Tage werden ersetzt"):Tx("Plan neu erstellen"));
-  h+=Tx("<div class=\"acts\" style=\"margin-top:14px;border-top:1px solid var(--line);padding-top:12px\"><button class=\"btn {0} sm\" data-act=\"tp-off\">{1}</button></div><p class=\"ob-note\">Deine Protokolle, Bestwerte und Gewichte bleiben erhalten. Du kannst später jederzeit einen neuen Plan erstellen.</p>",tpArm==='off'?'bad':'ghost',tpArm==='off'?Tx("Sicher? Plan und Tages-GYM-Quest verschwinden"):Tx("Keinen Trainingsplan mehr"));
-  return h+'</section>';
-}
-function histSection(){
-  const lg=(S.tlog||[]).slice(-6).reverse();
-  let h=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Verlauf</div><h2>Letzte Einheiten</h2></div><span class=\"qp\">{0} gesamt</span></div>",(S.tlog||[]).length);
-  if(!lg.length)return Tx("{0}<div class=\"empty\">Noch keine Einheit protokolliert. Starte dein erstes Training.</div></section>",h);
-  return h+lg.map(e=>{const [y,m,d]=e.d.split('-');return '<div class="item"><span class="nm">'+esc(e.n)+'<small class="dim" style="display:block;font-weight:400">'+WD[wdOf(e.d)]+', '+fmtDM(d,m)+'</small></span>'+(e.direct?Tx("<span class=\"chip\">abgehakt</span>"):Tx("<span class=\"chip\">{0} Sätze</span>{1}",e.sets,e.vol?'<span class="chip">'+e.vol+' kg</span>':''))+'<span class="chip xp">+'+e.xp+' XP</span></div>'}).join('')+'</section>';
-}
 
 /* ---------- v44: Trainingsplan teilen, Bibliothek ---------- */
 const PL_MAX=20;
@@ -5017,7 +4665,7 @@ const b64e=s=>{const u=new TextEncoder().encode(s);let b='';u.forEach(c=>{b+=Str
 const b64d=s=>{const b=atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)};
 const libL=()=>Array.isArray(S.lib)?S.lib:(S.lib=[]);
 const plClamp=(v,a,b,d)=>{v=Math.round(Number(v));return isFinite(v)?Math.max(a,Math.min(b,v)):d};
-let plIn=null,plAsk=null,plSh=null,plDelArm=null,plShown={f:'',p:''};
+let plIn=null,plSh=null,plDelArm=null,plShown={f:'',p:''};
 function plDefName(){const k=dayKey();return Tx("Plan vom {0}",fmtDM(k.slice(8),k.slice(5,7)))}
 function planPack(tp,name){
   const used=new Set(),st=tp.set||{};
@@ -5256,22 +4904,6 @@ function plShare(code,name){
   const toF=fr.length?'<div class="acts" style="margin-bottom:12px"><select id="plF">'+fr.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><button class="btn ok" data-act="pl-tofriend">'+Tx("An Freund senden")+'</button></div>':'';
   modal({title:Tx("Plan teilen"),nobtn:true,body:toF+Tx("<p style=\"margin-bottom:8px\">Dein Freund kann den Plan gratis ansehen. Zum Übernehmen braucht er Premium.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"pl-send\">Link senden</button><button class=\"btn\" data-act=\"pl-copyl\">Link kopieren</button><button class=\"btn ghost\" data-act=\"pl-copyc\">Nur Code kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin-top:10px\">Der Link öffnet sich im Browser. Wer die App schon auf dem Home-Bildschirm hat, fügt den Code unter Training > Meine Pläne ein.</p><div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>")});
 }
-function plPasteRow(){
-  return Tx("<div style=\"margin-top:14px;border-top:1px solid var(--line);padding-top:12px\"><div class=\"lbl\" style=\"margin-bottom:6px\">Plan von einem Freund?</div><div class=\"acts\"><input type=\"text\" id=\"pl-code\" maxlength=\"12000\" placeholder=\"Code oder Link einfügen\" autocomplete=\"off\" aria-label=\"Plan-Code\"><button class=\"btn ghost\" data-act=\"pl-paste\">Ansehen</button></div></div>");
-}
-function planLibSec0(){
-  const L=libL(),has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
-  let h=Tx("<section class=\"win\" id=\"pllib\"><div class=\"sub\"><div><div class=\"lbl\">Bibliothek</div><h2>Meine Pläne</h2></div><span class=\"qp\">{0} / {1}</span></div><p class=\"dim\" style=\"font-size:13.5px;margin-bottom:10px\">Speichere Pläne, teile sie mit Freunden oder spiele sie später wieder ab. Gewichte und Bestwerte bleiben erhalten.</p>",L.length,PL_MAX);
-  if(has)h+=Tx("<div class=\"acts\"><input type=\"text\" id=\"pl-name\" maxlength=\"30\" placeholder=\"Name des Plans\" autocomplete=\"off\" aria-label=\"Name des Plans\"><button class=\"btn\" data-act=\"pl-save\">Aktuellen Plan speichern</button><button class=\"btn ghost\" data-act=\"pl-share\" data-id=\"cur\">Aktuellen Plan teilen</button></div>");
-  if(L.length){
-    h+=L.map(x=>{
-      const pl=planUnpack(x.p),k=String(x.at||'');
-      const meta=pl?Tx("{0} Trainingstage · {1}",pl.nt,k.length===10?fmtDM(k.slice(8),k.slice(5,7)):''):Tx("Beschädigt");
-      return '<div class="item" style="margin-top:8px"><span class="nm">'+esc(x.n)+'<small class="dim" style="display:block;font-weight:400">'+esc(meta)+'</small></span></div><div class="acts" style="margin:4px 0 2px">'+(pl?Tx("<button class=\"btn ok sm\" data-act=\"pl-act\" data-id=\"{0}\">Aktivieren</button><button class=\"btn ghost sm\" data-act=\"pl-share\" data-id=\"{1}\">Teilen</button>",esc(x.id),esc(x.id)):'')+'<button class="btn '+(plDelArm===x.id?'bad':'ghost')+' sm" data-act="pl-del" data-id="'+esc(x.id)+'">'+(plDelArm===x.id?Tx("Sicher? Löschen"):Tx("Löschen"))+'</button></div>';
-    }).join('');
-  }else h+=Tx("<div class=\"empty\">Noch kein Plan gespeichert.</div>");
-  return h+plPasteRow()+'</section>';
-}
 
 function muClean(s){
   if(typeof s!=='string')return null;
@@ -5281,27 +4913,6 @@ function muClean(s){
   if(a.length>3)return null;
   for(let i=0;i<a.length;i++){const q=a[i].split(':'),k=q[0],w=q[1];if(!hasOwn(MU,k)||seen[k]||(w!=='1'&&w!=='.5'))return null;if(i===0&&w!=='1')return null;if(i>0&&w!=='.5')return null;seen[k]=1;o.push(k+':'+w)}
   return o.join(',');
-}
-function muSel(id,val,none){
-  return '<select id="'+id+'"><option value="">'+none+'</option>'+Object.keys(MU).map(k=>'<option value="'+k+'"'+(val===k?' selected':'')+'>'+MU[k]+'</option>').join('')+'</select>';
-}
-function muFields(p,cur){
-  const a=muClean(cur)?String(cur).split(',').map(x=>x.split(':')[0]):[];
-  return Tx("<label class=\"f\">Hauptmuskel{0}</label><label class=\"f\">Nebenmuskel{1}</label><label class=\"f\">Weiterer Nebenmuskel{2}</label><p class=\"dim wide\" style=\"font-size:13px\">Der Hauptmuskel zählt voll, ein Nebenmuskel halb. Danach färbt die App im Verlauf den richtigen Muskel und zählt die Sätze pro Muskel.</p>",muSel(p+'0',a[0]||'',Tx("Automatisch (nach Kategorie)")),muSel(p+'1',a[1]||'',Tx("Keiner")),muSel(p+'2',a[2]||'',Tx("Keiner")));
-}
-function muRead(p){
-  const v=i=>((document.getElementById(p+i)||{}).value||'');
-  const m=v(0);
-  if(!m||!hasOwn(MU,m))return null;
-  const o=[m+':1'];
-  [v(1),v(2)].forEach(k=>{if(k&&hasOwn(MU,k)&&!o.some(x=>x.split(':')[0]===k))o.push(k+':.5')});
-  return o.join(',');
-}
-let muEd='';
-function muEdit(id){
-  const e=exOf(id);if(!e)return;
-  muEd=id;
-  modal({title:Tx("Muskeln der Übung"),nobtn:true,body:Tx("<p style=\"margin-bottom:8px\">{0}</p><div class=\"grid\">{1}</div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"cx-mu-save\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",esc(e.n),muFields('cxmu',e.mu))});
 }
 
 /* ---------- v50: Muskeln pro Tag, Tage kopieren und speichern ---------- */
@@ -5328,27 +4939,10 @@ function muBlock(p,hi,lo){
   if(sd.length)h+=Tx("<div class=\"lbl\">Nebenbei</div><div class=\"dmc\">{0}</div>",sd.map(k=>'<span class="chip">'+MU[k]+'</span>').join(''));
   return h+'</div></div>';
 }
-const dayMuBlock=d=>muBlock(dayMuPts(d),2.5,.9);
 function planMuBlock(days,cxl){
   const p={};
   (days||[]).forEach(d=>{if(isTrain(d)){const q=dayMuPts(d,cxl);Object.keys(q).forEach(k=>{p[k]=(p[k]||0)+q[k]})}});
   return muBlock(p,6,1.8);
-}
-function planLibSec(){
-  let h=planLibSec0();
-  try{
-    const m=Tx("<div class=\"acts\"><input type=\"text\" id=\"pl-name\"");
-    if(S.tp&&S.tp.days&&h.indexOf(m)>0){const b=planMuBlock(S.tp.days);if(b)h=h.replace(m,x=>b+x)}
-    libL().forEach(x=>{
-      const pl=planUnpack(x.p);if(!pl)return;
-      let i=h.indexOf(Tx("data-act=\"pl-del\" data-id=\"{0}",esc(x.id))+'"');if(i<0)return;
-      const bt=h.indexOf('</button>',i);
-      if(bt>0){const rb=Tx("<button class=\"btn ghost sm\" data-act=\"rn-open\" data-k=\"pl\" data-id=\"{0}\">Umbenennen</button>",esc(x.id));h=h.slice(0,bt+9)+rb+h.slice(bt+9);i=bt}
-      const j=h.indexOf('</div>',i);if(j<0)return;
-      h=h.slice(0,j+6)+planMuBlock(pl.days,pl.cx)+h.slice(j+6);
-    });
-  }catch(e){}
-  return h;
 }
 function planPrev(pl){
   let h=planPrev0(pl);
@@ -5372,12 +4966,7 @@ function gymCard(){
 }
 const DL_MAX=30;
 const dlL=()=>Array.isArray(S.dl)?S.dl:(S.dl=[]);
-let dcSel=[],dlArm=null,dlPend=null;
-function dayTools0(d){
-  let h='<div class="dtools">';
-  if(isTrain(d))h+=Tx("<button type=\"button\" class=\"btn ghost sm\" data-act=\"dc-open\">Tag kopieren</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"dl-save-open\">Tag speichern</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"rn-open\" data-id=\"day\">Tag umbenennen</button>");
-  return Tx("{0}<button type=\"button\" class=\"btn ghost sm\" data-act=\"dl-open\">Gespeicherte Tage ({1})</button></div>",h,dlL().length);
-}
+let dcSel=[];
 function dayEditor(){
   const d=S.tp.days[tpDay],t=tpIdxOf(dayKey()),train=isTrain(d),ed=train&&tpEdit,empty=!!d.t&&!train,any=S.tp.days.some(isTrain);
   const ch=(act,ti,su,id)=>'<button type="button" class="pch" data-act="'+act+'"'+(id?' data-id="'+id+'"':'')+'><span><b>'+ti+'</b><small>'+su+'</small></span><i aria-hidden="true">›</i></button>';
@@ -5443,14 +5032,6 @@ function rnOpen(k,id){
 function dlSaveOpen(){
   const d=S.tp&&S.tp.days[tpDay];if(!isTrain(d))return;
   modal({title:Tx("Als Vorlage merken"),act:'dl-save',btn:Tx("Speichern"),body:'<p class="dim" style="margin-bottom:10px">'+Tx("Du findest sie danach unter „Fertiges Training wählen“.")+'</p><input type="text" id="dl-name" maxlength="30" placeholder="'+esc(Tx("Name"))+'" autocomplete="off" aria-label="'+esc(Tx("Name"))+'" value="'+esc(d.n)+'"><div class="btnrow"><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button></div>'});
-}
-function dlBlock(x){try{const pl=planUnpack(x.p);return pl?muBlock(dayMuPts(pl.days[0],pl.cx),2.5,.9):''}catch(e){return ''}}
-function dlOpen(){
-  const L=dlL();
-  let b='';
-  if(!L.length)b=Tx("<div class=\"empty\">Noch kein Tag gespeichert. Tippe bei einem Trainingstag auf „Tag speichern“.</div>");
-  else b=L.map(x=>Tx("<div class=\"item\" style=\"margin-top:8px\"><span class=\"nm\">{0}<small class=\"dim\" style=\"display:block;font-weight:400\">{1} Übungen · {2} Sätze</small></span></div>{3}<div class=\"acts\" style=\"margin:4px 0 2px\"><button class=\"btn ok sm\" data-act=\"dl-load\" data-id=\"{4}\">In {5} laden</button><button class=\"btn ghost sm\" data-act=\"rn-open\" data-k=\"dl\" data-id=\"{6}\">Umbenennen</button><button class=\"btn {7} sm\" data-act=\"dl-del\" data-id=\"{8}\">{9}</button></div>",esc(x.n),Number(x.c)||0,Number(x.s)||0,dlBlock(x),esc(x.id),wdL(tpDay),esc(x.id),dlArm===x.id?'bad':'ghost',esc(x.id),dlArm===x.id?Tx("Sicher? Löschen"):Tx("Löschen"))).join('');
-  modal({title:Tx("Gespeicherte Tage"),nobtn:true,body:Tx("{0}<div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>",b)});
 }
 function dlApply(id){
   const x=dlL().find(y=>y.id===id),pl=x&&planUnpack(x.p);
@@ -5536,24 +5117,9 @@ function pkPost(el){
 }
 /* ---------- v51: leerer Plan, Plan- und Tagesleiste ---------- */
 function blankPlan(){const set=tpDefaults();return {v:1,set:set,days:[0,1,2,3,4,5,6].map(()=>restDay()),at:dayKey(),blank:1}}
-function blankCard(){
-  return '<div class="acts" style="justify-content:center"><button class="btn ghost" data-act="pb-blank">'+Tx("Leeren Plan starten")+'</button></div>';
-}
-function planIntro(){return blankCard()+planIntro0()}
-function dayTools(d){
-  const n=dlL().length;
-  let h='<div class="dtools">';
-  if(isTrain(d))h+=Tx("<button type=\"button\" class=\"btn ghost sm\" data-act=\"dc-open\">Tag kopieren</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"dl-save-open\">Tag speichern</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"dl-open\">Gespeicherte Tage ({0})</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"rn-open\" data-id=\"day\">Tag umbenennen</button>",n);
-  else h+=Tx("<button type=\"button\" class=\"btn ghost sm wide\" data-act=\"dl-open\">Gespeicherte Tage ({0})</button>",n);
-  return h+'</div>';
-}
-let libOpen=false,dtOpen=false,muOpen=false,recV=false,plV=false;
+let libOpen=false,muOpen=false,recV=false,plV=false;
 function planBarHtml2(){
   return '';
-}
-function dayTools2(d){
-  let h='<button type="button" class="dtm" data-act="dt-more" aria-expanded="'+dtOpen+'">'+Tx("Weitere Optionen für diesen Tag")+'<i aria-hidden="true">'+(dtOpen?'–':'+')+'</i></button>';
-  return h+(dtOpen?dayTools(d):'');
 }
 function recBestOf(r){const o=S.pr&&S.pr[r.k];return o&&o.b>0?o.b:0}
 function recRow(k,img,nm,val,sub,cam){
@@ -5714,10 +5280,6 @@ function planManage(){
 
   return h+'</section>';
 }
-function planBarHtml(){
-  const has=!!(S.tp&&S.tp.days&&S.tp.days.some(isTrain));
-  return Tx("<div class=\"ptools\"><div class=\"lbl\" style=\"margin-bottom:6px\">Ganzer Plan</div><div class=\"dtools\"><button type=\"button\" class=\"btn ghost sm\" data-act=\"pb-save-open\"{0}>Plan speichern</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"pb-lib\">Meine Pläne ({1})</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"pl-share\" data-id=\"cur\"{2}>Plan teilen</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"pb-blank-ask\">Leerer Plan</button></div></div>",has?'':' disabled',libL().length,has?'':' disabled');
-}
 function weekStrip(){
   let h=weekStrip0().replace('<section class="win">','<section class="win wkc">');
   try{const j=h.lastIndexOf('</section>');if(j>0)h=h.slice(0,j)+planBarHtml2()+h.slice(j)}catch(e){}
@@ -5850,15 +5412,6 @@ function viewPlan(){
 }
 
 /* ---------- Übungswahl ---------- */
-function pkRows0(){
-  const av=eqSet(S.tp&&S.tp.set),lim=limsOf(),q=(pk.q||'').trim().toLowerCase(),d=S.tp.days[tpDay];
-  const all=EXD.concat(S.cx||[]).filter(e=>(pk.cat==='all'||e.c===pk.cat)&&(!pk.mine||av.has(e.q)||e.cx)&&(!q||e.n.toLowerCase().includes(q)));
-  if(!all.length)return Tx("<div class=\"empty\">Keine Übung gefunden. Schalte „Nur mein Equipment“ aus oder lege eine eigene Übung an.</div>");
-  return all.map(e=>{
-    const w=e.x.filter(x=>lim.includes(x)),inn=d&&d.ex.some(x=>x.e===e.id);
-    return '<button type="button" class="pkr" data-act="pk-pick" data-id="'+esc(e.id)+'">'+exThumb(e,46)+'<span class="tm"><b>'+esc(e.n)+'</b><small>'+CATN[e.c]+' · '+EQN[e.q][0]+' · '+((e.m==='min'||e.m==='km')?e.r+' '+unitOf(e):e.s+' × '+e.r+' '+unitOf(e))+'</small></span>'+(w.length?'<span class="chip warn">'+w.map(x=>LIMN[x]).join(', ')+'</span>':'')+(inn?Tx("<span class=\"chip sys\">im Plan</span>"):'')+'</button>';
-  }).join('');
-}
 function pkRender(){
   let el=document.getElementById('pk');
   if(!pk){if(el)el.remove();return}
@@ -6111,9 +5664,7 @@ function sesFinish(direct){
   save();render();
 }
 
-let sellArmed=null,lookBusy=false;
-const sellPrice=it=>Math.max(1,Math.round(it.val*2));
-const rarChip=r=>'<span class="chip r-'+RANKS[Math.max(0,Math.min(5,r|0))]+'" style="color:var(--rk);border-color:var(--rk)">'+RARITY[Math.max(0,Math.min(5,r|0))]+'</span>';
+let lookBusy=false;
 function normGear(){
   ['weapon','armor'].forEach(k=>{const g=S.gear&&S.gear[k];if(g){if(!g.id)g.id=uid();if(g.r==null)g.r=0;g.kind=k}});
   if(!Array.isArray(S.bag))S.bag=[];
@@ -6145,13 +5696,6 @@ function ensureLook(){
   im.src=S.avatar;
 }
 const PRESTIGE=[{n:Tx("Bronze"),d:7},{n:Tx("Silber"),d:30},{n:Tx("Gold"),d:100},{n:Tx("Diamant"),d:365}];
-const PACKS={
-  all:{n:Tx("Allrounder"),t:Tx("Kraft, Laufen, Lernen")},
-  str:{n:Tx("Kraft"),t:Tx("Liegestütze, Kniebeugen"),q:[['Liegestütze',30,'Wdh.','str'],['Kniebeugen',50,'Wdh.','str'],['Sit-ups',30,'Wdh.','str'],['Dehnen',10,'Min.','agi'],[Tx("Früh aufstehen und Bett machen"),1,'','dis']]},
-  vit:{n:Tx("Ausdauer"),t:Tx("Laufen, Gehen"),q:[['Laufen',5,'km','vit'],[Tx("Zügiges Gehen"),20,'Min.','vit'],['Treppensteigen',10,'Stockwerke','vit'],['Dehnen',10,'Min.','agi'],[Tx("Früh aufstehen und Bett machen"),1,'','dis']]},
-  agi:{n:Tx("Beweglichkeit"),t:Tx("Dehnen, Mobility"),q:[['Dehnen',15,'Min.','agi'],[Tx("Mobility-Flow"),12,'Min.','agi'],[Tx("Planke"),45,'Sek.','str'],[Tx("Spazieren"),20,'Min.','vit'],[Tx("Früh aufstehen und Bett machen"),1,'','dis']]},
-  int:{n:Tx("Lernen & Fokus"),t:Tx("Lernen, Lesen"),q:[[Tx("Fokus-Lernen"),45,'Min.','int'],[Tx("Lesen"),20,'Min.','int'],[Tx("Kalte Dusche"),1,'','dis'],['Dehnen',10,'Min.','agi'],[Tx("Früh aufstehen und Bett machen"),1,'','dis']]}
-};
 const RANKUP_TXT={D:Tx("Du bist kein Anfänger mehr."),C:Tx("Das System nimmt dich ernst."),B:Tx("Elite-Spieler. Wenige kommen so weit."),A:Tx("Nationaler Spieler. Dein Name ist bekannt."),S:Tx("An der Spitze. Das System nennt dich Monarch.")};
 const SKILLS=[
   {id:'heavy',name:Tx("Heftiger Schlag"),lv:2,mp:10,desc:Tx("1,8x Schaden")},
@@ -6269,7 +5813,6 @@ function recVals(){
   REC.forEach(r=>{const v=S.pr&&S.pr[r.k]&&S.pr[r.k].v;if(v>0)o[r.k]=v});
   return o;
 }
-function lastTestDay(){let m='';Object.values(S.pr||{}).forEach(o=>{if(o&&o.at&&o.at>m)m=o.at});if(S.testQ&&S.testQ>m)m=S.testQ;return m}
 function hasBar(){return !S.prof||S.prof.place==='gym'||(S.prof.equip||[]).includes('bar')}
 function agoTxt(at){if(!at)return '';const d=dayNum(dayKey())-dayNum(at);return d<=0?Tx("heute"):d===1?Tx("gestern"):Tx("vor {0} Tagen",d)}
 function testBody(keys){
@@ -6439,6 +5982,12 @@ function bodyRead(pre,b){
   ['born','h','w','waist'].forEach(k=>{const e=document.getElementById(pre+'-'+k);if(e)b[k]=nz(e.value)});
 }
 let bodyForm=false,bf=null,bdArm=false;
+function spark(L){
+  const v=L.slice(-8).map(x=>x.sc);if(v.length<2)return '';
+  const lo=Math.min(...v),hi=Math.max(...v),W=70,H=26,r=hi-lo||1;
+  const P=v.map((y,i)=>[3+i*(W-6)/(v.length-1),H-3-(y-lo)/r*(H-6)]);
+  return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'"/><circle cx="'+P[P.length-1][0].toFixed(1)+'" cy="'+P[P.length-1][1].toFixed(1)+'" r="2.6"/></svg>';
+}
 function bodySection0(){
   const c=bodyCalc();
   let h=Tx("<section class=\"win\" id=\"bdy-sec\">{0}<div class=\"sub\"><div><div class=\"lbl\">Gesundheit</div><h2>Dein Körper</h2></div></div>",scene('gesundheit','','50% 50%'));
@@ -6695,7 +6244,6 @@ function obCollect(){
   const f=document.getElementById('ob-photo');if(f&&f.files&&f.files[0])ob.file=f.files[0];
   document.querySelectorAll('#onb [data-ot]').forEach(i=>{const v=String(i.value).trim();if(v)ob.test[i.dataset.ot]=v;else delete ob.test[i.dataset.ot]});
 }
-const obValidOld=()=>!((ob.step===2&&!bodyOk(ob.body))||(ob.step===3&&!ob.goals.length));
 const tog=(a,v)=>{const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)};
 const obChip=(act,id,on,t)=>'<button type="button" aria-pressed="'+!!on+'" class="'+(on?'on':'')+'" data-act="'+act+'" data-id="'+id+'">'+t+'</button>';
 const obCard=(act,id,on,icon,t,d,cls)=>'<button type="button" aria-pressed="'+!!on+'" class="oc'+(on?' on':'')+(cls?' '+cls:'')+'" data-act="'+act+'" data-id="'+id+'">'+(icon||'')+'<span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span></button>';
@@ -6705,15 +6253,10 @@ function obTestRec(){
   Object.keys(ob.test).forEach(k=>{const v=Number(String(ob.test[k]).replace(',','.'));if(v>0&&recOf(k))rec[k]={v}});
   return rec;
 }
-const OBIMG={2:'ob-body',3:'ob-goals',4:'ob-place',5:'ob-level',6:'ob-limits',7:'ob-test',8:'ob-start'};
-function obStepX(){
-  const n=OBIMG[ob.step];
-  return (n?'<div class="scene m ob-sc ob-sc2"><img alt="" src="img/'+n+'.webp" style="object-position:50% 45%" onerror="this.parentNode.remove()"></div>':'')+obStep0();
-}
 function obStepOld(){
   const s=ob.step;
   if(s===0)return Tx("<div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-intro.webp\" style=\"object-position:50% 62%\" onerror=\"this.parentNode.remove()\"></div>{0}<p class=\"ob-lead\">Step Up: SOLO macht aus deinem Alltag ein Spiel. Du trainierst und erledigst Aufgaben im echten Leben, das System belohnt dich dafür.</p><div class=\"ob-feat\"><div class=\"of\">{1}<span><b>Tägliche Quests</b><small>Übungen, Lernen und Gewohnheiten. Das System stellt sie passend zu dir zusammen.</small></span></div><div class=\"of\">{2}<span><b>Level, Rang und Kämpfe</b><small>Jede Quest bringt Erfahrung. Mit Schlüsseln öffnest du Dungeons und kämpfst gegen Monster.</small></span></div><div class=\"of\">{3}<span><b>Freunde und Rekorde</b><small>Vergleiche deine Bestwerte mit Freunden und fordere sie zum Duell heraus.</small></span></div></div><p class=\"ob-note\">Die nächsten Fragen dauern etwa zwei Minuten. Danach stellt das System deine ersten Quests zusammen.</p><p class=\"ob-note\">Step Up: SOLO ist ein Spiel und keine medizinische Beratung. Alle Werte sind grobe Richtwerte. Bei Vorerkrankungen, Beschwerden oder Unsicherheit sprich vor dem Training mit einer Ärztin oder einem Arzt. Trainiere im Rahmen deiner Möglichkeiten und höre bei Schmerzen auf. Mehr dazu in der <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a> und im <a href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a>.</p>{4}",obHead(Tx("Spieler gefunden"),Tx("The System for your daily Quests")),qico('weights',46),gico('skill-blade',44),gico('class-paladin',44),obAgree());
-  if(s===1)return Tx("{0}<label class=\"f\">Dein Name<input type=\"text\" id=\"ob-name\" maxlength=\"30\" value=\"{1}\" placeholder=\"Spieler\" autocomplete=\"nickname\"></label><div class=\"f\" style=\"margin-top:14px\">Foto für deinen Charakter (optional)<label class=\"obph\"><input type=\"file\" id=\"ob-photo\" accept=\"image/*\" hidden><span class=\"btn ghost sm\">Foto wählen</span>{2}</label></div>",obHead(Tx("Dein Profil"),Tx("So sehen dich andere in der Arena.")),esc(ob.name),ob.file?Tx("<small style=\"color:var(--ok)\">Gewählt: {0}</small>",esc(ob.file.name)):'',CLASSES.filter(c=>c[1]<=1).map(c=>'<button type="button" class="cl'+(ob.cls===c[0]?' on':'')+'" data-act="ob-cls" data-id="'+c[0]+'" aria-pressed="'+(ob.cls===c[0])+'">'+clsIco(c[0])+'<span>'+c[0]+'</span></button>').join(''),ob.cls?clsInfo(ob.cls):Tx("<div class=\"dim clsi\">Jede Klasse gibt kleine Boni und eine Spezialfähigkeit im Dungeon. Du kannst sie später ändern.</div>"));
+  if(s===1)return Tx("{0}<label class=\"f\">Dein Name<input type=\"text\" id=\"ob-name\" maxlength=\"30\" value=\"{1}\" placeholder=\"Spieler\" autocomplete=\"nickname\"></label><div class=\"f\" style=\"margin-top:14px\">Foto für deinen Charakter (optional)<label class=\"obph\"><input type=\"file\" id=\"ob-photo\" accept=\"image/*\" hidden><span class=\"btn ghost sm\">Foto wählen</span>{2}</label></div>",obHead(Tx("Dein Profil"),Tx("So sehen dich andere Spieler.")),esc(ob.name),ob.file?Tx("<small style=\"color:var(--ok)\">Gewählt: {0}</small>",esc(ob.file.name)):'',CLASSES.filter(c=>c[1]<=1).map(c=>'<button type="button" class="cl'+(ob.cls===c[0]?' on':'')+'" data-act="ob-cls" data-id="'+c[0]+'" aria-pressed="'+(ob.cls===c[0])+'">'+clsIco(c[0])+'<span>'+c[0]+'</span></button>').join(''),ob.cls?clsInfo(ob.cls):Tx("<div class=\"dim clsi\">Jede Klasse gibt kleine Boni und eine Spezialfähigkeit im Dungeon. Du kannst sie später ändern.</div>"));
   if(s===2)return obBodyStep();
   if(s===3)return obHead(Tx("Was willst du erreichen?"),Tx("Wähle bis zu drei Ziele. Das System gewichtet deine Quests danach."))+
     '<div class="oc-list">'+GOALS.map(g=>obCard('ob-goal',g.k,ob.goals.includes(g.k),ico2(g.ic,42),g.n,g.d)).join('')+'</div>';
@@ -6724,29 +6267,13 @@ function obStepOld(){
   if(s===6)return Tx("{0}<div class=\"oc-list two\">{1}</div><div class=\"ob-grp\"><span class=\"lbl\">Gibt es Einschränkungen?</span><div class=\"pick\">{2}{3}</div><p class=\"ob-note\">Das System lässt dann passende Übungen weg oder tauscht sie aus.</p><p class=\"ob-note\">{4}</p></div>",obHead(Tx("Dein Alltag"),Tx("Damit das System Lern- und Fokusquests passend einplant.")),ROLES.map(r=>obCard('ob-role',r[0],ob.role===r[0],'',r[1],'','sm')).join(''),obChip('ob-lim','none',!ob.limits.length,Tx("Keine")),LIMITS.map(l=>obChip('ob-lim',l[0],ob.limits.includes(l[0]),l[1])).join(''),HEALTH);
   if(s===7){
     const keys=REC.filter(r=>!r.bar||ob.place==='gym'||ob.equip.includes('bar'));
-    return Tx("{0}<p class=\"ob-note\" style=\"margin:-6px 0 12px\">Nur Wiederholungen und Zeit, keine Gewichte. Teste jetzt oder überspringe den Schritt. Du kannst den Test jederzeit im Status nachholen.</p>{1}<div class=\"ob-grp\">{2}</div>",obHead(Tx("Max-Test"),Tx("Wie viele schaffst du? Mit deinen Werten passen die Quests besser zu dir.")),keys.map(r=>Tx("<label class=\"f tst\"><span class=\"th\">{0}<span>{1} ({2})</span></span><small>{3}</small><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"{4}\" data-ot=\"{5}\" value=\"{6}\" placeholder=\"Dein Wert\"></label>",qico(r.img,30),esc(r.n),esc(r.u),esc(r.how),r.dec?'0.1':'1',r.k,esc(ob.test[r.k]||''))).join(''),obCard('ob-share','x',S.rcShare!==false,gico('class-paladin',36),Tx("Für Freunde sichtbar"),Tx("Deine Werte erscheinen in der Arena und in der Rangliste. Du kannst das jederzeit im Status ändern.")));
+    return Tx("{0}<p class=\"ob-note\" style=\"margin:-6px 0 12px\">Nur Wiederholungen und Zeit, keine Gewichte. Teste jetzt oder überspringe den Schritt. Du kannst den Test jederzeit im Status nachholen.</p>{1}<div class=\"ob-grp\">{2}</div>",obHead(Tx("Max-Test"),Tx("Wie viele schaffst du? Mit deinen Werten passen die Quests besser zu dir.")),keys.map(r=>Tx("<label class=\"f tst\"><span class=\"th\">{0}<span>{1} ({2})</span></span><small>{3}</small><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"{4}\" data-ot=\"{5}\" value=\"{6}\" placeholder=\"Dein Wert\"></label>",qico(r.img,30),esc(r.n),esc(r.u),esc(r.how),r.dec?'0.1':'1',r.k,esc(ob.test[r.k]||''))).join(''),obCard('ob-share','x',S.rcShare!==false,gico('class-paladin',36),Tx("Für Freunde sichtbar"),Tx("Andere Spieler sehen deine Werte, auch in der Rangliste. Du kannst das jederzeit im Profil ändern.")));
   }
   const qs=buildPlan(obProf(),obTestRec());
   return Tx("{0}<div class=\"ob-plan\">{1}</div><p class=\"ob-note\">Tagesziele sind Gesamtmengen. Du trägst sie in mehreren Sätzen ein. Jede Quest lässt sich später ändern, und der Max-Test passt die Ziele an.{2}</p>",obHead(Tx("Dein Start"),Tx("Das System hat {0} Quests für dich zusammengestellt.",qs.length)),qs.map(q=>'<div class="obq"><img alt="" src="'+qImgSrc(q,true)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(q.name)+'</b><small>'+(q.target>1?q.target+(q.unit?' '+esc(q.unit):''):Tx("einmal am Tag"))+'</small></span><span class="chip xp">+'+q.xp+' XP</span></div>').join(''),ob.redo?Tx(" Deine bisherigen täglichen Quests werden ersetzt."):'');
 }
 function obAgree(){
   return Tx("<label class=\"ob-agree\"><input type=\"checkbox\" data-act=\"ob-agree\" id=\"ob-agree\"{0}><span>Ich habe die <a href=\"{1}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> gelesen und akzeptiere sie.</span></label>",ob.agree?' checked':'',termsHref());
-}
-function obFootOld(){
-  const s=ob.step,bk='<button type="button" class="btn ghost" data-act="ob-back">'+(ob.redo&&s<=2?Tx("Abbrechen"):Tx("Zurück"))+'</button>';
-  if(s===0)return Tx("<button type=\"button\" class=\"btn\" data-act=\"ob-next\"{0}>Los geht's</button>",ob.agree?'':' disabled');
-  if(s===2)return Tx("{0}<button type=\"button\" class=\"btn ghost\" data-act=\"ob-bskip\">Überspringen</button><button type=\"button\" class=\"btn\" data-act=\"ob-next\">Weiter</button>",bk);
-  if(s===7)return Tx("{0}<button type=\"button\" class=\"btn ghost\" data-act=\"ob-skip\">Überspringen</button><button type=\"button\" class=\"btn\" data-act=\"ob-next\">Weiter</button>",bk);
-  if(s===8)return bk+'<button type="button" class="btn ok" data-act="ob-next">'+(ob.redo?Tx("Quests übernehmen"):Tx("Los geht's"))+'</button>';
-  return Tx("{0}<button type=\"button\" class=\"btn\"{1} data-act=\"ob-next\">Weiter</button>",bk,obValid()?'':' disabled');
-}
-function obRenderOld(){
-  let el=document.getElementById('onb');
-  if(!ob){if(el)el.remove();obLast=-1;return}
-  const old=document.getElementById('ob-body'),keep=old&&obLast===ob.step?old.scrollTop:0;
-  if(!el){el=document.createElement('div');el.id='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Fragebogen"));document.body.appendChild(el)}
-  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO <button type=\"button\" class=\"btn ghost sm\" data-act=\"lang-toggle\" style=\"margin-left:6px;padding:2px 8px\">DE | EN</button></span><span>{0} / 9</span></div><div class=\"ob-bar\"><i style=\"width:{1}%\"></i></div></div><div class=\"ob-body\" id=\"ob-body\"><div class=\"ob-in\">{2}</div></div><div class=\"ob-foot\"><div class=\"ob-in\">{3}</div></div>",ob.step+1,(ob.step+1)/9*100,obStep(),obFoot());
-  const b=document.getElementById('ob-body');b.scrollTop=keep;obLast=ob.step;
 }
 function obFinishOld(){
   obCollect();
@@ -6777,7 +6304,7 @@ function recSection(){
     const o=S.pr&&S.pr[r.k],d=o&&o.prev>0?Math.round((o.v-o.prev)*10)/10:0;
     return Tx("<div class=\"item rcr\">{0}<span class=\"nm\">{1}<small class=\"dim\">{2}</small></span>{3}<button class=\"btn sm\" data-act=\"rec-test\" data-id=\"{4}\">Testen</button></div>",qico(r.img,40),esc(r.n),o?agoTxt(o.at)+(d?' · '+sgn(d):'')+(o.b>o.v?Tx(" · Bestwert {0}",fmtRec(r,o.b)):''):Tx("noch nicht getestet"),o?'<span class="num rv">'+fmtRec(r,o.v)+'<small>'+esc(r.u)+'</small></span>':'',r.k);
   }).join('');
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Max-Test</div><h2>Rekorde</h2></div><button class=\"btn ok sm\" data-act=\"rec-test\" data-id=\"all\">Alle testen</button></div>{0}<label class=\"item\" style=\"cursor:pointer;margin-top:4px\"><input type=\"checkbox\" data-act=\"rcshare\" style=\"width:20px;height:20px\"{1}><span class=\"nm dim\" style=\"font-weight:400;font-size:14px\">Für Freunde sichtbar (Arena und Rangliste)</span></label><p class=\"dim\" style=\"font-size:12.5px;margin-top:6px\">Gezählt werden Wiederholungen und Zeit ohne Pause. Das System fragt gelegentlich nach neuen Werten, damit du deinen Fortschritt siehst.</p></section>",rows,S.rcShare!==false?' checked':'');
+  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Max-Test</div><h2>Rekorde</h2></div><button class=\"btn ok sm\" data-act=\"rec-test\" data-id=\"all\">Alle testen</button></div>{0}<label class=\"item\" style=\"cursor:pointer;margin-top:4px\"><input type=\"checkbox\" data-act=\"rcshare\" style=\"width:20px;height:20px\"{1}><span class=\"nm dim\" style=\"font-weight:400;font-size:14px\">Für andere sichtbar (Freunde und Rangliste)</span></label><p class=\"dim\" style=\"font-size:12.5px;margin-top:6px\">Gezählt werden Wiederholungen und Zeit ohne Pause. Das System fragt gelegentlich nach neuen Werten, damit du deinen Fortschritt siehst.</p></section>",rows,S.rcShare!==false?' checked':'');
 }
 function profSection(){
   const p=S.prof;
@@ -6806,24 +6333,6 @@ function placeNote(list){
     const r=recOf(o.k),medal=[Tx("Gold"),Tx("Silber"),Tx("Bronze")][o.pl-1];
     modal({title:Tx("Platz {0} unter Freunden",o.pl),body:Tx("<div style=\"display:grid;gap:8px;justify-items:center;text-align:center\">{0}<p style=\"font-size:18px;font-weight:600\">{1}: {2} {3}</p><p class=\"dim\">Du bist jetzt Platz {4} ({5}){6}.</p></div>",framed(avatarHtml('sm',S.thumb||S.avatar,rankOf(S.level),S.name,S.aura),['gold','silver','bronze'][o.pl-1],64),esc(r.n),fmtRec(r,S.pr[o.k].v),esc(r.u),o.pl,medal,o.over.length?Tx(" und hast {0} überholt",o.over.map(esc).join(', ')):'')});
   });
-}
-function recRankSection(){
-  const r=recOf(recSel)||REC[0];
-  const rows=[],mine=S.pr&&S.pr[r.k]?S.pr[r.k].v:0;
-  if(mine>0)rows.push({me:1,n:S.name,v:mine,th:S.thumb||S.avatar,rk:rankOf(S.level),au:S.aura});
-  peers.filter(isFriend).forEach(p=>{const c=cleanCard(p),v=c.rc&&c.rc[r.k];if(v>0)rows.push({n:c.name,v,th:c.thumb,rk:c.rank,au:c.au})});
-  rows.sort((a,b)=>b.v-a.v);
-  const me=rows.findIndex(x=>x.me);
-  const pick='<div class="pick" style="margin:2px 0 10px">'+REC.map(x=>'<button type="button" class="'+(x.k===r.k?'on':'')+'" aria-pressed="'+(x.k===r.k)+'" data-act="rec-sel" data-id="'+x.k+'">'+esc(x.n)+'</button>').join('')+'</div>';
-  let body;
-  if(rows.length){
-    body=rows.slice(0,10).map((x,i)=>{
-      const sub='';
-      return '<div class="lb'+(x.me?' me':'')+(rows.length>1&&i<3?' fr3':'')+'"><span class="pl'+(i<3?' t'+(i+1):'')+'">'+(i+1)+'</span>'+(rows.length>1&&i<3?framed(avatarHtml('sm',x.th,x.rk,x.n,x.au),['gold','silver','bronze'][i],46):avatarHtml('sm',x.th,x.rk,x.n,x.au))+'<div class="mid"><div class="pn">'+esc(x.n)+(x.me?' <span class="dim" style="font-size:14px">(du)</span>':'')+'</div>'+(sub?'<div class="qp">'+sub+'</div>':'')+'</div><span class="num v">'+fmtRec(r,x.v)+'<small>'+esc(r.u)+'</small></span></div>';
-    }).join('');
-  }else body=Tx("<div class=\"empty\">Noch keine Werte. Teste dich selbst und lade Freunde ein, dann erscheint hier die Rangliste.</div>");
-  body+=Tx("<div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn sm\" data-act=\"rec-test\" data-id=\"{0}\">{1}{2}</button><button class=\"btn ghost sm\" data-act=\"ch-new\" data-id=\"\">Freund herausfordern</button></div>",r.k,esc(r.n),mine?Tx(" neu testen"):Tx(" jetzt testen"));
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Rangliste unter Freunden</div><h2>Rekorde</h2></div></div>{0}{1}</section>",pick,body);
 }
 /* Rahmen für die Besten: Gold, Silber, Bronze. Das Profilbild sitzt im Ausschnitt, x/y/Größe in Prozent des Rahmenbilds */
 const FRM={"gold": [20.36, 18.13, 59.11], "silver": [22.46, 21.1, 54.93], "bronze": [19.11, 18.23, 61.63]};
@@ -6868,7 +6377,6 @@ function plModal(id){
   if(!pl)return;
   modal({title:Tx("Platzierungen: {0}",nm),body:[1,2,3].filter(p=>pl[p].length).map(p=>Tx("<div style=\"text-align:left;margin:8px 0\"><div class=\"crown {0}\" style=\"margin:0 0 4px\"><span style=\"display:inline-flex\">{1}</span><b style=\"font-size:16px;margin-left:6px\">Platz {2}</b></div>{3}</div>",PLC[p],CROWN,p,pl[p].map(x=>'<div class="dim" style="margin-left:2px">'+esc(x.n)+': <b style="color:var(--fg)">'+fmtRec(recOf(x.k),x.v)+'</b> '+esc(x.u)+'</div>').join(''))).join('')});
 }
-const champLine=n=>n&&n.length?Tx("<div class=\"qp champ\">Champion: {0}</div>",n.map(esc).join(', ')):'';
 /* ---------- Schritt 2: System-Dungeons, Steigerung, Wochen-Quest und Boss ---------- */
 const GSTAT={kraft:'str',ausdauer:'vit',abnehmen:'vit',beweglich:'agi',lernen:'int',alltag:'dis'};
 const WK_OK=['pushup','squat','situp','plank','pullup','lunge','run','walk','stairs','rope','stretch','mobility','focus','read'];
@@ -6898,22 +6406,6 @@ function mkWeekly(wk){
   let t=tgtFor(k)*f*(1+S.level*0.01);
   t=e[1]==='km'?Math.max(3,Math.round(t*2)/2):nice(t);
   return {id:uid(),name:Tx("Wochenziel: {0}",e[0]),target:t,unit:e[1],stat:e[2],xp:120+Math.round(S.level*3),gold:54,type:'weekly',rank:'E',cur:0,done:false,wk};
-}
-/* Das System öffnet Gates, der Spieler kann keine mehr erstellen */
-function spawnGate(force){
-  const open=S.quests.filter(q=>q.type==='dungeon'&&!q.done);
-  if(open.length>=GATE_MAX)return false;
-  const t=dayKey(),since=S.gateAt?dayNum(t)-dayNum(S.gateAt):99;
-  if(!force&&!(open.length===0&&since>=2)&&!(since>=3&&Math.random()<0.5))return false;
-  const ri=rankIdx(S.level),rk=Math.min(maxGate(),ri+(Math.random()<0.3?1:0)),R=RANKS[rk];
-  let ks=keysForGoals();const used=open.map(q=>q.name);
-  const fresh=ks.filter(k=>!used.includes(Tx("Gate: ")+EXL[k][0]));if(fresh.length)ks=fresh;
-  const k=ks[Math.floor(Math.random()*ks.length)],e=EXL[k];
-  const f=e[1]==='km'?1.5:/^Min/.test(e[1])?2:2.5;
-  let tg=tgtFor(k)*f*(1+rk*0.25);
-  tg=e[1]==='km'?Math.max(2,Math.round(tg*2)/2):nice(tg);
-  S.quests.push({id:uid(),name:Tx("Gate: {0}",e[0]),target:tg,unit:e[1],stat:e[2],xp:DUNGEON_REWARD[R][0],gold:DUNGEON_REWARD[R][1],type:'dungeon',rank:R,cur:0,done:false,exp:addDays(t,7)});
-  S.gateAt=t;return true;
 }
 function ensureLive(){
   if(!S.started)return;
@@ -6956,12 +6448,6 @@ function applyGrow(){
 }
 
 const expTxt=k=>{const d=dayNum(k)-dayNum(dayKey());return d<=0?Tx("läuft heute ab"):Tx("noch {0} Tg.",d)};
-function recLine(c){
-  if(!c.rc)return '';
-  const out=[];
-  REC.forEach(r=>{const a=S.pr&&S.pr[r.k]&&S.pr[r.k].v,b=c.rc[r.k];if(a>0&&b>0&&out.length<2)out.push(esc(r.n)+': du '+fmtRec(r,a)+', '+esc(c.name)+' '+fmtRec(r,b))});
-  return out.length?'<div class="qp">'+out.join(' · ')+'</div>':'';
-}
 
 
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -6969,7 +6455,7 @@ const esc=s=>Dx(String(s??'')).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const clone=o=>JSON.parse(JSON.stringify(o));
 const clampN=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const XP_K=0.6,DG_XP=0.4;
+const DG_XP=0.4;
 const need=l=>Math.round(2*(100+(l-1)*21.7));
 const xpDayCap=()=>400+4*S.level;
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||t.dataset.fb)return;const s0=t.getAttribute('src')||'';if(/^img\//.test(s0)){t.dataset.fb='1';e.stopImmediatePropagation();t.src=s0.split('/').pop()}},true);
@@ -7043,7 +6529,7 @@ const ACH=[
  ['wk5','gold',Tx("Zielstrebig"),Tx("5 Wochenziele erfüllen"),Tx("Zielstrebig"),()=>cntOf('weekly'),5,Tx("Kampf")]
 ];
 const ACHM={};ACH.forEach(a=>{ACHM[a[0]]=a});
-let achAll=false,achF='all';
+let achF='all';
 const titleOf=()=>{const a=S.title&&ACHM[S.title];return a&&S.ach&&S.ach[S.title]?a[4]:''};
 function checkAch(){
   if(!S.ach)S.ach={};
@@ -7083,18 +6569,6 @@ function achSection(){
   if(un.length&&S.title)h+=Tx("<div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn ghost sm\" data-act=\"ach-title\" data-id=\"{0}\">Titel ablegen</button></div>",S.title);
   return h+'</section>';
 }
-/* Ruhetag-Schutz: an geplanten Ruhetagen kostet ein verpasster Tag keine Serie (höchstens 2 pro Woche) */
-const protLeft=()=>2-((S.prot&&S.prot.w===weekStart())?S.prot.n:0);
-function protectedMiss(k){
-  if(!S.tp)return false;
-  const d=S.tp.days[tpIdxOf(k)];
-  if(!d||isTrain(d))return false;
-  const w=addDays(k,-wdOf(k));
-  if(!S.prot||S.prot.w!==w)S.prot={w,n:0};
-  if(S.prot.n>=2)return false;
-  S.prot.n++;return true;
-}
-const restShield=()=>{const d=S.tp&&S.tp.days[tpIdxOf(dayKey())];return !!(d&&!isTrain(d)&&protLeft()>0)};
 /* Erinnerung als Kalender-Eintrag */
 function icsBuild(t){
   const BY=['MO','TU','WE','TH','FR','SA','SU'];
@@ -7121,8 +6595,6 @@ function remSection(){
   const t=(S.rem&&S.rem.t)||'18:00';
   return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Erinnerung</div><h2>Trainingszeit</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Eine Web-App kann dich nicht wecken, solange sie geschlossen ist. Darum legst du einen Kalender-Eintrag an, der an deinen Trainingstagen klingelt. Das geht auf Android und auf dem iPhone.</p><div class=\"grid\"><label class=\"f\">Uhrzeit<input type=\"time\" id=\"remT\" value=\"{0}\"></label><div style=\"display:flex;align-items:flex-end\"><button class=\"btn\" data-act=\"rem-ics\" style=\"width:100%\">Kalender-Eintrag laden</button></div></div><p class=\"ob-note\">Änderst du deinen Plan, lade den Eintrag neu. Den alten kannst du im Kalender löschen.</p></section>",esc(t));
 }
-/* Einführung */
-function tutCard(){return stepsCard()}
 /* Passwort */
 function pwModal(){
   modal({title:Tx("Neues Passwort"),nobtn:true,body:Tx("<p class=\"dim\">Wähle ein neues Passwort mit mindestens 6 Zeichen.</p><label class=\"f\" style=\"text-align:left\">Neues Passwort<input type=\"password\" id=\"newPw\" autocomplete=\"new-password\"></label><p id=\"pwMsg\" style=\"color:var(--warn);min-height:20px\"></p><div class=\"btnrow\"><button class=\"btn ok\" data-act=\"pw-save\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>")});
@@ -7137,7 +6609,7 @@ async function pwSave(){
 }
 
 /* ---------- v19: Shop im Spiel, Vorschläge, Sprünge, Grafiken, Wunschziele ---------- */
-let sugOpen=false,stSub='ueber',vSub='kal',vEx='',gForm=false,gArm=null,tpOffArm=false,jump=null;
+let sugOpen=false,stSub='ueber',vSub='kal',vEx='',gForm=false,gArm=null,jump=null;
 const SHOPI=[
  {id:'shield',n:Tx("Straf-Schild"),d:Tx("Fängt die nächste Strafe von selbst ab und rettet deine Serie."),b:300,max:3,ic:'item-shield'},
  {id:'potion',n:Tx("Trank"),d:Tx("Heilt dich im Dungeon-Kampf um 40 %."),b:60,max:20,ic:'item-potion'},
@@ -7226,14 +6698,6 @@ let sugAll=false;
 /* Grafiken */
 const fmtN=v=>v>=1000?(Math.round(v/100)/10)+'k':String(Math.round(v*10)/10).replace('.',DS);
 const shortD=k=>{const p=k.split('-');return fmtDM(Number(p[2]),Number(p[1]))};
-function svgBars(vals,labs,label,now){
-  const W=320,H=150,pl=34,pb=22,pt=10,n=vals.length,mx=Math.max(1,...vals),bw=(W-pl-6)/n;
-  let g='';
-  [0,.5,1].forEach(f=>{const y=pt+(H-pt-pb)*(1-f);g+='<line class="gl" x1="'+pl+'" x2="'+(W-4)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end">'+fmtN(mx*f)+'</text>'});
-  vals.forEach((v,i)=>{const h=(H-pt-pb)*v/mx,x=pl+i*bw+bw*.16;g+='<rect class="cb'+(i===(now==null?n-1:now)?' now':'')+'" x="'+x.toFixed(1)+'" y="'+(H-pb-Math.max(v>0?2:0,h)).toFixed(1)+'" width="'+(bw*.68).toFixed(1)+'" height="'+Math.max(v>0?2:0,h).toFixed(1)+'" rx="3"/>'});
-  labs.forEach((l,i)=>{if(l)g+='<text x="'+(pl+i*bw+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+l+'</text>'});
-  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+g+'</svg>';
-}
 /* Fortschritt wird nie geloescht. Lange Kurven werden nur fuer die Anzeige verdichtet: pro Abschnitt der beste Wert */
 function thin(p,n){
   if(p.length<=n)return p;
@@ -7260,15 +6724,6 @@ function svgLine(pts,tg,label,nice){
   g+='<text x="'+pl+'" y="'+(H-6)+'" text-anchor="start">'+yD(pts[0][0])+'</text>';
   if(pts.length>1)g+='<text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">'+yD(pts[pts.length-1][0])+'</text>';
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+g+'</svg>';
-}
-function exSeries(id){
-  const e=exOf(id),out=[];if(!e)return out;
-  (S.tlog||[]).forEach(t=>{(t.ex||[]).forEach(x=>{
-    if(x[0]!==id)return;
-    let best=0;x[1].forEach(s=>{const w=s[0],r=s[1],sc=e.m==='kg'?(w>0?w*(1+r/30):0):r;if(sc>best)best=sc});
-    if(best>0)out.push([t.d,Math.round(best*10)/10]);
-  })});
-  return out;
 }
 /* v23i: Verlauf > Training: Fortschritt pro Übung */
 function exProg(){
@@ -7601,28 +7056,6 @@ function muSug(k,det){
   return all.map(e=>({e,s:(done.has(e.id)?0:2)+(e.t==='c'?1:0)})).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.e);
 }
 const muD=k=>k?fmtDM(k.slice(8),k.slice(5,7)):'';
-function muDetail(st){
-  const per=mPer==='w'?Tx("diese Woche"):Tx("in 4 Wochen");
-  if(!mSel){
-    const weak=Object.keys(MU).map(k=>({k,p:st.pts[k]||0})).filter(x=>muLv(x.p,x.k)<=1).sort((a,b)=>a.p-b.p);
-    return Tx("<section class=\"win\" id=\"mm-det\"><div class=\"lbl\">Schwachstellen</div>{0}</section>",weak.length?Tx("<p class=\"dim\" style=\"font-size:13.5px;margin:6px 0 10px\">Diese Muskeln hast du {0} kaum oder gar nicht trainiert. Tippe auf einen, um passende Übungen zu sehen.</p><div class=\"mmw\">{1}</div><p class=\"dim\" style=\"font-size:13px;margin:10px 0 0\">Am Samstag erstellt das System automatisch eine Schwächen-Quest für die Muskeln, die diese Woche zu kurz kamen.</p>{2}",per,weak.map(x=>'<button class="mmc l'+muLv(x.p,x.k)+'" data-act="mu-sel" data-id="'+x.k+'">'+MU[x.k]+'</button>').join(''),dqToday()&&!dqToday().done?Tx("<p class=\"dim\" style=\"font-size:13px;margin:10px 0 0\">Deine Schwächen-Quest unter Heute: <b style=\"color:var(--fg)\">{0}</b>. <button class=\"lnk\" data-act=\"def-go\">Zu Heute</button></p>",esc(dqToday().n)):''):Tx("<p class=\"dim\" style=\"margin-top:8px\">Stark. Alle Muskelgruppen sind {0} gut abgedeckt.</p>",per));
-  }
-  const k=mSel,p=st.pts[k]||0,lv=muLv(p,k),dl=Object.keys(st.det[k]||{}).map(i=>st.det[k][i]).sort((a,b)=>b.pw-a.pw||b.n-a.n);
-  const sets=Math.round(muAvg(p)*10)/10;
-  let h=Tx("<section class=\"win\" id=\"mm-det\"><div class=\"sub\"><div><div class=\"lbl\">Muskel</div><h2>{0}</h2></div><span class=\"mmb l{1}\">{2}</span></div><p class=\"dim\" style=\"font-size:13.5px;margin:4px 0 10px\">{3}: <b style=\"color:var(--fg)\">{4} Sätze</b>. Ziel: {5} bis {6} Sätze pro Woche.</p>",MU[k],lv,MU_LV[lv],mPer==='w'?Tx("Diese Woche"):Tx("Im Schnitt pro Woche (4 Wochen)"),String(sets).replace('.',DS),muRec(k)[0],muRec(k)[1]);
-  h+=Tx("<div class=\"lbl\">Trainiert mit</div>{0}",dl.length?'<div class="mml">'+dl.map(r=>Tx("<div><span>{0}{1}</span><b>{2} Sätze</b><small>zuletzt {3}</small></div>",esc(r.e.n),r.pw<1?' <small>(nebenbei)</small>':'',r.n,muD(r.last))).join('')+'</div>':Tx("<p class=\"dim\" style=\"margin:6px 0 10px\">{0} noch keine Übung für diesen Muskel.</p>",mPer==='w'?Tx("Diese Woche"):Tx("In den letzten 4 Wochen")));
-  const sg=muSug(k,st.det),dq=dqToday(),dd=S.tp&&S.tp.days[tpIdxOf(dayKey())],tr=isTrain(dd);
-  if(sg.length){
-    h+=Tx("<div class=\"lbl\" style=\"margin-top:12px\">Übungen für {0}</div><div class=\"mms\">{1}</div>{2}",MU[k],sg.map(e=>{
-      const inT=!!(tr&&dd.ex.some(x=>x.e===e.id));
-      return '<div class="mmx"><button class="mmn" data-act="mu-ex" data-id="'+e.id+'"><b>'+esc(e.n)+'</b><small>'+((EQN[e.q]||['',''])[0])+'</small></button><div class="mmy">'+
-        (tr?'<button class="btn sm'+(inT?' on':'')+'" data-act="mu-today" data-id="'+e.id+'"'+(inT?' aria-pressed="true"':'')+'>'+(inT?Tx("Im Training"):Tx("+ Heute"))+'</button>':'')+
-        '</div></div>';
-    }).join(''),tr?Tx("<p class=\"dim\" style=\"font-size:12.5px;margin:8px 0 0\">Heute: nur für heute ins geplante Training.</p>"):'');
-  }
-  if(dq&&!dq.done)h+=Tx("<p class=\"dim\" style=\"font-size:13px;margin:10px 0 0\">Deine Schwächen-Quest: <b style=\"color:var(--fg)\">{0}</b> ({1} Übungen). <button class=\"lnk\" data-act=\"def-go\">Zu Heute</button></p>",esc(dq.n),dq.ex.length);
-  return Tx("{0}<div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn\" data-act=\"mu-sel\" data-id=\"{1}\">Auswahl aufheben</button></div></section>",h,k);
-}
 /* ---------- v39: Analyse ---------- */
 const MU_MIN={trap:1,uruecken:1,unterarm:1,seite:1};
 const MU_REC={brust:1,lat:1,schulter:1,bizeps:1,trizeps:1,bauch:1,quad:1,hamstring:1,gesaess:1,wade:1,uruecken:1,trap:1,unterarm:1,seite:1};
@@ -7638,42 +7071,6 @@ function muOff(k){
 function muRec(k,set){
   if(MU_MIN[k])return [5,12];
   set=set||muSet();const g=muGoal(set),f=focMus(set),n=f&&!f.has(k)?Math.round(g/2):g;return [n,n+8];
-}
-const MU_ORD=['brust','lat','schulter','trap','bizeps','trizeps','unterarm','bauch','seite','uruecken','gesaess','quad','hamstring','wade'];
-const MU_RS=[Tx("Nicht trainiert"),Tx("Zu wenig"),Tx("Im Ziel"),Tx("Viel")];
-const muRs=(v,k)=>{const r=muRec(k);return v<.5?0:v<r[0]?1:v>r[1]?3:2};
-const fmtS=v=>String(Math.round(v*10)/10).replace('.',DS);
-function muRecList(st){
-  const rows=MU_ORD.map(k=>{const v=muAvg(st.pts[k]||0),r=muRec(k);return {k,v,r,s:muRs(v,k),d:r[0]-v}});
-  const any=rows.some(x=>x.v>0),lack=rows.filter(x=>x.s<2).sort((a,b)=>b.d-a.d).slice(0,3);
-  const per=mPer==='w'?Tx("diese Woche"):Tx("im Schnitt pro Woche");
-  let h=Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Sätze pro Muskel</div><h2>Dein Stand</h2></div><span class=\"qp\">{0}</span></div>",mPer==='w'?Tx("diese Woche"):Tx("4 Wochen"));
-  h+='<p class="dim" style="font-size:13.5px;margin:4px 0 0">'+(any?(lack.length?Tx("Am meisten fehlt dir: {0}. Der graue Bereich ist die empfohlene Satzzahl pro Woche.",lack.map(x=>'<b style="color:var(--fg)">'+MU[x.k]+'</b> ('+(Math.ceil(x.d)===1?Tx("1 Satz"):Tx("{0} Sätze",Math.ceil(x.d)))+')').join(', ')):Tx("Alle Muskeln liegen {0} im empfohlenen Bereich. Weiter so.",per)):Tx("Noch keine Sätze protokolliert. Der graue Bereich zeigt, wie viele Sätze pro Woche empfohlen sind."))+'</p>';
-  h+='<div class="mrl">'+rows.map(x=>{
-    const sc=x.r[1]*1.3,zl=x.r[0]/sc*100,zw=(x.r[1]-x.r[0])/sc*100,fw=Math.min(100,x.v/sc*100),lv=muLv(st.pts[x.k],x.k);
-    return Tx("<button type=\"button\" class=\"mrr l{0}{1}\" data-act=\"mu-sel\" data-id=\"{2}\" aria-label=\"{3}: {4} Sätze, empfohlen {5} bis {6}. {7}\"><span class=\"mrn\">{8}<small>{9}</small></span><span class=\"mrv\"><b>{10}</b> / {11}–{12}</span><span class=\"mrb\" aria-hidden=\"true\"><i class=\"z\" style=\"left:{13}%;width:{14}%\"></i><b style=\"width:{15}%\"></b></span></button>",lv,mSel===x.k?' on':'',x.k,MU[x.k],fmtS(x.v),x.r[0],x.r[1],MU_RS[x.s],MU[x.k],MU_RS[x.s],fmtS(x.v),x.r[0],x.r[1],zl.toFixed(1),zw.toFixed(1),fw.toFixed(1));
-  }).join('')+'</div></section>';
-  return h;
-}
-function umfData(){
-  const tl=S.tlog||[],w=mPer==='w',w0=weekStart(),from=w?w0:addDays(w0,-21),n=w?7:4;
-  const bars=Array(n).fill(0),cats={};let tot=0;
-  tl.forEach(t=>{
-    if(!t.ex||t.d<from||t.d>addDays(w0,6))return;
-    const i=w?wdOf(t.d):Math.min(3,Math.floor((dayNum(t.d)-dayNum(from))/7));
-    t.ex.forEach(x=>{const e=exOf(x[0]);if(!e)return;const c=(e.m==='min'||e.m==='km')?1:(x[1]||[]).length;bars[i]+=c;tot+=c;cats[e.c]=(cats[e.c]||0)+c});
-  });
-  return {bars,cats,tot,w,from};
-}
-function muUmfang(){
-  const u=umfData();
-  let h=Tx("<section id=\"umf\" class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Umfang</div><h2>{0}</h2></div><span class=\"qp\">{1} gesamt</span></div>",u.w?Tx("Sätze pro Tag"):Tx("Sätze pro Woche"),u.tot);
-  if(!u.tot)return Tx("{0}<p class=\"dim\" style=\"font-size:13.5px;margin-top:8px\">{1} noch keine Sätze protokolliert.</p></section>",h,u.w?Tx("Diese Woche"):Tx("In den letzten 4 Wochen"));
-  const labs=u.w?WD.slice():u.bars.map((_,i)=>shortD(addDays(u.from,i*7)));
-  h+=svgBars(u.bars,labs,(u.w?Tx("Sätze pro Tag, diese Woche: "):Tx("Sätze pro Woche, letzte 4 Wochen: "))+u.bars.join(', '),u.w?wdToday():u.bars.length-1);
-  const cs=Object.keys(u.cats).sort((a,b)=>u.cats[b]-u.cats[a]),mx=u.cats[cs[0]]||1;
-  h+=Tx("<div class=\"lbl\" style=\"margin-top:12px\">Nach Muskelgruppe</div><div class=\"mcl\">{0}</div>",cs.map(c=>'<div><span>'+(CATN[c]||c)+'</span><i><b style="width:'+(u.cats[c]/mx*100).toFixed(0)+'%"></b></i><em>'+u.cats[c]+'</em></div>').join(''));
-  return h+'</section>';
 }
 /* Monatsrückblick */
 let mMo='';
@@ -7695,35 +7092,6 @@ function monthStats(mk){
   o.top=o.prs.map(q=>({e:q.e,from:q.pre,to:q.cur,pct:(q.cur-q.pre)/q.pre})).sort((a,b)=>b.pct-a.pct)[0]||null;
   Object.keys(S.hist||{}).forEach(k=>{if(k.slice(0,7)!==mk)return;const h=S.hist[k];if(!h)return;if(h.d>0)o.qa++;o.qd+=h.d;o.qt+=h.t});
   return o;
-}
-function monthSel(){
-  const cur=dayKey().slice(0,7);
-  if(mMo==='cur')return cur;
-  if(mMo==='prev')return mkAdd(cur,-1);
-  return (Number(dayKey().slice(8))<=7&&monthStats(mkAdd(cur,-1)).units>0)?mkAdd(cur,-1):cur;
-}
-const MO_MAIN=['brust','ruecken','beine','schultern','arme','rumpf'];
-function monthView(){
-  const cur=dayKey().slice(0,7),mk=monthSel(),a=monthStats(mk),b=monthStats(mkAdd(mk,-1)),isCur=mk===cur;
-  const dl=(x,y)=>!isCur&&(b.units>0||y>0)?Tx("<small>{0} zum Vormonat</small>",x>y?'+'+fmtN(Math.round((x-y)*10)/10):x<y?'−'+fmtN(Math.round((y-x)*10)/10):'±0'):'';
-  let h=Tx("<section id=\"mo-card\" class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Monatsrückblick</div><h2>{0}</h2></div></div><div class=\"seg c2\" role=\"tablist\" style=\"margin-bottom:10px\">{1}</div>",mkName(mk),[['prev',Tx("Vormonat")],['cur',Tx("Dieser Monat")]].map(([k,l])=>'<button role="tab" aria-selected="'+((k==='cur')===isCur)+'" data-act="mo-sel" data-id="'+k+'">'+l+'</button>').join(''));
-  if(!a.units)return h+'<p class="dim" style="font-size:14px">'+(isCur?Tx("Diesen Monat noch keine Einheit protokolliert."):Tx("Im letzten Monat keine Einheit protokolliert."))+'</p></section>';
-  const vt=Math.round(a.vol/100)/10,vp=Math.round(b.vol/100)/10;
-  h+=Tx("<div class=\"kv kv3\"><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{0}</span>{1}</div><div><span class=\"lbl\">Sätze</span><span class=\"num\">{2}</span>{3}</div><div><span class=\"lbl\">Bewegt</span><span class=\"num\">{4}</span>{5}</div></div><div class=\"mol\">",a.units,dl(a.units,b.units),fmtN(a.sets),dl(a.sets,b.sets),vt?fmtN(vt)+' t':'–',vt||vp?dl(vt,vp):'');
-  h+='<div>'+(a.prs.length?Tx("Neue Bestwerte bei <b>{0}</b>.",a.prs.length===1?Tx("einer Übung"):Tx("{0} Übungen",a.prs.length)):Tx("Noch kein neuer Bestwert in diesem Monat."))+'</div>';
-  if(a.top)h+=Tx("<div>Größte Steigerung: <b>{0}</b> mit +{1} % (geschätzt {2} → {3} {4}).</div>",esc(a.top.e.n),Math.round(a.top.pct*100),fmtN(Math.round(a.top.from)),fmtN(Math.round(a.top.to)),a.top.e.m==='kg'?'kg':unitOf(a.top.e).replace(/\.$/,''));
-  const mc=MO_MAIN.map(c=>[c,a.cats[c]||0]).sort((x,y)=>y[1]-x[1]),tot=mc.reduce((s,x)=>s+x[1],0);
-  if(tot>0){
-    h+=Tx("<div>Meiste Sätze: <b>{0}</b> ({1} %).</div>",CATN[mc[0][0]],Math.round(mc[0][1]/tot*100));
-    const lo=mc[mc.length-1];h+=Tx("<div>Am wenigsten: <b>{0}</b> ({1}).</div>",CATN[lo[0]],lo[1]?Math.round(lo[1]/tot*100)+' %':Tx("nicht trainiert"));
-  }
-  if(a.qt>0)h+=Tx("<div>Quests: <b>{0} %</b> geschafft, an <b>{1}</b> Tagen aktiv.</div>",Math.round(a.qd/a.qt*100),a.qa);
-  h+='</div>';
-  let tip;
-  if(tot>0&&mc[mc.length-1][1]/tot<.08)tip=Tx("Plane im nächsten Monat mehr {0} ein. Im Training unter Einstellungen > Fokus > Muskelgruppen.",CATN[mc[mc.length-1][0]]);
-  else if(!a.prs.length)tip=Tx("Steigere bei einer Übung das Gewicht oder die Wiederholungen. Kleine Schritte zählen.");
-  else tip=Tx("Starker Monat. Halte den Rhythmus und steigere weiter in kleinen Schritten.");
-  return Tx("{0}<p style=\"margin:10px 0 0;font-size:15px\"><b>Tipp:</b> {1}</p></section>",h,esc(tip));
 }
 function monthCard(){
   if(!S.started||!premOn())return '';
@@ -7820,14 +7188,9 @@ function defCard(){
   h+=Tx("<div class=\"chips\" style=\"margin:6px 0 8px\"><span class=\"chip xp\">bis +{0} XP</span><span class=\"chip\">{1}{2} · ca. {3} Min.</span></div><p class=\"gx\">{4}</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"def-open\">{5}</button></div></section>",Math.round(st.xp*.8),st.n,st.n===1?Tx(" Übung"):Tx(" Übungen"),st.min,names.join(', '),S0?Tx("Fortsetzen ({0} / {1} Sätze)",dn,tt):Tx("Quest starten"));
   return h;
 }
-let defArm=false;
 
 function viewVerlauf(){
   return viewGoals()+viewKalender();
-}
-function viewVerlauf0(){
-  const T=[['kal',Tx("Kalender")],['train',Tx("Training")],['muskel',Tx("Muskeln")],['ziele',Tx("Ziele")]];
-  return scene(vSub==='ziele'?'ziele':'verlauf','vbn','50% 40%')+'<div class="seg c4" role="tablist" style="margin-bottom:12px">'+T.map(([k,l])=>'<button role="tab" aria-selected="'+(vSub===k)+'" data-act="v-sub" data-id="'+k+'">'+l+'</button>').join('')+'</div>'+({kal:viewKalender,train:viewTrain,muskel:(premOn()?viewMuskel:()=>lockView('muskel')),ziele:viewGoals})[vSub]();
 }
 /* Konto als aufklappbare Liste */
 let kOpen='';
@@ -7940,12 +7303,6 @@ function disDo(ids){
   return {n,g,tot};
 }
 function disMsg(r){return (r.n===1?Tx("Gefährte aufgelöst"):Tx("{0} Gefährten aufgelöst",r.n))+': +'+r.g+' G'+(r.g<r.tot?Tx(" (Tageslimit erreicht)"):'')}
-function cleanSection(){
-  const rows=[0,1].map(r=>({r,list:bulkList(r)})).filter(x=>x.list.length>1);
-  if(!rows.length)return '';
-  const left=disLeft();
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Aufräumen</div><h2>Gefährten auflösen</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:8px\">Überzählige Gefährten kannst du auflösen. Ihre Karten verschwinden dann aus deiner Sammlung. Das bringt ein paar Gold, höchstens {0} G pro Tag. Heute noch möglich: {1} G.</p>{2}</section>",DIS_CAP,left,rows.map(x=>{const g=Math.min(x.list.reduce((a,s)=>a+disVal(s),0),left),key='b'+x.r;return '<div class="item"><span class="nm">'+x.list.length+' × '+SRAR[x.r].n+'</span><span class="chip">+'+g+' G</span><button class="btn '+(disArm===key?'bad':'ghost')+' sm" data-act="sh-bulk" data-id="'+x.r+'">'+(disArm===key?Tx("Sicher?"):Tx("Alle auflösen"))+'</button></div>'}).join(''));
-}
 const SR_W=[[80,18,2,0],[60,32,7,1],[40,40,17,3],[25,40,28,7],[10,35,40,15],[0,25,45,30]];
 const SMAXLV=20,TEAM_MAX=3;
 const sNeed=lv=>30+lv*15;
@@ -7991,18 +7348,6 @@ function shadowXp(n,stat){
 }
 function extractModal(s,title,txt){
   modal({pic:'shadows',kind:'vio',title:title,body:'<div style="display:flex;justify-content:center">'+cardHtml(s,{big:true})+'</div><p style="margin-top:10px">'+txt+'</p><p class="dim" style="font-size:13px">'+(S.team.includes(s.id)?Tx("Er kämpft jetzt in deinem Team."):Tx("Dein Team ist voll. Seine Karten findest du im Deck."))+'</p>',btn:Tx("Aufstehen")});
-}
-function teamHit(){
-  const tm=teamList(),mt=B.mon.shadow;
-  const ids=new Set(tm.map(s=>s.id));
-  let tot=0,adv=0,dis=0;
-  tm.forEach(s=>{let p=sPow(s)*rnd(.9,1.1);if(mt){if(beats(s.t,mt)){p*=1.5;adv++}else if(beats(mt,s.t)){p*=.7;dis++}}tot+=p});
-  tot+=0.4*S.shadows.filter(s=>!ids.has(s.id)).reduce((a,s)=>a+sPow(s),0);
-  tot=Math.round(tot);
-  if(tot<1)return;
-  B.mon.hp=Math.max(0,B.mon.hp-tot);
-  B.log.push({t:Tx("Dein Team greift an: {0} Schaden{1}.",tot,adv?' (Typ-Vorteil!)':dis&&!adv?' (Typ-Nachteil)':''),c:'hit'});
-  fl('m',tot,'sh');
 }
 /* Backup */
 function backupSave(){
@@ -8094,15 +7439,6 @@ function reviewCard(){
   const dd=r.hasP?(r.full-r.fullP):null;
   return Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Wochenrückblick</div><h2>Deine letzte Woche</h2></div><span class=\"qp\">{0} – {1}</span></div><div class=\"kv\"><div><span class=\"lbl\">Volle Tage</span><span class=\"num\">{2} / {3}</span></div><div><span class=\"lbl\">Quests</span><span class=\"num\">{4} %</span></div><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{5}{6}</span></div></div><p class=\"dim\" style=\"font-size:14px;margin:10px 0 0\">{7}{8}</p><p style=\"margin:10px 0 0;font-size:15px\"><b>Tipp:</b> {9}</p><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"wr-ok\">Neue Woche starten</button></div></section>",shortD(r.w0),shortD(r.w1),r.full,r.days,r.pct,r.units,r.plan?' / '+r.plan:'',r.vol?Tx("Du hast {0} t bewegt. ",fmtN(Math.round(r.vol/100)/10)):'',dd==null?'':dd>0?Tx("Das sind {0} volle Tage mehr als davor.",dd):dd<0?Tx("Das sind {0} volle Tage weniger als davor.",-dd):Tx("Gleich viele volle Tage wie davor."),esc(weekTip(r)));
 }
-/* Gefährten-Ansicht */
-function viewShadows(){
-  const k=S.totalDone%SHADOW_EVERY,tm=teamList(),all=S.shadows.slice().sort((a,b)=>b.r-a.r||b.lv-a.lv),ids=new Set(tm.map(s=>s.id));
-  let h=Tx("<section class=\"win vio\">{0}<div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Deine Truppe</div><h2>{1} Gefährten{2}</h2></div></div><div class=\"row\" style=\"justify-content:space-between;font-family:var(--f-d);letter-spacing:.08em;font-size:13px;margin-bottom:3px\"><span class=\"dim\">Nächste Rekrutierung</span><span class=\"num\">{4} / {5}</span></div><div class=\"bar vio\"><i style=\"width:{6}%\"></i></div><p class=\"dim\" style=\"font-size:13px;margin:8px 0 0\">Alle {7} Quests rekrutierst du einen Gefährten, sein Typ folgt der Quest. Im Dungeon kannst du besiegte Gegner für dich gewinnen.</p></section>",scene('shadows'),S.shadows.length,helpBtn('schatten'),fmtN(shadowPow()),k,SHADOW_EVERY,k/SHADOW_EVERY*100,SHADOW_EVERY);
-  h+=expSection()+fuseSection();
-  h+=cleanSection();
-  h+=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Sammlung</div><span class=\"qp\">sortiert nach Seltenheit</span></div>{0}</section>",all.length?'<div class="sgrid2">'+all.map(s=>cardHtml(s,{extra:shBtn(s,ids)})).join('')+'</div>':Tx("<div class=\"empty\">Noch keine Gefährten. Schließe Quests ab oder besiege Gegner im Dungeon.</div>"));
-  return h;
-}
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 /* Neue Version da? Beim Start und bei jeder Rueckkehr in die App pruefen */
@@ -8137,10 +7473,6 @@ function rememberUnit(u){
   if(!Array.isArray(S.units))S.units=[];
   if(!S.units.includes(u)){S.units.push(u);if(S.units.length>8)S.units.shift()}
 }
-function unitSel(f){
-  const cur=f.unit||'',known=unitAll().includes(cur),isNew=!!f.newUnit||(!!cur&&!known);
-  return Tx("<label class=\"f\">Einheit<select id=\"fUnitSel\" aria-label=\"Einheit\"><option value=\"\"{0}>ohne Einheit</option>{1}<option value=\"__new\"{2}>Eigene Einheit ...</option></select></label>{3}",!cur&&!isNew?' selected':'',unitAll().map(u=>'<option'+(!isNew&&cur===u?' selected':'')+'>'+esc(u)+'</option>').join(''),isNew?' selected':'',isNew?Tx("<label class=\"f wide\">Name der Einheit<input type=\"text\" id=\"fUnit\" maxlength=\"12\" placeholder=\"z. B. Runden\" value=\"{0}\"></label>",esc(known?'':cur)):'');
-}
 /* Wochentage pro Quest */
 const DAYSALL=[0,1,2,3,4,5,6];
 const dOn=(q,k)=>{const d=q.days;return !Array.isArray(d)||!d.length||d.length>=7||d.includes(wdOf(k||dayKey()))};
@@ -8160,7 +7492,6 @@ const dayCount=k=>{const a=dailyOn(k),sp=a.filter(isSportQ);
   /* Trainingstag: Sport zaehlt als ein Punkt, egal ob Training oder Quests */
   if(sp.length&&isTrainDate(k)){const hb=a.filter(q=>!isSportQ(q));return {d:hb.filter(q=>q.done).length+(trainedOn(k)||sp.every(q=>q.done)?1:0),t:hb.length+1}}
   const d=reqDaily(k);return d.length?{d:d.filter(q=>q.done).length,t:d.length}:dailyOn(k).length&&trainedOn(k)?{d:1,t:1}:null};
-const gymOpen=()=>S.quests.some(q=>q.type==='gym'&&!q.done&&q.day===dayKey());
 const reqDaily=k=>dailyOn(k).filter(q=>!optQ(q,k));
 const dayTxt=d=>!Array.isArray(d)||!d.length||d.length>=7?Tx("Täglich"):d.slice().sort((a,b)=>a-b).map(i=>WD[i]).join(' ');
 /* Verpasstes Training an einem Tag ohne Quests, wie es am Tagesende festgehalten wurde. c = nachgeholt */
@@ -8185,11 +7516,6 @@ function prevActive(){
 function streakCheck(){
   const t=dayKey();if(!S.streak||!S.lastComplete)return;
   for(let k=addDays(S.lastComplete,1),n=0;k<t&&n<60;k=addDays(k,1),n++)if(trainMiss(k)&&!(S.mt&&S.mt.k===k)){S.streak=0;return}
-}
-function daysHtml(f){
-  const sel=Array.isArray(f.days)?f.days:DAYSALL;
-  const pre=[['all',Tx("Jeden Tag")],['mwf',Tx("Mo Mi Fr")],['tts',Tx("Di Do Sa")],['wk',Tx("Mo bis Fr")],['we',Tx("Wochenende")]];
-  return Tx("<div class=\"f wide\"><span>An diesen Tagen</span><div class=\"dpick\">{0}</div><div class=\"dpre\">{1}</div><div class=\"dim\" style=\"font-size:12.5px;margin-top:4px\">An freien Tagen zählt die Quest nicht, kostet keine Strafe und unterbricht keine Serie.</div></div>",WD.map((l,i)=>'<button type="button" class="dp'+(sel.includes(i)?' on':'')+'" data-act="fday" data-id="'+i+'" aria-pressed="'+sel.includes(i)+'">'+l+'</button>').join(''),pre.map(([k,l])=>'<button type="button" class="btn ghost sm" data-act="fpre" data-id="'+k+'">'+l+'</button>').join(''));
 }
 function offHtml(off){
   if(!off.length)return '';
@@ -8314,26 +7640,6 @@ const HELP={
  tageslimit:[Tx("Tageslimit"),Tx("Aus Quests zählen pro Tag nur begrenzt viele XP, pro Fähigkeit noch weniger. So kann niemand mit einer einzigen Übung aufsteigen.")]
 };
 const helpBtn=k=>HELP[k]?Tx("<button type=\"button\" class=\"hq\" data-act=\"help\" data-id=\"{0}\" aria-label=\"Erklärung: {1}\">?</button>",k,esc(HELP[k][0])):'';
-/* Erste Schritte */
-function stepList(){
-  const L=[
-   [Tx("Erste Quest abschließen"),S.totalDone>=1,null],
-   [Tx("Fragebogen beantworten"),!!S.prof,['onb-start','']],
-   [Tx("Trainingsplan ansehen"),!!S.tp||!!S.tpHide,['tab','plan']],
-   isUnl('fight')?[Tx("Im Kampf-Tab einen Dungeon-Lauf starten"),(S.wins||0)>0||(S.cbN||0)>0,['tab','dungeon']]:[Tx("Level {0} erreichen, dann öffnet sich der Kampf",UNL.fight),S.level>=UNL.fight,null]];
-  if(online&&acct&&acct.guest)L.push([Tx("Konto anlegen, damit nichts verloren geht"),false,['go-konto','']]);
-  return L;
-}
-function stepsCard(){
-  if(!S.started||S.tutOk)return '';
-  const L=stepList(),n=L.filter(x=>x[1]).length;
-  if(n>=L.length)return '';
-  return Tx("<section class=\"win vio\" id=\"steps\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Erste Schritte</div><h2>{0} von {1} geschafft</h2></div></div><div class=\"bar vio\" style=\"margin-bottom:8px\"><i style=\"width:{2}%\"></i></div>{3}<div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost sm\" data-act=\"tut-ok\">Ausblenden</button></div></section>",n,L.length,n/L.length*100,L.map(x=>'<div class="stp'+(x[1]?' on':'')+'"><span class="tick" aria-hidden="true">'+(x[1]?'✓':'')+'</span><span class="nm">'+x[0]+(x[1]?Tx(" <span class=\"sronly\">(erledigt)</span>"):'')+'</span>'+(!x[1]&&x[2]?Tx("<button class=\"btn sm\" data-act=\"{0}\"{1}>Los</button>",x[2][0],x[2][1]?' data-id="'+x[2][1]+'"':''):'')+'</div>').join(''));
-}
-function guideSection(){
-  const row=(ic,t,d)=>'<div class="of">'+ic+'<div><b>'+t+'</b><small>'+d+'</small></div></div>';
-  return Tx("<details class=\"win guide\"><summary>Spielanleitung</summary><div class=\"ob-feat\" style=\"margin:10px 0 0\">{0}{1}{2}{3}{4}</div></details>",row(gico('stat-dis',40),Tx("Heute"),Tx("Hier stehen deine täglichen Quests. Erledige sie jeden Tag, sonst gibt es eine Strafe. Wer alles schafft, baut eine Serie auf.")),row(gico('ico-setdone',40),Tx("Training"),Tx("Hier steht dein Wochenplan. An Trainingstagen reicht das Training oder die Sport-Quests. An Ruhetagen ist Sport freiwillig, alles andere bleibt.")),row(gico('item-key',40),Tx("Kampf"),Tx("Schlüssel öffnen Türen mit Gegnern. Dazu gehören Dungeons, deine Gefährten und der Shop.")),row(gico('seal-gold',40),Tx("Spieler"),Tx("Dein Status mit Fähigkeiten, Erfolgen und Titeln und der Verlauf.")),row(gico('stat-str',40),Tx("Arena"),Tx("Füge Freunde per Code hinzu, vergleiche Rekorde und fordere sie zum Duell heraus.")));
-}
 /* Wochenziel zum Aufklappen */
 let wkOpen=false;
 function weekHtml(){
@@ -8351,7 +7657,7 @@ function planIntro0(){
 }
 
 /* ---------- v23: Dungeon-Lauf, Energie, Gefährten-Extras ---------- */
-const EN_MAX=100,ROOMS=5,BURST_EN=30;
+const EN_MAX=100,ROOMS=5;
 let runSum=null,outArm=false,fuseArm=null,frArm=null,disArm=null;
 const addEn=n=>{S.en=Math.max(0,Math.min(EN_MAX,Math.round((S.en||0)+n)))};
 function vib(p){if(S.fx&&S.fx.vib===false)return;buzz(p)}
@@ -8840,7 +8146,7 @@ function viewDungeon0(){
   return h;
 }
 /* ----- Gefährten: Fusion + Expeditionen ----- */
-const FUSE_N=3,EXP_H=[4,8];
+const FUSE_N=3;
 function fuseGroups(){
   const busy=new Set((S.exp||[]).map(e=>e.id)),g={};
   S.shadows.forEach(s=>{if(busy.has(s.id)||s.r>=3||s.sp)return;const k=s.t+'|'+s.r;(g[k]=g[k]||[]).push(s)});
@@ -8858,23 +8164,8 @@ function doFuse(k){
   extractModal(ns,Tx("Verschmelzung"),Tx("Drei {0}-Gefährten ({1}) wurden zu einem {2}-Gefährten.",STYPE[grp.t].n,SRAR[grp.r].n,SRAR[ns.r].n));
   return ns;
 }
-function fuseSection(){
-  const gs=fuseGroups();
-  if(!gs.length)return '';
-  return Tx("<section id=\"fuse\" class=\"win vio\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Fusion</div><h2>Verschmelzen</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:8px\">Drei Gefährten gleichen Typs und gleicher Seltenheit werden zu einem Gefährten der nächsten Seltenheit. Die schwächsten werden verbraucht.</p>{0}</section>",gs.map(g=>'<div class="item"><span class="nm">'+g.n+' × '+STYPE[g.t].n+' '+SRAR[g.r].n+'</span><span class="chip">→ '+SRAR[g.r+1].n+'</span><button class="btn '+(fuseArm===g.k?'bad':'vio')+' sm" data-act="fuse" data-id="'+g.k+'">'+(fuseArm===g.k?Tx("Sicher?"):Tx("Verschmelzen"))+'</button></div>').join(''));
-}
-const expSlots=()=>Math.min(3,1+Math.floor((S.shadows||[]).length/6));
 const expLeft=e=>Math.max(0,e.t0+e.h*3600e3-Date.now());
 const expReady=()=>(S.exp||[]).some(e=>expLeft(e)<=0&&S.shadows.some(s=>s.id===e.id));
-const fmtLeft=ms=>{const m=Math.ceil(ms/60000),h=Math.floor(m/60);return Tx("{0} Min.",((h?Tx("{0} Std. ",h):'')+(m%60)))};
-function expStart(sid,h){
-  if(!Array.isArray(S.exp))S.exp=[];
-  if(S.exp.length>=expSlots()||S.exp.some(e=>e.id===sid)||!EXP_H.includes(h))return false;
-  if(!S.shadows.some(x=>x.id===sid))return false;
-  S.exp.push({id:sid,t0:Date.now(),h});
-  S.team=(S.team||[]).filter(id=>id!==sid);
-  return true;
-}
 function expCollect(sid){
   const i=(S.exp||[]).findIndex(e=>e.id===sid);if(i<0)return false;
   const e=S.exp[i];if(expLeft(e)>0)return false;
@@ -8893,23 +8184,6 @@ function expCollect(sid){
   modal({title:Tx("Expedition beendet"),body:Tx("<p>{0} ist zurück.</p><p style=\"color:var(--ok)\">{1}.</p>",esc(s.name),esc(t)),btn:Tx("Gut")});
   return true;
 }
-function expSection(){
-  const slots=expSlots(),ex=(S.exp||[]).filter(e=>S.shadows.some(s=>s.id===e.id)),busy=new Set(ex.map(e=>e.id));
-  const free=S.shadows.filter(s=>!busy.has(s.id)).sort((a,b)=>b.r-a.r||b.lv-a.lv);
-  let h=Tx("<section id=\"exp\" class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Expeditionen</div><h2>{0} / {1} unterwegs</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:8px\">Schicke Gefährten los. Sie bringen Gold und Erfahrung, manchmal auch einen Schlüssel für den Dungeon. Unterwegs fehlen ihre Karten in deinem Deck. Weitere Plätze ab 6 und 12 Gefährten.</p>",ex.length,slots);
-  h+=ex.map(e=>{const s=S.shadows.find(x=>x.id===e.id),left=expLeft(e);return '<div class="item"><span class="nm">'+esc(s.name)+' <span class="dim">'+STYPE[s.t].n+'</span></span><span class="chip'+(left>0?'':' sys')+'">'+(left>0?Tx("noch {0}",fmtLeft(left)):Tx("zurück"))+'</span>'+(left>0?'':Tx("<button class=\"btn ok sm\" data-act=\"exp-get\" data-id=\"{0}\">Abholen</button>",s.id))+'</div>'}).join('');
-  if(ex.length<slots){
-    h+=free.length?Tx("<div class=\"acts\" style=\"margin-top:10px\"><select id=\"expSh\" aria-label=\"Gefährten wählen\" style=\"flex:1 1 150px\">{0}</select>{1}</div>",free.map(s=>'<option value="'+s.id+'">'+esc(s.name)+' · '+SRAR[s.r].n+' Lv '+s.lv+'</option>').join(''),EXP_H.map(x=>Tx("<button class=\"btn sm\" data-act=\"exp-go\" data-id=\"{0}\">{1} Std.</button>",x,x)).join(''))
-      :'<div class="empty" style="margin-top:8px">'+(S.shadows.length?Tx("Alle Gefährten sind unterwegs."):Tx("Du hast noch keine Gefährten. Sie kommen durch Quests und besiegte Gegner."))+'</div>';
-  }
-  return h+'</section>';
-}
-function shBtn(s,ids){
-  if((S.exp||[]).some(e=>e.id===s.id))return Tx("<button class=\"btn ghost sm\" disabled>Unterwegs</button>");
-  const dg=Math.min(disVal(s),disLeft());
-  return '<span class="shdk">'+(cbDeckIds().some(x=>x==='s:'+s.id||x==='m:'+s.id)?Tx("Im Deck"):Tx("Nicht im Deck"))+'</span>'+
-   (s.r>=4?'':'<button class="btn '+(disArm===s.id?'bad':'ghost')+' sm" data-act="sh-dis" data-id="'+s.id+'">'+(disArm===s.id?Tx("Sicher? +{0} G",dg):Tx("Auflösen"))+'</button>');
-}
 
 /* ---------- v23: Duell mit Haltung und Wiederholung ---------- */
 const STN={
@@ -8919,10 +8193,6 @@ const STN={
 };
 const STN_WIN={a:'b',b:'d',d:'a'};
 const stnOf=c=>c&&STN[c.stn]?c.stn:'b';
-function stanceSection(){
-  const cur=stnOf({stn:S.stance});
-  return Tx("<section id=\"stance\" class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Verteidigung</div><h2>Deine Haltung{0}</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:8px\">So kämpfst du, wenn dich Freunde herausfordern.</p><div class=\"stnr\">{1}</div></section>",helpBtn('haltung'),['a','b','d'].map(k=>'<button class="stnb'+(cur===k?' on':'')+'" data-act="stance" data-id="'+k+'" aria-pressed="'+(cur===k)+'"><b>'+STN[k].n+'</b><small>'+STN[k].t+'</small></button>').join(''));
-}
 /* ----- Wiederholung ----- */
 let dl=null;
 function dlEl(){let e=document.getElementById('dl');if(!e){e=document.createElement('div');e.id='dl';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',Tx("Duell"));document.body.appendChild(e)}return e}
@@ -9052,7 +8322,7 @@ async function duelSend(me,other,r,peerId){
       const did=myId+'_'+peerId+'_'+dayKey();
       const r2=await sb.from('duels').upsert({id:did,from_id:myId,to_id:peerId,data:{fromName:me.name,toName:other.name,fromWin:r.win,rounds:r.rounds,t:Date.now()},updated_at:new Date().toISOString()});
       if(r2.error)throw r2.error;
-      return Tx("Dein Freund sieht das Ergebnis in seiner Arena, sobald er die App öffnet.");
+      return Tx("Dein Freund sieht das Ergebnis, sobald er die App öffnet.");
     }catch(e){return Tx("An den Freund senden hat nicht geklappt. Schick ihm stattdessen deinen Spieler-Code.")}
   }
   if(!peerId)return Tx("Dein Freund sieht dasselbe Ergebnis, wenn er deinen Spieler-Code bei sich einfügt.");
@@ -9074,7 +8344,6 @@ async function doDuel(other,peerId,stn){
 /* Arena-Helfer: Level mit Rang, Champion-Krone */
 const lvChip=(l,r)=>Tx("<span class=\"lvw lvr\">{0}<span class=\"lvbox\"><small>Level</small><b class=\"num\">{1}</b></span></span>",emblem(r,42),l);
 const CROWN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z"/></svg>';
-const champBadge=n=>n&&n.length?Tx("<span class=\"crown\" title=\"Champion: {0}\" aria-label=\"Champion in {1}{2}\">{3}{4}</span>",esc(n.join(', ')),n.length,n.length>1?Tx(" Disziplinen"):Tx(" Disziplin"),CROWN,n.length>1?'<b>'+n.length+'</b>':''):'';
 
 function gearNoteCheck(){
   if(!S.started||!S.gearNote)return;
@@ -9294,8 +8563,8 @@ const pendingAdd=(()=>{try{return (new URLSearchParams(location.search).get('add
 (function(){try{const u=new URLSearchParams(location.search),c=(u.get('plan')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,12000);
   if(c){try{localStorage.setItem('huntertest-plan-in',c)}catch(e){}u.delete('plan');const q=u.toString();try{history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(e){}}}catch(e){}})();
 let dirty=false,writing=false,tmr=null,lastCard='';
-let peers=[],peersLoaded=false,unsubPeers=null;
-let duelsIn=[],unsubDuels=null,firstDuel=true,arenaSince=0;
+let peers=[],peersLoaded=false;
+let duelsIn=[],arenaSince=0;
 function save(){if(window.__wiped)return;
   try{remKick()}catch(e){}
   S.savedAt=Date.now();
@@ -9435,7 +8704,7 @@ async function signOutNow(){
 let delBusy=false;
 function accDelModal(){
   const srv=!!(sb&&myId);
-  modal({title:Tx("Konto löschen?"),nobtn:true,body:Tx("<p>Das löscht {0}deinen Charakter, dein Arena-Profil sowie alle Duelle und Herausforderungen{1} und auf diesem Gerät. Das lässt sich nicht rückgängig machen.</p><p class=\"dim\" style=\"font-size:13px\">Möchtest du eine Kopie behalten? Speichere vorher eine Sicherung.</p><div class=\"btnrow\" style=\"margin-bottom:8px\"><button class=\"btn ghost sm\" data-act=\"bk-save\">Sicherung speichern</button></div><label class=\"f\" style=\"text-align:left\">Tippe LÖSCHEN zur Bestätigung<input type=\"text\" id=\"delConf\" autocomplete=\"off\" autocapitalize=\"characters\"></label><p id=\"delMsg\" style=\"color:var(--warn);min-height:20px\"></p><div class=\"btnrow\"><button class=\"btn bad\" data-act=\"acc-del-go\">Endgültig löschen</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",srv?Tx("dein Konto, "):'',srv?Tx(" auf dem Server"):'')});
+  modal({title:Tx("Konto löschen?"),nobtn:true,body:Tx("<p>Das löscht {0}deinen Charakter, dein Spielerprofil sowie alle Duelle und Herausforderungen{1} und auf diesem Gerät. Das lässt sich nicht rückgängig machen.</p><p class=\"dim\" style=\"font-size:13px\">Möchtest du eine Kopie behalten? Speichere vorher eine Sicherung.</p><div class=\"btnrow\" style=\"margin-bottom:8px\"><button class=\"btn ghost sm\" data-act=\"bk-save\">Sicherung speichern</button></div><label class=\"f\" style=\"text-align:left\">Tippe LÖSCHEN zur Bestätigung<input type=\"text\" id=\"delConf\" autocomplete=\"off\" autocapitalize=\"characters\"></label><p id=\"delMsg\" style=\"color:var(--warn);min-height:20px\"></p><div class=\"btnrow\"><button class=\"btn bad\" data-act=\"acc-del-go\">Endgültig löschen</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",srv?Tx("dein Konto, "):'',srv?Tx(" auf dem Server"):'')});
 }
 async function accDelGo(){
   if(delBusy)return;
@@ -9586,7 +8855,7 @@ const isBlocked=id=>!!id&&blkL().some(x=>x.id===id);
 const REP_R=[['name',Tx("Anstößiger Name")],['photo',Tx("Unpassendes Profilbild")],['abuse',Tx("Beleidigung oder Belästigung")],['cheat',Tx("Betrug oder Schummeln")],['other',Tx("Etwas anderes")]];
 let repTo=null;
 function safetySec(p){
-  return Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Sicherheit</div></div><p class=\"dim\" style=\"font-size:13.5px;margin-bottom:10px\">Stimmt etwas mit diesem Spieler nicht? Melde ihn oder blockiere ihn. Blockierte Spieler siehst du nirgends mehr.</p><div class=\"acts\"><button class=\"btn ghost\" data-act=\"rep-open\" data-id=\"{0}\">Melden</button><button class=\"btn bad\" data-act=\"blk-ask\" data-id=\"{1}\">Blockieren</button></div></section>",esc(p.id),esc(p.id));
+  return Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Sicherheit</div></div><p class=\"dim\" style=\"font-size:13.5px;margin-bottom:10px\">Stimmt etwas mit diesem Spieler nicht? Melde ihn oder blockiere ihn. Blockierte Spieler siehst du nirgends mehr.</p><div class=\"acts\"><button class=\"btn ghost\" data-act=\"peer-rep\" data-id=\"{0}\">Melden</button><button class=\"btn bad\" data-act=\"blk-ask\" data-id=\"{1}\">Blockieren</button></div></section>",esc(p.id),esc(p.id));
 }
 function blockedSec(){
   const L=blkL();if(!L.length)return '';
@@ -9900,18 +9169,6 @@ function simulate(c1,c2){
   const win=sw?!firstWins:firstWins;
   return {win,rounds,hp1:Math.round(f1.hp/f1.max*100),hp2:Math.round(f2.hp/f2.max*100),m1:mult(c1.cons),m2:mult(c2.cons),ev,mx1:f1.max,mx2:f2.max,b1:f1.bo,b2:f2.bo};
 }
-function encodeCode(c){
-  const o={n:c.name,l:c.level,r:c.rank,s:STATS.map(([k])=>c.stats[k]),c:c.cons,d:c.days,w:c.gw,a:c.ga,h:c.sh,z:stnOf(c)==='b'?undefined:stnOf(c)};
-  return 'HUNTER1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-}
-function decodeCode(t){
-  try{
-    t=String(t).trim();if(!t.startsWith('HUNTER1:'))return null;
-    const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(8)))));
-    const st={};STATS.forEach(([k],i)=>{st[k]=o.s[i]});
-    return cleanCard({name:o.n,level:o.l,rank:o.r,stats:st,cons:o.c,days:o.d,gw:o.w,ga:o.a,sh:o.h,stn:o.z});
-  }catch(e){return null}
-}
 
 /* ---------- avatar + AI ---------- */
 function loadImage(file){
@@ -9976,11 +9233,6 @@ function getProfile(){return autoProfile()}
 function skNote(){
   return '<div class="skg">'+SKILLS.map(k=>{const on=S.level>=k.lv,T=CB_T['sk_'+k.id];return '<div class="skt'+(on?'':' lock')+'" title="'+esc(T.n)+'"><img alt="" src="'+T.art+'"><b>'+esc(T.n)+'</b><small>'+(on?Tx("Karte"):Tx("ab LV {0}",k.lv))+'</small></div>'}).join('')+'</div><p class="dim" style="font-size:12.5px;margin:10px 0 0">'+Tx("Freigeschaltete Fähigkeiten legst du unter Kampf → Deck in dein Deck.")+'</p>';
 }
-function clsCard(){
-  const n=getProfile().klasse,f=CLS_FX[n];if(!f){const sp=CLS_ALL.sp;return '<div class="clsc"><div class="skill kc"><span class="nm"><span>'+esc(sp.n)+'</span></span><span class="qp">'+Tx("{0} Energie · Wartezeit {1}",skMp(sp),sp.cd)+'</span><span class="dim" style="flex-basis:100%;font-size:13px">'+Tx("Spezialangriff im Dungeon: {0}",esc(sp.d))+'</span></div></div>'}
-  const ls=clsLines(n),sp=f.sp;
-  return Tx("<div class=\"clsc\"><div class=\"num cname\" style=\"font-size:20px\">{0}<span>{1}</span></div><ul>{2}</ul><div class=\"skill kc\"><span class=\"nm\"><span>{3}</span></span><span class=\"qp\">{4} Energie · Wartezeit {5}</span><span class=\"dim\" style=\"flex-basis:100%;font-size:13px\">Klassenfähigkeit im Dungeon: {6}</span></div></div>",clsIco(n),esc(n),ls.map(l=>'<li>'+esc(l)+'</li>').join(''),esc(sp.n),sp.mp,sp.cd,esc(sp.d));
-}
 function clsInfo(n){
   const f=CLS_FX[n];if(!f)return '';
   return Tx("<div class=\"dim clsi\">{0}<br><b>{1}</b>: {2}. Ohne Auswahl bestimmt dein stärkster Wert die Klasse. Wechsel: einmal pro Tag, nicht im Dungeon.</div>",clsLines(n).map(esc).join(' · '),esc(f.sp.n),esc(f.sp.d));
@@ -9996,7 +9248,6 @@ function avatarHtml(cls,src,rank,name,au){
   au=validAura(au);
   return '<div class="avatar '+cls+' r-'+rank+(au?' au':'')+'"'+auAttr(au)+'>'+(src?'<img alt="" src="'+esc(src)+'">':'<span class="ph">'+esc((name||'?').trim().charAt(0).toUpperCase())+'</span>')+'<span class="rt">'+rank+'</span></div>';
 }
-const SUBTABS=['shop','verlauf','shadows'];
 const SVG_COIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" opacity=".6"/></svg>';
 const SVG_FLAME='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.8 4 5 6 5 11a5 5 0 0 1-10 0c0-2 .9-3.400 2-4.500 0 2 1 3 2 3 .5-4-.5-6 1-9.500z"/></svg>';
 const SVG_KEY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.500" cy="12" r="4"/><path d="M11.500 12H21M18 12v4M21 12v3"/></svg>';
@@ -10029,8 +9280,8 @@ function renderTabs(){
 }
 function bestStep(t){const c=[1,5,10,25,50];let b=1;c.forEach(v=>{if(v<=t/4)b=v});return b}
 let qOpen=null,qBig=null,qDoneOpen=false;
-/* grosse Karte: Rundgang-Quest, sonst die angetippte, sonst die erste offene */
-function bigQ(op){const T=S.tour,tq=T&&T.st==='run'?T.q:null;return op.find(x=>x.id===tq)||op.find(x=>x.id===qBig)||op[0]}
+/* grosse Karte: die angetippte, sonst die erste offene */
+function bigQ(op){return op.find(x=>x.id===qBig)||op[0]}
 function qSwap(id){
   const el=[...document.querySelectorAll('.qmain [data-act=qx]')].find(b=>b.dataset.id===id),y0=el?el.closest('.q').getBoundingClientRect().top:null;
   qBig=id;armed=null;render();
@@ -10052,11 +9303,11 @@ function qGroups(op,f){
 /* Mit Plan: Training ist der Sport des Tages, die Sport-Quests sind darunter eingeklappt */
 let spOpen=false,spN=null;
 function sportSec(f){
-  const all=dailyOn().filter(isSportQ),op=all.filter(q=>!q.done),n=op.length,T=S.tour,tr=isTrainDate()&&!trainedOn();
+  const all=dailyOn().filter(isSportQ),op=all.filter(q=>!q.done),n=op.length,tr=isTrainDate()&&!trainedOn();
   if(spN!=null&&all.length>spN)spOpen=true;spN=all.length;
   let h='<div class="spg"><b>'+Tx("Sport")+'</b></div>'+gymCard();
   if(!n)return h+(all.length&&tr?'<p class="spn">'+Tx("Sport-Quests geschafft. Das Training ist heute freiwillig.")+'</p>':'');
-  const on=spOpen||!!(T&&T.st==='run'&&op.some(q=>q.id===T.q)),qs=n===1?Tx("1 Sport-Quest"):Tx("{0} Sport-Quests",n);
+  const on=spOpen,qs=n===1?Tx("1 Sport-Quest"):Tx("{0} Sport-Quests",n);
   h+='<button type="button" class="pch spf'+(on?' on':'')+'" data-act="sp-tog" aria-expanded="'+on+'"><span><b>'+(tr?Tx("Keine Zeit fürs Training?"):qs)+'</b><small>'+(tr?Tx("Mach stattdessen {0}",qs):Tx("Freiwillig"))+'</small></span><i aria-hidden="true">›</i></button>';
   return h+(on?'<section class="win qmain spl">'+op.map(x=>qRow(x,x===f)).join('')+'</section>':'');
 }
@@ -10068,7 +9319,7 @@ function qRowC(q){
   const pct=Math.min(100,q.cur/q.target*100);
   const un=q.unit?' '+esc(q.unit):'';
   const progTxt=q.target>1?fmtN(q.cur)+' / '+fmtN(q.target)+un:(q.unit?fmtN(q.target)+un:'');
-  const T=S.tour,open=qOpen===q.id||!!(T&&T.st==='run'&&T.q===q.id);
+  const open=qOpen===q.id;
   const mon=(q.type==='dungeon'||q.type==='boss')?' mon':'';
   const c=(q.type==='dungeon'||q.type==='boss')?RK_COL[Math.max(0,RANKS.indexOf(q.rank))]:(STAT_C[q.stat]||'#2a5bff');
   let qb='';
@@ -10222,7 +9473,7 @@ function viewStatus(){
   const st=STATS.map(([k,l])=>Tx("<div class=\"stat\"><span class=\"nm\">{0}<span>{1}</span></span><div class=\"bar\"><i style=\"width:{2}%\"></i></div><span class=\"num v\">{3}</span>{4}</div><div class=\"qp\" style=\"margin:-4px 0 4px;font-size:12px\">{5}</div>",gico('stat-'+k),l,Math.min(100,(S.prog[k]||0)/statNeed(S.stats[k])*100),S.stats[k],S.free>0?Tx("<button class=\"btn sm\" data-act=\"stat\" data-id=\"{0}\" aria-label=\"{1} erhöhen\">+</button>",k,l):'<span></span>',HINT[k],S.stats[k],S.prog[k]||0,statNeed(S.stats[k]),Math.round((S.sx&&S.sx[k])||0))).join('');
   const r=rankOf(S.level),p=pStats(),pf=getProfile();
   const sk=SKILLS.map(k=>'<div class="skill '+(S.level>=k.lv?'':'lock')+'"><span class="nm">'+gico('skill-'+k.id)+'<span>'+esc(k.name)+'</span></span><span class="qp">'+(S.level>=k.lv?skMp(k)+' MP':Tx("ab LV {0}",k.lv))+'</span><span class="dim" style="flex-basis:100%;font-size:13px">'+esc(k.desc)+'</span></div>').join('');
-  return stSplit(Tx("<section class=\"win hall\" style=\"--sbg:url(img/ui-status.webp)\"><div class=\"sub\"><div><div class=\"lbl\">Status-Fenster</div><h2>{0}</h2></div>{1}</div><div class=\"char\">{2}<div class=\"info\">{3}{4}<div class=\"acts\"><button class=\"btn sm\" data-act=\"photo\">{5}</button>{6}</div></div></div></section>{7}<section id=\"stat-pts\" class=\"win\"><div class=\"sub\"><div class=\"lbl\">Werte{8}</div></div>{9}<div class=\"kv\" style=\"margin:12px 0\"><div><span class=\"lbl\">Rang</span><span class=\"num\">{10}</span></div><div><span class=\"lbl\">Level</span><span class=\"num\">{11}</span></div><div><span class=\"lbl\">Leben im Kampf</span><span class=\"num\">{12}</span></div><div><span class=\"lbl\">Energie</span><span class=\"num\">{13}</span></div><div><span class=\"lbl\">Handkarten</span><span class=\"num\">{14}</span></div><div><span class=\"lbl\">Ausweichen</span><span class=\"num\">{15}</span></div></div>{16}</section>\u0001{18}{19}\u0002{20}{21}\u0003\u0004<section class=\"win vio\"><div class=\"sub\"><div class=\"lbl\" style=\"color:var(--violet)\">Fähigkeiten</div></div>{22}{23}</section>\u0005{24}<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Daten</div><h2>Datenschutz und Konto</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:10px\">Deine Körperdaten bleiben nur auf diesem Gerät. Dein Charakter und dein Arena-Profil liegen auf dem Server, wenn du online spielst. Name und Profilbild sehen andere Spieler, nimm am besten einen Spitznamen. Step Up: SOLO ist ein Spiel und keine medizinische Beratung. Alle Werte sind grobe Richtwerte. Bei Vorerkrankungen, Beschwerden oder Unsicherheit sprich vor dem Training mit einer Ärztin oder einem Arzt. Trainiere im Rahmen deiner Möglichkeiten und höre bei Schmerzen auf.</p><div class=\"acts\" style=\"flex-wrap:wrap\"><a class=\"btn ghost\" href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a><a class=\"btn ghost\" href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a><a class=\"btn ghost\" href=\"agb.html\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a></div><div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn bad\" data-act=\"acc-del\">Konto und alle Daten löschen</button></div></section><section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Einstellungen</div></div><div class=\"grid\"><label class=\"f\">Name<input type=\"text\" id=\"setName\" maxlength=\"30\" value=\"{25}\"></label><div class=\"f wide dim\" style=\"font-size:13px\">Strafen legt das System fest. Sie wechseln und werden mit deinem Level härter.</div><div class=\"f wide\"><span>Sprache / Language</span><div class=\"pick\"><button type=\"button\" data-act=\"lang\" data-id=\"de\">Deutsch</button><button type=\"button\" data-act=\"lang\" data-id=\"en\">English</button></div></div><div class=\"f wide\"><span>Tagesquests</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"auto-ask\" style=\"width:20px;height:20px\"{28}><span class=\"nm dim\" style=\"font-weight:400\">Quests vom System: abwechslungsreich nach Fragebogen, ohne eigene Quests</span></label></div><div class=\"f wide\"><span>Kampf-Effekte</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"vib\" style=\"width:20px;height:20px\"{29}><span class=\"nm dim\" style=\"font-weight:400\">Vibration bei Treffern</span></label><label class=\"item\" style=\"cursor:pointer\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"snd\" style=\"width:20px;height:20px\"{30}><span class=\"nm dim\" style=\"font-weight:400\">Kampf-Töne</span></label></div><div class=\"f wide dim\" style=\"font-size:13px\">Spitzname und Beschreibung erstellt das System aus deinem Foto und deinem Level. Rahmen und Farbe richten sich nach deinem Rang.</div></div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"settings\">Speichern</button><span class=\"sp\"></span><button class=\"btn {31} sm\" data-act=\"reset\">{32}</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:10px\">Step Up: SOLO {33}</p></section>",esc(S.name),S.free>0?Tx("<span class=\"lbl\" style=\"color:var(--warn)\">Freie Punkte: {0}</span>",S.free):'',avatarHtml('big',S.avatar,r,S.name,S.aura),'<div class="dim">'+Tx("Level {0} · {1} Quests erledigt · Beste Serie {2} Tage",S.level,S.totalDone||0,S.bestStreak||0)+'</div>','',S.avatar?Tx("Foto ändern"):Tx("Foto wählen"),'',rankSection(),helpBtn('skill'),'',r,S.level,cbPlayer().max,cbPlayer().en,cbPlayer().hand,Math.round(cbPlayer().dodge*100)+' %',st,Math.round(skillSum()),recSection(),achSection(),bodySection(),profSection(),'',skNote(),online?(acct.guest
+  return stSplit(Tx("<section class=\"win hall\" style=\"--sbg:url(img/ui-status.webp)\"><div class=\"sub\"><div><div class=\"lbl\">Status-Fenster</div><h2>{0}</h2></div>{1}</div><div class=\"char\">{2}<div class=\"info\">{3}{4}<div class=\"acts\"><button class=\"btn sm\" data-act=\"photo\">{5}</button>{6}</div></div></div></section>{7}<section id=\"stat-pts\" class=\"win\"><div class=\"sub\"><div class=\"lbl\">Werte{8}</div></div>{9}<div class=\"kv\" style=\"margin:12px 0\"><div><span class=\"lbl\">Rang</span><span class=\"num\">{10}</span></div><div><span class=\"lbl\">Level</span><span class=\"num\">{11}</span></div><div><span class=\"lbl\">Leben im Kampf</span><span class=\"num\">{12}</span></div><div><span class=\"lbl\">Energie</span><span class=\"num\">{13}</span></div><div><span class=\"lbl\">Handkarten</span><span class=\"num\">{14}</span></div><div><span class=\"lbl\">Ausweichen</span><span class=\"num\">{15}</span></div></div>{16}</section>\u0001{18}{19}\u0002{20}{21}\u0003\u0004<section class=\"win vio\"><div class=\"sub\"><div class=\"lbl\" style=\"color:var(--violet)\">Fähigkeiten</div></div>{22}{23}</section>\u0005{24}<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Daten</div><h2>Datenschutz und Konto</h2></div></div><p class=\"dim\" style=\"font-size:13px;margin-bottom:10px\">Deine Körperdaten bleiben nur auf diesem Gerät. Dein Charakter und dein Spielerprofil liegen auf dem Server, wenn du online spielst. Name und Profilbild sehen andere Spieler, nimm am besten einen Spitznamen. Step Up: SOLO ist ein Spiel und keine medizinische Beratung. Alle Werte sind grobe Richtwerte. Bei Vorerkrankungen, Beschwerden oder Unsicherheit sprich vor dem Training mit einer Ärztin oder einem Arzt. Trainiere im Rahmen deiner Möglichkeiten und höre bei Schmerzen auf.</p><div class=\"acts\" style=\"flex-wrap:wrap\"><a class=\"btn ghost\" href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a><a class=\"btn ghost\" href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a><a class=\"btn ghost\" href=\"agb.html\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a></div><div class=\"acts\" style=\"margin-top:10px\"><button class=\"btn bad\" data-act=\"acc-del\">Konto und alle Daten löschen</button></div></section><section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Einstellungen</div></div><div class=\"grid\"><label class=\"f\">Name<input type=\"text\" id=\"setName\" maxlength=\"30\" value=\"{25}\"></label><div class=\"f wide dim\" style=\"font-size:13px\">Strafen legt das System fest. Sie wechseln und werden mit deinem Level härter.</div><div class=\"f wide\"><span>Sprache / Language</span><div class=\"pick\"><button type=\"button\" data-act=\"lang\" data-id=\"de\">Deutsch</button><button type=\"button\" data-act=\"lang\" data-id=\"en\">English</button></div></div><div class=\"f wide\"><span>Tagesquests</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"auto-ask\" style=\"width:20px;height:20px\"{28}><span class=\"nm dim\" style=\"font-weight:400\">Quests vom System: abwechslungsreich nach Fragebogen, ohne eigene Quests</span></label></div><div class=\"f wide\"><span>Kampf-Effekte</span><label class=\"item\" style=\"cursor:pointer;border-top:0\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"vib\" style=\"width:20px;height:20px\"{29}><span class=\"nm dim\" style=\"font-weight:400\">Vibration bei Treffern</span></label><label class=\"item\" style=\"cursor:pointer\"><input type=\"checkbox\" data-act=\"fx\" data-id=\"snd\" style=\"width:20px;height:20px\"{30}><span class=\"nm dim\" style=\"font-weight:400\">Kampf-Töne</span></label></div><div class=\"f wide dim\" style=\"font-size:13px\">Spitzname und Beschreibung erstellt das System aus deinem Foto und deinem Level. Rahmen und Farbe richten sich nach deinem Rang.</div></div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"settings\">Speichern</button><span class=\"sp\"></span><button class=\"btn {31} sm\" data-act=\"reset\">{32}</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:10px\">Step Up: SOLO {33}</p></section>",esc(S.name),S.free>0?Tx("<span class=\"lbl\" style=\"color:var(--warn)\">Freie Punkte: {0}</span>",S.free):'',avatarHtml('big',S.avatar,r,S.name,S.aura),'<div class="dim">'+Tx("Level {0} · {1} Quests erledigt · Beste Serie {2} Tage",S.level,S.totalDone||0,S.bestStreak||0)+'</div>','',S.avatar?Tx("Foto ändern"):Tx("Foto wählen"),'',rankSection(),helpBtn('skill'),'',r,S.level,cbPlayer().max,cbPlayer().en,cbPlayer().hand,Math.round(cbPlayer().dodge*100)+' %',st,Math.round(skillSum()),recSection(),achSection(),bodySection(),profSection(),'',skNote(),online?(acct.guest
      ?Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Konto</div><h2>Charakter sichern</h2></div></div><p class=\"dim\" style=\"margin-bottom:10px\">Du spielst als Gast. Ohne Konto ist dein Charakter weg, wenn du den Browser wechselst oder die Browserdaten löschst. Mit E-Mail und Passwort findest du ihn überall wieder.</p><div class=\"grid\"><label class=\"f\">E-Mail<input type=\"text\" id=\"accMail\" autocomplete=\"email\" inputmode=\"email\" autocapitalize=\"off\"></label><label class=\"f\">Passwort<input type=\"password\" id=\"accPw\" autocomplete=\"new-password\"></label></div><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"acc-upgrade\">Konto anlegen</button></div></section>")
      :Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Konto</div><h2>Angemeldet</h2></div></div><p class=\"dim\" style=\"margin-bottom:10px;overflow-wrap:anywhere\">{0}</p><div class=\"acts\"><button class=\"btn ghost\" data-act=\"pw-change\">Passwort ändern</button><button class=\"btn ghost\" data-act=\"acc-out\">Abmelden</button></div></section>",esc(acct.email))):accOff(),esc(S.name),CLASSES.map(c=>'<button type="button" class="cl '+(pf.klasse===c[0]?'on':'')+'"'+(c[1]>S.level?' disabled':'')+' data-act="setcls" data-id="'+c[0]+'">'+clsIco(c[0])+'<span>'+c[0]+'</span>'+(c[1]>1?'<small>'+(c[1]>S.level?Tx("ab LV {0}",c[1]):Tx("freigeschaltet"))+'</small>':'')+'</button>').join(''),clsInfo(pf.klasse),S.auto?' checked':'',S.fx&&S.fx.vib===false?'':' checked',S.fx&&S.fx.snd===true?' checked':'',penArmed?'bad':'ghost',penArmed?Tx("Alles löschen. Sicher?"):Tx("Neu beginnen"),APP_V));
 }
@@ -10237,7 +9488,7 @@ function viewArena(){
   const shown=peers.filter(p=>showAll||isFriend(p));
   let h=(online?chalHtml()+plInboxHtml():'')+viewDuels();
   if(online){
-    h+='<section class="win"><div class="sub"><h2>'+(showAll?Tx("Spieler in der Arena"):Tx("Freunde in der Arena"))+'</h2></div>'+
+    h+='<section class="win"><div class="sub"><h2>'+(showAll?Tx("Spieler"):Tx("Freunde"))+'</h2></div>'+
       (shown.length?shown.map(p=>{const c=cleanCard(p);
         return Tx("<div class=\"peer pr\">{0}<div class=\"mid tap\" data-act=\"peer-open\" data-id=\"{1}\"><div class=\"pn{2}\"{3}>{4} {5}{6}</div><div class=\"qp\">{7}</div></div><div class=\"pact\"><button class=\"btn ghost sm\" data-act=\"peer-open\" data-id=\"{8}\">Profil</button><button class=\"btn bad sm\" data-act=\"duel\" data-id=\"{9}\">Duell</button><button class=\"btn vio sm\" data-act=\"ch-new\" data-id=\"{10}\">Herausfordern</button></div></div>",avatarHtml('sm',c.thumb,c.rank,c.name,c.au),esc(p.id),auCls(c.au),auAttr(c.au),esc(c.name),stars(c.pr),plBadge(pl[p.id],p.id),lvChip(c.level,rkLab(c.rank,c.sp)),esc(p.id),esc(p.id),esc(p.id))}).join('')
       :'<div class="empty">'+(peersLoaded?Tx("Noch keine Freunde in der Liste. Schick deinen Einladungs-Link oder füge oben einen Freundescode hinzu."):Tx("Lade ..."))+'</div>')+
@@ -10308,7 +9559,7 @@ function render(){
   const m=document.getElementById('main');
   const seg=subSeg();
   m.innerHTML=seg+({quests:viewQuests,plan:viewPlan,dungeon:viewDungeon,status:()=>{stSub='ueber';return viewStatus()},konto:()=>{stSub='konto';return viewStatus()},shop:viewShop,arena:viewArena,verlauf:viewVerlauf})[tab]();
-  markLang();tickCd();ensureLook();try{aiPro();aiFab()}catch(e){}cpRender();pmRender();qsRender();armWatch();coachWatch();tourTick();
+  markLang();tickCd();ensureLook();try{aiPro();aiFab()}catch(e){}cpRender();pmRender();qsRender();armWatch();coachWatch();unlTick();
 }
 function tickCd(){
   const el=document.getElementById('cd');
@@ -10355,10 +9606,6 @@ document.addEventListener('click',e=>{
     case 'coach-freq':{S.coachF=id;save();render();return}
     case 'coach-test':{const c=COACH[S.coach];if(!c)return;const k=['welcome','level','streak','comeback'],ev=k[Math.floor(Math.random()*k.length)],L=c.say[ev];coachQ.push({ev,text:L[Math.floor(Math.random()*L.length)]});coachFlush();return}
     case 'coach-x':{coachHide();return}
-    case 'tour-go':{tourAdv();return}
-    case 'tour-later':{if(S.tour){S.tour.st='later';tourHide();save()}return}
-    case 'tour-skip':{if(S.tour){if(tourSubEnd())return;S.unlQ=[];if(premOn())S.tourPD=1;S.tour.st='skip';if(!premOn())S.tour.pPend=0;tourHide();save()}return}
-    case 'tour-start':{S.tour={st:'run',mode:'F',id:'hi'};tourEnt='';tourKey='';coachQ.length=0;coachHide();tab='quests';form=null;save();render();return}
     case 'lg-pick':{try{localStorage.setItem('huntertest-lang',id);localStorage.setItem('huntertest-lang-ok','1')}catch(e){}location.reload();return}
     case 'pm-trial':premTrial();S.pmPick=0;save();render();toast(Tx("{0} Tage Test gestartet",PREM_DAYS));return;
     case 'pm-free':S.prem={m:'free',used:0};S.pmPick=0;syncTraining();save();render();return;
@@ -10376,9 +9623,7 @@ document.addEventListener('click',e=>{
     case 'ob-agree':{const c=document.getElementById('ob-agree');if(ob)ob.agree=!!(c&&c.checked);const b=document.querySelector('#onb [data-act=ob-next]');if(b&&obKey()==='hi')b.disabled=!ob.agree;return}
     case 'terms-ok':S.terms={v:TERMS_V,at:dayKey()};save();nextModal();render();return;
     case 'ob-next':{obNext();return}
-    case 'ob-next-old':{if(ob.step===0){if(!ob.agree)return;S.terms={v:TERMS_V,at:dayKey()};save()}obCollect();if(!obValid()){if(ob.step===2){ob.err=1;obRender()}return}ob.err=0;if(ob.step>=8){obFinish();return}ob.step++;obRender();return}
     case 'ob-back':{obBack();return}
-    case 'ob-back-old':{obCollect();if(ob.redo&&ob.step<=2){ob=null;obRender();return}ob.step=Math.max(0,ob.step-1);obRender();return}
     case 'ob-skip':{ob.test={};obNext();return}
     case 'ob-bskip':{ob.bodySkip=true;ob.body.sex='';obNext();return}
     case 'ob-sex1':ob.body.sex=id;obRender();obAuto();return;
@@ -10393,12 +9638,8 @@ document.addEventListener('click',e=>{
     case 'ob-coach':ob.coach=id;obRender();return;
     case 'ob-trial':ob.trial=1;obFinish();return;
     case 'drum-go':{const d=b.parentElement;if(d){d.scrollTo({top:Number(b.dataset.k)*OB_IH,behavior:'smooth'})}return}
-    case 'ob-sex':obCollect();ob.body.sex=ob.body.sex===id?'':id;obRender();return;
-    case 'ob-act':obCollect();ob.body.act=ob.body.act===Number(id)?0:Number(id);obRender();return;
     case 'body-edit':bodyForm=true;bf=Object.assign({},BODY);bdArm=false;break;
     case 'body-cancel':bodyForm=false;break;
-    case 'bf-sex':bodyRead('bf',bf);bf.sex=bf.sex===id?'':id;break;
-    case 'bf-act':bodyRead('bf',bf);bf.act=bf.act===Number(id)?0:Number(id);break;
     case 'body-save':{bodyRead('bf',bf);if(!bodyOk(bf)){toast(Tx("Bitte Werte prüfen"));break}applyBody(bf);bodyForm=false;toast(Tx("Gespeichert"));break}
     case 'body-w':{const e=document.getElementById('bw-quick'),v=e?nz(e.value):0;if(!(v>=30&&v<=300)){toast(Tx("Bitte ein Gewicht zwischen 30 und 300 kg eingeben"));return}BODY.w=v;logWeight(v);saveBody();toast(Tx("Gewicht eingetragen"));break}
     case 'body-del':if(bdArm){wipeBody();bdArm=false;toast(Tx("Körperdaten gelöscht"))}else bdArm=true;break;
@@ -10424,7 +9665,6 @@ document.addEventListener('click',e=>{
     case 'grow-yes':applyGrow();save();break;
     case 'grow-later':S.growWait=addDays(dayKey(),3);save();break;
     case 'rt-apply':applyRetarget();nextModal();save();break;
-    case 'rec-sel':recSel=id;break;
     case 'rcshare':S.rcShare=S.rcShare===false;save();break;
     case 'test-submit':{
       const inp=document.getElementById('tv-'+id);
@@ -10456,7 +9696,6 @@ document.addEventListener('click',e=>{
     case 'cb-start':cbStart();return;
     case 'fig-open':figOpen();return;
     case 'fig-set':figSet(id);return;
-    case 'cb-play':cbPlay(id);return;
     case 'cb-pot':{const R=S.cb;if(!R||R.st!=='fight'||cbAnim||(S.potions||0)<1)return;const mx=cbPlayer().max;if(R.hp>=mx)return;const h=Math.round(mx*.4);R.hp=Math.min(mx,R.hp+h);S.potions--;save();cbRender();cbFx('heal','+'+h,'pl');cbVfx('heal','pl');vib(14);return}
     case 'cb-end':cbEnd();return;
     case 'cb-pick':cbPick(Number(id));return;
@@ -10471,7 +9710,6 @@ document.addEventListener('click',e=>{
     case 'dk-open':dkOpen=true;dkRender();return;
     case 'dk-close':dkvId=null;dkvRender();dkOpen=false;dkRender();cbSync();render();return;
     case 'dk-f':dkF=id;dkRender();return;
-    case 'dk-tg':dkToggle(id);return;
     case 'dk-view':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds());dkvId=g.ids.find(x=>inD.has(x))||g.ids[0];vib(4);dkvRender();return}
     case 'dk-add':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds()),x=g.ids.find(i=>!inD.has(i));if(x)dkToggle(x);return}
     case 'dk-rm':{const g=dkGroups()[+id];if(!g)return;const inD=new Set(cbDeckIds()),x=g.ids.slice().reverse().find(i=>inD.has(i));if(x)dkToggle(x);return}
@@ -10559,9 +9797,6 @@ document.addEventListener('click',e=>{
     case 'fuse':if(fuseArm===id){fuseArm=null;doFuse(id)}else fuseArm=id;break;
     case 'sh-dis':{if(disArm===id){disArm=null;if(S.shadows.some(x=>x.id===id)){const r=disDo([id]);if(r.n)toast(disMsg(r))}}else disArm=id;break}
     case 'sh-bulk':{const key='b'+id;if(disArm===key){disArm=null;const r=disDo(bulkList(+id).map(x=>x.id));if(r.n)toast(disMsg(r))}else disArm=key;break}
-    case 'exp-go':{const el=document.getElementById('expSh');if(el&&expStart(el.value,+id)){save();toast(Tx("Expedition gestartet"))}break}
-    case 'exp-get':expCollect(id);break;
-    case 'stance':if(STN[id]){S.stance=id;save();toast(Tx("Haltung: {0}",STN[id].n))}break;
     case 'fx':{if(!S.fx||typeof S.fx!=='object')S.fx={vib:true,snd:false};const cur=id==='snd'?S.fx.snd===true:S.fx.vib!==false;S.fx[id]=!cur;save();break}
     case 'dl-stn':if(dl&&dl.phase==='pick'&&STN[id]){dl.stn=id;dlRender()}return;
     case 'dl-go':if(dl&&dl.phase==='pick')doDuel(dl.other,dl.peerId,dl.stn);return;
@@ -10580,7 +9815,6 @@ document.addEventListener('click',e=>{
     case 'pw-change':pwModal();return;
     case 'pw-save':pwSave();return;
     case 'ach-tg':achTg=!achTg;break;
-    case 'ach-all':achAll=!achAll;break;
     case 'ach-open':achOpen(id);return;
     case 'ach-f':achF=id;break;
     case 'ach-tm':{
@@ -10594,7 +9828,6 @@ document.addEventListener('click',e=>{
       else if(S.ach[id]&&ACHM[id])S.title=id;
       save();break;
     }
-    case 'tut-ok':S.tutOk=true;save();break;
     case 'rm-add':rmOpen(b.dataset.k,'');return;
     case 'rm-ed':rmOpen(b.dataset.k,id);return;
     case 'rm-ics':remsDownload();return;
@@ -10682,7 +9915,7 @@ document.addEventListener('click',e=>{
     case 'ch-save':chSave();return;
     case 'ch-claim':chClaim(id);return;
     case 'delfriend':if(frArm===id){S.friends=S.friends.filter(f=>f.id!==id);profId=null;frArm=null;save();toast(Tx("Freund entfernt"))}else frArm=id;break;
-    case 'rep-open':{const pe=peers.find(x=>x.id===id);repTo=id;
+    case 'peer-rep':{const pe=peers.find(x=>x.id===id);repTo=id;
       modal({title:Tx("Spieler melden"),nobtn:true,body:Tx("<p>Was ist bei <b>{0}</b> das Problem?</p><label class=\"f\" style=\"text-align:left;margin:10px 0\"><textarea id=\"rep-note\" maxlength=\"300\" rows=\"3\" placeholder=\"Was ist passiert? (freiwillig)\"></textarea></label><div style=\"display:grid;gap:8px\">{1}<button class=\"btn ghost sm\" data-act=\"modal-ok\">Abbrechen</button></div>",esc(pe?pe.name:Tx("diesem Spieler")),REP_R.map(r=>'<button class="btn ghost" data-act="rep-send" data-id="'+r[0]+'">'+r[1]+'</button>').join(''))});return}
     case 'rep-send':{const t=repTo,nt=document.getElementById('rep-note'),note=nt?String(nt.value||'').trim().slice(0,300):'';repTo=null;nextModal();if(t)repSend(t,id,note);return}
     case 'blk-ask':{const pe=peers.find(x=>x.id===id);
@@ -10699,18 +9932,6 @@ document.addEventListener('click',e=>{
       const tmp=document.createElement('textarea');tmp.value=link;tmp.style.position='fixed';tmp.style.opacity='0';document.body.appendChild(tmp);
       const done=()=>{tmp.remove();toast(Tx("Einladungs-Link kopiert"))};
       try{navigator.clipboard.writeText(link).then(done,()=>{tmp.select();try{document.execCommand('copy')}catch(x){}done()})}catch(x){tmp.select();try{document.execCommand('copy')}catch(y){}done()}
-      return;
-    }
-    case 'duelcode':{
-      const rv=(document.getElementById('friendCode')||{}).value||'';
-      const c=decodeCode(rv);
-      if(!c){toast(Tx("Der Code ist ungültig"));return}
-      dlPick(c,null);return;
-    }
-    case 'copycode':{
-      const el=document.getElementById('myCode');if(!el)return;
-      const fb=()=>{el.focus();el.select();toast(Tx("Markiert, jetzt kopieren"))};
-      try{navigator.clipboard.writeText(el.value).then(()=>toast(Tx("Code kopiert")),fb)}catch(x){fb()}
       return;
     }
     case 'photo':document.getElementById('avatarIn').click();return;
@@ -10809,12 +10030,10 @@ document.addEventListener('click',e=>{
     case 'rt-save':rtSave();return;
     case 'rc-test':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>openTest([id]),50);return;
     case 'rc-ch':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());if(!online){toast(Tx("Melde dich an, um Freunde herauszufordern"));return}recSel=id;setTimeout(()=>chNewModal(),50);return;
-    case 'tp-setgo':{plsOpen=true;tpSetOpen=true;tpd=null;render();setTimeout(()=>{const el=document.getElementById('pllib');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
     case 'kd':kOpen=kOpen===id?'':id;render();return;
     case 'sug-less':{sugAll=false;render();const b=document.getElementById('sugbox');if(b)window.scrollBy(0,b.getBoundingClientRect().top-60);return}
     case 'sug-all':sugAll=true;break;
     case 'unl-go':nextModal();if(unlGo){tab=unlGo;unlGo='';render()}return;
-    case 'dt-more':dtOpen=!dtOpen;render();return;
     case 'dl-save-open':dlSaveOpen();return;
     case 'rn-open':rnOpen(id==='day'?'day':b.dataset.k||id,b.dataset.k?id:'');return;
     case 'rn-save':{
@@ -10834,30 +10053,7 @@ document.addEventListener('click',e=>{
       const st=dayStats(d);
       dlL().unshift({id:uid(),n:nm,at:dayKey(),c:st.n,s:st.sets,mu:dayMuKeys(d).slice(0,4),p:planPack({set:S.tp.set,days:[d].concat([1,2,3,4,5,6].map(restDay))},nm)});
       nextModal();save();toast(Tx("Vorlage gespeichert"));break}
-    case 'dl-open':tplEd=true;tplArm=null;tplOpen();return;
     case 'dl-del':tplArm=null;S.dl=dlL().filter(y=>y.id!==id);if(!S.dl.length)tplEd=false;save();tplRe();toast(Tx("Vorlage gelöscht"));return;
-    case 'dl-load':{
-      const x=dlL().find(y=>y.id===id);if(!x||!S.tp)return;
-      if(!planUnpack(x.p)){toast(Tx("Beschädigt"));return}
-      if(dayBusy(tpDay)){toast(Tx("Beende zuerst dein laufendes Training"));return}
-      const cur=S.tp.days[tpDay];
-      if(isTrain(cur)){
-        dlPend=id;nextModal();
-        modal({title:Tx("Tag ersetzen?"),nobtn:true,body:Tx("<p>{0} wird durch „{1}“ ersetzt. Gewichte und Verlauf bleiben erhalten.</p><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn warn\" data-act=\"dl-go\">Ersetzen</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",esc(cur.n),esc(x.n))});
-        return}
-      if(!dlApply(id)){toast(Tx("Beschädigt"));return}
-      nextModal();toast(Tx("Tag geladen"));break}
-    case 'dl-go':{
-      if(!dlPend)return;
-      const ok=dlApply(dlPend);dlPend=null;
-      nextModal();
-      if(!ok){toast(Tx("Beschädigt"));break}
-      toast(Tx("Tag geladen"));break}
-    case 'cx-mu':{const e=exOf(id);if(!e||String(e.id).indexOf('c_')!==0)return;muEdit(e.id);return}
-    case 'cx-mu-save':{
-      const e=exOf(muEd);if(!e||String(e.id).indexOf('c_')!==0){nextModal();return}
-      const mu=muRead('cxmu');if(mu==null)delete e.mu;else e.mu=mu;
-      save();nextModal();render();toast(Tx("Muskeln gespeichert"));return}
     case 'tp-rep':{
       const d=S.tp&&S.tp.days[tpDay],x=d&&d.ex.find(y=>y.id===id),e=x&&exOf(x.e);
       pk={mode:'rep',id,cat:e?e.c:'all',mine:true,q:'',nw:false};pkRender();break;
@@ -10899,20 +10095,6 @@ document.addEventListener('click',e=>{
       {const dd=S.tp.days[tpDay],xx=dd&&dd.ex[dd.ex.length-1];if(xx&&xx.e===e.id){xx.s=s;xx.r=r;syncTraining();save()}}
       break;
     }
-    case 'pk-save0':{
-      if(!pk)return;
-      const n=((document.getElementById('pkn')||{}).value||'').trim().slice(0,40);
-      if(!n){toast(Tx("Gib der Übung einen Namen"));return}
-      if((S.cx||[]).length>=40){toast(Tx("Höchstens 40 eigene Übungen"));return}
-      const c=(document.getElementById('pkc')||{}).value,m=(document.getElementById('pkm')||{}).value;
-      if(!CATN[c]||!MODE[m])return;
-      const e={id:'c_'+uid(),n,c,q:'bw',m,s:(m==='kg'||m==='bw'||m==='sec')?3:1,r:({kg:10,bw:12,sec:30,min:10,km:3})[m],t:'i',x:[],cue:'',cx:1};
-      {const mu=muRead('pkmu');if(mu!=null)e.mu=mu}
-      if(!Array.isArray(S.cx))S.cx=[];
-      S.cx.push(e);
-      if(!pkPick(e.id))return;
-      break;
-    }
     case 'tps-place':{const d=tpDraft();d.place=id;d.split=recSplit(d);d.vr=recVar(d);break}
     case 'tps-eq':tog(tpDraft().eq,id);break;
     case 'tps-days':{const d=tpDraft();d.days=Number(id);d.split=recSplit(d);d.vr=recVar(d);break}
@@ -10928,22 +10110,9 @@ document.addEventListener('click',e=>{
     case 'pl-take':plTake();return;
     case 'help':{const hp=HELP[id];if(hp)modal({title:hp[0],body:'<p>'+esc(hp[1])+'</p>',btn:Tx("Verstanden")});return}
     case 'wk-toggle':wkOpen=!wkOpen;break;
-    case 'go-konto':tab='konto';form=null;profId=null;break;
     case 'tp-quick':{S.tp=genPlan(tpDefaults());S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());syncTraining();save();toast(Tx("Plan erstellt. Du kannst ihn im Tab Training ändern."));break}
     case 'ses-open':sesOpen();return;
     case 'def-open':sesOpenDef();return;
-    case 'def-go':tab='quests';jump='defc';form=null;break;
-    case 'mu-today':{
-      const e=exOf(id);if(!e)return;
-      const d=S.tp&&S.tp.days[tpIdxOf(dayKey())],gq=S.quests.find(x=>x.type==='gym'&&x.day===dayKey());
-      if(!isTrain(d)){toast(Tx("Heute ist Ruhetag."));return}
-      if(gq&&gq.done){toast(Tx("Das Training von heute ist schon erledigt."));return}
-      if(S.ses&&S.ses.kind){toast(Tx("Beende zuerst die Schwächen-Quest"));return}
-      if(d.ex.some(x=>x.e===id)){toast(Tx("Die Übung steht heute schon im Training"));return}
-      const x={id:uid(),e:id,s:scaleSets(e,S.tp.set),r:e.r,once:dayKey()};d.ex.push(x);
-      if(S.ses&&S.ses.day===dayKey()){const b=sesBuild({ex:[x]});if(b.ex[0])S.ses.ex.push(b.ex[0])}
-      syncTraining();save();toast(Tx("{0} steht heute im Training",e.n));break;
-    }
     case 'ses-min':sesOn=false;sesRender();render();return;
     case 'ses-cur':{if(!S.ses)return;const i=Number(id);S.ses.cur=S.ses.cur===i?-1:i;sesRender();return}
     case 'ses-set':{if(!S.ses)return;delete cnt['s:'+id];if(sw&&sw.key==='s:'+id)sw=null;const p=String(id).split(':').map(Number);sesToggle(p[0],p[1]);return}
@@ -11019,20 +10188,12 @@ document.addEventListener('click',e=>{
     case 'fb-open':fbModal();return;
     case 'fb-t':{fbType=id;document.querySelectorAll('#fbT [data-act=fb-t]').forEach(b=>b.setAttribute('aria-selected',b.getAttribute('data-id')===fbType));return}
     case 'fb-send':fbSend();return;
-    case 'st-sub':stSub=id;break;
-    case 'v-sub':vSub=id;gForm=false;gArm=null;break;
     case 'v-ex':exHistOpen(id);return;
     case 'ex-hist':exHistOpen(id);return;
     case 'ex-all':exAllOpen();return;
     case 'ex-from':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>exHistOpen(id),50);return;
     case 'mu-per':mPer=id==='m'?'m':'w';break;
     case 'mu-sel':mSel=(mSel===id)?'':id;if(mSel)jump='mm-det';break;
-    case 'mu-ex':{
-      const e=exOf(id);if(!e)return;
-      const w=muW(e),ks=Object.keys(w).sort((a,b)=>w[b]-w[a]);
-      modal({title:e.n,btn:Tx("Schließen"),body:(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':'')+'<div class="chips" style="justify-content:center">'+ks.map(k=>'<span class="chip">'+MU[k]+(w[k]<1?' (nebenbei)':'')+'</span>').join('')+'</div><p class="dim" style="font-size:13px;margin-top:10px">'+esc((EQN[e.q]||['',''])[0])+(e.s>1?Tx(" · {0} Sätze à {1}",e.s,e.r):'')+'. </p>'});
-      return;
-    }
     case 'cal-day':calSel=id;break;
     case 'pw-tier':pwTier=id==='ai'?'ai':'p';pwRefresh();return;
     case 'beta-lvl':if(BETA){S.level=Math.max(S.level,7);S.xp=0;save();toast('Level '+S.level);render()}return;
@@ -11071,21 +10232,9 @@ document.addEventListener('click',e=>{
       S.tp=null;S.tpHide=true;tpArm=null;tpd=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;
       S.quests=S.quests.filter(q=>q.type!=='gym');S.ses=null;sesOn=false;sesRender();save();toast(Tx("Trainingsplan entfernt"));break;
     }
-    case 'tp-on':S.tpHide=false;tab='plan';break;
-    case 'sh-team':{
-      if(!Array.isArray(S.team))S.team=[];
-      if(!S.shadows.some(x=>x.id===id))return;
-      if((S.exp||[]).some(e=>e.id===id)){toast(Tx("Dieser Gefährte ist auf Expedition"));return}
-      if(S.team.includes(id))S.team=S.team.filter(x=>x!==id);
-      else if(teamList().length>=TEAM_MAX){toast(Tx("Dein Team ist voll. Entlasse zuerst einen Gefährten."));return}
-      else S.team.push(id);
-      save();break;
-    }
     case 'bk-save':backupSave();return;
     case 'bk-load':backupApply();break;
     case 'inst':if(instEv){instEv.prompt();instEv=null}break;
-    case 'ex-curve':{vEx=id;vSub='train';tab='verlauf';form=null;profId=null;jump='v-det';break}
-    case 'mo-sel':mMo=id==='cur'?'cur':'prev';break;
     case 'mo-ok':S.mr=dayKey().slice(0,7);save();break;
     case 'mo-go':{S.mr=dayKey().slice(0,7);mMo='prev';vSub='train';tab='verlauf';form=null;profId=null;jump='mo-card';save();break}
     case 'wr-ok':S.wr=weekStart();save();break;
@@ -11138,16 +10287,8 @@ if(S.started&&S.seenW!=='ui2'&&!navigator.webdriver){
   modal({title:Tx("Das ist neu"),btn:Tx("Los geht’s"),body:Tx("<ul class=\"wn\"><li><b>Neues Design:</b> ruhig, klar und überall gleich.</li><li><b>Kartenkampf:</b> Kampffiguren mit Effekten, Gefährten als Karten.</li><li><b>Quests:</b> Bearbeiten in einem eigenen Fenster, mit Erinnerung zur Uhrzeit.</li><li><b>Strafen:</b> Eine pro verpasstem Tag, passend zu deiner Fitness.</li></ul>")});
 }
 if(S.started&&!S.terms&&!navigator.webdriver&&!window.__noTermsAsk){
-  modal({title:Tx("Nutzungsbedingungen"),nobtn:true,body:Tx("<p>Wir haben Nutzungsbedingungen ergänzt. Sie regeln unter anderem Verhalten in der Arena, Premium und Haftung. Bitte lies sie und stimme zu, um weiterzuspielen.</p><p style=\"margin:10px 0\"><a href=\"{0}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen lesen</a></p><div class=\"btnrow\"><button class=\"btn ok\" data-act=\"terms-ok\">Akzeptieren</button></div>",termsHref())});
+  modal({title:Tx("Nutzungsbedingungen"),nobtn:true,body:Tx("<p>Wir haben Nutzungsbedingungen ergänzt. Sie regeln unter anderem den Umgang mit anderen Spielern, Premium und Haftung. Bitte lies sie und stimme zu, um weiterzuspielen.</p><p style=\"margin:10px 0\"><a href=\"{0}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen lesen</a></p><div class=\"btnrow\"><button class=\"btn ok\" data-act=\"terms-ok\">Akzeptieren</button></div>",termsHref())});
 }
-try{if(S.started&&!S.tgift1){
-  const gk=(t,r,nm)=>({id:uid(),name:nm,t,r,lv:1,xp:0,rank:rankOf(S.level)});
-  const sp=(id,r)=>{const x=mkSp(spOf(id),0);if(r!=null)x.r=r;return x};
-  const G=[sp('yoruha'),sp('monarchin'),sp('mira',2),gk('geist',3,'Schattenhexe'),sp('lunara'),sp('kagari'),sp('skorn',1),gk('kraft',0,'Schattensoldat'),gk('disziplin',1,'Schattenwache'),gk('ausdauer',2,'Schattenjäger')];
-  G.forEach(addShadow);S.tgift1=1;
-  if(Array.isArray(S.deck)){let n=S.deck.filter(x=>x.startsWith('m:')).length;[G[0],G[1]].forEach(x=>{if(n<2&&S.deck.length<DECK_MAX){S.deck.push('m:'+x.id);n++}})}
-  save();setTimeout(()=>toast('Test: 10 Gefährten geschenkt'),900)
-}}catch(e){}
 render();
 if(!S.started&&!(SUPABASE_URL&&SUPABASE_KEY))showIntro();
 initRemote();
