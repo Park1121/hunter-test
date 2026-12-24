@@ -2876,7 +2876,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v132-test';
+const APP_V='v133-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7626,7 +7626,7 @@ const HELP={
  schluessel:[Tx("Schlüssel"),Tx("Mit einem Schlüssel startest du einen Dungeon-Lauf. Du findest Schlüssel bei Quests und bekommst garantiert einen an jedem Tag, an dem du alle Tagesquests schaffst.")],
  strafzone:[Tx("Strafzone"),Tx("Für jeden verpassten Tag gibt es eine Strafquest, jedes Mal eine andere. Sie passt zu deiner Fitness, ist aber fordernd.")],
  wochen:[Tx("Wochen in Folge"),Tx("Ein Training pro Woche reicht, und deine Flamme brennt weiter. Quests zählen hier nicht.")],
- serie:[Tx("Serie"),Tx("Tage in Folge, an denen du alles geschafft hast: deine Quests, oder dein Training, wenn keine Quests anstehen. Ruhetage und freie Tage unterbrechen die Serie nicht.")],
+ serie:[Tx("Serie"),Tx("Tage in Folge, an denen du alles geschafft hast: Quests und Sport. An Ruhetagen fällt nur der Sport weg, Lesen und andere Quests zählen weiter. Steht gar nichts an, bleibt die Serie stehen.")],
  konstanz:[Tx("Konstanz"),Tx("Wie viel du in den letzten 30 Tagen geschafft hast, in Prozent. Im Duell wirkt sie als Bonus oder Abzug von bis zu 25 %.")],
  fairness:[Tx("Fairness im Duell"),Tx("Im Duell zählen Werte, Gefährten und Konstanz, nicht das Level. Wer dranbleibt, bekommt bis zu +25 %, wer schludert bis zu −25 %. Dieselben Werte ergeben immer dasselbe Duell.")],
  haltung:[Tx("Haltung"),Tx("So kämpfst du, wenn Freunde dich herausfordern, auch wenn du offline bist. Angriff schlägt Ausgleich, Ausgleich schlägt Verteidigung, Verteidigung schlägt Angriff (+15 % Schaden). Wer dich herausfordert, kennt deine Haltung nicht.")],
@@ -9077,7 +9077,7 @@ function rollover(){
     const dAll=S.quests.filter(q=>q.type==='daily'),dailies=reqDaily(S.lastDay);
     recordDay(S.lastDay);
     for(let i=1;i<Math.min(diff,8);i++){const kk=addDays(S.lastDay,i),nn=reqDaily(kk).length;if(nn)S.hist[kk]={d:0,t:nn};else if(!dailyOn(kk).length&&isTrainDate(kk))S.hist[kk]={d:0,t:1,s:1}}
-    let failed=0,shielded=0;
+    let failed=0;
     if(dAll.length){
       const miss=[];
       if(dailies.length&&dailies.some(q=>!q.done))miss.push(S.lastDay);
@@ -9092,13 +9092,8 @@ function rollover(){
     let amulet=0;
     if(failed>0&&S.items&&S.items.shield>0){amulet=Math.min(failed,S.items.shield);S.items.shield-=amulet;failed-=amulet}
     if(amulet>0)modal({kind:'vio',title:Tx("Straf-Schild"),body:Tx("<p>Dein Straf-Schild hat {0} abgefangen. Es ist verbraucht.</p><p class=\"dim\">Noch {1} Schild{2} übrig.</p>",amulet>1?Tx("{0} Strafen",amulet):Tx("die Strafe"),S.items.shield,S.items.shield===1?'':PLS('e')),btn:Tx("Weiter")});
-    if(failed===0&&(shielded>0||amulet>0)&&diff-1<=2){
-      const keepS=S.streak>0;
+    if(failed===0&&amulet>0&&diff-1<=2){
       S.lastComplete=addDays(t,-1);
-      if(keepS&&shielded>0){
-        S.cnt.shield=(S.cnt.shield||0)+shielded;
-        modal({kind:'vio',title:Tx("Serie geschützt"),body:Tx("<p>Dein Ruhetag war geplant. Deine Serie von <b>{0}</b> Tag{1} bleibt bestehen.</p><p class=\"dim\">Pro Woche schützen höchstens 2 Ruhetage deine Serie.</p>",S.streak,S.streak>1?PLS('en'):''),btn:Tx("Weiter")});
-      }
     }
     if(failed>0){
       const pd=dailies.length?dailies:dAll,sx=pd.reduce((a,q)=>a+q.xp,0),sg=pd.reduce((a,q)=>a+q.gold,0);
