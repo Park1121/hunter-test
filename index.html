@@ -2874,7 +2874,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v139-test';
+const APP_V='v140-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3014,6 +3014,17 @@ function migrate(){
     S.xe=1;ch=true}
   /* v114: heute schon eingetragene Quest-Uebungen einmalig uebernehmen */
   if(!S.qmv||typeof S.qmv!=='object'){S.qmv={};if(S.lastDay===dayKey())(S.quests||[]).forEach(q=>qmvAdd(q,Number(q.cur)||0));ch=true}
+  /* v140: im Plan-Formular gewaehlte Werte einmalig in die Angaben uebernehmen */
+  if(S.pfs===undefined&&S.started){
+    const f=S.tpF||(S.tp&&S.tp.set);S.pfs=null;
+    if(f&&f.days){
+      profSet({level:f.level||'anf',days:Number(f.days)||3,time:Number(f.time)||45});
+      if(!(f.place==='home'&&S.prof.place==='out'))S.prof.place=f.place==='gym'?'gym':'home';
+      if(Array.isArray(f.eq)&&f.place!=='gym')S.prof.equip=f.eq.map(k=>k==='bd'?'band':k).concat((S.prof.equip||[]).includes('mat')?['mat']:[]);
+      if(f.foc)profFoc(f.foc,f.mg);
+    }
+    ch=true;
+  }
   {const SPFIX={irrlicht:'lilu',pyrax:'pyra',brutus:'',lysandra:''};
    (S.shadows||[]).forEach(s=>{if(s.sp&&!spOf(s.sp)){const n=SPFIX[s.sp];if(n){const c=spOf(n),m=/ \d+$/.exec(s.name||'');s.sp=n;s.t=c.t;s.name=c.n+(m?m[0]:'')}else delete s.sp;ch=true}})}
   return ch;
@@ -3345,12 +3356,38 @@ function recSplit(s){
   if(s.days===4)return 'ul';
   return 'ppl';
 }
+/* S.prof = "Deine Angaben". Einzige Quelle: Plan-Formular, Einstellungen, Quests und KI-Trainer lesen und schreiben hier */
+function profSet(o){
+  if(!S.prof){const d=tpDefaults();S.prof={goals:[],place:d.place,equip:d.eq.map(k=>k==='bd'?'band':k),level:d.level,time:d.time,days:d.days,role:'',limits:(S.lims||[]).slice(),mg:[],wd:[],at:dayKey(),part:1}}
+  Object.assign(S.prof,o);
+}
+/* Fokus nur merken, wenn er von der Empfehlung abweicht */
+function profFoc(k,mg){
+  if(!hasOwn(FOCN,k))return;
+  delete S.prof.foc;S.prof.mg=[];const d=tpDefaults();
+  if(k!==d.foc||(k==='mus'&&String(mg||[])!==String(d.mg))){S.prof.foc=k;S.prof.mg=k==='mus'?(mg||[]).slice(0,2):[]}
+}
+/* Aktiver Plan gewechselt oder umgebaut: nur das Geaenderte in die Angaben uebernehmen */
+function profSync(){
+  if(!S.tp||!S.tp.set){S.pfs=null;return}
+  const t=S.tp.set,n=trainDays(),now={p:t.place||'',t:Number(t.time)||0,d:n,f:t.foc?t.foc+':'+(t.mg||[]).join():''},old=S.pfs||{};
+  if(['p','t','d','f'].every(k=>old[k]===now[k]))return;
+  if(!S.prof)profSet({level:t.level||'anf'});
+  const o={};
+  if(old.p!==now.p&&['gym','home','out'].includes(now.p)&&!(now.p==='home'&&S.prof.place==='out'))o.place=now.p;
+  if(old.t!==now.t&&[15,30,45,60].includes(now.t))o.time=now.t;
+  if(old.d!==n&&n>=2)o.days=n;
+  profSet(o);
+  if(old.f!==now.f&&t.foc&&!S.tp.blank)profFoc(t.foc,t.mg);
+  S.pfs=now;S.tpF=t.cyc?{cyc:clone(t.cyc)}:null;tpd=null;
+}
 function tpDefaults(){
   const P=S.prof||{};
   const days=Math.min(7,Math.max(2,Number(P.days)||3));
   const set={place:P.place==='gym'?'gym':'home',eq:(P.equip||[]).map(k=>k==='band'?'bd':k).filter(k=>k==='db'||k==='bar'||k==='bd'),days,level:P.level||'anf',time:[15,30,45,60].includes(P.time)?P.time:45};
   const rf=recFoc(set);set.foc=rf.k;set.mg=(rf.mg||[]).slice();
-  if(Array.isArray(P.mg)&&P.mg.length){set.foc='mus';set.mg=P.mg.slice(0,2)}
+  if(P.foc&&hasOwn(FOCN,P.foc)){set.foc=P.foc;set.mg=(P.mg||[]).slice(0,2)}
+  else if(Array.isArray(P.mg)&&P.mg.length){set.foc='mus';set.mg=P.mg.slice(0,2)}
   if(Array.isArray(P.wd)&&P.wd.length===days)set.wd=P.wd.slice();
   set.split=recSplit(set);set.vr=recVar(set);
   return set;
@@ -3629,7 +3666,7 @@ function aiUsual(){
 function aiPRs(day){const o=[];Object.keys(S.exb||{}).forEach(id=>{const p=S.exb[id];if(p&&p.at===day){const e=exOf(id);if(e)o.push({id,n:e.n,w:p.w,r:p.r})}});return o}
 function aiCtx(){
   const P=S.prof||{},d=dailyOn();
-  return {name:S.name,lang:LANG,level:S.level,rank:rankOf(S.level),streak:S.streak||0,stats:S.stats,goals:P.goals||[],place:P.place||'',exp:P.level||'',limits:P.limits||[],
+  return {name:S.name,lang:LANG,level:S.level,rank:rankOf(S.level),streak:S.streak||0,stats:S.stats,goals:P.goals||[],place:P.place||'',exp:P.level||'',limits:P.limits||[],days:P.days||0,time:P.time||0,equip:P.equip||[],focus:P.foc||'',focusMuscles:P.mg||[],
     today:d.map(q=>({n:q.name,done:!!q.done,cur:q.cur,target:q.target,unit:q.unit})),trainWeek:aiWeekN(0),trainLastWeek:aiWeekN(1),
     plan:S.tp&&S.tp.days?S.tp.days.map(x=>isTrain(x)?(x.n||'T'):null):null,prs:aiPRs(dayKey()).map(p=>p.n+' '+(p.w?p.w+'kg x ':'')+p.r)};
 }
@@ -4453,7 +4490,7 @@ function lgRender(){
   document.body.appendChild(el);
 }
 function syncTraining(){
-  if(!Array.isArray(S.quests))return;
+  profSync();if(!Array.isArray(S.quests))return;
   if(!premOn()){S.quests=S.quests.filter(x=>x.type!=='gym'||x.done);return}
   if(S.tp&&S.tp.days){const k0=dayKey();S.tp.days.forEach(d=>{if(d&&d.ex&&d.ex.some(x=>x.once&&x.once!==k0))d.ex=d.ex.filter(x=>!x.once||x.once===k0)})}
   const d=S.tp&&S.tp.days&&S.tp.days[tpIdxOf(dayKey())],tk=dayKey();
@@ -4594,7 +4631,20 @@ function gymCard0(){
   return h;
 }
 let tpKnown=false,plPend=null,tpMore=false,tplEd=false,tplArm=null;
-function tpDraft(){if(!tpd){const s=S.tpF||(S.tp&&S.tp.set);tpd=s?clone(s):tpDefaults();if(!Array.isArray(tpd.eq))tpd.eq=[];S.tpF=tpd}return tpd}
+/* Formular: Angaben aus S.prof, dazu Rhythmus, Aufbau und Variante aus S.tpF */
+function tpDraft(){
+  if(!tpd){
+    const f=S.tpF||(S.tp&&S.tp.set)||{};tpd=tpDefaults();
+    if(f.cyc)tpd.cyc=clone(f.cyc);
+    if(f.split&&SPLITS[f.split]&&['days','place','level'].every(k=>f[k]===tpd[k])){tpd.split=f.split;tpd.vr=f.vr|0}
+    S.tpF=tpd;
+  }
+  return tpd;
+}
+function tpChg(o){
+  const c=tpDraft().cyc;if(o.foc){profSet({});profFoc(o.foc,o.mg)}else profSet(o);
+  S.tpF=c?{cyc:c}:null;tpd=S.tp&&!S.tpF?tpDefaults():null;S.tpF=tpDraft();
+}
 function setForm(){
   const d=tpDraft(),rec=recSplit(d);
   const chipBtn=(act,id,on,t,sm)=>'<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-act="'+act+'" data-id="'+id+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
@@ -6324,11 +6374,11 @@ function profSection(){
   const p=S.prof;
   if(!p)return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Profil</div><h2>Fragebogen</h2></div></div><p class=\"dim\" style=\"margin-bottom:10px\">Beantworte ein paar Fragen. Das System stellt dann Quests zusammen, die zu dir passen.</p><div class=\"acts\"><button class=\"btn\" data-act=\"onb-start\">Fragebogen starten</button></div></section>");
   const nm=(L,k)=>{const x=L.find(y=>y[0]===k||y.k===k);return x?(x.n||x[1]):''};
-  const ch=[(p.goals||[]).map(g=>nm(GOALS,g)).join(', '),nm(PLACES,p.place),nm(LEVELS,p.level),p.time+Tx(" Min. pro Tag"),p.days+Tx(" Tage pro Woche"),nm(ROLES,p.role),(p.limits||[]).length?Tx("Einschränkung: {0}",p.limits.map(l=>nm(LIMITS,l)).join(', ')):''].filter(Boolean);
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Profil</div><h2>Deine Angaben</h2></div></div><div class=\"chips\" style=\"margin-bottom:10px\">{0}</div><div class=\"acts\"><button class=\"btn ghost\" data-act=\"onb-start\">Fragebogen wiederholen</button></div></section>",ch.map(c=>'<span class="chip">'+esc(c)+'</span>').join(''));
+  const ch=[(p.goals||[]).map(g=>nm(GOALS,g)).join(', '),nm(PLACES,p.place),nm(LEVELS,p.level),p.time+Tx(" Min. pro Einheit"),p.days+Tx(" Tage pro Woche"),p.foc?Tx("Fokus: ")+FOCN[p.foc][0]:'',nm(ROLES,p.role),(p.limits||[]).length?Tx("Einschränkung: {0}",p.limits.map(l=>nm(LIMITS,l)).join(', ')):''].filter(Boolean);
+  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Profil</div><h2>Deine Angaben</h2></div></div><div class=\"chips\" style=\"margin-bottom:10px\">{0}</div><div class=\"acts\">{1}<button class=\"btn ghost\" data-act=\"onb-start\">Fragebogen wiederholen</button></div></section>",ch.map(c=>'<span class="chip">'+esc(c)+'</span>').join(''),premOn()&&tabUnl('plan')?'<button class="btn" data-act="prof-edit">'+Tx("Ändern")+'</button>':'');
 }
 function onbCard(){
-  if(!S.started||S.prof||S.onbSkip)return '';
+  if(!S.started||(S.prof&&!S.prof.part)||S.onbSkip)return '';
   return Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Neu im System</div><h2>Fragebogen und Rekorde</h2></div></div><p style=\"margin-bottom:10px\">Beantworte ein paar Fragen zu Ziel, Ort und Zeit. Das System stellt Quests zusammen, die zu dir passen, und du kannst deine Bestwerte mit Freunden vergleichen.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"onb-start\">Fragebogen starten</button><button class=\"btn ghost\" data-act=\"onb-later\">Später</button></div></section>");
 }
 /* Arena: Rangliste unter Freunden */
@@ -7687,9 +7737,11 @@ function weekHtml(){
 }
 /* Trainingsplan aus den Angaben */
 function planIntro0(){
-  const d=tpDefaults(),P=S.prof;
+  const d=tpDraft(),btn=(a,c,t,x)=>'<button type="button" class="btn '+c+'" data-act="'+a+'"'+(x||'')+'>'+t+'</button>';
+  let h='<section class="win" id="plintro"><div class="sub"><div><div class="lbl">'+Tx("Trainingsplan")+'</div><h2>'+(tpSetOpen?Tx("Deine Angaben"):Tx("Vorschlag vom System"))+'</h2></div>'+(tpSetOpen?btn('tp-setopen','ghost sm',Tx("Schließen")):'')+'</div>';
+  if(tpSetOpen)return h+setForm()+'<div class="acts" style="margin-top:16px">'+btn('tp-gen','ok',Tx("Mit diesen Angaben erstellen"),' style="width:100%"')+'</div></section>';
   const chips=[d.place==='gym'?Tx("Studio"):Tx("Zu Hause"),d.days+Tx(" Tage pro Woche"),d.time+Tx(" Min. pro Einheit"),({anf:Tx("Anfänger"),mid:Tx("Fortgeschritten"),adv:Tx("Erfahren")})[d.level]||'',SPLITS[d.split].n,Tx("Fokus: ")+FOCN[d.foc||'bal'][0]].filter(Boolean);
-  return Tx("<section class=\"win\"><div class=\"banner\" style=\"height:150px\"><img alt=\"\" src=\"img/ui-plan.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><div><div class=\"lbl\">Trainingsplan</div><h2>Vorschlag vom System</h2></div></div><p style=\"margin-bottom:8px\">{0}</p><div class=\"chips\" style=\"margin-bottom:12px\">{1}</div><div class=\"acts\"><button class=\"btn ok\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"tp-setopen\">{2}</button></div>{3}</section>{4}",P?Tx("Das System baut den Plan aus deinen Angaben aus dem Fragebogen. Danach kannst du jede Übung tauschen und Tage verschieben."):Tx("Du hast den Fragebogen noch nicht beantwortet. Das System nimmt deshalb Standardwerte. Mit dem Fragebogen im Konto wird der Plan genauer."),chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join(''),tpSetOpen?Tx("Schließen"):Tx("Anpassen"),tpSetOpen?Tx("{0}<div class=\"acts\" style=\"margin-top:16px\"><button class=\"btn ok\" data-act=\"tp-gen\" style=\"width:100%\">Mit diesen Angaben erstellen</button></div>",setForm()):'','');
+  return h+'<p style="margin-bottom:8px">'+(S.prof?Tx("Aus deinen Angaben. Danach kannst du jede Übung tauschen und Tage verschieben."):Tx("Du hast noch nichts angegeben. Tippe auf „Anpassen“, dann passt der Plan besser zu dir."))+'</p><div class="chips" style="margin-bottom:12px">'+chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div><div class="acts">'+btn('tp-quick','ok',Tx("Plan erstellen"))+btn('tp-setopen','ghost',Tx("Anpassen"))+'</div></section>';
 }
 
 /* ---------- v23: Dungeon-Lauf, Energie, Gefährten-Extras ---------- */
@@ -9632,6 +9684,7 @@ document.addEventListener('click',e=>{
       pv.restore().then(r=>{if(r&&r.entitled){billApply(r);nextModal();render();toast(Tx("Käufe wiederhergestellt"))}else toast(Tx("Keine Käufe gefunden"))}).catch(()=>toast(Tx("Das hat nicht geklappt")));return}
     case 'prem-beta':{if(id==='pro')premBuy();else if(id==='free'){premSet({m:'free',used:(S.prem&&S.prem.used)||0});S.betaLock=1;try{syncTraining()}catch(e){}save()}else{premSet({m:'free',used:0});S.betaLock=1;try{syncTraining()}catch(e){}save()}render();return}
     case 'onb-start':ob=obNew(true);obRender();return;
+    case 'prof-edit':{tab='plan';plsOpen=true;tpSetOpen=true;tpMore=false;tpKnown=true;tpd=null;render();const e=document.getElementById('plnew')||document.getElementById('plintro');if(e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.scrollY-70));return}
     case 'onb-later':S.onbSkip=true;save();break;
     case 'ob-agree':{const c=document.getElementById('ob-agree');if(ob)ob.agree=!!(c&&c.checked);const b=document.querySelector('#onb [data-act=ob-next]');if(b&&obKey()==='hi')b.disabled=!ob.agree;return}
     case 'terms-ok':S.terms={v:TERMS_V,at:dayKey()};save();nextModal();render();return;
@@ -10106,22 +10159,22 @@ document.addEventListener('click',e=>{
       {const dd=S.tp.days[tpDay],xx=dd&&dd.ex[dd.ex.length-1];if(xx&&xx.e===e.id){xx.s=s;xx.r=r;syncTraining();save()}}
       break;
     }
-    case 'tps-place':{const d=tpDraft();d.place=id;d.split=recSplit(d);d.vr=recVar(d);break}
-    case 'tps-eq':tog(tpDraft().eq,id);break;
-    case 'tps-days':{const d=tpDraft();d.days=Number(id);d.split=recSplit(d);d.vr=recVar(d);break}
-    case 'tps-time':tpDraft().time=Number(id);break;
+    case 'tps-place':tpChg({place:id});break;
+    case 'tps-eq':{tog(tpDraft().eq,id);profSet({});const e=(S.prof.equip||[]).slice();tog(e,id==='bd'?'band':id);S.prof.equip=e;break}
+    case 'tps-days':tpChg({days:Number(id)});break;
+    case 'tps-time':tpChg({time:Number(id)});break;
     case 'tps-cyc':{const d=tpDraft();if(id==='0')d.cyc=null;else{const p=id.split('-').map(Number);d.cyc={on:p[0],off:p[1],st:dayKey()}}break}
-    case 'tps-lvl':{const d=tpDraft();d.level=id;d.split=recSplit(d);d.vr=recVar(d);break}
-    case 'tps-foc':{const d=tpDraft();if(!FOCN[id])break;d.foc=id;if(id==='mus'&&!(d.mg&&d.mg.length))d.mg=(recFoc(d).mg||[]).slice();d.split=recSplit(d);d.vr=recVar(d);break}
-    case 'tps-mg':{const d=tpDraft();if(!MG[id])break;d.mg=d.mg||[];const i=d.mg.indexOf(id);if(i>=0)d.mg.splice(i,1);else{if(d.mg.length>=2)d.mg.shift();d.mg.push(id)}d.vr=recVar(d);break}
+    case 'tps-lvl':tpChg({level:id});break;
+    case 'tps-foc':{if(!hasOwn(FOCN,id))break;const d=tpDraft();tpChg({foc:id,mg:id==='mus'?(d.mg&&d.mg.length?d.mg:recFoc(d).mg||[]).slice():[]});break}
+    case 'tps-mg':{if(!MG[id])break;const m=(tpDraft().mg||[]).slice(),i=m.indexOf(id);if(i>=0)m.splice(i,1);else{if(m.length>=2)m.shift();m.push(id)}tpChg({foc:'mus',mg:m});break}
     case 'tps-var':{const d=tpDraft(),sv=SPLITS[d.split]||SPLITS.fb;d.vr=sv.vs&&sv.vs[Number(id)]?Number(id):0;break}
     case 'tps-split':{const d=tpDraft();if(!SPLITS[id])break;d.split=id;d.vr=recVar(d);break}
-    case 'tp-setopen':tpSetOpen=!tpSetOpen;tpMore=false;if(tpSetOpen)tpKnown=!!S.tpF;tpd=null;render();save();{const e=document.getElementById(tpSetOpen?'plnew':'pllib');if(e)window.scrollBy(0,e.getBoundingClientRect().top-70)}return;
+    case 'tp-setopen':tpSetOpen=!tpSetOpen;tpMore=false;if(tpSetOpen)tpKnown=!!S.prof;tpd=null;render();save();{const e=document.getElementById(tpSetOpen?'plnew':'pllib')||document.getElementById('plintro');if(e)window.scrollBy(0,e.getBoundingClientRect().top-70)}return;
     case 'tp-gen':plAuto();return;
     case 'pl-take':plTake();return;
     case 'help':{const hp=HELP[id];if(hp)modal({title:hp[0],body:'<p>'+esc(hp[1])+'</p>',btn:Tx("Verstanden")});return}
     case 'wk-toggle':wkOpen=!wkOpen;break;
-    case 'tp-quick':{S.tp=genPlan(tpDefaults());S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());syncTraining();save();toast(Tx("Plan erstellt. Du kannst ihn im Tab Training ändern."));break}
+    case 'tp-quick':{const st=clone(tpDraft());if(st.cyc)st.cyc.st=dayKey();S.tp=genPlan(st);S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());syncTraining();save();toast(Tx("Plan erstellt. Du kannst ihn im Tab Training ändern."));break}
     case 'ses-open':sesOpen();return;
     case 'def-open':sesOpenDef();return;
     case 'ses-min':sesOn=false;sesRender();render();return;
