@@ -2592,19 +2592,18 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .kgt span{display:block;font-size:14px;color:var(--dim)}
 .kgt b{display:block;font-family:var(--f-d);font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .kgt small{text-align:right;font-size:13px;line-height:1.35;color:var(--dim)}
+.kgt .hq{margin-left:8px;vertical-align:middle}
 .kgl{display:grid;gap:14px}
 .kgl>div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
 .kgl em{font-style:normal;font-weight:600}
 .kgl i{grid-column:1/-1;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
 .kgl u{display:block;height:100%;border-radius:99px;background:var(--grad)}
-.kgn{font-size:13px;margin:14px 0 0}
 .kgb{background:var(--panel2);border-radius:18px;padding:14px;margin-top:16px}
 .kgb p{font-size:14px;margin:0 0 10px}
 .kgb input{flex:1;min-width:0;background:var(--panel);border:0;border-radius:14px;color:var(--fg);padding:10px 14px;font:inherit;font-size:16px}
 
 .kgl em small{font-weight:500;font-size:13px;color:var(--dim);display:inline-block;min-width:40px;text-align:right;margin-left:6px}
 .kgs .ok{color:var(--ok)}
-.kgn+.kgn{margin-top:6px}
 
 .exr[disabled]{color:var(--fg);opacity:1;cursor:default}
 
@@ -2875,7 +2874,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v138-test';
+const APP_V='v139-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7027,10 +7026,13 @@ function qmvAmt(d,id){
   return o;
 }
 const exAmt=(e,x)=>x[2]||{[MODE[e.m].u]:(x[1]||[]).reduce((a,t)=>a+(Number(t[1])||0),0)};
+/* Ausdauer in Wiederholungen: Sekunden pro Wiederholung, damit alles in Minuten steht. ca = geschaetzt */
+const REP_S={burpees:4,hampel:1,skater:1.5,mountain:1};
+const amtMin=(e,a)=>{if(!(a['Wdh.']>0))return a;const b=Object.assign({},a);b['Sek.']=(b['Sek.']||0)+b['Wdh.']*(REP_S[e.id]||3);delete b['Wdh.'];b.ca=1;return b};
 const amtAdd=(o,a)=>{Object.keys(a).forEach(u=>{const v=a[u];if(v>0){const k=u==='Sek.'?'Min.':u;o[k]=(o[k]||0)+(u==='Sek.'?v/60:v)}});return o};
 /* "1 Std. 25 Min. · 5 km" */
 function amtTx(o){
-  return ['Min.','km','Stockwerke','Wdh.'].filter(u=>o[u]>0).map(u=>{
+  return (o.ca&&o['Min.']?Tx("ca.")+' ':'')+['Min.','km','Stockwerke'].filter(u=>o[u]>0).map(u=>{
     if(u==='km')return String(Math.round(o[u]*10)/10).replace('.',DS)+' km';
     const v=Math.max(1,Math.round(o[u]));if(u!=='Min.'||v<60)return v+' '+Dx(u);
     return Math.floor(v/60)+' '+Tx("Std.")+(v%60?' '+v%60+' '+Dx(u):'')}).join(' · ');
@@ -7145,7 +7147,7 @@ function kgStats(from,to){
       const e=exOf(x[0]);if(!e)return;
       const st=x[1]||[],f=e.m==='bw'?BWF[e.id]||0:0,g=o.c[e.c]||(o.c[e.c]={kg:0,n:0,a:{}}),tm=e.m==='min'||e.m==='km';
       /* Ausdauer und Beweglichkeit misst man in Zeit und Strecke, nicht in Saetzen */
-      if(tm||((e.c==='ausdauer'||e.c==='beweglichkeit')&&e.m!=='kg')){amtAdd(g.a,exAmt(e,x));if(tm)return}else g.n+=st.length;
+      if(tm||((e.c==='ausdauer'||e.c==='beweglichkeit')&&e.m!=='kg')){amtAdd(g.a,amtMin(e,exAmt(e,x)));if(tm)return}else g.n+=st.length;
       if(f&&st.length)o.bw=1;
       if(e.m==='sec')return;
       const v=st.reduce((a,s)=>a+((Number(s[0])||0)+f*bw)*(Number(s[1])||0),0);
@@ -7172,12 +7174,9 @@ function viewMuskel(){
       +(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.q?'<small>'+(r.q===r.n?Tx("aus Quests"):r.a?Tx("zum Teil aus Quests"):Tx("davon {0} aus Quests",r.q))+'</small>':'')+'</span><em'+(r.pw<.7?' class="hm">'+Tx("hilft mit"):'>'+(r.a?amtTx(r.a):r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n)))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
   }else h+='<p class="dim kgh">'+Tx("Tippe auf einen Muskel für Details.")+'</p>';
   const C=Object.keys(CATN).filter(c=>K.c[c]&&(K.c[c].kg||K.c[c].n||amtTx(K.c[c].a))).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n);
-  h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
+  h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+helpBtn('muskel')+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
   h+=C.length?'<div class="kgl">'+C.map(c=>{const g=K.c[c],pc=K.kg?g.kg/K.kg*100:0;return '<div><span>'+esc(CATN[c])+'</span><em>'+(g.kg?kgT(g.kg)+'<small>'+(pc<1?'<1':Math.round(pc))+' %</small>':[g.n?g.n===1?Tx("1 Satz"):Tx("{0} Sätze",g.n):'',amtTx(g.a)].filter(Boolean).join(' · '))+'</em>'+(g.kg?'<i><u style="width:'+Math.max(2,Math.round(pc))+'%"></u></i>':'')+'</div>'}).join('')+'</div>':'<p class="dim">'+(wk?Tx("Diese Woche noch kein Training."):Tx("In den letzten 4 Wochen kein Training."))+'</p>';
-  if(wk)h+='<p class="dim kgn">'+(focTxt(muSet())?Tx("Wochenziel: {0} Sätze für deinen Fokus ({1}), {2} für die anderen Muskeln.",muGoal(muSet()),focTxt(muSet()),Math.round(muGoal(muSet())/2)):Tx("Wochenziel: {0} Sätze pro Muskel, passend zu deiner Erfahrung.",muGoal(muSet())))+' '+Tx("Hilft ein Muskel bei einer Übung mit, rechnet die App das automatisch ein.")+'</p>';
-  if(C.length)h+='<p class="dim kgn">'+Tx("Gezählt werden abgehakte Sätze aus dem Training und die Übungen aus deinen Quests.")+'</p>';
-  if(K.bw)h+=BODY.w?'<p class="dim kgn">'+Tx("Übungen mit Körpergewicht sind geschätzt, mit deinen {0} kg.",fmtK(BODY.w,1))+'</p>'
-    :'<div class="kgb"><p>'+Tx("Wie schwer bist du? Dann zählen auch Liegestütze und Klimmzüge mit.")+'</p><div class="acts"><input type="number" inputmode="decimal" step="0.1" id="bw-quick" placeholder="kg" aria-label="'+esc(Tx("Dein Gewicht in kg"))+'"><button type="button" class="btn ok sm" data-act="body-w">'+Tx("Eintragen")+'</button></div></div>';
+  if(K.bw&&!BODY.w)h+='<div class="kgb"><p>'+Tx("Wie schwer bist du? Dann zählen auch Liegestütze und Klimmzüge mit.")+'</p><div class="acts"><input type="number" inputmode="decimal" step="0.1" id="bw-quick" placeholder="kg" aria-label="'+esc(Tx("Dein Gewicht in kg"))+'"><button type="button" class="btn ok sm" data-act="body-w">'+Tx("Eintragen")+'</button></div></div>';
   return h;
 }
 
@@ -7652,6 +7651,10 @@ function subSeg(){
 }
 /* Erklärungen */
 const HELP={
+ get muskel(){const g=muGoal(muSet()),f=focTxt(muSet());return [Tx("So wird gezählt"),[
+  f?Tx("Wochenziel: {0} Sätze für deinen Fokus ({1}), {2} für die anderen Muskeln.",g,f,Math.round(g/2)):Tx("Wochenziel: {0} Sätze pro Muskel.",g),
+  Tx("Training und Quests zählen beide."),
+  Tx("Körpergewicht und Zeiten mit „ca.“ sind geschätzt.")].join(' ')]},
  dungeon:[Tx("Dungeon"),Tx("Ein Lauf kostet 1 Schlüssel: drei Gegner und ein Endboss. Tippe eine Karte an und spiele sie mit „Spielen“. Der Gegner zeigt seinen nächsten Zug an. Bei einer Niederlage behältst du die Hälfte der Beute.")],
  energie:[Tx("Energie"),Tx("Jede erledigte Quest lädt Energie auf, bis 100. Im Kampf kosten Fähigkeiten Energie. Angriff und Deckung laden etwas nach. Gefährten brauchen keine Energie, sie haben Abkühlzeit.")],
  system:[Tx("Herausforderung"),Tx("Etwa einmal pro Woche fordert dich dein Trainer heraus: ein Rekord oder etwas Neues. Freiwillig, du hast 3 Tage Zeit.")],
