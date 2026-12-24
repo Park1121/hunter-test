@@ -2875,7 +2875,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v136-test';
+const APP_V='v137-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5285,8 +5285,8 @@ function planManage(){
   plSync();const ac=plActive();
   const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true">'+(open?'–':'+')+'</i></button>';
   let h='<section class="win" id="pllib">';
-  if(S.tp)h+=row('pm-pls',Tx("Meine Pläne"),ac?Tx("Aktiv: {0}",esc(ac.n)):Tx("Ansehen, wechseln, neu erstellen"),plsOpen);
-  if(plsOpen||!S.tp)h+=plansBody();
+  h+=row('pm-pls',Tx("Meine Pläne"),ac?Tx("Aktiv: {0}",esc(ac.n)):Tx("Ansehen, wechseln, neu erstellen"),plsOpen);
+  if(plsOpen)h+=plansBody();
   h+=row('pm-rec',Tx("Rekorde"),Tx("Deine Bestwerte und Duelle"),recV);
   if(recV)h+='<div class="pmx pmv">'+viewRec()+'</div>';
   h+=row('pb-lib',Tx("Fortschritt"),Tx("Deine Wochen und Steigerungen"),libOpen);
@@ -7616,7 +7616,6 @@ function viewProfile(p){
 
 /* ---------- v22: Klarheit (Tabs, Erste Schritte, Hilfen, Plan aus Angaben) ---------- */
 const HEALTH=Tx("Höre auf, wenn es wehtut. Bei Vorerkrankungen oder Beschwerden sprich vorher mit einer Ärztin oder einem Arzt. Das System ersetzt keine medizinische Beratung.");
-const healthNote=()=>'<p class="pfoot">'+HEALTH+'</p>';
 const GROUPS={fight:['dungeon','shop'],hero:['status','verlauf','arena','konto']};
 const GLAB={dungeon:Tx("Dungeon"),shop:Tx("Shop"),status:Tx("Profil"),verlauf:Tx("Ziele"),arena:Tx("Freunde"),konto:Tx("Konto")};
 const lastSub={fight:'dungeon',hero:'status'};
@@ -7667,7 +7666,7 @@ function weekHtml(){
 function planIntro0(){
   const d=tpDefaults(),P=S.prof;
   const chips=[d.place==='gym'?Tx("Studio"):Tx("Zu Hause"),d.days+Tx(" Tage pro Woche"),d.time+Tx(" Min. pro Einheit"),({anf:Tx("Anfänger"),mid:Tx("Fortgeschritten"),adv:Tx("Erfahren")})[d.level]||'',SPLITS[d.split].n,Tx("Fokus: ")+FOCN[d.foc||'bal'][0]].filter(Boolean);
-  return Tx("<section class=\"win\"><div class=\"banner\" style=\"height:150px\"><img alt=\"\" src=\"img/ui-plan.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><div><div class=\"lbl\">Trainingsplan</div><h2>Vorschlag vom System</h2></div></div><p style=\"margin-bottom:8px\">{0}</p><div class=\"chips\" style=\"margin-bottom:12px\">{1}</div><div class=\"acts\"><button class=\"btn ok\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"tp-setopen\">{2}</button></div>{3}</section>{4}",P?Tx("Das System baut den Plan aus deinen Angaben aus dem Fragebogen. Danach kannst du jede Übung tauschen und Tage verschieben."):Tx("Du hast den Fragebogen noch nicht beantwortet. Das System nimmt deshalb Standardwerte. Mit dem Fragebogen im Konto wird der Plan genauer."),chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join(''),tpSetOpen?Tx("Schließen"):Tx("Anpassen"),tpSetOpen?Tx("{0}<div class=\"acts\" style=\"margin-top:16px\"><button class=\"btn ok\" data-act=\"tp-gen\" style=\"width:100%\">Mit diesen Angaben erstellen</button></div>",setForm()):'',healthNote());
+  return Tx("<section class=\"win\"><div class=\"banner\" style=\"height:150px\"><img alt=\"\" src=\"img/ui-plan.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><div><div class=\"lbl\">Trainingsplan</div><h2>Vorschlag vom System</h2></div></div><p style=\"margin-bottom:8px\">{0}</p><div class=\"chips\" style=\"margin-bottom:12px\">{1}</div><div class=\"acts\"><button class=\"btn ok\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"tp-setopen\">{2}</button></div>{3}</section>{4}",P?Tx("Das System baut den Plan aus deinen Angaben aus dem Fragebogen. Danach kannst du jede Übung tauschen und Tage verschieben."):Tx("Du hast den Fragebogen noch nicht beantwortet. Das System nimmt deshalb Standardwerte. Mit dem Fragebogen im Konto wird der Plan genauer."),chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join(''),tpSetOpen?Tx("Schließen"):Tx("Anpassen"),tpSetOpen?Tx("{0}<div class=\"acts\" style=\"margin-top:16px\"><button class=\"btn ok\" data-act=\"tp-gen\" style=\"width:100%\">Mit diesen Angaben erstellen</button></div>",setForm()):'','');
 }
 
 /* ---------- v23: Dungeon-Lauf, Energie, Gefährten-Extras ---------- */
