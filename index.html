@@ -2875,7 +2875,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v137-test';
+const APP_V='v138-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -6995,6 +6995,8 @@ function qmvAdd(q,n){
     if(!S.qmv||typeof S.qmv!=='object')S.qmv={};
     const k=dayKey(),d=S.qmv[k]||(S.qmv[k]={});
     d[id]=Math.round(((d[id]||0)+(EXM[id].m==='sec'&&q.unit==='Min.'?n*60:n))*10)/10;
+    /* Laufen in Minuten statt km: die andere Einheit extra merken ('laufen:Min.') */
+    const mu=MODE[EXM[id].m].u;if((mu==='Min.'||mu==='km')&&q.unit!==mu){const j=id+':'+q.unit;d[j]=Math.round(((d[j]||0)+n)*10)/10}
   }catch(e){}
 }
 /* Training fuellt passende Tagesquests. In S.qmv kommt davon nichts, die Saetze stehen schon im Trainingslog */
@@ -7017,12 +7019,28 @@ function sesToQ(log){
   });
   return out;
 }
+/* Echte Mengen einer Quest-Uebung: {Einheit:Menge}. Aeltere Eintraege ohne Einheit: die Quest sagt, welche es war */
+function qmvAmt(d,id){
+  const u=MODE[EXM[id].m].u,o={};let r=d[id];
+  Object.keys(d).forEach(j=>{if(j.startsWith(id+':')){o[j.slice(id.length+1)]=d[j];r-=d[j]}});
+  if(r>.05){let v=u;if((u==='Min.'||u==='km')&&!Object.keys(o).length){const q=(S.quests||[]).find(x=>qmvId(x)===id);if(q)v=q.unit}o[v]=(o[v]||0)+r}
+  return o;
+}
+const exAmt=(e,x)=>x[2]||{[MODE[e.m].u]:(x[1]||[]).reduce((a,t)=>a+(Number(t[1])||0),0)};
+const amtAdd=(o,a)=>{Object.keys(a).forEach(u=>{const v=a[u];if(v>0){const k=u==='Sek.'?'Min.':u;o[k]=(o[k]||0)+(u==='Sek.'?v/60:v)}});return o};
+/* "1 Std. 25 Min. · 5 km" */
+function amtTx(o){
+  return ['Min.','km','Stockwerke','Wdh.'].filter(u=>o[u]>0).map(u=>{
+    if(u==='km')return String(Math.round(o[u]*10)/10).replace('.',DS)+' km';
+    const v=Math.max(1,Math.round(o[u]));if(u!=='Min.'||v<60)return v+' '+Dx(u);
+    return Math.floor(v/60)+' '+Tx("Std.")+(v%60?' '+v%60+' '+Dx(u):'')}).join(' · ');
+}
 /* Trainings plus Quests in derselben Form. Bei Quests werden die Saetze aus der Gesamtmenge geschaetzt */
 function moveLog(){
   const o=(S.tlog||[]).filter(t=>t.ex&&t.ex.length),m=S.qmv||{};
-  return o.concat(Object.keys(m).map(d=>({d,q:1,ex:Object.keys(m[d]).filter(i=>EXM[i]&&m[d][i]>0).map(i=>{
+  return o.concat(Object.keys(m).map(d=>({d,q:1,ex:Object.keys(m[d]).filter(i=>hasOwn(EXM,i)&&m[d][i]>0).map(i=>{
     const e=EXM[i],a=m[d][i],n=e.m==='min'||e.m==='km'?1:Math.max(1,Math.min(8,Math.round(a/(e.r||12))));
-    return [i,Array.from({length:n},()=>[0,a/n])]})})).filter(t=>t.ex.length));
+    return [i,Array.from({length:n},()=>[0,a/n]),qmvAmt(m[d],i)]})})).filter(t=>t.ex.length));
 }
 function muStats(per){
   const from=(per||mPer)==='w'?weekStart():addDays(dayKey(),-27),pts={},det={};
@@ -7034,7 +7052,7 @@ function muStats(per){
       Object.keys(w).forEach(k=>{
         pts[k]=(pts[k]||0)+n*w[k];
         const d=det[k]||(det[k]={}),r=d[e.id]||(d[e.id]={e,n:0,last:'',pw:w[k]});
-        r.n+=n;if(t.q)r.q=(r.q||0)+n;if(t.d>r.last)r.last=t.d;
+        r.n+=n;if(e.m==='min'||e.m==='km')amtAdd(r.a||(r.a={}),exAmt(e,x));if(t.q)r.q=(r.q||0)+n;if(t.d>r.last)r.last=t.d;
       });
     });
   });
@@ -7124,8 +7142,10 @@ function kgStats(from,to){
   moveLog().forEach(t=>{
     if(!t.ex||t.d<from||t.d>to)return;
     t.ex.forEach(x=>{
-      const e=exOf(x[0]);if(!e||e.m==='min'||e.m==='km')return;
-      const st=x[1]||[],f=e.m==='bw'?BWF[e.id]||0:0,g=o.c[e.c]||(o.c[e.c]={kg:0,n:0});g.n+=st.length;
+      const e=exOf(x[0]);if(!e)return;
+      const st=x[1]||[],f=e.m==='bw'?BWF[e.id]||0:0,g=o.c[e.c]||(o.c[e.c]={kg:0,n:0,a:{}}),tm=e.m==='min'||e.m==='km';
+      /* Ausdauer und Beweglichkeit misst man in Zeit und Strecke, nicht in Saetzen */
+      if(tm||((e.c==='ausdauer'||e.c==='beweglichkeit')&&e.m!=='kg')){amtAdd(g.a,exAmt(e,x));if(tm)return}else g.n+=st.length;
       if(f&&st.length)o.bw=1;
       if(e.m==='sec')return;
       const v=st.reduce((a,s)=>a+((Number(s[0])||0)+f*bw)*(Number(s[1])||0),0);
@@ -7149,11 +7169,11 @@ function viewMuskel(){
     h+='<div class="kgs" id="mm-det"><div class="kgsh"><b>'+MU[k]+'</b><span class="mmb l'+lv+'">'+MU_LV[lv]+'</span><button type="button" data-act="mu-sel" data-id="'+k+'" aria-label="'+esc(Tx("Schließen"))+'">✕</button></div>'
       +(wk&&!mn&&!ok&&muOff(k)?'<p class="kgo">'+Tx("Nicht in deinem Plan")+'</p>':wk&&!mn?'<div class="kgg'+(ok?' ok':'')+'"><i><u style="width:'+Math.max(av>0?4:0,Math.min(100,Math.round(av/gl*100)))+'%"></u></i><span>'+(ok?Tx("Wochenziel erreicht")+' ✓':rest===1?Tx("Noch 1 Satz bis zum Wochenziel"):Tx("Noch {0} Sätze bis zum Wochenziel",rest))+'</span></div>':'')
       +'<p>'+[K.mu[k]?'<strong>'+kgT(K.mu[k])+'</strong>':'',!wk&&n?(n===1?Tx("1 Satz"):Tx("{0} Sätze",n)):'',mn?Tx("arbeitet meist nebenbei mit"):''].filter(Boolean).join(' · ')+'</p>'
-      +(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.q?'<small>'+(r.q===r.n?Tx("aus Quests"):Tx("davon {0} aus Quests",r.q))+'</small>':'')+'</span><em'+(r.pw<.7?' class="hm">'+Tx("hilft mit"):'>'+(r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n)))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
+      +(dl.length?dl.map(r=>'<button type="button" class="exr" data-act="v-ex" data-id="'+esc(r.e.id)+'"'+(r.q===r.n?' disabled':'')+'><span><b>'+esc(r.e.n)+'</b>'+(r.q?'<small>'+(r.q===r.n?Tx("aus Quests"):r.a?Tx("zum Teil aus Quests"):Tx("davon {0} aus Quests",r.q))+'</small>':'')+'</span><em'+(r.pw<.7?' class="hm">'+Tx("hilft mit"):'>'+(r.a?amtTx(r.a):r.n===1?Tx("1 Satz"):Tx("{0} Sätze",r.n)))+'</em></button>').join(''):'<p class="dim">'+Tx("Noch nicht trainiert. Gut geeignet: {0}",muSug(k,st.det).slice(0,3).map(e=>esc(e.n)).join(', '))+'</p>')+'</div>';
   }else h+='<p class="dim kgh">'+Tx("Tippe auf einen Muskel für Details.")+'</p>';
-  const C=Object.keys(CATN).filter(c=>K.c[c]&&K.c[c].n).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n);
+  const C=Object.keys(CATN).filter(c=>K.c[c]&&(K.c[c].kg||K.c[c].n||amtTx(K.c[c].a))).sort((x,y)=>K.c[y].kg-K.c[x].kg||K.c[y].n-K.c[x].n);
   h+='<div class="kgt"><div><span>'+Tx("Bewegtes Gewicht")+'</span><b>'+kgT(K.kg)+'</b></div>'+(V.kg>0?'<small>'+(wk?Tx("Letzte Woche"):Tx("4 Wochen davor"))+'<br>'+kgT(V.kg)+'</small>':'')+'</div>';
-  h+=C.length?'<div class="kgl">'+C.map(c=>{const g=K.c[c],pc=K.kg?g.kg/K.kg*100:0;return '<div><span>'+esc(CATN[c])+'</span><em>'+(g.kg?kgT(g.kg)+'<small>'+(pc<1?'<1':Math.round(pc))+' %</small>':g.n===1?Tx("1 Satz"):Tx("{0} Sätze",g.n))+'</em>'+(g.kg?'<i><u style="width:'+Math.max(2,Math.round(pc))+'%"></u></i>':'')+'</div>'}).join('')+'</div>':'<p class="dim">'+(wk?Tx("Diese Woche noch kein Training."):Tx("In den letzten 4 Wochen kein Training."))+'</p>';
+  h+=C.length?'<div class="kgl">'+C.map(c=>{const g=K.c[c],pc=K.kg?g.kg/K.kg*100:0;return '<div><span>'+esc(CATN[c])+'</span><em>'+(g.kg?kgT(g.kg)+'<small>'+(pc<1?'<1':Math.round(pc))+' %</small>':[g.n?g.n===1?Tx("1 Satz"):Tx("{0} Sätze",g.n):'',amtTx(g.a)].filter(Boolean).join(' · '))+'</em>'+(g.kg?'<i><u style="width:'+Math.max(2,Math.round(pc))+'%"></u></i>':'')+'</div>'}).join('')+'</div>':'<p class="dim">'+(wk?Tx("Diese Woche noch kein Training."):Tx("In den letzten 4 Wochen kein Training."))+'</p>';
   if(wk)h+='<p class="dim kgn">'+(focTxt(muSet())?Tx("Wochenziel: {0} Sätze für deinen Fokus ({1}), {2} für die anderen Muskeln.",muGoal(muSet()),focTxt(muSet()),Math.round(muGoal(muSet())/2)):Tx("Wochenziel: {0} Sätze pro Muskel, passend zu deiner Erfahrung.",muGoal(muSet())))+' '+Tx("Hilft ein Muskel bei einer Übung mit, rechnet die App das automatisch ein.")+'</p>';
   if(C.length)h+='<p class="dim kgn">'+Tx("Gezählt werden abgehakte Sätze aus dem Training und die Übungen aus deinen Quests.")+'</p>';
   if(K.bw)h+=BODY.w?'<p class="dim kgn">'+Tx("Übungen mit Körpergewicht sind geschätzt, mit deinen {0} kg.",fmtK(BODY.w,1))+'</p>'
