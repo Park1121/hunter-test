@@ -2630,10 +2630,6 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .xcvt button{flex:1;min-height:40px;border:0;border-radius:11px;background:none;color:var(--dim);font:600 14px/1 inherit;font-family:inherit}
 .xcvt button.on{background:#ffffff1f;color:var(--fg)}
 
-/* Sport-Gruppe in der Questliste */
-.spg{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:20px 4px 8px}
-.spg b{font-size:17px;font-weight:700;color:var(--fg)}
-.spg span{font-size:14px;color:var(--dim)}
 
 /* Eigene Werte vor dem Dungeon */
 .dgme{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
@@ -2642,12 +2638,6 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .dgme span{font-size:12.5px;color:var(--dim)}
 .dgmn{font-size:13.5px;color:var(--dim);margin:8px 2px 0}
 
-/* Sport-Quests unter dem Training, eingeklappt */
-.spf{width:100%;margin:10px 0 0}
-.spf i{transition:transform .2s}
-.spf.on i{transform:rotate(90deg)}
-.spl{margin-top:10px}
-.spn{font-size:14px;color:var(--dim);margin:10px 4px 0}
 
 /* Herausforderung vom Trainer */
 .chq h2{font-size:22px;margin:4px 0 0}
@@ -2670,6 +2660,12 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .gmk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel2);border-radius:18px;padding:12px 14px;margin:12px 0 0}
 .gmk p{margin:0;font-size:15px;color:var(--dim)}
 .gmk p b{display:block;color:var(--fg);font-size:16px}
+
+/* Training als grosse Quest in der Liste */
+.qmain #gymc{margin:0 0 8px}
+#gymc .gshort,.qmain .gshort{display:block;margin:4px 0 0;padding-left:0;text-align:left;color:var(--dim)}
+.qmain>button.gshort{margin:8px auto 0;padding:0 12px;text-align:center}
+.offd .q{margin-top:8px}
 
 /* Uebungskampf */
 .tutav{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:4px auto 12px}
@@ -2876,7 +2872,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v133-test';
+const APP_V='v134-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5658,7 +5654,7 @@ function sesFinish(direct){
   if(lg){dayHold=true;try{qf=sesToQ(lg)}finally{dayHold=false}}
   const fr=dailyOn().some(x=>!x.done&&isSportQ(x));
   if(!direct){
-    modal({pic:'victory',title:Tx("Training geschafft"),body:Tx("<div class=\"big\">+{0} XP</div><div class=\"kv\"><div><span class=\"lbl\">Sätze</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Volumen</span><span class=\"num\">{2}</span></div><div><span class=\"lbl\">Dauer</span><span class=\"num\">{3} Min.</span></div></div>{4}{5}<p class=\"dim\">Dein Körper baut jetzt auf. Iss gut und schlaf genug.</p>",xp,sets,vol?vol+' kg':'–',Math.max(1,Math.round(ms/60000)),prs.length?prs.map(p=>Tx("<p style=\"color:var(--warn);font-family:var(--f-d);font-size:19px;letter-spacing:.05em\">Neuer Bestwert: {0}{1} {2}{3}</p>",esc(p.e.n),p.e.m==='kg'&&p.w?' '+fmtW(p.w)+' kg ×':'',p.r,p.e.m==='kg'||p.e.m==='bw'?'':' '+unitOf(p.e))).join(''):'',vol||!s||!s.ex.some(x=>{const e=exOf(x.e);return e&&e.m==='kg'&&!x.sk&&x.sets.some(t=>t.d)})?'':Tx("<p class=\"dim\">Du hast kein Gewicht eingetragen, darum ist das Volumen leer. Trage die kg ein, dann siehst du es.</p>"))+(su.length?'<div class="sqf"><span class="lbl">'+Tx("Du wirst stärker")+'</span>'+su.map(x=>'<div><b class="ok">'+esc(x)+'</b></div>').join('')+'</div>':'')+(qf.length?'<div class="sqf"><span class="lbl">'+Tx("Zählt auch für deine Quests")+'</span>'+qf.map(x=>'<div><span>'+esc(x.n)+'</span><b'+(x.d?' class="ok"':'')+'>'+x.c+' / '+x.t+(x.d?' ✓':'')+'</b></div>').join('')+'</div>':'')+(fr?'<p class="dim">'+Tx("Das war dein Sport für heute. Offene Sport-Quests sind jetzt freiwillig.")+'</p>':''),btn:Tx("Weiter")});
+    modal({pic:'victory',title:Tx("Training geschafft"),body:Tx("<div class=\"big\">+{0} XP</div><div class=\"kv\"><div><span class=\"lbl\">Sätze</span><span class=\"num\">{1}</span></div><div><span class=\"lbl\">Volumen</span><span class=\"num\">{2}</span></div><div><span class=\"lbl\">Dauer</span><span class=\"num\">{3} Min.</span></div></div>{4}{5}<p class=\"dim\">Dein Körper baut jetzt auf. Iss gut und schlaf genug.</p>",xp,sets,vol?vol+' kg':'–',Math.max(1,Math.round(ms/60000)),prs.length?prs.map(p=>Tx("<p style=\"color:var(--warn);font-family:var(--f-d);font-size:19px;letter-spacing:.05em\">Neuer Bestwert: {0}{1} {2}{3}</p>",esc(p.e.n),p.e.m==='kg'&&p.w?' '+fmtW(p.w)+' kg ×':'',p.r,p.e.m==='kg'||p.e.m==='bw'?'':' '+unitOf(p.e))).join(''):'',vol||!s||!s.ex.some(x=>{const e=exOf(x.e);return e&&e.m==='kg'&&!x.sk&&x.sets.some(t=>t.d)})?'':Tx("<p class=\"dim\">Du hast kein Gewicht eingetragen, darum ist das Volumen leer. Trage die kg ein, dann siehst du es.</p>"))+(su.length?'<div class="sqf"><span class="lbl">'+Tx("Du wirst stärker")+'</span>'+su.map(x=>'<div><b class="ok">'+esc(x)+'</b></div>').join('')+'</div>':'')+(qf.length?'<div class="sqf"><span class="lbl">'+Tx("Zählt auch für deine Quests")+'</span>'+qf.map(x=>'<div><span>'+esc(x.n)+'</span><b'+(x.d?' class="ok"':'')+'>'+x.c+' / '+x.t+(x.d?' ✓':'')+'</b></div>').join('')+'</div>':'')+(fr?'<p class="dim">'+Tx("Das war dein Sport für heute.")+'</p>':''),btn:Tx("Weiter")});
   }
   dayCheck();
   save();render();
@@ -7486,16 +7482,21 @@ const isSportQ=q=>q.type==='daily'&&(q.stat==='str'||q.stat==='vit');
 const trainedOn=k=>{const d=k||dayKey(),L=S.tlog||[];for(let i=L.length-1;i>=0&&L[i].d>=d;i--)if(L[i].d===d)return true;return false};
 const optQ=(q,k)=>isSportQ(q)&&(isRestDate(k)||(!q.done&&trainedOn(k)));
 /* Erledigt / noetig an einem Tag. Hat das Training alle Quests ersetzt, zaehlt der Tag als geschafft */
-const dayCount=k=>{const a=dailyOn(k),sp=a.filter(isSportQ);
-  /* Kein einziger Quest an dem Tag: dann zaehlt das Training allein (s:1) */
-  if(!a.length)return trainedOn(k)?{d:1,t:1,s:1}:isTrainDate(k)?{d:0,t:1,s:1}:null;
-  /* Trainingstag: Sport zaehlt als ein Punkt, egal ob Training oder Quests */
-  if(sp.length&&isTrainDate(k)){const hb=a.filter(q=>!isSportQ(q));return {d:hb.filter(q=>q.done).length+(trainedOn(k)||sp.every(q=>q.done)?1:0),t:hb.length+1}}
+/* S.qk = heute die kurze Version statt des Trainings (dann zaehlen die Sport-Quests einzeln). '-'+Tag = doch trainieren */
+const qShort=k=>{k=k||dayKey();if(!isTrainDate(k)||trainedOn(k))return false;const sp=dailyOn(k).filter(isSportQ);return !!sp.length&&(S.qk===k||(sp.every(q=>q.done)&&S.qk!=='-'+k))};
+/* tm:1 = alles gemacht, nur das Training fehlt. Dann kann man es nachholen */
+const dayCount=k=>{k=k||dayKey();const a=dailyOn(k),sp=a.filter(isSportQ),tr=trainedOn(k);
+  if(!a.length)return tr?{d:1,t:1,s:1}:isTrainDate(k)?{d:0,t:1,s:1,tm:1}:null;
+  if(isTrainDate(k)){
+    if(qShort(k))return {d:a.filter(q=>q.done).length,t:a.length};
+    const hb=a.filter(q=>!isSportQ(q)),n=hb.filter(q=>q.done).length,ok=tr||(sp.length&&sp.every(q=>q.done)),c={d:n+(ok?1:0),t:hb.length+1};
+    if(!ok&&!sp.length&&n===hb.length)c.tm=1;return c;
+  }
   const d=reqDaily(k);return d.length?{d:d.filter(q=>q.done).length,t:d.length}:dailyOn(k).length&&trainedOn(k)?{d:1,t:1}:null};
 const reqDaily=k=>dailyOn(k).filter(q=>!optQ(q,k));
 const dayTxt=d=>!Array.isArray(d)||!d.length||d.length>=7?Tx("Täglich"):d.slice().sort((a,b)=>a-b).map(i=>WD[i]).join(' ');
 /* Verpasstes Training an einem Tag ohne Quests, wie es am Tagesende festgehalten wurde. c = nachgeholt */
-const trainMiss=k=>{const h=S.hist[k];return !!(h&&h.s&&!h.d&&!h.c)};
+const trainMiss=k=>{const h=S.hist[k];return !!(h&&!h.c&&!h.x&&(h.tm||(h.s&&!h.d)))};
 /* S.mt = letztes verpasstes Training. Nachholen geht an den Ruhetagen bis zum naechsten Trainingstag */
 function missRoll(from,t){
   if(S.mt&&S.mt.done)S.mt=null;
@@ -7504,22 +7505,25 @@ function missRoll(from,t){
 }
 function missDone(){
   if(!S.mt||S.mt.done)return;
-  S.mt.done=1;const h=S.hist[S.mt.k];if(h&&h.s&&!h.d)h.c=1;
+  S.mt.done=1;const h=S.hist[S.mt.k];if(h&&(h.tm||(h.s&&!h.d)))h.c=1;
 }
 /* Letzter Tag vor heute, der fuer die Serie zaehlt. Freie Tage und Ruhetage werden uebersprungen */
 function prevActive(){
   const t=dayKey();
-  for(let i=1;i<=7;i++){const k=addDays(t,-i);if(reqDaily(k).length||trainMiss(k)||(!dailyOn(k).length&&trainedOn(k)))return k}
+  for(let i=1;i<=7;i++){const k=addDays(t,-i),h=S.hist[k];
+    if(trainMiss(k)){if(S.mt&&S.mt.k===k)continue;return k}
+    if(h&&h.tm)continue;
+    if(reqDaily(k).length||(!dailyOn(k).length&&trainedOn(k)))return k}
   return addDays(t,-7);
 }
 /* Training endgueltig verpasst (der naechste Trainingstag ist da): Serie beginnt neu, ohne Strafe */
 function streakCheck(){
-  const t=dayKey();if(!S.streak||!S.lastComplete)return;
-  for(let k=addDays(S.lastComplete,1),n=0;k<t&&n<60;k=addDays(k,1),n++)if(trainMiss(k)&&!(S.mt&&S.mt.k===k)){S.streak=0;return}
+  const t=dayKey();
+  for(let i=21;i>=1;i--){const k=addDays(t,-i);if(!trainMiss(k)||(S.mt&&S.mt.k===k))continue;const h=S.hist[k];if(h.tm||(S.lastComplete&&k>S.lastComplete))S.streak=0;h.x=1}
 }
-function offHtml(off){
-  if(!off.length)return '';
-  return Tx("<details class=\"offd\"{2}><summary>Heute nicht dran ({0})</summary>{1}</details>",off.length,off.map(q=>'<div class="item"><span class="nm">'+esc(q.name)+' <span class="dim">'+fmtN(q.target)+(q.unit?' '+esc(q.unit):'')+'</span></span><span class="chip">'+dayTxt(q.days)+'</span>'+(armed===q.id?'':'<button type="button" class="btn ghost sm ic" data-act="edit" data-id="'+q.id+'" aria-label="'+Tx("Ändern")+'">✎</button>')+delBtns(q)+'</div>').join(''),(offOpen||armed&&off.some(q=>q.id===armed))?' open':'');
+function offHtml(off,hid){
+  hid=hid||[];if(!off.length&&!hid.length)return '';
+  return Tx("<details class=\"offd\"{2}><summary>Heute nicht dran ({0})</summary>{1}</details>",off.length+hid.length,hid.map(q=>qRow(q,q.id===qBig)).join('')+off.map(q=>'<div class="item"><span class="nm">'+esc(q.name)+' <span class="dim">'+fmtN(q.target)+(q.unit?' '+esc(q.unit):'')+'</span></span><span class="chip">'+dayTxt(q.days)+'</span>'+(armed===q.id?'':'<button type="button" class="btn ghost sm ic" data-act="edit" data-id="'+q.id+'" aria-label="'+Tx("Ändern")+'">✎</button>')+delBtns(q)+'</div>').join(''),(offOpen||armed&&off.some(q=>q.id===armed))?' open':'');
 }
 /* Fähigkeit passend zum Namen vorschlagen */
 const STAT_KW={
@@ -9076,7 +9080,7 @@ function rollover(){
     const diff=dayNum(t)-dayNum(S.lastDay);
     const dAll=S.quests.filter(q=>q.type==='daily'),dailies=reqDaily(S.lastDay);
     recordDay(S.lastDay);
-    for(let i=1;i<Math.min(diff,8);i++){const kk=addDays(S.lastDay,i),nn=reqDaily(kk).length;if(nn)S.hist[kk]={d:0,t:nn};else if(!dailyOn(kk).length&&isTrainDate(kk))S.hist[kk]={d:0,t:1,s:1}}
+    for(let i=1;i<Math.min(diff,8);i++){const kk=addDays(S.lastDay,i),nn=reqDaily(kk).length;if(nn)S.hist[kk]={d:0,t:nn};else if(!dailyOn(kk).length&&isTrainDate(kk))S.hist[kk]={d:0,t:1,s:1,tm:1}}
     let failed=0;
     if(dAll.length){
       const miss=[];
@@ -9254,7 +9258,7 @@ function renderHdr(){
 }
 function renderWarn(){
   const el=document.getElementById('warn');
-  const dc=dayCount(),open=dc&&!dc.s?dc.t-dc.d:0;
+  const dc=dayCount(),np=isTrainDate()&&!trainedOn()&&!dailyOn().some(isSportQ)?1:0,open=dc&&!dc.s?dc.t-dc.d-np:0;
   const n=new Date(),e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
   const s=Math.max(0,Math.floor((e-n)/1000));
   if(!S.started||!open||s>4*3600){if(!el.hidden){el.hidden=true}return}
@@ -9288,23 +9292,14 @@ function qSwap(id){
   let dy=r.bottom>lo?r.bottom-lo:0;if(r.top-dy<60)dy=r.top-60;
   if(Math.abs(dy)>1)window.scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
-/* Ohne Plan, aber heute trainiert: Sport steht unten als eigene Gruppe */
-const spNote=()=>trainedOn()?Tx("Freiwillig, du hast heute trainiert"):'';
-const qSort=op=>spNote()?op.filter(q=>!isSportQ(q)).concat(op.filter(isSportQ)):op;
-function qGroups(op,f){
-  const n=spNote(),row=x=>qRow(x,x===f),sp=n?op.filter(isSportQ):[];
-  return (n?op.filter(q=>!isSportQ(q)):op).map(row).join('')+(sp.length?'<div class="spg"><b>'+Tx("Sport")+'</b><span>'+n+'</span></div>'+sp.map(row).join(''):'');
-}
-/* Mit Plan: Training ist der Sport des Tages, die Sport-Quests sind darunter eingeklappt */
-let spOpen=false,spN=null;
-function sportSec(f){
-  const all=dailyOn().filter(isSportQ),op=all.filter(q=>!q.done),n=op.length,tr=isTrainDate()&&!trainedOn();
-  if(spN!=null&&all.length>spN)spOpen=true;spN=all.length;
-  let h='<div class="spg"><b>'+Tx("Sport")+'</b></div>'+gymCard();
-  if(!n)return h+(all.length&&tr?'<p class="spn">'+Tx("Sport-Quests geschafft. Das Training ist heute freiwillig.")+'</p>':'');
-  const on=spOpen,qs=n===1?Tx("1 Sport-Quest"):Tx("{0} Sport-Quests",n);
-  h+='<button type="button" class="pch spf'+(on?' on':'')+'" data-act="sp-tog" aria-expanded="'+on+'"><span><b>'+(tr?Tx("Keine Zeit fürs Training?"):qs)+'</b><small>'+(tr?Tx("Mach stattdessen {0}",qs):Tx("Freiwillig"))+'</small></span><i aria-hidden="true">›</i></button>';
-  return h+(on?'<section class="win qmain spl">'+op.map(x=>qRow(x,x===f)).join('')+'</section>':'');
+/* Eine Liste: Was drin steht, macht man. Mit Plan ist das Training die Sport-Quest.
+   Sport-Quests, die heute nicht noetig sind, liegen bei "Heute nicht dran" und lassen sich dort trotzdem machen */
+let spN=null;
+const qHid=q=>isSportQ(q)&&!q.done&&!qShort()&&(isTrainDate()||isRestDate()||trainedOn());
+function trainQ(){
+  let h=gymCard();const sp=dailyOn().filter(isSportQ);
+  if(sp.length)h=h.replace(/<\/section>$/,'<button type="button" class="btn ghost sm gshort" data-act="q-short">'+Tx("Keine Zeit? Kurze Version")+'</button></section>');
+  return h;
 }
 function qRow(q,big){
   if(!big)return qRowC(q);
@@ -9435,9 +9430,13 @@ function viewQuests(){
     h+=Tx("<section class=\"win bad\" id=\"pen-zone\"><div class=\"banner\"><img alt=\"\" src=\"img/ui-penalty.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><h2>Strafzone{0}</h2><span class=\"lbl\">{1} offen</span></div>{2}</section>",helpBtn('strafzone'),S.penalties.length,S.penalties.map(p=>Tx("<div class=\"item\"><div class=\"pic pth red\" style=\"--c:#ff5468\"><img alt=\"\" loading=\"lazy\" src=\"img/quest-{0}-s.webp\" onerror=\"this.remove()\"></div><span class=\"nm\">{1}</span>{2}<button class=\"btn bad sm\" data-act=\"pen\" data-id=\"{3}\">Abgeleistet</button></div>",qKey({name:p.text}),esc(penTxt(p.text)),hasIt('pardon')?Tx("<button class=\"btn ghost sm\" data-act=\"pen-erlass\" data-id=\"{0}\" title=\"Strafen-Erlass einsetzen\">Erlass ({1})</button>",p.id,hasIt('pardon')):'',p.id)).join(''));
   }
   const cxp=capState().xp,ccap=dayCap();
-  const pl=hasPlan(),opA=d.filter(x=>!x.done),fq=bigQ(pl?opA.filter(x=>!isSportQ(x)).concat(opA.filter(isSportQ)):qSort(opA));
-  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+Tx("Heute")+'</div><h2>'+(dc&&dc.d>=dc.t?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+(dc?dc.d+'<small>/'+dc.t+'</small>':'0<small>/0</small>')+'</b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(dc?dc.d/dc.t*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(d.length?(()=>{const op=pl?opA.filter(x=>!isSportQ(x)):opA,dn2=d.filter(x=>x.done);return qGroups(op,fq)+(dn2.length?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",dn2.length))+'</button>'+(qDoneOpen?dn2.map(x=>qRow(x,false)).join(''):''):'')})():'<div class="empty">'+(off.length?(pl&&isTrainDate()?Tx("Heute sind keine Quests dran. Für deine Serie zählt dein Training."):Tx("Heute ist ein freier Tag. Es steht nichts an.")):pl?Tx("Du hast keine Quests. Für deine Serie zählt dein Training."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>')+offHtml(off)+'</section>';
-  if(pl)h+=sportSec(fq);
+  const pl=hasPlan(),op=d.filter(x=>!x.done&&!qHid(x)),hid=d.filter(qHid),dn2=d.filter(x=>x.done),tday=isTrainDate(),tdn=tday&&trainedOn(),tq=tday&&!tdn&&!qShort();
+  const fq=tq?op.find(x=>x.id===qBig):bigQ(op),nd=dn2.length+(tdn?1:0);
+  {const n=d.filter(isSportQ).length;if(spN!=null&&n>spN&&hid.length)offOpen=true;spN=n}
+  h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+(isRestDate()?Tx("Heute · Ruhetag"):Tx("Heute"))+'</div><h2>'+(dc&&dc.d>=dc.t?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+(dc?dc.d+'<small>/'+dc.t+'</small>':'0<small>/0</small>')+'</b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(dc?dc.d/dc.t*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(tq?trainQ():'')+op.map(x=>qRow(x,x===fq)).join('')+(!op.length&&!tq&&!nd&&!S.mt?'<div class="empty">'+(off.length||hid.length?Tx("Heute steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>':'')
+   +(isRestDate()?missHtml():'')
+   +(tday&&!tdn&&qShort()?'<button type="button" class="btn ghost sm gshort" data-act="q-long">'+Tx("Doch lieber das Training")+'</button>':'')
+   +(nd?'<button class="btn ghost qdone-t" data-act="qdone-tog" aria-expanded="'+qDoneOpen+'">'+(qDoneOpen?Tx("Erledigte ausblenden"):Tx("✓ {0} erledigt",nd))+'</button>'+(qDoneOpen?(tdn?gymCard():'')+dn2.map(x=>qRow(x,false)).join(''):''):'')+offHtml(off,hid)+'</section>';
   let hq='';
   if(S.auto)hq+=autoCard();
   else hq+=sugOpen?sugHtml():'<button class="btn qadd" data-act="sug-toggle" aria-expanded="false">'+Tx("+ Quest hinzufügen")+'</button>';
@@ -9734,7 +9733,8 @@ document.addEventListener('click',e=>{
     case 'done':if(q){completeQuest(q);if(qOpen===id)qOpen=null;save()}break;
     case 'qx':if(q&&!q.done&&dailyOn().includes(q)){qSwap(id);return}qOpen=qOpen===id?null:id;break;
     case 'addq':{delete cnt['q:'+id];if(sw&&sw.key==='q:'+id)sw=null;if(q)addProgress(q,bestStep(q.target));save();break}
-    case 'sp-tog':spOpen=!spOpen;break;
+    case 'q-short':S.qk=dayKey();save();break;
+    case 'q-long':S.qk='-'+dayKey();save();break;
     case 'qdone-tog':qDoneOpen=!qDoneOpen;break;
     case 'del':
       if(armed===id){S.quests=S.quests.filter(x=>x.id!==id);S.rems=remsList().filter(r=>!(r.k==='quest'&&r.q===id));armed=null;save();remKick()}else armed=id;break;
