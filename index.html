@@ -2664,6 +2664,7 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 /* Training als grosse Quest in der Liste */
 .qmain #gymc{margin:0 0 8px}
 .offd .q{margin-top:8px}
+.ploff{display:block;width:100%;margin-top:14px;color:var(--bad)}
 .offt{display:block;font-size:13px;color:var(--dim);margin:12px 4px 4px}
 .offd .offt+.q{margin-top:0}
 .pnote{font-size:14px;color:var(--dim);margin:10px 0 0}
@@ -2874,7 +2875,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v135-test';
+const APP_V='v136-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4864,10 +4865,26 @@ function plView(id){
     +'<div class="pv3">'+(pl?'<button type="button" data-act="pl-ren" data-id="'+esc(id)+'">'+Tx("Umbenennen")+'</button><button type="button" data-act="pl-share" data-id="'+esc(id)+'">'+Tx("Teilen")+'</button>':'')+'<button type="button" class="del" data-act="pl-del" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button></div>';
   sheet({title:x.n,nobtn:true,body:b});
 }
+/* Plan ganz weg: kein Training, keine Ruhetage. Verlauf, Gewichte und Rekorde bleiben */
+function plOff(del){
+  if(!S.tp||!plReady())return false;
+  const id=S.tp.lid;S.tp=null;S.tpHide=true;
+  if(del&&id)S.lib=libL().filter(y=>y.id!==id);
+  if(S.mt){const h=S.hist[S.mt.k];if(h)h.x=1;S.mt=null}
+  S.quests=S.quests.filter(q=>q.type!=='gym'||q.done);
+  tpArm=null;tpd=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpEdit=false;plsOpen=false;
+  save();dayCheck();return true;
+}
+function plOffAsk(){
+  plSync();const x=plActive();
+  sheet({title:Tx("Trainingsplan entfernen?"),nobtn:true,body:'<p>'+Tx("Danach hast du kein Training und keine Ruhetage mehr. Deine Quests, Rekorde, Gewichte und dein Verlauf bleiben.")+'</p>'
+    +(x?'<button type="button" class="btn ok pvb" data-act="tp-off">'+Tx("Entfernen, aber gespeichert lassen")+'</button><button type="button" class="btn bad pvb" data-act="tp-off" data-id="del">'+Tx("Ganz löschen")+'</button>':'<button type="button" class="btn bad pvb" data-act="tp-off">'+Tx("Entfernen")+'</button>')
+    +'<button type="button" class="btn ghost pvb" data-act="modal-ok">'+Tx("Zurück")+'</button>'});
+}
 function plDelAsk(id){
   const el=document.getElementById('plvA');if(!el)return;
   const on=S.tp&&S.tp.lid===id;
-  el.innerHTML='<p class="pvq">'+Tx("Diesen Plan wirklich löschen?")+'<small>'+(on?Tx("Es ist dein aktiver Plan. Danach startest du mit einem leeren. Gewichte und Verlauf bleiben."):Tx("Gewichte und Verlauf bleiben."))+'</small></p><div class="btnrow"><button type="button" class="btn ghost" data-act="pl-view" data-id="'+esc(id)+'">'+Tx("Zurück")+'</button><button type="button" class="btn bad" data-act="pl-del-go" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div>';
+  el.innerHTML='<p class="pvq">'+Tx("Diesen Plan wirklich löschen?")+'<small>'+(on?Tx("Es ist dein aktiver Plan. Danach hast du kein Training und keine Ruhetage mehr. Gewichte und Verlauf bleiben."):Tx("Gewichte und Verlauf bleiben."))+'</small></p><div class="btnrow"><button type="button" class="btn ghost" data-act="pl-view" data-id="'+esc(id)+'">'+Tx("Zurück")+'</button><button type="button" class="btn bad" data-act="pl-del-go" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div>';
   el.scrollIntoView({block:'nearest'});
 }
 function copyTxt(t,msg){
@@ -5261,14 +5278,15 @@ function plansBody(){
     return ch('pl-view',esc(x.n)+(on?' <em class="plon">'+Tx("Aktiv")+'</em>':''),pl?plMeta(x,pl):Tx("Beschädigt"),' data-id="'+esc(x.id)+'"')}).join('')+'</div>';
   h+='<div class="pl-l">'+Tx("Neuer Plan")+'</div><div class="pch-l">'+ch('tp-setopen',Tx("Plan erstellen lassen"),Tx("Ort, Tage und Zeit wählen, fertig"))+ch('pb-blank',Tx("Selbst erstellen"),Tx("Du wählst für jeden Tag die Übungen"))+ch('pm-pl',Tx("Plan von einem Freund"),Tx("Code oder Link einfügen"),' aria-expanded="'+plV+'"')+'</div>';
   if(plV)h+='<div class="acts" style="margin-top:10px"><input type="text" id="pl-code" maxlength="12000" placeholder="'+esc(Tx("Code oder Link einfügen"))+'" autocomplete="off" aria-label="'+esc(Tx("Code oder Link einfügen"))+'"><button type="button" class="btn ok" data-act="pl-paste">'+Tx("Ansehen")+'</button></div>';
+  if(S.tp)h+='<button type="button" class="btn ghost ploff" data-act="tp-offq">'+Tx("Trainingsplan entfernen")+'</button>';
   return h+'</div>';
 }
 function planManage(){
   plSync();const ac=plActive();
   const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true">'+(open?'–':'+')+'</i></button>';
   let h='<section class="win" id="pllib">';
-  h+=row('pm-pls',Tx("Meine Pläne"),ac?Tx("Aktiv: {0}",esc(ac.n)):Tx("Ansehen, wechseln, neu erstellen"),plsOpen);
-  if(plsOpen)h+=plansBody();
+  if(S.tp)h+=row('pm-pls',Tx("Meine Pläne"),ac?Tx("Aktiv: {0}",esc(ac.n)):Tx("Ansehen, wechseln, neu erstellen"),plsOpen);
+  if(plsOpen||!S.tp)h+=plansBody();
   h+=row('pm-rec',Tx("Rekorde"),Tx("Deine Bestwerte und Duelle"),recV);
   if(recV)h+='<div class="pmx pmv">'+viewRec()+'</div>';
   h+=row('pb-lib',Tx("Fortschritt"),Tx("Deine Wochen und Steigerungen"),libOpen);
@@ -5405,7 +5423,7 @@ function rmOpen(kind,id){
 }
 function viewPlan(){
   if(!premOn())return lockView('plan');
-  if(!S.tp)return planIntro0()+(tpSetOpen?'':'<section class="win" id="pllib">'+plansBody()+'</section>');
+  if(!S.tp)return planIntro0()+(tpSetOpen?'':planManage());
   return (S.tp.days.some(x=>x&&x.t)?gymCard():'')+weekStrip()+dayEditor()+planManage()+'<p class="pfoot">'+HEALTH+'</p>';
 }
 
@@ -9413,7 +9431,7 @@ function viewQuests(){
     h+=Tx("<section class=\"win bad\" id=\"pen-zone\"><div class=\"banner\"><img alt=\"\" src=\"img/ui-penalty.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><h2>Strafzone{0}</h2><span class=\"lbl\">{1} offen</span></div>{2}{3}</section>",helpBtn('strafzone'),S.penalties.length,S.penalties.map(p=>Tx("<div class=\"item\"><div class=\"pic pth red\" style=\"--c:#ff5468\"><img alt=\"\" loading=\"lazy\" src=\"img/quest-{0}-s.webp\" onerror=\"this.remove()\"></div><span class=\"nm\">{1}</span>{2}<button class=\"btn bad sm\" data-act=\"pen\" data-id=\"{3}\">Abgeleistet</button></div>",qKey({name:p.text}),esc(penTxt(p.text)),hasIt('pardon')?Tx("<button class=\"btn ghost sm\" data-act=\"pen-erlass\" data-id=\"{0}\" title=\"Strafen-Erlass einsetzen\">Erlass ({1})</button>",p.id,hasIt('pardon')):'',p.id)).join(''),S.penalties.some(p=>/Wdh|Sek|reps|sec|회|초/i.test(p.text))?'<p class="pnote">'+Tx("In mehreren Sätzen ist okay.")+'</p>':'');
   }
   const cxp=capState().xp,ccap=dayCap();
-  const pl=hasPlan(),op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),tday=isTrainDate(),tdn=tday&&trainedOn(),tq=tday&&!tdn;
+  const op=d.filter(x=>!x.done),dn2=d.filter(x=>x.done),tday=isTrainDate(),tdn=tday&&trainedOn(),tq=tday&&!tdn;
   const fq=tq?op.find(x=>x.id===qBig):bigQ(op),nd=dn2.length+(tdn?1:0);
   h+='<section class="win qmain"><div class="qhd"><div><div class="lbl">'+(isRestDate()?Tx("Heute · Ruhetag"):Tx("Heute"))+'</div><h2>'+(dc&&dc.d>=dc.t?Tx("Alles erledigt"):Tx("Deine Quests"))+'</h2></div><div class="qcnt"><b>'+(dc?dc.d+'<small>/'+dc.t+'</small>':'0<small>/0</small>')+'</b><span>'+Tx("noch")+' <i class="cd" id="cd">--:--</i></span></div></div><div class="bar qbar"><i style="width:'+(dc?dc.d/dc.t*100:0)+'%"></i></div>'+(cxp>=ccap*.8?'<p class="qp" style="margin:6px 0 0">'+Tx("Tageslimit: {0} / {1} XP",cxp,ccap)+helpBtn('tageslimit')+'</p>':'')+(hasIt('shield')||(hasIt('decree')&&d.some(x=>!x.done))?'<div class="acts" style="margin-bottom:8px">'+(hasIt('shield')?Tx("<span class=\"chip sys\">Straf-Schild ×{0}</span>{1}",hasIt('shield'),helpBtn('schild')):'')+(hasIt('decree')&&d.some(x=>!x.done)?Tx("<button class=\"btn vio sm\" data-act=\"decree\">Tages-Erlass einsetzen ({0})</button>",hasIt('decree')):'')+'</div>':'')+(tq?gymCard():'')+op.map(x=>qRow(x,x===fq)).join('')+(!op.length&&!tq&&!nd&&!S.mt?'<div class="empty">'+(off.length?Tx("Heute steht nichts an."):Tx("Keine täglichen Quests. Lege unten eine an."))+'</div>':'')
    +(isRestDate()?missHtml():'')
@@ -9423,8 +9441,6 @@ function viewQuests(){
   else hq+=sugOpen?sugHtml():'<button class="btn qadd" data-act="sug-toggle" aria-expanded="false">'+Tx("+ Quest hinzufügen")+'</button>';
   h+=hq;hq='';
   h+=chalHtml();
-  h+=S.tp&&!pl?gymCard():'';
-  if(false)h+=(S.tpHide?'':gymCard().replace(Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"go-plan\">Anpassen</button></div>"),Tx("<div class=\"acts\"><button class=\"btn\" data-act=\"tp-quick\">Plan erstellen</button><button class=\"btn ghost\" data-act=\"go-plan\">Anpassen</button><button class=\"btn ghost\" data-act=\"tp-hide\">Ausblenden</button></div>")));
   h+=chCard();
   h+=defCard()+premCard();
   h+=weekHtml();
@@ -9859,7 +9875,7 @@ document.addEventListener('click',e=>{
     case 'pl-del':plDelAsk(id);return;
     case 'pl-del-go':{
       const on=S.tp&&S.tp.lid===id;
-      if(on){if(!plReady())return;S.tp=blankPlan();S.tp.nm=Tx("Mein Plan");tpEdit=false;tpOpenEx=null;tpDay=tpIdxOf(dayKey());syncTraining()}
+      if(on){nextModal();if(plOff(1))toast(Tx("Plan gelöscht"));break}
       S.lib=libL().filter(y=>y.id!==id);nextModal();save();toast(Tx("Plan gelöscht"));break}
     case 'pl-paste':{
       const raw=(document.getElementById('pl-code')||{}).value||'',pl=planUnpack(raw);
@@ -9912,7 +9928,6 @@ document.addEventListener('click',e=>{
     case 'profile':genProfile(null);return;
     case 'pen':S.penalties=S.penalties.filter(p=>p.id!==id);save();toast(Tx("Strafe abgeleistet"));break;
     case 'go-plan':tab='plan';form=null;break;
-    case 'tp-hide':S.tpHide=true;save();break;
     case 'tp-day':tpDay=Math.max(0,Math.min(6,Number(id)||0));tpOpenEx=null;tpFocus=false;tpEdit=false;tpArm=null;break;
     case 'tp-edit':tpEdit=!tpEdit;tpOpenEx=null;tpArm=null;if(!tpEdit)tpFocus=false;break;
     case 'tp-kind':{
@@ -10201,11 +10216,8 @@ document.addEventListener('click',e=>{
       if(gArm!==id){gArm=id;break}
       S.goals=(S.goals||[]).filter(x=>x.id!==id);if(S.goalMain===id)S.goalMain=null;gArm=null;save();break;
     }
-    case 'tp-off':{
-      if(tpArm!=='off'){tpArm='off';break}
-      S.tp=null;S.tpHide=true;tpArm=null;tpd=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;
-      S.quests=S.quests.filter(q=>q.type!=='gym');S.ses=null;sesOn=false;sesRender();save();toast(Tx("Trainingsplan entfernt"));break;
-    }
+    case 'tp-offq':plOffAsk();return;
+    case 'tp-off':nextModal();if(plOff(id==='del'))toast(id==='del'?Tx("Plan gelöscht"):Tx("Trainingsplan entfernt"));break;
     case 'bk-save':backupSave();return;
     case 'bk-load':backupApply();break;
     case 'inst':if(instEv){instEv.prompt();instEv=null}break;
