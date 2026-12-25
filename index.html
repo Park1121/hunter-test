@@ -2658,6 +2658,7 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .nb-tile.on img{filter:brightness(1.3) saturate(1.1);transform:scale(1.07)}
 .nb-tile::after{content:"✓";position:absolute;z-index:2;right:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--f-b);background:var(--grad);color:#14141f;opacity:0;transform:scale(.4);transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .15s}
 .nb-tile.on::after{opacity:1;transform:none}
+.nb-tiles:not(.sm) .nb-tile img{filter:none;object-position:50% 0;transform-origin:50% 0}
 .nb-tiles.sm .nb-tile{height:clamp(88px,12.6vh,108px)}.nb-tiles.sm .nb-tile b{font-size:16px}
 /* Zeilen */
 .nb-rows{display:grid;gap:12px}
@@ -2927,7 +2928,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v141-test';
+const APP_V='v142-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -6136,7 +6137,7 @@ function bodySection(){
    Start -> Trainer -> Ziel -> schnell oder genauer -> Name -> Spielerkarte. Der gewaehlte Trainer stellt die Fragen.
    "Fragebogen wiederholen" aendert nur die Angaben, Quests bleiben */
 const OB_VIDEO=''; /* sobald da: 'img/intro.mp4' (Hochformat, ohne Ton). Bis dahin das Bild */
-const OB_GOAL={kraft:'quest-squat',ausdauer:'quest-run',abnehmen:'quest-bike',beweglich:'quest-stretch',lernen:'quest-study',alltag:'quest-sunlight'};
+const OB_GOAL={kraft:'ob-goal-kraft',ausdauer:'ob-goal-ausdauer',abnehmen:'ob-goal-abnehmen',beweglich:'ob-goal-beweglich',lernen:'ob-goal-lernen',alltag:'ob-goal-alltag'};
 const OB_HAB=[['water','quest-vitamins',Tx("Wasser trinken")],['read','quest-reading',Tx("Lesen")],['walk','quest-detox',Tx("Spazieren")],['focus','quest-study',Tx("Fokus-Lernen")],['wake','quest-sunlight',Tx("Früh aufstehen")],['meal','quest-meal',Tx("Gesund essen")],['stretch','quest-stretch',Tx("Dehnen")],['cold','quest-coldshower',Tx("Kalt duschen")]];
 const OB_HABG={kraft:['water'],ausdauer:['water'],abnehmen:['water','meal'],beweglich:['stretch'],lernen:['focus','read'],alltag:['wake','water']};
 const OB_MOOD={goal:'neutral',mode:'encourage',level:'neutral',place:'neutral',plan:'encourage',limits:'neutral',habits:'encourage',name:'encourage'};
@@ -6236,7 +6237,7 @@ function obRender(){
     +'<div class="ob-top">'+top+'</div><div class="ob-body" id="ob-body"><div class="ob-in">'+obView(k)+'</div></div><div class="ob-foot"><div class="ob-in">'+obFootN(k)+'</div></div>';
   const bar=el.querySelector('.ob-bar i');if(bar&&fresh){const w1=bar.style.width;bar.style.width=w0;bar.offsetWidth;bar.style.width=w1}
   document.getElementById('ob-body').scrollTop=keep;obLast=k;
-  if(k==='coach')obCarInit();
+  if(k==='coach'){obCarInit();Object.values(OB_GOAL).forEach(n=>{new Image().src='img/'+n+'.webp'})}
   if(k==='card'&&fresh)try{navigator.vibrate&&navigator.vibrate([20,60,30])}catch(e){}
   tiltRun();
 }
