@@ -2822,6 +2822,16 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .mp-ibs.four{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .four .mp-ib{display:flex;align-items:center;gap:10px;padding:14px;font-size:14.5px}
 .wkc>.sub{flex-wrap:nowrap}.wkc .mp-pb{flex:none}
+/* ===== v150 Teilen in der App ===== */
+.fpk{display:flex;gap:6px;overflow-x:auto;margin:4px -4px 14px;padding:4px;scrollbar-width:none}
+.fpk button{flex:none;width:86px;display:grid;justify-items:center;gap:8px;padding:12px 4px 10px;border:0;border-radius:18px;background:var(--panel2);color:var(--fg);font:500 14px var(--f-b);box-shadow:inset 0 0 0 2px transparent}
+.fpk button.on{box-shadow:inset 0 0 0 2px var(--sakura)}
+.fpk button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shn{margin:0 0 14px;color:var(--dim);text-align:center;overflow-wrap:anywhere}
+.sho{margin:22px 0 -2px;text-align:center;font-size:14px;color:var(--dim)}
+.shp{font-size:13px;line-height:1.45;margin:14px 0 4px;text-align:center}
+#chal-zone .chc{background:var(--panel2);border:0;border-radius:18px;padding:14px 16px;margin-top:8px}
+#chal-zone .chc .acts{margin-top:12px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3015,7 +3025,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v149-test';
+const APP_V='v150-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5117,15 +5127,34 @@ async function plToFriend(){
     toast(Tx("Plan an {0} gesendet",p.name));
   }catch(e){toast(Tx("Senden hat nicht geklappt{0}",/relation|does not exist|42P01/i.test(String(e&&(e.message||e.code)))?Tx(" (Tabelle fehlt)"):''))}
 }
-function plInboxHtml(){
-  if(!plInbox.length)return '';
-  return '<section class="win"><div class="sub"><h2>'+Tx("Pläne von Freunden")+'</h2></div>'+plInbox.map(x=>'<div class="pmr rcr" style="cursor:default"><span><b>'+esc(x.name||Tx("Trainingsplan"))+'</b><small>'+esc(x.from_name||'')+'</small></span><span class="acts" style="gap:6px"><button class="btn sm ok" data-act="pl-inbox" data-id="'+esc(x.id)+'">'+Tx("Ansehen")+'</button><button class="btn sm ghost" data-act="pl-inbox-del" data-id="'+esc(x.id)+'" aria-label="'+Tx("Löschen")+'">✕</button></span></div>').join('')+'</section>';
+/* Neues von Freunden: Plaene stehen mit den Herausforderungen in einem Kasten auf Heute */
+let plSeen=null;
+const plFrom=x=>String((peers.find(p=>p.id===x.from_id)||{}).name||x.from_name||Tx("Ein Freund")).slice(0,30);
+function plInNews(){
+  const ids=new Set(plInbox.map(x=>x.id));
+  const nw=plSeen===null?plInbox:plInbox.filter(x=>!plSeen.has(x.id));plSeen=ids;
+  if(nw.length&&tab!=='quests')toast(Tx("{0} schickt dir einen Plan",plFrom(nw[0])));
+}
+function plInRows(){
+  return plInbox.map(x=>{const pl=planUnpack(x.code),n=pl?pl.days.filter(isTrain).length:0;
+    return '<div class="chc"><div><b>'+Tx("{0} schickt dir einen Plan",esc(plFrom(x)))+'</b><div class="dim chs">'+esc(x.name||Tx("Trainingsplan"))+(n?' · '+Tx("{0} Trainingstage",n):'')+'</div></div><div class="acts"><button class="btn ok sm" data-act="pl-inbox" data-id="'+esc(x.id)+'">'+Tx("Ansehen")+'</button><button class="btn ghost sm" data-act="pl-inbox-del" data-id="'+esc(x.id)+'">'+Tx("Ablehnen")+'</button></div></div>'});
+}
+async function plInGone(id){
+  plInbox=plInbox.filter(y=>y.id!==id);
+  try{await sb.from('plan_shares').delete().eq('id',id)}catch(e){}
+}
+/* Freund antippen statt Auswahlliste. Der Wert steht im versteckten Feld */
+function fPick(fid,fr,pre){
+  const on=fr.some(p=>p.id===pre)?pre:fr.length===1?fr[0].id:'';
+  return '<input type="hidden" id="'+fid+'" value="'+esc(on)+'"><div class="fpk" role="group" aria-label="'+Tx("Freund wählen")+'">'+fr.map(p=>{const c=cleanCard(p);return '<button type="button" class="'+(p.id===on?'on':'')+'" aria-pressed="'+(p.id===on)+'" data-act="fp" data-id="'+esc(p.id)+'">'+avatarHtml('sm',c.thumb,c.rank,c.name)+'<span>'+esc(c.name)+'</span></button>'}).join('')+'</div>';
 }
 function plShare(code,name){
   plSh={code:code,name:name};
   const fr=online?peers.filter(isFriend):[];
-  const toF=fr.length?'<div class="acts" style="margin-bottom:12px"><select id="plF">'+fr.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><button class="btn ok" data-act="pl-tofriend">'+Tx("An Freund senden")+'</button></div>':'';
-  modal({title:Tx("Plan teilen"),nobtn:true,body:toF+Tx("<p style=\"margin-bottom:8px\">Dein Freund kann den Plan gratis ansehen. Zum Übernehmen braucht er Premium.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"pl-send\">Link senden</button><button class=\"btn\" data-act=\"pl-copyl\">Link kopieren</button><button class=\"btn ghost\" data-act=\"pl-copyc\">Nur Code kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin-top:10px\">Der Link öffnet sich im Browser. Wer die App schon auf dem Home-Bildschirm hat, fügt den Code unter Training > Meine Pläne > Neuer Plan ein.</p><div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>")});
+  modal({title:Tx("Plan teilen"),nobtn:true,body:'<p class="shn">'+esc(name||'')+'</p>'
+    +(fr.length?fPick('plF',fr)+'<button type="button" class="btn ok mp-go" data-act="pl-tofriend">'+Tx("In der App senden")+'</button><div class="sho">'+Tx("Oder ausserhalb der App")+'</div>':'')
+    +'<div class="mp-ibs">'+mpIb('pl-send','','share',Tx("Link senden"))+mpIb('pl-copyl','','link',Tx("Link kopieren"))+mpIb('pl-copyc','','copy',Tx("Code kopieren"))+'</div>'
+    +'<p class="dim shp">'+Tx("Ansehen ist gratis, zum Übernehmen braucht dein Freund Premium. Einen Code fügt er unter Training > Meine Pläne > Neuer Plan ein.")+'</p><button type="button" class="btn ghost pvb" data-act="modal-ok">'+Tx("Schließen")+'</button>'});
 }
 
 function muClean(s){
@@ -8604,6 +8633,7 @@ function chNeedsAck(c,i){
   return false;
 }
 function chAttention(){
+  if(online&&plInbox.length)return true;
   if(!online||!chalLoaded)return false;
   return chal.some(c=>{
     const i=chInfo(c);
@@ -8623,9 +8653,9 @@ async function loadChal(){
 }
 const chLeft=ms=>{const h=Math.max(1,Math.ceil(ms/36e5)),d=Math.floor(h/24);return d?Tx("{0} Tg. {1} Std.",d,h%24):Tx("{0} Std.",h)};
 function chalHtml(){
-  if(!online||!chalLoaded)return '';
-  const rows=[];
-  chal.forEach(c=>{
+  if(!online)return '';
+  const rows=plInRows();
+  if(chalLoaded)chal.forEach(c=>{
     const i=chInfo(c),r=recOf(c.k);if(!r)return;
     const nm=esc(i.other||Tx("Spieler")),what=esc(r.n)+(c.stake?Tx(" · Einsatz {0} G",c.stake):'');
     const row=(t,sub,btns,cls)=>rows.push('<div class="chc'+(cls||'')+'"><div><b>'+t+'</b><div class="dim chs">'+sub+'</div></div><div class="acts">'+btns+'</div></div>');
@@ -8651,14 +8681,14 @@ function chalHtml(){
     }
   });
   if(!rows.length)return '';
-  return Tx("<section id=\"chal-zone\" class=\"win vio\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Freunde</div><h2>Herausforderungen</h2></div></div>{0}</section>",rows.join(''));
+  return Tx("<section id=\"chal-zone\" class=\"win vio\"><div class=\"sub\"><div><h2>Von deinen Freunden</h2></div></div>{0}</section>",rows.join(''));
 }
 function chNewModal(pre){
   const fr=peers.filter(isFriend);
   if(!fr.length){toast(Tx("Füge zuerst Freunde hinzu"));return}
   const k0=recSel==='t'||REC.some(r=>r.k===recSel)?recSel:REC[0].k;
   modal({title:Tx("Freund herausfordern"),act:'ch-send',btn:Tx("Senden"),body:
-    Tx("<label class=\"f\">Freund<select id=\"chF\">{0}</select></label><label class=\"f\">Übung<select id=\"chK\" onchange=\"document.getElementById('chDw').style.display=this.value==='t'?'':'none'\">{1}</select></label>{4}<label class=\"f\">Einsatz<select id=\"chS\">{2}</select></label><p class=\"dim\" style=\"font-size:13px\">Dein Freund hat 3 Tage zum Annehmen. Danach hat jeder 3 Tage Zeit, sein Ergebnis einzutragen. Wer besser ist, gewinnt {3} G plus den Einsatz.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",fr.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===pre?' selected':'')+'>'+esc(p.name)+'</option>').join(''),REC.map(r=>'<option value="'+esc(r.k)+'"'+(r.k===k0?' selected':'')+'>'+esc(r.n)+' ('+esc(r.u)+')</option>').join('')+'<option value="t"'+(k0==='t'?' selected':'')+'>'+Tx("Lauf auf Zeit")+'</option>',CH_STAKES.map(s=>'<option value="'+s+'"'+(s>S.gold?' disabled':'')+'>'+(s?Tx("{0} Gold",s):Tx("Kein Einsatz"))+'</option>').join(''),CH_REW,'<label class="f" id="chDw"'+(k0==='t'?'':' style="display:none"')+'>'+Tx("Strecke")+rtKmSel('chD',3)+'</label>')});
+    fPick('chF',fr,pre)+Tx("<label class=\"f\">Übung<select id=\"chK\" onchange=\"document.getElementById('chDw').style.display=this.value==='t'?'':'none'\">{1}</select></label>{4}<label class=\"f\">Einsatz<select id=\"chS\">{2}</select></label><p class=\"dim\" style=\"font-size:13px\">Dein Freund hat 3 Tage zum Annehmen. Danach hat jeder 3 Tage Zeit, sein Ergebnis einzutragen. Wer besser ist, gewinnt {3} G plus den Einsatz.</p><div class=\"btnrow\"><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",'',REC.map(r=>'<option value="'+esc(r.k)+'"'+(r.k===k0?' selected':'')+'>'+esc(r.n)+' ('+esc(r.u)+')</option>').join('')+'<option value="t"'+(k0==='t'?' selected':'')+'>'+Tx("Lauf auf Zeit")+'</option>',CH_STAKES.map(s=>'<option value="'+s+'"'+(s>S.gold?' disabled':'')+'>'+(s?Tx("{0} Gold",s):Tx("Kein Einsatz"))+'</option>').join(''),CH_REW,'<label class="f" id="chDw"'+(k0==='t'?'':' style="display:none"')+'>'+Tx("Strecke")+rtKmSel('chD',3)+'</label>')});
 }
 async function chSend(){
   const fid=(document.getElementById('chF')||{}).value,k0=(document.getElementById('chK')||{}).value,k=k0==='t'?'t:'+(document.getElementById('chD')||{}).value:k0,stake=Number((document.getElementById('chS')||{}).value)||0;
@@ -8987,7 +9017,7 @@ async function refreshOnline(first){
   try{
     const a=await sb.from('hunters').select('user_id,card').neq('user_id',myId).limit(100);
     if(!a.error){peers=(a.data||[]).filter(x=>!isBlocked(x.user_id)).map(x=>Object.assign({},x.card,{id:x.user_id}));peersLoaded=true;try{if(wkClaim()&&tab==='arena')render()}catch(e){}}
-    loadPlIn().then(()=>{if(tab==='arena')render()});
+    await loadPlIn();plInNews();
     const d=await sb.from('duels').select('data,from_id').eq('to_id',myId).limit(50);
     if(!d.error){
       duelsIn=(d.data||[]).filter(x=>!isBlocked(x.from_id)).map(x=>cleanDuel(x.data)).filter(Boolean).sort((p,q)=>q.t-p.t);
@@ -9007,10 +9037,10 @@ async function refreshOnline(first){
     if(await loadChal()){
       chAuto();
       const ids=new Set(chal.map(c=>c.id));
-      if(chalSeen===null){chalSeen=ids;if(chAttention()&&tab!=='quests')toast(Tx("Neues bei den Herausforderungen auf Heute"))}
+      if(chalSeen===null){chalSeen=ids;if(chAttention()&&tab!=='quests')toast(Tx("Neues von deinen Freunden auf Heute"))}
       else{chal.forEach(c=>{if(!chalSeen.has(c.id)){const i=chInfo(c);if(i.st==='open'&&i.me==='to'&&tab!=='quests')toast(Tx("{0} fordert dich heraus",c.from_name||Tx("Ein Freund")))}});chalSeen=ids}
     }
-    const sig=JSON.stringify([peers.map(p=>[p.id,p.upd]),duelsIn,chal.map(c=>[c.id,c.status,c.fv,c.tv,c.fclaim,c.tclaim])]);
+    const sig=JSON.stringify([peers.map(p=>[p.id,p.upd]),duelsIn,plInbox.map(x=>x.id),chal.map(c=>[c.id,c.status,c.fv,c.tv,c.fclaim,c.tclaim])]);
     renderTabs();
     if(sig!==lastSig){
       lastSig=sig;
@@ -9631,7 +9661,7 @@ function delBtns(q){
 }
 function viewQuests(){
   const d=dailyOn(),off=S.quests.filter(q=>q.type==='daily'&&!dOn(q)),dc=dayCount();
-  let h=onbCard();
+  const fNew=chAttention();let h=onbCard()+(fNew?chalHtml():'');
   if(S.penalties.length){
     h+=Tx("<section class=\"win bad\" id=\"pen-zone\"><div class=\"banner\"><img alt=\"\" src=\"img/ui-penalty.webp\" onerror=\"this.parentNode.remove()\"></div><div class=\"sub\"><h2>Strafzone{0}</h2><span class=\"lbl\">{1} offen</span></div>{2}{3}</section>",helpBtn('strafzone'),S.penalties.length,S.penalties.map(p=>Tx("<div class=\"item\"><div class=\"pic pth red\" style=\"--c:#ff5468\"><img alt=\"\" loading=\"lazy\" src=\"img/quest-{0}-s.webp\" onerror=\"this.remove()\"></div><span class=\"nm\">{1}</span>{2}<button class=\"btn bad sm\" data-act=\"pen\" data-id=\"{3}\">Abgeleistet</button></div>",qKey({name:p.text}),esc(penTxt(p.text)),hasIt('pardon')?Tx("<button class=\"btn ghost sm\" data-act=\"pen-erlass\" data-id=\"{0}\" title=\"Strafen-Erlass einsetzen\">Erlass ({1})</button>",p.id,hasIt('pardon')):'',p.id)).join(''),S.penalties.some(p=>/Wdh|Sek|reps|sec|회|초/i.test(p.text))?'<p class="pnote">'+Tx("In mehreren Sätzen ist okay.")+'</p>':'');
   }
@@ -9645,7 +9675,7 @@ function viewQuests(){
   if(S.auto)hq+=autoCard();
   else hq+=sugOpen?sugHtml():'<button class="btn qadd" data-act="sug-toggle" aria-expanded="false">'+Tx("+ Quest hinzufügen")+'</button>';
   h+=hq;hq='';
-  h+=chalHtml();
+  if(!fNew)h+=chalHtml();
   h+=chCard();
   h+=defCard()+premCard();
   h+=weekHtml();
@@ -9682,7 +9712,7 @@ function viewArena(){
   if(profId){const pp=peers.find(x=>x.id===profId);if(pp)return viewProfile(pp);profId=null}
   const me=myCard(),pl=places();
   const shown=peers.filter(p=>showAll||isFriend(p));
-  let h=(online?chalHtml()+plInboxHtml():'')+viewDuels();
+  let h=(online?chalHtml():'')+viewDuels();
   if(online){
     h+='<section class="win"><div class="sub"><h2>'+(showAll?Tx("Spieler"):Tx("Freunde"))+'</h2></div>'+
       (shown.length?shown.map(p=>{const c=cleanCard(p);
@@ -10050,8 +10080,9 @@ document.addEventListener('click',e=>{
       const x=libL().find(y=>y.id===id);if(!x)return;
       if(modalOpen)nextModal();plShare(x.p,x.n);return}
     case 'pl-tofriend':plToFriend();return;
-    case 'pl-inbox':{const x=plInbox.find(y=>y.id===id);const pl=x&&planUnpack(x.code);if(!pl){toast(Tx("Der Code ist ungültig"));return}plInModal(planCode(x.code),pl);return}
-    case 'pl-inbox-del':{(async()=>{try{await sb.from('plan_shares').delete().eq('id',id)}catch(e){}plInbox=plInbox.filter(y=>y.id!==id);render()})();return}
+    case 'pl-inbox':{const x=plInbox.find(y=>y.id===id);const pl=x&&planUnpack(x.code);if(!pl){toast(Tx("Der Code ist ungültig"));return}plInModal(planCode(x.code),pl);if(plIn)plIn.inb=x.id;return}
+    case 'pl-inbox-del':plInGone(id);render();return;
+    case 'fp':{const w=b.closest('.fpk'),f=w&&w.previousElementSibling;if(!f)return;f.value=id;w.querySelectorAll('button').forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});return}
     case 'pl-send':{
       if(!plSh)return;
       const link=webBase()+'?plan='+plSh.code,txt=Tx("Mein Trainingsplan «{0}» aus Step Up: SOLO. Öffne den Link, um ihn anzusehen.",plSh.name);
@@ -10076,10 +10107,10 @@ document.addEventListener('click',e=>{
       const raw=(document.getElementById('pl-code')||{}).value||'',pl=planUnpack(raw);
       if(!pl){toast(Tx("Der Code ist ungültig"));return}
       plInModal(planCode(raw),pl);return}
-    case 'pl-in-use':{const pl=plIn&&plIn.pl;nextModal();if(pl)plUse(pl);return}
+    case 'pl-in-use':{const pl=plIn&&plIn.pl,ib=plIn&&plIn.inb,t0=S.tp;nextModal();if(pl){plUse(pl);if(ib&&S.tp!==t0){plInGone(ib);renderTabs()}}return}
     case 'pl-in-save':{
       if(!plIn)return;
-      if(libSave(plIn.pl.name,plIn.code)){plInDrop();nextModal();toast(Tx("In Meine Pläne gespeichert"));render()}
+      if(libSave(plIn.pl.name,plIn.code)){if(plIn.inb)plInGone(plIn.inb);plInDrop();nextModal();toast(Tx("In Meine Pläne gespeichert"));render()}
       return}
     case 'pl-in-close':plInDrop();nextModal();render();return;
     case 'pl-in-prem':nextModal();modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody('plan'):premModalBody('plan'),nobtn:true});return;
