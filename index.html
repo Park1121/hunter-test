@@ -2762,6 +2762,66 @@ a.pvb{display:grid;place-items:center;text-decoration:none}
 .wk7 i.dn{position:absolute;top:-8px;right:-7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#0b0b12;font:800 12px var(--f-b);box-shadow:0 0 0 3px var(--panel)}
 .okc{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok);font:800 21px var(--f-b)}
 #modal .sgain{margin:-4px 0 14px;font-weight:600;color:var(--dim)}
+/* ===== v148 Training: eigene Seiten ===== */
+.mp-i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.subp #hdr{display:none}
+.mp{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.mp.in{animation:mpIn .24s ease-out}
+@keyframes mpIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.mp.in{animation:none}}
+.mp-h{display:flex;align-items:center;gap:6px;min-height:48px;padding-top:4px}
+.mp-h h2{font-size:27px;margin:0}
+.mp-b{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center;border:0;background:none;color:var(--fg);flex:none}
+.mp-b .mp-i{width:26px;height:26px;stroke-width:2.1}
+.mp-s{display:block;margin-top:3px;font-size:14px;color:var(--dim)}
+.wkc>.sub{align-items:flex-start}
+.wkc .mp-pb{display:flex;align-items:center;gap:7px;padding:6px 14px 6px 11px}.wkc .mp-pb .mp-i{width:18px;height:18px}
+/* Kacheln */
+.mp-ts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mp-t{display:grid;justify-items:start;gap:14px;border:0;border-radius:22px;padding:16px 14px;background:var(--panel);color:var(--fg);text-align:left;min-width:0;transition:transform .15s}
+.mp-t:active,.mp-n:active,.mp-ib:active{transform:scale(.97)}
+.mp-t .mp-i{width:26px;height:26px;color:var(--sky)}
+.mp-t b{font:600 15px var(--f-b);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* Aktiver Plan */
+.mp-a{padding:20px}
+.mp-a .plon{margin:0}
+.mp-a h2{font-size:26px;margin:10px 0 4px;overflow-wrap:anywhere}
+.mp-m{margin:0;color:var(--dim);font-size:15px}
+.mp-w{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0 18px}
+.mp-w i{font:600 13px/34px var(--f-b);text-align:center;border-radius:11px;background:#ffffff0a;color:var(--dim)}
+.mp-w i.on{background:color-mix(in srgb,var(--sky) 22%,transparent);color:var(--fg)}
+.mp-ibs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:12px}
+.mp-ib{display:grid;justify-items:center;gap:7px;border:0;border-radius:16px;padding:13px 4px 11px;background:var(--panel2);color:var(--fg);font:500 13px var(--f-b);min-width:0;transition:transform .15s}
+.mp-ib span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-ib.del,.mp-ib.del .mp-i{color:var(--bad)}
+/* Weitere Plaene */
+.mp-l{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mp>.pl-l{margin:6px 4px -6px;font-size:14px}
+.mp-r{display:flex;align-items:center;background:var(--panel);border-radius:20px}
+.mp-rm{flex:1;min-width:0;border:0;background:none;color:var(--fg);text-align:left;padding:15px 4px 15px 18px}
+.mp-rm b{display:block;font:600 16.5px var(--f-b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-rm small{display:block;margin-top:3px;font-size:13.5px;color:var(--dim)}
+.mp-tr{flex:none;width:52px;height:52px;border:0;background:none;color:var(--dim);display:grid;place-items:center}
+.mp-tr:active{color:var(--bad)}
+.mp-go{width:100%;min-height:54px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px}
+#plnew .mp-go{margin-top:22px}.mp-g2{width:100%;margin-top:8px}
+.mp-e{color:var(--dim);text-align:center;margin:20px 0}
+/* Neuer Plan */
+.mp-n{display:flex;align-items:center;gap:18px;min-height:112px;padding:18px 20px;border:0;border-radius:26px;background:var(--panel);color:var(--fg);text-align:left;transition:transform .15s}
+.mp-n>i{flex:none;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:#ffffff0d;color:var(--sky)}
+.mp-n.top>i{background:var(--grad);color:#14141f}
+.mp-n .mp-i{width:28px;height:28px}
+.mp-n b{display:block;font:700 19px/1.2 var(--f-b)}.mp-n small{display:block;margin-top:4px;font-size:14.5px;line-height:1.35;color:var(--dim)}
+.mp-c{display:flex;gap:8px}.mp-c input{flex:1;min-width:0;border:0;border-radius:16px;background:var(--panel2);color:var(--fg);padding:14px 16px;font:500 16px var(--f-b)}
+.mp-o{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:16px;padding:16px 2px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);font:600 15.5px var(--f-b)}
+.mp-o i{font-style:normal;font-size:22px;line-height:1;color:var(--dim)}
+.tp-acts .mp-i{width:19px;height:19px;vertical-align:-4px}
+.mp-nm{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0 0}.mp-nm h2{margin:4px 0;min-width:0}.mp-nm .mp-tr{margin:-4px -14px -4px 0}
+button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
+.wkc .btn.mp-pb{background:var(--panel2);color:var(--fg)}
+.mp-ibs.four{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.four .mp-ib{display:flex;align-items:center;gap:10px;padding:14px;font-size:14.5px}
+.wkc>.sub{flex-wrap:nowrap}.wkc .mp-pb{flex:none}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2955,7 +3015,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v147-test';
+const APP_V='v148-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4767,10 +4827,10 @@ function setForm(){
 }
 function weekStrip0(){
   const t=tpIdxOf(dayKey()),done=new Set(weekLog().map(e=>tpIdxOf(e.d))),nt=trainDays();
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Wochenplan</div><h2>Diese Woche</h2></div><span class=\"qp\">{0} / {1} Einheiten</span></div><div class=\"bar ok\" style=\"margin-bottom:10px\"><i style=\"width:{2}%\"></i></div><div class=\"wk7\">{3}</div></section>",done.size,nt,nt?Math.min(100,done.size/nt*100):0,S.tp.days.map((d,i)=>{
+  return Tx("<section class=\"win\"><div class=\"sub\"><div><h2>Diese Woche</h2><small class=\"mp-s\">{0} von {1} Trainings</small></div>{4}</div><div class=\"bar ok\" style=\"margin-bottom:12px\"><i style=\"width:{2}%\"></i></div><div class=\"wk7\">{3}</div></section>",done.size,nt,nt?Math.min(100,done.size/nt*100):0,S.tp.days.map((d,i)=>{
      const tr=!!d.t,lab=tr?(FOC[d.f]?FOC[d.f].sh:String(d.n||Tx("Training")).slice(0,6)):Tx("Ruhe");
      return '<button type="button" class="'+(i===tpDay?'on':'')+(i===t?' today':'')+(tr?'':' rest')+'" data-act="tp-day" data-id="'+i+'" aria-pressed="'+(i===tpDay)+'" aria-label="'+wdL(i)+', '+(tr?esc(d.n):'Ruhetag')+(done.has(i)?Tx(", erledigt"):'')+'"><span class="d">'+wdS(i)+'</span>'+(tr?dayThumb(d,38):focThumb('rest',38,'beweglichkeit'))+'<span class="l">'+esc(lab)+'</span>'+(done.has(i)?'<i class="dn" aria-hidden="true">✓</i>':'')+'</button>';
-   }).join(''));
+   }).join(''),'<button type="button" class="btn ghost sm mp-pb" data-act="pm-pls">'+icn('list')+Tx("Meine Pläne")+'</button>');
 }
 function lastLine(e,L,noUp){
   if(!(L&&L.s&&L.s.length))return '';
@@ -4794,7 +4854,7 @@ function exEdit(x,i,n,e){
   return '<div class="tp-ed"><div class="steps'+(e.m==='min'||e.m==='km'?' one':'')+'">'+(e.m==='min'||e.m==='km'?'':stepHtml(Tx("Sätze"),x.id,'s',1,x.s))+stepHtml(unit,x.id,'r',stp,x.r)+'</div>'
     +'<div class="tp-acts"><button type="button" class="btn ghost sm" data-act="tp-mv" data-id="'+x.id+'|-1"'+(i===0?' disabled':'')+' aria-label="'+Tx("Nach oben")+'">↑</button><button type="button" class="btn ghost sm" data-act="tp-mv" data-id="'+x.id+'|1"'+(i===n-1?' disabled':'')+' aria-label="'+Tx("Nach unten")+'">↓</button><button type="button" class="btn ghost sm" data-act="tp-rep" data-id="'+x.id+'">'+Tx("Ersetzen")+'</button>'
     +(String(e.id).indexOf('c_')===0?'<button type="button" class="btn ghost sm" data-act="cx-ed" data-id="'+esc(e.id)+'">'+Tx("Übung bearbeiten")+'</button>':'')
-    +'<button type="button" class="btn sm '+(ar?'bad':'ghost')+'" data-act="tp-del" data-id="'+x.id+'">'+(ar?Tx("Sicher? Entfernen"):Tx("Entfernen"))+'</button></div></div>';
+    +'<button type="button" class="btn sm '+(ar?'bad':'ghost')+'" data-act="tp-del" data-id="'+x.id+'" aria-label="'+Tx("Entfernen")+'">'+icn('trash')+(ar?Tx("Sicher?"):'')+'</button></div></div>';
 }
 function exRow(x,i,n){
   const e=exOf(x.e);if(!e)return '';
@@ -4941,7 +5001,7 @@ function plReady(){
   S.ses=null;sesOn=false;sesRender();return true;
 }
 function plShow(){
-  S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;plsOpen=false;plV=false;tpEdit=false;tpOpenEx=null;tpFocus=false;tab='plan';tpDay=tpIdxOf(dayKey());if(!(tpDay>=0&&tpDay<7))tpDay=0;
+  S.tpHide=false;tpd=null;tpArm=null;subReset();tpEdit=false;tpOpenEx=null;tpFocus=false;tab='plan';tpDay=tpIdxOf(dayKey());if(!(tpDay>=0&&tpDay<7))tpDay=0;
   syncTraining();save();render();setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),40);
 }
 function plUse(pl){
@@ -5007,9 +5067,9 @@ function plView(id){
   plSync();
   const x=libL().find(y=>y.id===id);if(!x)return;
   const pl=planUnpack(x.p),on=!!(S.tp&&S.tp.lid===id);
-  let b=pl?'<p class="dim" style="margin-bottom:10px">'+(on?'<span class="plon">'+Tx("Aktiv")+'</span> ':'')+plMeta(x,pl)+'</p>'+planBody(pl.days,pl.cx,x.ow?Object.assign({},x.st||pl.set,{own:1}):x.st||pl.set):'<p class="dim">'+Tx("Dieser Plan ist beschädigt")+'</p>';
+  let b=pl?'<p class="dim" style="margin-bottom:10px">'+(on?'<span class="plon">'+Tx("Aktiver Plan")+'</span> ':'')+plMeta(x,pl)+'</p>'+planBody(pl.days,pl.cx,x.ow?Object.assign({},x.st||pl.set,{own:1}):x.st||pl.set):'<p class="dim">'+Tx("Dieser Plan ist beschädigt")+'</p>';
   b+='<div id="plvA">'+(pl?'<button type="button" class="btn ok pvb" data-act="'+(on?'pl-edit':'pl-act')+'" data-id="'+esc(id)+'">'+(on?Tx("Bearbeiten"):Tx("Diesen Plan verwenden"))+'</button>'+(on?'':'<button type="button" class="btn ghost pvb" data-act="pl-edit" data-id="'+esc(id)+'">'+Tx("Verwenden und bearbeiten")+'</button>'):'')
-    +'<div class="pv3">'+(pl?'<button type="button" data-act="pl-ren" data-id="'+esc(id)+'">'+Tx("Umbenennen")+'</button><button type="button" data-act="pl-share" data-id="'+esc(id)+'">'+Tx("Teilen")+'</button>':'')+'<button type="button" class="del" data-act="pl-del" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button></div>';
+    +'<div class="mp-ibs">'+(pl?mpIb('pl-ren',id,'pen',Tx("Umbenennen"))+mpIb('pl-share',id,'share',Tx("Teilen")):'')+mpIb('pl-del',id,'trash',Tx("Löschen"),'del')+'</div><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button></div>';
   sheet({title:x.n,nobtn:true,body:b});
 }
 /* Plan ganz weg: kein Training, keine Ruhetage. Verlauf, Gewichte und Rekorde bleiben */
@@ -5019,7 +5079,7 @@ function plOff(del){
   if(del&&id)S.lib=libL().filter(y=>y.id!==id);
   if(S.mt){const h=S.hist[S.mt.k];if(h)h.x=1;S.mt=null}
   S.quests=S.quests.filter(q=>q.type!=='gym'||q.done);
-  tpArm=null;tpd=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpEdit=false;plsOpen=false;
+  tpArm=null;tpd=null;subReset();tpOpenEx=null;tpFocus=false;tpEdit=false;
   save();dayCheck();return true;
 }
 function plOffAsk(){
@@ -5029,8 +5089,9 @@ function plOffAsk(){
     +'<button type="button" class="btn ghost pvb" data-act="modal-ok">'+Tx("Zurück")+'</button>'});
 }
 function plDelAsk(id){
-  const el=document.getElementById('plvA');if(!el)return;
-  const on=S.tp&&S.tp.lid===id;
+  const el=document.getElementById('plvA'),on=S.tp&&S.tp.lid===id;
+  if(!el||!modalOpen){const x=libL().find(y=>y.id===id);if(!x)return;
+    sheet({title:Tx("Diesen Plan wirklich löschen?"),nobtn:true,body:'<p class="pvq"><b>'+esc(x.n)+'</b><small>'+Tx("Gewichte und Verlauf bleiben.")+'</small></p><div class="btnrow"><button type="button" class="btn ghost" data-act="modal-ok">'+Tx("Zurück")+'</button><button type="button" class="btn bad" data-act="pl-del-go" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div>'});return}
   el.innerHTML='<p class="pvq">'+Tx("Diesen Plan wirklich löschen?")+'<small>'+(on?Tx("Es ist dein aktiver Plan. Danach hast du kein Training und keine Ruhetage mehr. Gewichte und Verlauf bleiben."):Tx("Gewichte und Verlauf bleiben."))+'</small></p><div class="btnrow"><button type="button" class="btn ghost" data-act="pl-view" data-id="'+esc(id)+'">'+Tx("Zurück")+'</button><button type="button" class="btn bad" data-act="pl-del-go" data-id="'+esc(id)+'">'+Tx("Löschen")+'</button></div>';
   el.scrollIntoView({block:'nearest'});
 }
@@ -5155,7 +5216,7 @@ function dayEditor(){
   if(ed){
     h+='<button type="button" class="btn ok pvb" data-act="tp-add"'+(d.ex.length>=10?' disabled':'')+'>+ '+Tx("Übung hinzufügen")+'</button>';
     if(d.ex.length>=10)h+='<p class="dim" style="font-size:13px;margin-top:6px">'+Tx("Höchstens 10 Übungen pro Tag")+'</p>';
-    h+='<div class="pl-l">'+Tx("Ganzer Tag")+'</div><div class="pch-l">'+ch('tp-focus-open',Tx("Anderes Training wählen"),Tx("Ersetzt die Übungen von diesem Tag"))+ch('dc-open',Tx("Auf andere Tage kopieren"),Tx("Gleiches Training zum Beispiel auch am Freitag"))+ch('dl-save-open',Tx("Als Vorlage merken"),Tx("Dann kannst du es an jedem Tag auswählen"))+ch('tp-kind',tpArm==='rest'?Tx("Nochmal tippen zum Bestätigen"):Tx("Ruhetag daraus machen"),Tx("An diesem Tag kein Training"),'rest')+'</div>';
+    h+='<div class="pl-l">'+Tx("Ganzer Tag")+'</div><div class="mp-ibs four">'+mpIb('tp-focus-open','','swap',Tx("Austauschen"))+mpIb('dc-open','','copy',Tx("Kopieren"))+mpIb('dl-save-open','','mark',Tx("Als Vorlage"))+mpIb('tp-kind','rest','moon',tpArm==='rest'?Tx("Sicher?"):Tx("Ruhetag"),tpArm==='rest'?'del':'')+'</div>';
   }
   return h+'</section>';
 }
@@ -5289,9 +5350,6 @@ function pkPost(el){
 /* ---------- v51: leerer Plan, Plan- und Tagesleiste ---------- */
 function blankPlan(){const set=tpDefaults();return {v:1,set:set,days:[0,1,2,3,4,5,6].map(()=>restDay()),at:dayKey(),blank:1}}
 let libOpen=false,muOpen=false,recV=false,plV=false;
-function planBarHtml2(){
-  return '';
-}
 function recBestOf(r){const o=S.pr&&S.pr[r.k];return o&&o.b>0?o.b:0}
 function recRow(k,img,nm,val,sub,cam){
   return '<button type="button" class="pmr rcr" data-act="rec-p" data-id="'+esc(k)+'">'+(img||'')+'<span><b>'+esc(nm)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="rcv'+(val?'':' none')+'">'+(val?esc(val):Tx("Eintragen"))+(cam?'<em class="cmk" title="'+Tx("Kamera-geprüft")+'">✓</em>':'')+'</span></button>';
@@ -5425,38 +5483,70 @@ async function camStart(id,onDone){
     $('#cm-f').style.display='none';
   }
 }
-function plansBody(){
-  const ch=(act,ti,su,at)=>'<button type="button" class="pch" data-act="'+act+'"'+(at||'')+'><span><b>'+ti+'</b><small>'+su+'</small></span><i aria-hidden="true">›</i></button>';
-  if(tpSetOpen)return '<div class="pmx" id="plnew"><button type="button" class="plback" data-act="tp-setopen">‹ '+Tx("Zurück")+'</button><h3 class="plh3">'+Tx("Plan erstellen lassen")+'</h3><p class="dim plh">'+(tpKnown?Tx("Deine letzten Angaben sind schon ausgewählt."):Tx("Sag kurz, wie du trainieren willst."))+'</p>'+setForm()+'<button type="button" class="btn ok pvb" data-act="tp-gen">'+Tx("Vorschlag ansehen")+'</button></div>';
-  const L=libL().slice(),act=S.tp&&S.tp.lid;L.sort((a,b)=>(b.id===act)-(a.id===act));
-  let h='<div class="pmx">';
-  if(L.length)h+='<div class="pch-l">'+L.map(x=>{const pl=planUnpack(x.p),on=x.id===act;
-    return ch('pl-view',esc(x.n)+(on?' <em class="plon">'+Tx("Aktiv")+'</em>':''),pl?plMeta(x,pl):Tx("Beschädigt"),' data-id="'+esc(x.id)+'"')}).join('')+'</div>';
-  h+='<div class="pl-l">'+Tx("Neuer Plan")+'</div><div class="pch-l">'+ch('tp-setopen',Tx("Plan erstellen lassen"),Tx("Ort, Tage und Zeit wählen, fertig"))+ch('pb-blank',Tx("Selbst erstellen"),Tx("Du wählst für jeden Tag die Übungen"))+ch('pm-pl',Tx("Plan von einem Freund"),Tx("Code oder Link einfügen"),' aria-expanded="'+plV+'"')+'</div>';
-  if(plV)h+='<div class="acts" style="margin-top:10px"><input type="text" id="pl-code" maxlength="12000" placeholder="'+esc(Tx("Code oder Link einfügen"))+'" autocomplete="off" aria-label="'+esc(Tx("Code oder Link einfügen"))+'"><button type="button" class="btn ok" data-act="pl-paste">'+Tx("Ansehen")+'</button></div>';
-  if(S.tp)h+='<button type="button" class="btn ghost ploff" data-act="tp-offq">'+Tx("Trainingsplan entfernen")+'</button>';
-  return h+'</div>';
+/* ---------- v148: Training aufgeraeumt ----------
+   Hauptseite = Woche + heute. Plaene, Fortschritt, Muskeln, Rekorde haben je eine eigene Seite mit Zurueck-Pfeil */
+const ICN={
+  trash:'<path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/>',pen:'<path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19z"/>',
+  share:'<path d="M12 15V3.500M8 7l4-3.500L16 7M6 11H5v9.500h14V11h-1"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  spark:'<path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',chart:'<path d="M4 19V13M10 19V9M16 19v-7M21 5l-6 4-4-3-7 5"/>',
+  body:'<circle cx="12" cy="5" r="2.200"/><path d="M5 9.500l4-.5h6l4 .5M9 9l.6 6L8.500 21M15 9l-.6 6 1.100 6M9.600 15h4.800"/>',
+  cup:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 5.500H4.500C4.500 9 6 10.500 8.300 10.700M16 5.500h3.500c0 3.500-1.500 5-3.800 5.200M12 14v4M8.500 20.500h7M10 18h4v2.500h-4z"/>',
+  swap:'<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',copy:'<rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6A2 2 0 0 0 13.500 4H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/>',
+  mark:'<path d="M7 4h10v16.500l-5-4-5 4z"/>',moon:'<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>'
+};
+const icn=k=>'<svg class="mp-i" viewBox="0 0 24 24" aria-hidden="true">'+ICN[k]+'</svg>';
+let plNew=false,plRet='',plY=0,plAn=false;
+const plSub=()=>tpSetOpen?'form':plNew?'new':plsOpen?'plans':recV?'rec':libOpen?'train':muOpen?'mus':'';
+function subReset(){tpSetOpen=plNew=plsOpen=recV=libOpen=muOpen=plV=false;plRet=''}
+/* Unterseite oeffnen oder schliessen, Hauptseite merkt sich die Stelle */
+function subGo(fn){
+  const was=plSub(),y=window.scrollY;fn();if(!was)plY=y;plAn=true;render();plAn=false;
+  window.scrollTo(0,plSub()?0:plY);
 }
-function planManage(){
-  plSync();const ac=plActive();
-  const row=(act,nm,meta,open)=>'<button type="button" class="pmr" data-act="'+act+'" aria-expanded="'+open+'"><span><b>'+nm+'</b><small>'+meta+'</small></span><i aria-hidden="true" class="chv"></i></button>';
-  let h='<section class="win" id="pllib">';
-  h+=row('pm-pls',Tx("Meine Pläne"),ac?Tx("Aktiv: {0}",esc(ac.n)):Tx("Ansehen, wechseln, neu erstellen"),plsOpen);
-  if(plsOpen)h+=plansBody();
-  h+=row('pm-rec',Tx("Rekorde"),Tx("Deine Bestwerte und Duelle"),recV);
-  if(recV)h+='<div class="pmx pmv">'+viewRec()+'</div>';
-  h+=row('pb-lib',Tx("Fortschritt"),Tx("Deine Wochen und Steigerungen"),libOpen);
-  if(libOpen)h+='<div class="pmx pmv">'+viewTrain()+'</div>';
-  h+=row('pm-mu',Tx("Muskeln"),Tx("Was du trainierst und was zu kurz kommt"),muOpen);
-  if(muOpen)h+='<div class="pmx pmv">'+viewMuskel()+'</div>';
-
-  return h+'</section>';
+function subBack(){
+  subGo(()=>{
+    if(tpSetOpen){tpSetOpen=false;tpd=null;save();if(plRet){tab=plRet;plRet=''}}
+    else if(plNew){plNew=false;plV=false}
+    else subReset();
+  });
 }
-function weekStrip(){
-  let h=weekStrip0().replace('<section class="win">','<section class="win wkc">');
-  try{const j=h.lastIndexOf('</section>');if(j>0)h=h.slice(0,j)+planBarHtml2()+h.slice(j)}catch(e){}
-  return h;
+const mpIb=(act,id,ic,t,c)=>'<button type="button" class="mp-ib'+(c?' '+c:'')+'" data-act="'+act+'"'+(id?' data-id="'+esc(id)+'"':'')+'>'+icn(ic)+'<span>'+t+'</span></button>';
+function plansPage(){
+  plSync();const L=libL(),ac=plActive(),oth=L.filter(x=>x!==ac);
+  let h='';
+  if(S.tp){
+    const pl=ac&&planUnpack(ac.p),n=trainDays();
+    h+='<section class="win mp-a"><span class="plon">'+Tx("Aktiver Plan")+'</span><div class="mp-nm"><h2>'+esc(ac?ac.n:S.tp.nm||Tx("Mein Plan"))+'</h2>'+(ac?'<button type="button" class="mp-tr" data-act="pl-ren" data-id="'+esc(ac.id)+'" aria-label="'+Tx("Umbenennen")+'">'+icn('pen')+'</button>':'')+'</div><p class="mp-m">'+(pl?plMeta(ac,pl):n?Tx("{0} Trainingstage",n):Tx("Noch kein Training"))+'</p>'
+      +'<button type="button" class="mp-w"'+(ac?' data-act="pl-view" data-id="'+esc(ac.id)+'"':' disabled')+' aria-label="'+Tx("Plan ansehen")+'">'+S.tp.days.map((d,i)=>'<i class="'+(isTrain(d)?'on':'')+'">'+wdS(i)+'</i>').join('')+'</button>'
+      +'<div class="mp-ibs">'+(ac?mpIb('pl-edit',ac.id,'list',Tx("Bearbeiten"))+mpIb('pl-share',ac.id,'share',Tx("Teilen")):'')+mpIb('tp-offq','','trash',Tx("Entfernen"),'del')+'</div></section>';
+  }
+  if(oth.length)h+='<div class="pl-l">'+(S.tp?Tx("Weitere Pläne"):Tx("Gespeichert"))+'</div><div class="mp-l">'+oth.map(x=>{const pl=planUnpack(x.p);
+    return '<div class="mp-r"><button type="button" class="mp-rm" data-act="pl-view" data-id="'+esc(x.id)+'"><b>'+esc(x.n)+'</b><small>'+(pl?plMeta(x,pl):Tx("Beschädigt"))+'</small></button><button type="button" class="mp-tr" data-act="pl-del" data-id="'+esc(x.id)+'" aria-label="'+esc(Tx("{0} löschen",x.n))+'">'+icn('trash')+'</button></div>'}).join('')+'</div>';
+  if(!h)h='<p class="mp-e">'+Tx("Du hast noch keinen Plan.")+'</p>';
+  return h+'<button type="button" class="btn ok mp-go" data-act="pl-new">'+icn('plus')+Tx("Neuer Plan")+'</button>';
 }
+function newPage(){
+  const r=(act,ic,t,d,x)=>'<button type="button" class="mp-n'+(x?' top':'')+'" data-act="'+act+'"'+(act==='pm-pl'?' aria-expanded="'+plV+'"':'')+'><i>'+icn(ic)+'</i><span><b>'+t+'</b><small>'+d+'</small></span></button>';
+  return '<div class="mp-l">'+r('tp-setopen','spark',Tx("Erstellen lassen"),Tx("Ein paar Angaben, dann steht dein Plan"),1)+r('pb-blank','pen',Tx("Selbst zusammenstellen"),Tx("Du wählst für jeden Tag die Übungen"))+r('pm-pl','link',Tx("Von einem Freund"),Tx("Code oder Link einfügen"))
+    +(plV?'<div class="mp-c"><input type="text" id="pl-code" maxlength="12000" placeholder="'+esc(Tx("Code oder Link einfügen"))+'" autocomplete="off" aria-label="'+esc(Tx("Code oder Link einfügen"))+'"><button type="button" class="btn ok" data-act="pl-paste">'+Tx("Ansehen")+'</button></div>':'')+'</div>';
+}
+function subView(v){
+  const T={form:plRet?Tx("Deine Angaben"):Tx("Plan erstellen"),new:Tx("Neuer Plan"),plans:Tx("Meine Pläne"),rec:Tx("Rekorde"),train:Tx("Fortschritt"),mus:Tx("Muskeln")};
+  let b='';
+  if(v==='form')b='<section class="win" id="plnew">'+setForm()+(plRet?'<button type="button" class="btn ok mp-go" data-act="sub-back">'+Tx("Fertig")+'</button><button type="button" class="btn ghost mp-g2" data-act="tp-gen">'+Tx("Plan daraus erstellen")+'</button>':'<button type="button" class="btn ok mp-go" data-act="tp-gen">'+Tx("Vorschlag ansehen")+'</button>')+'</section>';
+  else if(v==='new')b=newPage();
+  else if(v==='plans')b=plansPage();
+  else b='<section class="win"><div class="pmx pmv">'+(v==='rec'?viewRec():v==='train'?viewTrain():viewMuskel())+'</div></section>';
+  return '<div class="mp'+(plAn?' in':'')+'" id="pllib"><div class="mp-h"><button type="button" class="mp-b" data-act="sub-back" aria-label="'+Tx("Zurück")+'">'+icn('back')+'</button><h2>'+T[v]+'</h2></div>'+b+'</div>';
+}
+/* Auswertung: drei Kacheln, jede oeffnet ihre Seite */
+function progTiles(){
+  const t=(act,ic,n)=>'<button type="button" class="mp-t" data-act="'+act+'">'+icn(ic)+'<b>'+n+'</b></button>';
+  return '<div class="mp-ts">'+t('pb-lib','chart',Tx("Fortschritt"))+t('pm-mu','body',Tx("Muskeln"))+t('pm-rec','cup',Tx("Rekorde"))+'</div>';
+}
+function weekStrip(){return weekStrip0().replace('<section class="win">','<section class="win wkc">')}
 function doBlank(){
   if(S.tp&&S.tp.days&&!S.tp.days.some(isTrain)){plShow();return}
   if(!plReady())return;
@@ -5579,8 +5669,9 @@ function rmOpen(kind,id){
 }
 function viewPlan(){
   if(!premOn())return lockView('plan');
-  if(!S.tp)return planIntro0()+(tpSetOpen?'':planManage());
-  return weekStrip()+dayCard()+planManage()+'<p class="pfoot">'+HEALTH+'</p>';
+  const v=plSub();if(v)return subView(v);
+  if(!S.tp)return planIntro0()+progTiles();
+  return weekStrip()+dayCard()+progTiles()+'<p class="pfoot">'+HEALTH+'</p>';
 }
 
 /* ---------- Übungswahl ---------- */
@@ -7777,10 +7868,9 @@ function weekHtml(){
 /* Trainingsplan aus den Angaben */
 function planIntro0(){
   const d=tpDraft(),btn=(a,c,t,x)=>'<button type="button" class="btn '+c+'" data-act="'+a+'"'+(x||'')+'>'+t+'</button>';
-  let h='<section class="win" id="plintro"><div class="sub"><div><div class="lbl">'+Tx("Trainingsplan")+'</div><h2>'+(tpSetOpen?Tx("Deine Angaben"):Tx("Vorschlag vom System"))+'</h2></div>'+(tpSetOpen?btn('tp-setopen','ghost sm',Tx("Schließen")):'')+'</div>';
-  if(tpSetOpen)return h+setForm()+'<div class="acts" style="margin-top:16px">'+btn('tp-gen','ok',Tx("Mit diesen Angaben erstellen"),' style="width:100%"')+'</div></section>';
+  let h='<section class="win" id="plintro"><div class="sub"><div><div class="lbl">'+Tx("Trainingsplan")+'</div><h2>'+Tx("Vorschlag vom System")+'</h2></div></div>';
   const chips=[d.place==='gym'?Tx("Studio"):Tx("Zu Hause"),d.days+Tx(" Tage pro Woche"),d.time+Tx(" Min. pro Einheit"),({anf:Tx("Anfänger"),mid:Tx("Fortgeschritten"),adv:Tx("Erfahren")})[d.level]||'',SPLITS[d.split].n,Tx("Fokus: ")+FOCN[d.foc||'bal'][0]].filter(Boolean);
-  return h+'<p style="margin-bottom:8px">'+(S.prof?Tx("Aus deinen Angaben. Danach kannst du jede Übung tauschen und Tage verschieben."):Tx("Du hast noch nichts angegeben. Tippe auf „Anpassen“, dann passt der Plan besser zu dir."))+'</p><div class="chips" style="margin-bottom:12px">'+chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div><div class="acts">'+btn('tp-quick','ok',Tx("Plan erstellen"))+btn('tp-setopen','ghost',Tx("Anpassen"))+'</div></section>';
+  return h+'<p style="margin-bottom:8px">'+(S.prof?Tx("Aus deinen Angaben. Danach kannst du jede Übung tauschen und Tage verschieben."):Tx("Du hast noch nichts angegeben. Tippe auf „Anpassen“, dann passt der Plan besser zu dir."))+'</p><div class="chips" style="margin-bottom:12px">'+chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div><div class="acts">'+btn('tp-quick','ok',Tx("Plan erstellen"))+btn('tp-setopen','ghost',Tx("Anpassen"))+'</div><button type="button" class="mp-o" data-act="'+(libL().length?'pm-pls':'pl-new')+'"><span>'+(libL().length?Tx("Meine Pläne ({0})",libL().length):Tx("Selbst erstellen oder Plan einfügen"))+'</span><i aria-hidden="true">›</i></button></section>';
 }
 
 /* ---------- v23: Dungeon-Lauf, Energie, Gefährten-Extras ---------- */
@@ -9660,7 +9750,7 @@ function render(){
   if(!tabUnl(tab))tab=isUnl('fight')&&grpOf(tab)==='fight'?'dungeon':grpOf(tab)==='hero'?'status':'quests';
   if(S.started&&checkAch())save();
   gearNoteCheck();
-  document.body.dataset.tab=tab;
+  document.body.dataset.tab=tab;document.body.classList.toggle('subp',tab==='plan'&&premOn()&&!!plSub());
   renderHdr();renderTabs();renderWarn();
   const m=document.getElementById('main');
   const seg=subSeg();
@@ -9725,7 +9815,7 @@ document.addEventListener('click',e=>{
       pv.restore().then(r=>{if(r&&r.entitled){billApply(r);nextModal();render();toast(Tx("Käufe wiederhergestellt"))}else toast(Tx("Keine Käufe gefunden"))}).catch(()=>toast(Tx("Das hat nicht geklappt")));return}
     case 'prem-beta':{if(id==='pro')premBuy();else if(id==='free'){premSet({m:'free',used:(S.prem&&S.prem.used)||0});S.betaLock=1;try{syncTraining()}catch(e){}save()}else{premSet({m:'free',used:0});S.betaLock=1;try{syncTraining()}catch(e){}save()}render();return}
     case 'onb-start':ob=obNew(true);obRender();return;
-    case 'prof-edit':{tab='plan';plsOpen=true;tpSetOpen=true;tpMore=false;tpKnown=true;tpd=null;render();const e=document.getElementById('plnew')||document.getElementById('plintro');if(e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.scrollY-70));return}
+    case 'prof-edit':subGo(()=>{const r=tab;subReset();plRet=r;tab='plan';tpSetOpen=true;tpMore=false;tpKnown=true;tpd=null});return;
     case 'onb-later':S.onbSkip=true;save();break;
     case 'terms-ok':S.terms={v:TERMS_V,at:dayKey()};save();nextModal();render();return;
     case 'ob-next':obNext();return;
@@ -9814,7 +9904,7 @@ document.addEventListener('click',e=>{
     case 'rep-open':repOpen();return;
     case 'rep-close':repClose();return;
     case 'rep-print':{try{window.print()}catch(e){toast(Tx("Drucken ist hier nicht möglich"))}return}
-    case 'tab':case 'sub':if(!tabUnl(id)){unlInfo(TAB_F[id]);return}jump=tabDot(id)||null;if(id==='plan'&&tab!=='plan'&&S.tp)tpDay=Math.max(0,tpIdxOf(dayKey()));tab=id;tpEdit=false;form=null;profId=null;if(id==='status'&&S.free>0)stSub='ueber';if(id==='arena'){arenaSince=S.duelSeen||0;markSeen()}break;
+    case 'tab':case 'sub':if(!tabUnl(id)){unlInfo(TAB_F[id]);return}subReset();jump=tabDot(id)||null;if(id==='plan'&&tab!=='plan'&&S.tp)tpDay=Math.max(0,tpIdxOf(dayKey()));tab=id;tpEdit=false;form=null;profId=null;if(id==='status'&&S.free>0)stSub='ueber';if(id==='arena'){arenaSince=S.duelSeen||0;markSeen()}break;
     case 'sw':{
       if(sw&&sw.key===id){
         const sec=(Date.now()-sw.t0)/1000,k=b.dataset.u;sw=null;
@@ -10113,11 +10203,13 @@ document.addEventListener('click',e=>{
       const n=dcSel.length;dcSel=[];
       nextModal();syncTraining();save();toast(n===1?Tx("Tag kopiert"):Tx("Tag kopiert nach {0} Tagen",n));break}
     case 'pb-blank':doBlank();return;
-    case 'pb-lib':libOpen=!libOpen;render();return;
-    case 'pm-mu':muOpen=!muOpen;render();return;
-    case 'pm-pls':plsOpen=!plsOpen;render();return;
-    case 'pm-rec':recV=!recV;render();return;
-    case 'pm-pl':plV=!plV;render();return;
+    case 'pb-lib':subGo(()=>{const o=libOpen;subReset();libOpen=!o});return;
+    case 'pm-mu':subGo(()=>{const o=muOpen;subReset();muOpen=!o});return;
+    case 'pm-pls':subGo(()=>{const o=plsOpen;subReset();plsOpen=!o});return;
+    case 'pm-rec':subGo(()=>{const o=recV;subReset();recV=!o});return;
+    case 'pm-pl':plV=!plV;render();{const e=document.getElementById('pl-code');if(e)e.focus()}return;
+    case 'pl-new':subGo(()=>{plNew=!plNew;plV=false});return;
+    case 'sub-back':subBack();return;
     case 'rec-p':recPOpen(id);return;
     case 'cam-go':{document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());camStart(id,v=>{const r=setRecord(id,v);if(r){S.pr[id].cam=1;save();toast(r.best||r.first?Tx("Neuer Bestwert!"):Tx("Werte gespeichert"));placeNote([r]);offerRetarget([id])}render()});return}
     case 'rt-new':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(rtNew,50);return;
@@ -10199,7 +10291,7 @@ document.addEventListener('click',e=>{
     case 'tps-mg':{if(!MG[id])break;const m=(tpDraft().mg||[]).slice(),i=m.indexOf(id);if(i>=0)m.splice(i,1);else{if(m.length>=2)m.shift();m.push(id)}tpChg({foc:'mus',mg:m});break}
     case 'tps-var':{const d=tpDraft(),sv=SPLITS[d.split]||SPLITS.fb;d.vr=sv.vs&&sv.vs[Number(id)]?Number(id):0;break}
     case 'tps-split':{const d=tpDraft();if(!SPLITS[id])break;d.split=id;d.vr=recVar(d);break}
-    case 'tp-setopen':tpSetOpen=!tpSetOpen;tpMore=false;if(tpSetOpen)tpKnown=!!S.prof;tpd=null;render();save();{const e=document.getElementById(tpSetOpen?'plnew':'pllib')||document.getElementById('plintro');if(e)window.scrollBy(0,e.getBoundingClientRect().top-70)}return;
+    case 'tp-setopen':if(tpSetOpen){subBack();return}subGo(()=>{tpSetOpen=true;tpMore=false;tpKnown=!!S.prof;tpd=null;save()});return;
     case 'tp-gen':plAuto();return;
     case 'pl-take':plTake();return;
     case 'help':{const hp=HELP[id];if(hp)modal({title:hp[0],body:'<p>'+esc(hp[1])+'</p>',btn:Tx("Verstanden")});return}
