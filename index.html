@@ -397,23 +397,15 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:60
 .ob-foot .btn.ghost{flex:0 0 auto;padding:7px 12px;font-size:15px;letter-spacing:.03em}
 .ob-foot .btn[disabled]{opacity:.4}
 .ob-t{margin:4px 0 6px;font-family:var(--f-d);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase}
-.ob-lead{font-size:16.5px;line-height:1.5}
 .ob-sub{color:var(--dim);font-size:14.5px;margin:0 0 16px}
 .ob-note{color:var(--dim);font-size:13px;line-height:1.4;margin-top:8px}
 .seg button{min-height:40px}
 .plbare>div:first-child{margin-top:0!important;border-top:0!important;padding-top:0!important}
 #pllib .acts input[type=text],.plbare .acts input[type=text]{flex:1 1 160px;min-width:0}
-.ob-agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:#ffffff08;cursor:pointer;font-size:14px;line-height:1.4}
-.ob-agree input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0}
-.ob-agree a{color:var(--glow)}
 .ob-grp{margin-top:20px}
 .ob-grp>.lbl{display:block;margin-bottom:8px;font-size:13px}
 .ob-sc{margin:0 0 16px;border-radius:16px}
 .ob-sc::after{background:linear-gradient(transparent 45%,var(--bg))!important}
-.ob-feat{display:grid;gap:14px;margin:20px 0 14px}
-.ob-feat .of{display:flex;gap:14px;align-items:flex-start}
-.ob-feat .of b{display:block;font-family:var(--f-d);font-size:19px;letter-spacing:.04em;line-height:1.15}
-.ob-feat .of small{display:block;color:var(--dim);font-size:13.5px;line-height:1.4;margin-top:2px}
 .oc-list{display:grid;gap:8px}
 .oc-list.two{grid-template-columns:1fr 1fr}
 .oc{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;padding:10px 14px;background:#0b1233b3;border:1px solid var(--line2);border-radius:14px;transition:border-color .15s,background .15s}
@@ -424,19 +416,11 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:60
 .oc.on::after{content:"✓";margin-left:auto;padding-left:8px;color:var(--glow);font-weight:700;font-size:18px}
 #onb .pick button{min-height:42px;font-size:17px;padding:6px 14px}
 #onb .pick.cls{gap:8px}
-.ob-file{display:block;background:#08122c;border:1px solid #2b6bff66;padding:8px 10px;width:100%;border-radius:8px}
 #onb input[type=text],#onb input[type=number],#modal input[type=number]{background:#08122c;border:1px solid #2b6bff66;border-radius:8px;padding:10px 12px;font-size:16px;color:var(--fg);width:100%}
 .tst{margin-top:12px}
 .tst .th{display:flex;align-items:center;gap:8px;font-family:var(--f-d);font-weight:700;font-size:18px;letter-spacing:.04em;color:var(--fg)}
 .tst small{font-weight:400;font-size:12.5px;line-height:1.35;color:var(--dim)}
 #modal .tst{text-align:left}
-.ob-plan{display:grid}
-.obq{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
-.obq:first-child{border-top:0}
-.obq img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#0b1233;flex:none}
-.obq span:nth-child(2){flex:1;min-width:0}
-.obq b{display:block;font-family:var(--f-d);font-size:19px;letter-spacing:.03em;line-height:1.15}
-.obq small{color:var(--dim);font-size:13px}
 /* Rahmen */
 .fr{position:relative;display:inline-block;flex:none;width:var(--w);height:var(--w);margin:0 calc((var(--h) - var(--w))/2 + 7px)}
 .fr>.avatar{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:10px}
@@ -483,7 +467,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:60
 .gbanner.sm{height:112px}
 .win.gym.rest .gbanner{height:124px;margin-bottom:10px}
 .win.gym.rest .gx{margin:0 0 8px}
-.scene.ob-sc2{aspect-ratio:21/9;margin:0 0 14px}
 .scene.vbn{margin:0 0 12px;border-radius:15px;aspect-ratio:21/9}
 .gbanner .gcap .gs{opacity:.92}
 .exbig{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line2);margin:0 0 10px;background:#070b1d}
@@ -595,7 +578,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:60
 .ach .qp{flex:none;font-size:12.5px;white-space:nowrap}
 #modal .ach{border-top:0;padding:6px 0}
 #modal .ach .am small{text-align:left}
-.win.vio .ob-feat{margin-top:6px}
 input[type=time]{color-scheme:dark;font-size:16px}
 
 /* v19 */
@@ -1176,71 +1158,13 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
 #onb .ob-foot .btn.ob-go[disabled]{background:#8a90a0;color:#1b2030;opacity:1;box-shadow:none}
 .ob-link{background:none;border:0;color:var(--dim);font-size:15px;padding:8px;text-align:center}
 #onb .oc{min-height:64px;border-radius:18px}
-.ob-mgi{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
 .drum{position:relative;height:192px;margin:34px 0 26px}
-.drum2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dsel{position:absolute;left:0;right:0;top:64px;height:64px;border:1px solid #ffffff40;border-radius:16px;pointer-events:none;background:#ffffff08}
 .dsc{height:192px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 .dsc::-webkit-scrollbar{display:none}
-.dpad{height:64px}
 .dit{height:64px;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:36px;font-weight:700;color:#ffffff59;scroll-snap-align:center;cursor:pointer}
 .dit.on{color:#fff}
-.ob-unit{display:flex;align-items:center;justify-content:center;gap:14px;font-size:18px;color:var(--dim)}
-.ob-unit .on{color:var(--fg)}
-.ob-sw{width:62px;height:36px;border-radius:999px;border:0;background:#2a3350;position:relative;padding:0;flex:none}
-.ob-sw i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .18s}
-.ob-sw.on{background:#2f8cff}
-.ob-sw.on i{left:30px}
-.ob-big{font-family:var(--f-d);font-weight:700;font-size:120px;line-height:1;text-align:center;color:#3b9bff;margin:36px 0 6px;text-shadow:0 0 30px #3b9bff55}
-.ob-bigs{text-align:center;font-size:20px;margin-bottom:34px}
-.ob-range{width:100%;accent-color:#3b9bff;height:36px}
-.ob-rl{display:flex;justify-content:space-between;color:var(--dim);font-size:16px;margin-top:4px}
-.ob-days{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 26px}
-.ob-days button{min-width:64px;min-height:56px;border-radius:16px;border:1px solid var(--line2);background:#0b1233b3;font-size:18px;font-weight:700;color:var(--fg)}
-.ob-days button.on{border-color:var(--ok);background:#123a2a;color:#d8ffe8;box-shadow:0 0 12px #3dd68c44}
-.ob-remc{border:1px solid var(--line2);border-radius:18px;padding:14px 16px;background:#0b1233b3}
-.ob-remr{display:flex;align-items:center;gap:12px}
-.ob-remr span{flex:1}
-.ob-remr b{display:block;font-size:18px}
-.ob-remr small{color:var(--dim);font-size:13.5px}
 .ob-remt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--dim)}
 .ob-remt input{background:#08122c;border:1px solid #2b6bff66;border-radius:8px;padding:8px 10px;color:var(--fg);font-size:17px}
-.ob-cpick{justify-content:center}
-.ob-soon{margin-top:16px;padding:12px 14px;border:1px dashed #a77bff88;border-radius:14px;color:var(--dim);font-size:14px;line-height:1.4}
-.ob-soon b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:#5b3bd6;color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.ob-pct{font-family:var(--f-d);font-weight:700;font-size:76px;text-align:center;margin:26px 0 12px}
-.ob-pbar{height:8px;border-radius:8px;background:#14204a;overflow:hidden;margin-bottom:24px}
-.ob-pbar i{display:block;height:100%;background:linear-gradient(90deg,#2b6bff,var(--glow));transition:width .06s linear}
-.ob-chk{border:1px solid var(--line2);border-radius:18px;padding:8px 16px;background:#0b1233b3}
-.ob-chk div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;color:var(--dim);font-size:16px}
-.ob-chk div+div{border-top:1px solid var(--line)}
-.ob-chk i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#1b2340;color:transparent;transition:background .2s}
-.ob-chk div.on{color:var(--fg)}
-.ob-chk div.on i{background:var(--ok);color:#04140c}
-.ob-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.ob-tile{border:1px solid var(--line2);border-radius:18px;padding:16px 10px;background:#0b1233b3;text-align:center}
-.ob-tile b{display:block;font-family:var(--f-d);font-size:32px;line-height:1.1}
-.ob-tile small{color:var(--dim);font-size:13px}
-.ob-tile.w{grid-column:1/-1}
-.ob-tile.w b{font-size:22px}
-.ob-curve{width:100%;height:auto;margin:6px 0 10px}
-.ob-curve text{fill:var(--dim);font-size:11px;font-family:var(--f-d)}
-.ob-curve .cg{stroke:#ffffff1a;stroke-dasharray:3 4}
-.ob-curve .cl{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #3dd68c88)}
-.ob-curve .cd{fill:var(--ok);stroke:#04140c;stroke-width:2}
-.ob-story{text-align:center}
-.ob-story img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin-top:6px;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.ob-story h2{font-family:var(--f-d);font-size:28px;margin:-8px 0 8px}
-.ob-story p{color:var(--dim);font-size:17px;line-height:1.45;max-width:420px;margin:0 auto}
-.ob-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
-.ob-dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}
-.ob-dots i.on{background:#fff}
-.ob-oath{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:o}
-.ob-oath li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line2);border-radius:16px;background:#0b1233b3;font-size:16.5px;line-height:1.4}
-.ob-oath li::before{content:counter(o);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2b6bff;font-weight:700;font-size:14px}
-.ob-hold{--p:0;width:132px;height:132px;margin:28px auto 6px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--glow) calc(var(--p)*1turn),#ffffff1f 0);cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-touch-callout:none}
-.ob-hold svg{width:108px;height:108px;padding:24px;border-radius:50%;background:#0a1030;fill:none;stroke:var(--glow);stroke-width:1.6;stroke-linecap:round}
-.ob-hold.done{--p:1;box-shadow:0 0 30px var(--glow)}
 .ob-tl{list-style:none;margin:16px 0 0;padding:0 0 0 6px;display:grid;gap:22px;position:relative}
 .ob-tl::before{content:"";position:absolute;left:21px;top:14px;bottom:14px;width:2px;background:linear-gradient(#2f8cff,#2f8cff33)}
 .ob-tl li{display:flex;flex-direction:column;padding-left:52px;position:relative;counter-increment:t}
@@ -1519,24 +1443,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
 .au-switch{margin:18px 0 0;text-align:center;color:var(--dim);font-size:14px}
 @media (prefers-reduced-motion:reduce){.au-btn,.au-pri::after{transition:none}.au-pri.busy::before{animation-duration:2s}}
 
-.ob-hi .ob-sc{aspect-ratio:auto!important;height:min(15vh,140px);margin:0 0 6px}
-.ob-hi .ob-sc img{height:100%;object-fit:cover}
-#onb .ob-hi .ob-t{font-size:28px;margin:6px 0 2px}
-#onb .ob-hi .ob-sub{margin-bottom:8px;font-size:14px}
-.ob-hi .ob-lead{font-size:15px;line-height:1.4;margin:0}
-.ob-hi .ob-feat{gap:9px;margin:10px 0 6px}
-.ob-hi .ob-feat .of{gap:12px;align-items:center}
-.ob-hi .ob-feat .of>img{--gs:42px!important;width:42px!important;height:42px!important;flex:none}
-.ob-hi .ob-feat .of>span{flex:1;min-width:0}
-.ob-hi .ob-feat .of b{font-size:17px}
-.ob-hi .ob-feat .of small{font-size:12.5px;line-height:1.3}
-.ob-hi .ob-note{font-size:12px;margin-top:4px;line-height:1.35}
-.ob-hi .ob-agree{margin-top:8px;padding:9px 10px}
-@media (max-height:740px){.ob-hi .ob-sc,.ob-hi .ob-feat+.ob-note{display:none}.ob-hi .ob-lead{font-size:14px}.ob-hi .ob-feat{margin:8px 0 4px;gap:7px}.ob-hi .ob-feat .of small{font-size:12px}.ob-hi .ob-note{font-size:11.5px}#onb .ob-hi .ob-t{font-size:25px;margin-top:0}}
-.ob-mgl .oc:first-child{grid-column:1/-1}
-#onb .ob-mgl .oc{min-height:56px;padding:8px 10px}
-.ob-mgl .ob-mgi{width:38px;height:38px}
-#onb .oc-list.ob-mgl .oc b{font-size:17px}
 .dsc{overscroll-behavior:contain;touch-action:pan-y}
 #onb .ob-body:has(.drum){overflow:hidden;touch-action:none}
 #onb .ob-body:has(.drum) .dsc{touch-action:pan-y}
@@ -1856,8 +1762,6 @@ h2.gl-fh{margin:0 0 4px}
 .plr .plb{display:flex;flex-wrap:wrap;gap:6px}
 .pfoot{font-size:12px;color:var(--dim);line-height:1.45;margin:4px 6px 18px;text-align:center}
 
-.obph{display:flex;align-items:center;gap:10px;margin-top:8px;cursor:pointer}
-.obph small{font-size:12.5px}
 #aifab{width:48px;height:48px;right:12px}
 #main{padding-bottom:84px}
 #myCode{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;resize:none;height:46px;font-size:13px}
@@ -2059,8 +1963,6 @@ h2,.ob-t{letter-spacing:-.02em!important}
 .ob-bar i{background:var(--grad);box-shadow:none}
 .ob-t{font-family:var(--f-d);font-size:32px;font-weight:700;line-height:1.1}
 .ob-foot .btn{min-height:52px;font-size:17px}
-.ob-agree{background:#1d1d29;border:0;border-radius:16px}
-.ob-feat .of b{font-family:var(--f-d);font-size:18px;font-weight:600}
 details>summary{list-style:none}
 /* ===== Dritte Schicht: weniger Inhalt pro Seite ===== */
 .banner{display:none}
@@ -2681,6 +2583,157 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 .tutwin p{margin:0;max-width:300px}
 .tutlnk{display:block;margin:8px auto 0}
 @media (prefers-reduced-motion:reduce){.cbbot.tut .cbc,.cbbot.tut.s2 [data-act=cb-end]{animation:none}}
+/* ===== v141 Erster Start ===== */
+#onb{background:var(--bg);background-image:radial-gradient(620px 420px at 100% -6%,#ff9ec424,transparent 70%),radial-gradient(620px 460px at 0% 0%,#8fd0ff1f,transparent 70%);overflow:hidden}
+#onb .ob-in{max-width:480px}
+#onb .ob-top{position:relative;z-index:2;min-height:60px;max-width:480px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 6px;gap:12px}
+#onb .ob-back{margin-left:-10px}
+#onb .ob-top .ob-bar{height:6px;background:#ffffff14}
+#onb .ob-bar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#onb .ob-body{padding:10px 20px 24px;scrollbar-width:none;overflow-x:hidden}
+#onb .ob-body::-webkit-scrollbar{display:none}
+#onb .ob-foot{position:relative;z-index:2;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 26%)}
+#onb .ob-foot:has(.ob-in:empty){padding:0}
+#onb .ob-foot .btn.ob-go{background:var(--grad);color:#14141f;font-family:var(--f-b);font-weight:700;font-size:18px;letter-spacing:-.01em;min-height:56px;box-shadow:none;transition:transform .15s,opacity .2s}
+#onb .ob-foot .btn.ob-go:active{transform:scale(.97)}
+#onb .ob-foot .btn.ob-go[disabled]{background:#2a2a3a;color:#8a8a99;opacity:1}
+#onb .ob-link{min-height:44px;font-family:var(--f-b);font-weight:600;font-size:15px;color:var(--dim)}
+#onb .ob-t{text-align:left;font-size:22px;line-height:1.2;margin:0}
+#onb button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@keyframes nbIn{from{opacity:0;transform:translateX(calc(var(--dir,1)*28px))}}
+@keyframes nbUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes nbPop{from{opacity:0;transform:scale(.6)}60%{transform:scale(1.06)}}
+#onb.fresh .ob-body .ob-in{animation:nbIn .36s cubic-bezier(.2,.8,.2,1) backwards}
+#onb.fresh .nb-av{animation:nbPop .42s cubic-bezier(.2,.9,.3,1) backwards}
+/* Start */
+.nb-bg{position:absolute;inset:0;overflow:hidden}
+.nb-bg img,.nb-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 78%;animation:nbZoom 18s ease-in-out infinite alternate}
+.nb-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b1266,transparent 22%,transparent 38%,#0b0b12d9 68%,var(--bg) 86%)}
+@keyframes nbZoom{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-1.5%)}}
+.nb-bg i{position:absolute;z-index:1;bottom:26%;left:calc(4% + var(--n)*7%);width:4px;height:4px;border-radius:50%;background:#cfe6ff;box-shadow:0 0 8px 2px #8fd0ff;opacity:0;animation:nbSpark calc(4.5s + var(--n)*.37s) linear calc(var(--n)*-.83s) infinite}
+.nb-bg i:nth-of-type(3n){width:3px;height:3px;background:#ffd3e3;box-shadow:0 0 8px 2px #ff9ec4}
+@keyframes nbSpark{10%{opacity:.9}70%{opacity:.5}to{opacity:0;transform:translate(calc((var(--n) - 7)*5px),-46vh)}}
+.obk-start .ob-top{justify-content:flex-end}
+.nb-lang{background:#0b0b1280;border:0;border-radius:99px;color:var(--fg);font:600 13px var(--f-b);min-height:40px;padding:0 14px}
+.obk-start .ob-body{display:flex;align-items:flex-end;position:relative;z-index:2}
+.obk-start .ob-foot{background:none!important}
+.nb-hero h1{font:800 clamp(40px,12.5vw,56px)/1.02 var(--f-d);letter-spacing:-.035em!important;margin:8px 0 12px}
+.nb-hero p{font-size:18px;line-height:1.4;color:#d9d9e3;margin:0;max-width:20em}
+.nb-brand{font:700 15px var(--f-b);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#onb.fresh .nb-hero>*{animation:nbUp .7s cubic-bezier(.2,.8,.2,1) backwards}
+#onb.fresh .nb-hero>:nth-child(2){animation-delay:.12s}#onb.fresh .nb-hero>:nth-child(3){animation-delay:.24s}
+.nb-legal{margin:4px 0 0;text-align:center;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.nb-legal a{color:#d9d9e3;text-decoration:underline;text-underline-offset:2px}
+/* Trainer */
+.nb-hd{margin:4px 0 14px}.obk-coach .nb-hd{text-align:center}
+.obk-coach .nb-hd .ob-t{text-align:center!important;font-size:28px!important}
+.nb-car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:14px calc(50% - 138px) 52px;scrollbar-width:none;perspective:900px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.nb-car::-webkit-scrollbar{display:none}
+.nb-cc{flex:0 0 276px;padding:0;border:0;background:none;scroll-snap-align:center;perspective:900px;text-align:left;color:var(--fg)}
+.nb-tilt{position:relative;display:block;height:min(52vh,420px);border-radius:28px;overflow:hidden;background:#15151f;transform:scale(calc(1 - var(--d,0)*.09)) rotateY(var(--ry,0deg));opacity:calc(1 - var(--d,0)*.5);box-shadow:0 0 0 1px #ffffff14,0 18px 50px -12px color-mix(in srgb,var(--cc) calc((1 - var(--d,0))*60%),transparent);will-change:transform}
+.nb-tilt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.nb-tilt::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,#0b0b12e6 88%)}
+.nb-ct{position:absolute;z-index:1;left:20px;right:20px;bottom:20px;display:grid;gap:3px}
+.nb-ct b{font:800 34px/1 var(--f-d);letter-spacing:-.03em!important}
+.nb-ct i{font-style:normal;font-weight:600;font-size:15px;color:var(--cc)}
+.nb-ct q{font-size:15px;line-height:1.35;color:#d9d9e3;margin-top:5px;quotes:none}
+.nb-dots{display:flex;justify-content:center;gap:7px;margin-top:-26px}
+.nb-dots i{width:7px;height:7px;border-radius:9px;background:#ffffff2e;transition:width .25s,background .25s}
+.nb-dots i.on{width:22px;background:var(--grad)}
+/* Frage vom Trainer */
+.nb-ask{display:flex;align-items:center;gap:14px;margin:6px 0 22px}
+.nb-av{width:72px;height:72px;border-radius:24px;object-fit:cover;flex:none;background:#15151f}
+.nb-bub{position:relative;flex:1;background:var(--panel2);border-radius:20px;padding:14px 16px}
+.nb-ask:not(.solo) .nb-bub::before{content:"";position:absolute;left:-6px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--panel2);border-radius:3px;transform:rotate(45deg)}
+.nb-bub p{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--dim)}
+.nb-ask.solo .nb-bub{background:none;padding:0}.nb-ask.solo .ob-t{font-size:28px!important}
+/* Bildkacheln */
+.nb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nb-tile{position:relative;height:clamp(112px,17.5vh,148px);padding:0;border:0;border-radius:20px;overflow:hidden;background:#15151f;color:var(--fg);text-align:left;transition:transform .18s}
+.nb-tile:active,.nb-row:active{transform:scale(.97)}
+.nb-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.12);transition:filter .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.nb-tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 42%,#0b0b12d9);border-radius:inherit}
+.nb-tile b{position:absolute;z-index:2;left:14px;right:14px;bottom:12px;font:700 17px/1.15 var(--f-b);letter-spacing:-.01em!important}
+.nb-tile.on::before{box-shadow:inset 0 0 0 3px var(--sakura)}
+.nb-tile.on img{filter:brightness(1.3) saturate(1.1);transform:scale(1.07)}
+.nb-tile::after{content:"✓";position:absolute;z-index:2;right:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--f-b);background:var(--grad);color:#14141f;opacity:0;transform:scale(.4);transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .15s}
+.nb-tile.on::after{opacity:1;transform:none}
+.nb-tiles.sm .nb-tile{height:clamp(88px,12.6vh,108px)}.nb-tiles.sm .nb-tile b{font-size:16px}
+/* Zeilen */
+.nb-rows{display:grid;gap:12px}
+.nb-row{display:flex;align-items:center;gap:16px;min-height:84px;padding:14px 18px;border:0;border-radius:20px;background:var(--panel2);color:var(--fg);text-align:left;box-shadow:inset 0 0 0 0 var(--sakura);transition:transform .18s,box-shadow .18s}
+.nb-row.on{box-shadow:inset 0 0 0 2.5px var(--sakura)}
+.nb-row b{display:block;font:700 18px/1.2 var(--f-b);letter-spacing:-.01em!important}
+.nb-row small{display:block;margin-top:3px;font-size:14.5px;line-height:1.35;color:var(--dim)}
+.nb-rows.big .nb-row{min-height:148px;gap:20px;padding:20px 22px;border-radius:26px}
+.nb-rows.big .nb-row b{font-size:21px}.nb-rows.big .nb-row small{font-size:15.5px}
+.nb-rows.big .nb-ic{width:64px;height:64px;border-radius:21px}.nb-rows.big .nb-ic svg{width:31px;height:31px}
+.obk-level .nb-row{min-height:108px;gap:20px;border-radius:24px}.obk-level .nb-row b{font-size:20px}
+.nb-ic{flex:none;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:#ffffff0d}
+.nb-ic svg{width:26px;height:26px;fill:none;stroke:var(--sky);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nb-row:first-child .nb-ic{background:var(--grad)}.nb-row:first-child .nb-ic svg{stroke:#14141f}
+.nb-bars{flex:none;display:flex;align-items:flex-end;gap:5px;width:38px;height:36px}
+.nb-bars u{flex:1;border-radius:4px;background:#ffffff1c}.nb-bars u:nth-child(1){height:40%}.nb-bars u:nth-child(2){height:70%}.nb-bars u:nth-child(3){height:100%}
+.nb-bars.n1 u:nth-child(1),.nb-bars.n2 u:nth-child(-n+2),.nb-bars.n3 u{background:linear-gradient(#ff9ec4,#8fd0ff)}
+.nb-rows.pics .nb-row{padding:0 18px 0 0;overflow:hidden;min-height:92px}
+.nb-rows.pics img{width:116px;height:92px;object-fit:cover;flex:none;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.nb-grp{margin-top:24px}.nb-grp>b{display:block;font:600 16px var(--f-b);margin-bottom:10px}
+#onb .nb-grp .pick{gap:8px}#onb .nb-grp .pick button{min-height:46px;font-size:15.5px;border-radius:15px}
+/* Woche und Zeit */
+.nb-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.nb-wd button{min-width:0;height:58px;padding:0;border:0;border-radius:15px;background:var(--panel2);color:var(--dim);font:600 15px var(--f-b);transition:transform .15s}
+.nb-wd button:active{transform:scale(.92)}
+.nb-wd .on,.nb-seg .on,.nb-lims .on{background:var(--grad);color:#14141f}
+.nb-cnt{margin:14px 0 0;text-align:center;font:600 16px var(--f-b)}
+.nb-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nb-seg button{min-height:66px;border:0;border-radius:17px;background:var(--panel2);color:var(--fg);padding:0}
+.nb-seg b{display:block;font:700 21px/1.1 var(--f-d)}.nb-seg small{font-size:13px;color:var(--dim)}.nb-seg .on small{color:#14141fb0}
+.nb-rem{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:24px;padding:8px 16px;border-radius:18px;background:var(--panel2);font-weight:600;font-size:15.5px}
+.nb-rem span{flex:1}
+#onb .nb-rem input{width:auto;border:0;border-radius:12px;background:#ffffff12;color:var(--fg);font:600 16px var(--f-b);padding:8px 10px;color-scheme:dark}
+.nb-sw{position:relative;flex:none;width:52px;height:44px;padding:0;border:0;background:none}
+.nb-sw::before{content:"";position:absolute;inset:6px 0;border-radius:99px;background:#3a3a4a;transition:background .2s}
+.nb-sw i{position:absolute;left:3px;top:9px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.nb-sw.on::before{background:var(--ok)}.nb-sw.on i{transform:translateX(20px)}
+.nb-lims{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nb-lims button{min-height:68px;border:0;border-radius:20px;background:var(--panel2);color:var(--fg);font:600 17px var(--f-b)}
+.nb-lims button:first-child{grid-column:1/-1}
+.nb-note{margin:20px 4px 0;font-size:13.5px;line-height:1.45;color:var(--dim);text-align:center}
+/* Name */
+.nb-name{display:grid;justify-items:center;gap:26px;padding-top:12px}
+.nb-ph{display:grid;justify-items:center;gap:10px;cursor:pointer}
+.nb-ph img,.nb-ph svg{width:112px;height:112px;border-radius:38px;object-fit:cover;background:var(--panel2)}
+.nb-ph svg{padding:36px;fill:none;stroke:var(--sky);stroke-width:1.7;stroke-linejoin:round}
+.nb-ph small{font-size:14.5px;color:var(--dim)}
+#onb .nb-name input[type=text]{border:0;border-radius:20px;background:var(--panel2);min-height:66px;text-align:center;font:700 24px var(--f-d)!important;color:var(--fg);padding:0 18px;outline:0}
+#onb .nb-name input[type=text]:focus{box-shadow:inset 0 0 0 2.5px var(--sakura)}
+/* Spielerkarte */
+.nb-pc{width:min(252px,66vw);margin:2px auto 24px;perspective:900px;touch-action:pan-y}
+.nb-pcb{position:relative;aspect-ratio:5/6.4;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;text-align:center;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 0 0 1.5px #b9d2ff66,0 24px 60px -14px #7ea6ff99;will-change:transform}
+.nb-pcb>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nb-pcb::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0b0b1233,transparent 40%,#0b0b12e6 84%)}
+.nb-gl{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--gx,50%) var(--gy,35%),#ffffff4d,#8fd0ff26 26%,#ff9ec41f 44%,transparent 62%)}
+.nb-pcl,.nb-pn,.nb-pr,.nb-em{position:relative;z-index:2}
+.nb-pcl{position:absolute;top:18px;font:600 14px var(--f-b);color:#d9e6ff}
+.nb-em{width:56%;margin-bottom:6px;display:grid;place-items:center;filter:drop-shadow(0 0 22px #8fd0ffb3)}
+.nb-em img{width:100%;grid-area:1/1}.nb-em b{grid-area:1/1;margin-top:18%;font:800 52px/1 var(--f-d);color:#cfe6ff;text-shadow:0 0 18px #5aa8ff}
+.nb-pn{font:800 28px/1.1 var(--f-d);letter-spacing:-.03em!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-pr{margin-top:4px;font-size:15px;font-weight:600;color:#c3d3f2}
+@keyframes nbFlip{0%{opacity:0;transform:rotateY(-190deg) scale(.55)}55%{opacity:1}75%{transform:rotateY(14deg) scale(1.04)}}
+@keyframes nbFlash{0%,40%{opacity:0}58%{opacity:.95}}
+#onb.obk-card.fresh .ob-body .ob-in{animation:none}
+#onb.fresh .nb-pc{animation:nbFlip 1.15s cubic-bezier(.2,.8,.2,1) backwards}
+#onb.fresh .nb-pcb::after{content:"";position:absolute;inset:0;z-index:4;background:#e4f0ff;opacity:0;animation:nbFlash 1.3s ease-out}
+.obk-card .nb-hd h2{font-size:24px}
+#onb.fresh .nb-hd.l,#onb.fresh .nb-q{animation:nbUp .5s cubic-bezier(.2,.8,.2,1) 1s backwards}
+#onb.fresh .nb-q:nth-child(2){animation-delay:1.1s}#onb.fresh .nb-q:nth-child(3){animation-delay:1.2s}#onb.fresh .nb-q:nth-child(n+4){animation-delay:1.3s}
+.nb-qs{display:grid;gap:8px}
+.nb-q{display:flex;align-items:center;gap:14px;background:var(--panel2);border-radius:18px;padding:9px 14px 9px 9px}
+.nb-q img{width:52px;height:52px;border-radius:13px;object-fit:cover;flex:none}
+.nb-q b{display:block;font:700 16.5px/1.2 var(--f-b)}.nb-q small{display:block;font-size:14px;color:var(--dim);margin-top:2px}
+@media (max-width:350px){.nb-wd{gap:5px}.nb-wd button{font-size:14px;border-radius:13px}.nb-tile b,.nb-tiles.sm .nb-tile b{font-size:15px;left:11px;right:8px}.nb-rows.pics img{width:92px}}
+@media (max-height:700px){.nb-rows.big .nb-row{min-height:112px;padding:14px 18px}.nb-rows.big .nb-row b{font-size:19px}.nb-rows.big .nb-ic{width:52px;height:52px}.obk-level .nb-row{min-height:92px}.nb-ph img,.nb-ph svg{width:92px;height:92px}.nb-ph svg{padding:29px}.nb-tilt{height:46vh}.nb-ask{margin-bottom:16px}.nb-av{width:60px;height:60px;border-radius:20px}.nb-pc{width:200px}}
+@media (prefers-reduced-motion:reduce){#onb *,#onb *::before,#onb *::after{animation:none!important;transition:none!important}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2874,7 +2927,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v140-test';
+const APP_V='v141-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5848,7 +5901,6 @@ function xRec(k){
 }
 const recOf=k=>REC.find(r=>r.k===k)||(String(k).startsWith('x:')?xRec(k):String(k).startsWith('t:')?rtRec(k):null);
 const qico=(k,sz)=>'<img class="gq" alt="" loading="lazy" src="img/quest-'+k+'-s.webp" style="--gs:'+(sz||36)+'px" onerror="this.remove()">';
-const ico2=(f,sz)=>f.startsWith('quest-')?qico(f.slice(6),sz):gico(f,sz);
 const fmtRec=(r,v)=>r&&r.low?Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0'):String(r&&r.dec?Math.round(v*10)/10:Math.round(v)).replace('.',DS);
 const sgn=d=>(d>0?'+':'')+String(Math.round(d*10)/10).replace('.',DS);
 function nice(x){x=Number(x)||0;if(x<20)return Math.max(1,Math.round(x));if(x<100)return Math.round(x/5)*5;return Math.round(x/10)*10}
@@ -5966,8 +6018,6 @@ function goalPool(g,place,bar){
 function buildPlan(P,rec){
   rec=rec||{};
   const lim=P.limits||[],gym=P.place==='gym',bar=gym||(P.equip||[]).includes('bar');
-  const lv=({anf:0,mid:1,adv:2})[P.level]||0;
-  const tf=({15:.8,30:1,45:1.1,60:1.2})[P.time]||1;
   const n=Math.min(QUEST_MAX,({15:3,30:4,45:5,60:6})[P.time]||4);
   const goals=P.goals&&P.goals.length?P.goals:['alltag'];
   const pools=goals.map(g=>goalPool(g,P.place,bar).slice());
@@ -5982,7 +6032,10 @@ function buildPlan(P,rec){
   }
   if((P.role==='schule'||P.role==='uni')&&!out.includes('focus')){if(out.length>=n)out[n-1]='focus';else out.push('focus')}
   ['stretch','walk','wake','water'].forEach(k=>{if(out.length<n)put(k)});
-  return out.map(k=>{
+  return out.map(k=>questOf(k,P,rec));
+}
+function questOf(k,P,rec){
+    const lv=({anf:0,mid:1,adv:2})[P.level]||0,tf=({15:.8,30:1,45:1.1,60:1.2})[P.time]||1;
     const e=EXL[k],rv=rec[k]&&rec[k].v;
     let t;
     if(k==='gym')t=P.time===60?75:Math.max(30,P.time);
@@ -5991,7 +6044,6 @@ function buildPlan(P,rec){
     else if(e[1]==='km')t=Math.max(1,Math.round(e[3][lv]*tf*2)/2);
     else t=nice(e[3][lv]*tf);
     return mkQ(e[0],t,e[1],e[2]);
-  });
 }
 
 /* ---------- v23o: Körperdaten (nur auf diesem Gerät) ---------- */
@@ -6080,212 +6132,202 @@ function bodySection(){
   const h=bodySection0();
   return bodyForm?h:h.replace(/<\/section>$/,bodyViewSeg()+'</section>');
 }
-const obBodyStep=()=>Tx("{0}<p class=\"ob-note\">Die Taille misst du auf Höhe des Bauchnabels. Sie sagt oft mehr über die Gesundheit als der BMI. Mit dem Geschlecht wählt das System auch die passende Körperansicht für die Muskelkarte. Du kannst sie später jederzeit ändern.</p><p class=\"ob-note\">Die Werte sind Richtwerte und ersetzen keine ärztliche Beratung. Bei Vorerkrankungen sprich vor dem Training mit einer Ärztin oder einem Arzt.</p>",(obHead(Tx("Dein Körper"),Tx("Für eine fachliche Einschätzung mit BMI und Grundumsatz. Alles ist freiwillig. Die Angaben bleiben nur auf diesem Gerät."))+bodyFields(ob.body,'ob')+(ob.err&&!bodyOk(ob.body)?Tx("<p class=\"ob-note\" style=\"color:var(--bad)\">Bitte prüfe die Werte: Größe 120 bis 230 cm, Gewicht 30 bis 300 kg, Geburtsjahr ab 1915, Taille 40 bis 200 cm.</p>"):'')));
-
-
-/* ---------- v59: Fragebogen neu ---------- */
-const OB_ALL=['hi','name','goal','level','place','freq','coach','build','result','pay'];
-const OB_BODY=['born','height','weight','act'];
-const OB_STORY=[
- ['ob-story1','ui-intro',Tx("Jeden Tag dasselbe"),Tx("Du weißt, was du ändern willst. Aber der Alltag gewinnt immer wieder.")],
- ['ob-story2','ui-system',Tx("Das System erwacht"),Tx("Ab heute bekommst du jeden Tag Quests. Klein genug zum Schaffen, groß genug, um dich zu verändern.")],
- ['ob-story3','ui-levelup',Tx("Jeder Tag zählt"),Tx("Jede erledigte Quest bringt Erfahrung. Dein Level steigt und deine Werte wachsen, im Spiel und im echten Leben.")],
- ['ob-story4','ui-rankup',Tx("Steig auf"),Tx("Von Rang E bis S. Wie weit du kommst, entscheidest du.")]
-];
-const OB_FOCUS=[['ganz',Tx("Ganzkörper"),'rumpf'],['brust',Tx("Brust"),'brust'],['ruecken',Tx("Rücken"),'ruecken'],['schultern',Tx("Schultern"),'schultern'],['arme',Tx("Arme"),'arme'],['bauch',Tx("Bauch"),'rumpf'],['beine',Tx("Beine"),'beine'],['gesaess',Tx("Gesäß"),'beine']];
-const OB_ACT=[[1,Tx("Überwiegend sitzend"),Tx("Büro, Schule, wenig Bewegung")],[2,Tx("Leicht aktiv"),Tx("Viel Stehen oder Gehen")],[3,Tx("Aktiv"),Tx("Regelmäßig auf den Beinen")],[4,Tx("Körperlich anstrengend"),Tx("Handwerk, Pflege, tägliche Belastung")]];
+/* ---------- v141: Erster Start ----------
+   Start -> Trainer -> Ziel -> schnell oder genauer -> Name -> Spielerkarte. Der gewaehlte Trainer stellt die Fragen.
+   "Fragebogen wiederholen" aendert nur die Angaben, Quests bleiben */
+const OB_VIDEO=''; /* sobald da: 'img/intro.mp4' (Hochformat, ohne Ton). Bis dahin das Bild */
+const OB_GOAL={kraft:'quest-squat',ausdauer:'quest-run',abnehmen:'quest-bike',beweglich:'quest-stretch',lernen:'quest-study',alltag:'quest-sunlight'};
+const OB_HAB=[['water','quest-vitamins',Tx("Wasser trinken")],['read','quest-reading',Tx("Lesen")],['walk','quest-detox',Tx("Spazieren")],['focus','quest-study',Tx("Fokus-Lernen")],['wake','quest-sunlight',Tx("Früh aufstehen")],['meal','quest-meal',Tx("Gesund essen")],['stretch','quest-stretch',Tx("Dehnen")],['cold','quest-coldshower',Tx("Kalt duschen")]];
+const OB_HABG={kraft:['water'],ausdauer:['water'],abnehmen:['water','meal'],beweglich:['stretch'],lernen:['focus','read'],alltag:['wake','water']};
+const OB_MOOD={goal:'neutral',mode:'encourage',level:'neutral',place:'neutral',plan:'encourage',limits:'neutral',habits:'encourage',name:'encourage'};
+const OB_COL={kaito:'#7ea6ff',rex:'#ffad5c',mira:'#4fe3c4'};
 const OB_WD=()=>[Tx("Mo"),Tx("Di"),Tx("Mi"),Tx("Do"),Tx("Fr"),Tx("Sa"),Tx("So")];
-const OB_IH=64;
-let obAnim=null,obHoldT=null;
+let ob=null,obLast='';
 function obNew(redo){
-  const o=obNewOld(redo),p=S.prof||{};
-  o.k=redo?'goal':'hi';o.sl=0;o.mg=(p.mg||[]).slice();o.wd=Array.isArray(p.wd)?p.wd.slice():null;
-  o.uH='cm';o.uW='kg';o.rem=true;o.remT='18:00';o.coach=S.coach&&S.coach!=='none'?S.coach:'';o.oath=0;o.built=0;
-  const y=new Date().getFullYear(),b=o.body;
-  if(!b.born)b.born=y-20;if(!b.h)b.h=b.sex==='f'?165:175;if(!b.w)b.w=b.sex==='f'?60:72;
-  return o;
+  const p=S.prof||{};
+  return {redo:!!redo,k:redo?'goal':'start',mode:redo?'full':'',dir:1,name:S.started?S.name:'',file:null,pic:'',coach:COACH[S.coach]?S.coach:redo?'none':'kaito',
+    goals:(p.goals||[]).slice(),level:redo?p.level||'':'',place:redo&&p.place||'home',equip:(p.equip||[]).slice(),time:p.time||30,
+    wd:(Array.isArray(p.wd)&&p.wd.length===p.days?p.wd:DAYPOS[p.days]||DAYPOS[3]).slice(),limits:(p.limits||S.lims||[]).slice(),hab:null,rem:false,remT:'18:00'};
 }
 function obSeq(){
-  let L=OB_ALL.slice();
-  if(ob.redo)L=L.filter(k=>!['hi','name','coach','story','oath','pay'].includes(k));
-  if(ob.bodySkip)L=L.filter(k=>!OB_BODY.includes(k));
-  if(premOn()||(S.prem&&S.prem.used))L=L.filter(k=>k!=='pay');
+  if(ob.redo)return ['goal','level','place','plan','limits'];
+  const L=['start','coach','goal','mode'];
+  if(ob.mode!=='quick')L.push('level','place','plan','limits','habits');
+  L.push('name','card');
+  if(!premOn()&&!(S.prem&&S.prem.used))L.push('pay');
   return L;
 }
-const obKey=()=>ob.k||OB_ALL[0];
+const obHabs=()=>{if(ob.hab)return ob.hab;const o=[];ob.goals.forEach(g=>(OB_HABG[g]||[]).forEach(k=>{if(o.length<2&&!o.includes(k))o.push(k)}));return o.length?o:['water']};
 function obOk(k){
-  if(k==='hi')return !!ob.agree;
   if(k==='goal')return ob.goals.length>0;
-  if(k==='focus')return ob.mg!==null;
-  if(k==='days')return ob.wd&&ob.wd.length>=2&&ob.wd.length<=6;
-  if(k==='build')return ob.built>=100;
-  if(k==='oath')return !!ob.oath;
+  if(k==='mode')return !!ob.mode;
+  if(k==='level')return !!ob.level;
+  if(k==='plan')return ob.wd.length>=2;
+  if(k==='habits')return obHabs().length>0;
   return true;
 }
-function drum(id,vals,cur,fmt){
-  let i=vals.indexOf(cur);if(i<0){i=0;let d=1e9;vals.forEach((v,k)=>{if(Math.abs(v-cur)<d){d=Math.abs(v-cur);i=k}})}
-  return '<div class="drum"><div class="dsel"></div><div class="dsc" id="'+id+'" data-i="'+i+'" tabindex="0" role="listbox">'+'<div class="dpad"></div>'+vals.map((v,k)=>'<div class="dit'+(k===i?' on':'')+'" role="option" data-v="'+v+'" data-k="'+k+'" data-act="drum-go">'+fmt(v)+'</div>').join('')+'<div class="dpad"></div></div></div>';
+const obProf=()=>Object.assign({role:'',mg:[]},S.prof||{},{goals:ob.goals.slice(),place:ob.place,equip:ob.equip.slice(),level:ob.level||'anf',time:ob.time,days:ob.wd.length,limits:ob.limits.slice(),wd:ob.wd.slice().sort((a,b)=>a-b),at:dayKey()});
+function obCollect(){
+  if(!ob)return;
+  const n=document.getElementById('ob-name');if(n)ob.name=n.value;
+  const t=document.getElementById('ob-remt');if(t&&t.value)ob.remT=t.value;
 }
-const rng=(a,b,st)=>{const r=[];for(let v=a;st>0?v<=b:v>=b;v+=st)r.push(v);return r};
-function obUnit(act,a,b,on){return '<div class="ob-unit"><span class="'+(on?'':'on')+'">'+a+'</span><button type="button" role="switch" aria-checked="'+on+'" class="ob-sw'+(on?' on':'')+'" data-act="'+act+'" aria-label="'+a+' / '+b+'"><i></i></button><span class="'+(on?'on':'')+'">'+b+'</span></div>'}
-function obOld(n){const k=ob.step;ob.step=n;const h=obStepOld();ob.step=k;return h}
+/* Erste Quests. Mit Trainingsplan nur die Gewohnheiten, sonst dazu hoechstens drei Uebungen */
+function obQuests(P,plan){
+  const hb=obHabs().map(k=>questOf(k,P,{}));
+  if(plan)return hb;
+  return buildPlan(P,S.pr).filter(q=>['str','vit','agi'].includes(q.stat)&&!hb.some(h=>h.name===q.name)).slice(0,3).concat(hb);
+}
+/* Der Trainer fragt. Ohne Trainer steht nur die Frage da */
+function obAsk(t,d){
+  const c=COACH[ob.coach];
+  return '<div class="nb-ask'+(c?'':' solo')+'">'+(c?'<img class="nb-av" id="nb-av" alt="'+esc(c.n)+'" src="'+coachImg(ob.coach,ob.mood||OB_MOOD[ob.k]||'neutral',1)+'">':'')+'<div class="nb-bub"><h1 class="ob-t">'+t+'</h1>'+(d?'<p>'+d+'</p>':'')+'</div></div>';
+}
+const obPic=n=>'<img alt="" loading="eager" src="img/'+n+'.webp" onerror="this.style.visibility=\'hidden\'">';
+const obTile=(act,id,on,img,t)=>'<button type="button" class="nb-tile'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-act="'+act+'" data-id="'+id+'">'+obPic(img)+'<b>'+t+'</b></button>';
+const obRow=(act,id,on,pre,t,d)=>'<button type="button" class="nb-row'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-act="'+act+'" data-id="'+id+'">'+pre+'<span><b>'+t+'</b><small>'+d+'</small></span></button>';
 function obView(k){
-  const b=ob.body,y=new Date().getFullYear();
-  if(k==='hi')return '<div class="ob-hi">'+obOld(0)+'</div>';
-  if(k==='name')return obOld(1);
-  if(k==='goal')return obHead(Tx("Was willst du erreichen?"),Tx("Wähle bis zu drei Ziele."))+'<div class="oc-list">'+GOALS.map(g=>obCard('ob-goal',g.k,ob.goals.includes(g.k),ico2(g.ic,42),g.n,g.d)).join('')+'</div>';
-  if(k==='focus'){const all=!ob.mg||!ob.mg.length;return obHead(Tx("Wähle deine Fokusbereiche"),Tx("Bis zu zwei Muskelgruppen bekommen im Trainingsplan mehr Übungen."))+'<div class="oc-list two ob-mgl">'+OB_FOCUS.map(f=>obCard('ob-mg',f[0],f[0]==='ganz'?(ob.mg!==null&&all):ob.mg&&ob.mg.includes(f[0]),'<img class="ob-mgi" alt="" src="img/cat-'+f[2]+'-s.webp" onerror="this.remove()">',f[1],f[0]==='ganz'?Tx("Ausgewogen, alles gleich stark"):'','sm')).join('')+'</div>'}
-  if(k==='level')return obHead(Tx("Wie viel Erfahrung hast du?"),Tx("Danach richten sich Tagesziele und Trainingsplan."))+'<div class="oc-list">'+LEVELS.map(l=>obCard('ob-lvl',l[0],ob.level===l[0],'',l[1],l[2])).join('')+'</div>';
-  if(k==='sex')return obHead(Tx("Wer bist du?"),Tx("Damit zeigt die Muskelkarte die passende Körperansicht."))+'<div class="oc-list">'+[['m',Tx("Mann")],['f',Tx("Frau")],['d',Tx("Divers")]].map(x=>obCard('ob-sex1',x[0],b.sex===x[0],'',x[1],'')).join('')+'</div><p class="ob-note" style="text-align:center">'+Tx("Körperdaten bleiben auf diesem Gerät. Du kannst diese Fragen überspringen.")+'</p>';
-  if(k==='born')return obHead(Tx("In welchem Jahr bist du geboren?"),Tx("Du musst mindestens 14 Jahre alt sein."))+drum('dr-born',rng(y-14,1930,-1),b.born,v=>String(v));
-  if(k==='height'){const ft=ob.uH==='ft';let h=obHead(Tx("Wie groß bist du?"),'');
-    if(ft){const t=Math.round(b.h/2.54),f=Math.floor(t/12),i=t%12;h+='<div class="drum2">'+drum('dr-hft',[4,5,6,7],f,v=>v+"'")+drum('dr-hin',rng(0,11,1),i,v=>v+'"')+'</div>'}
-    else h+=drum('dr-hcm',rng(120,230,1),b.h,v=>v+' cm');
-    return h+obUnit('ob-uh','cm','ft',ft)}
-  if(k==='weight'){const lb=ob.uW==='lbs';return obHead(Tx("Was ist dein aktuelles Gewicht?"),'')+(lb?drum('dr-wlb',rng(66,440,1),Math.round(b.w/0.4536),v=>v+' lbs'):drum('dr-wkg',rng(30,200,1),Math.round(b.w),v=>v+' kg'))+obUnit('ob-uw','kg','lbs',lb)}
-  if(k==='act')return obHead(Tx("Wie aktiv bist du im Alltag?"),Tx("Ohne Training gerechnet."))+'<div class="oc-list">'+OB_ACT.map(a=>obCard('ob-act1',a[0],b.act===a[0],'',a[1],a[2])).join('')+'</div>';
-  if(k==='place')return obHead(Tx("Wo trainierst du?"),Tx("Daran richtet sich die Auswahl der Übungen."))+'<div class="oc-list">'+PLACES.map(p=>obCard('ob-place',p[0],ob.place===p[0],ico2(p[3],42),p[1],p[2])).join('')+'</div>'+(ob.place!=='gym'?'<div class="ob-grp"><span class="lbl">'+Tx("Was hast du dabei?")+'</span><div class="pick">'+EQUIP.map(e=>obChip('ob-eq',e[0],ob.equip.includes(e[0]),e[1])).join('')+'</div></div>':'');
-  if(k==='time')return obHead(Tx("Wie viel Zeit hast du pro Tag?"),Tx("Je mehr Zeit, desto mehr Quests und desto höher die Tagesziele."))+'<div class="oc-list">'+TIMES.map(t=>obCard('ob-time1',t[0],ob.time===t[0],'',t[1],'')).join('')+'</div>';
-  if(k==='freq')return obHead(Tx("Wie oft möchtest du trainieren?"),'')+'<div class="ob-big num" id="ob-fq">'+ob.days+'x</div><p class="ob-bigs" id="ob-fqs">'+Tx("{0} Trainings pro Woche",ob.days)+'</p><input type="range" class="ob-range" id="ob-freq" min="2" max="7" step="1" value="'+ob.days+'" aria-label="'+Tx("Trainings pro Woche")+'"><div class="ob-rl"><span>'+Tx("Weniger")+'</span><span>'+Tx("Mehr")+'</span></div>';
-  if(k==='days'){const W=OB_WD(),n=(ob.wd||[]).length;return obHead(Tx("Lege deine Trainingstage fest"),Tx("{0} von {1} Tagen gewählt",n,ob.days))+'<div class="ob-days">'+W.map((w,i)=>'<button type="button" aria-pressed="'+(ob.wd||[]).includes(i)+'" class="'+((ob.wd||[]).includes(i)?'on':'')+'" data-act="ob-wd" data-id="'+i+'">'+w+'</button>').join('')+'</div><div class="ob-remc"><div class="ob-remr"><span><b>'+Tx("Erinnerung")+'</b><small>'+Tx("Die App erinnert dich an Trainingstagen.")+'</small></span><button type="button" role="switch" aria-checked="'+ob.rem+'" class="ob-sw'+(ob.rem?' on':'')+'" data-act="ob-rem" aria-label="'+Tx("Erinnerung")+'"><i></i></button></div>'+(ob.rem?'<label class="ob-remt">'+Tx("Uhrzeit")+'<input type="time" id="ob-remt" value="'+esc(ob.remT)+'"></label>':'')+'</div>'}
-  if(k==='role')return obHead(Tx("Was machst du im Alltag?"),Tx("Damit das System Lern- und Fokusquests passend einplant."))+'<div class="oc-list">'+ROLES.map(r=>obCard('ob-role1',r[0],ob.role===r[0],'',r[1],'')).join('')+'</div>';
-  if(k==='limits')return obHead(Tx("Gibt es Einschränkungen?"),Tx("Das System lässt dann passende Übungen weg oder tauscht sie aus."))+'<div class="pick ob-cpick">'+obChip('ob-lim','none',!ob.limits.length,Tx("Keine"))+LIMITS.map(l=>obChip('ob-lim',l[0],ob.limits.includes(l[0]),l[1])).join('')+'</div><p class="ob-note" style="text-align:center">'+HEALTH+'</p>';
-  if(k==='coach')return obHead(Tx("Wähle deinen Trainer"),Tx("Er begleitet dich mit kurzen Nachrichten. Du kannst ihn jederzeit wechseln."))+'<div class="oc-list">'+COACH_IDS.map(id=>{const c=COACH[id];return obCard('ob-coach',id,ob.coach===id,'<img class="cav" alt="" src="'+coachImg(id,'neutral',1)+'" onerror="this.remove()">',c.n,c.t+'. '+c.q)}).join('')+obCard('ob-coach','none',ob.coach==='none','',Tx("Ohne Trainer"),Tx("Keine Nachrichten"),'sm')+'</div><div class="ob-soon"><b>'+Tx("KI-Trainer")+'</b>'+Tx("Chatte mit deinem Trainer. Er baut dir Pläne und Quests und beantwortet deine Fragen zum Training.")+'</div>';
-  if(k==='test')return obOld(7);
-  if(k==='build'){const L=obBuildL();return obHead(Tx("Das System erstellt deinen Plan"),'')+'<div class="ob-pct num" id="ob-pct">'+ob.built+' %</div><div class="ob-pbar"><i id="ob-pbi" style="width:'+ob.built+'%"></i></div><div class="ob-chk" id="ob-chk">'+L.map((t,i)=>'<div class="'+(ob.built>=(i+1)*100/L.length?'on':'')+'"><span>'+t+'</span><i>✓</i></div>').join('')+'</div>'}
-  if(k==='result'){const r=obRes();return obHead(Tx("Dein Plan ist bereit"),'')+'<div class="ob-tiles">'+r.map(t=>'<div class="ob-tile'+(t[2]?' w':'')+'"><b class="num">'+t[0]+'</b><small>'+t[1]+'</small></div>').join('')+'</div>'+obOld(8).replace(/<h1 class="ob-t">[\s\S]*?<\/h1>/,'').replace(/<p class="ob-sub">[\s\S]*?<\/p>/,'<p class="ob-sub" style="margin-top:18px">'+Tx("Deine ersten Quests")+'</p>')}
-  if(k==='curve')return obCurve();
-  if(k==='story'){const st=OB_STORY[ob.sl]||OB_STORY[0];return '<div class="ob-story"><img alt="" src="img/'+st[0]+'.webp" onerror="imgFb(this,\'img/'+st[1]+'.webp\')"><h2>'+st[2]+'</h2><p>'+st[3]+'</p><div class="ob-dots">'+OB_STORY.map((x,i)=>'<i class="'+(i===ob.sl?'on':'')+'"></i>').join('')+'</div></div>'}
-  if(k==='oath')return obHead(Tx("Dein Schwur"),Tx("Das System wirkt nur, wenn du ehrlich bist."))+'<ol class="ob-oath"><li>'+Tx("Ich erledige meine Quests ehrlich.")+'</li><li>'+Tx("Ich schummle nicht. Wer schummelt, betrügt nur sich selbst.")+'</li><li>'+Tx("Ich höre auf meinen Körper und mache Pausen, wenn ich sie brauche.")+'</li></ol><div class="ob-hold'+(ob.oath?' done':'')+'" id="ob-hold" role="button" tabindex="0" aria-label="'+Tx("Gedrückt halten, um zu schwören")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a7 7 0 0 0-7 7v2M19 11a7 7 0 0 0-3.5-6M9 20c.6-1.7 1-3.6 1-6v-2a2 2 0 0 1 4 0v2c0 3-.6 5.6-1.7 7.6M15.5 13.5c0 2.6-.4 4.6-1 6.3M6.5 17c.3-1.2.5-2.5.5-4v-2a5 5 0 0 1 9.3-2.5M17 13v1c0 1.5-.1 2.8-.4 4"/></svg></div><p class="ob-note" style="text-align:center">'+(ob.oath?Tx("Geschworen. Das System hat dich gehört."):Tx("Halte den Finger gedrückt, um zu schwören."))+'</p>';
+  if(k==='start')return '<div class="nb-hero"><span class="nb-brand">Step Up: SOLO</span><h1>'+Tx("Dein Leben.<br>Dein Level.")+'</h1><p>'+Tx("Trainiere, erledige Quests und werde jeden Tag stärker.")+'</p></div>';
+  if(k==='coach')return '<div class="nb-hd"><h1 class="ob-t">'+Tx("Wer begleitet dich?")+'</h1></div><div class="nb-car" id="nb-car">'+COACH_IDS.map(id=>{const c=COACH[id];return '<button type="button" class="nb-cc" data-act="ob-coach" data-id="'+id+'" style="--cc:'+(OB_COL[id]||'#8fd0ff')+'"><span class="nb-tilt" data-tilt="car"><img alt="" src="'+coachImg(id,'neutral')+'"><span class="nb-ct"><b>'+c.n+'</b><i>'+c.t+'</i><q>'+c.q+'</q></span></span></button>'}).join('')+'</div><div class="nb-dots" aria-hidden="true">'+COACH_IDS.map(()=>'<i></i>').join('')+'</div>';
+  if(k==='goal')return obAsk(Tx("Was willst du erreichen?"),Tx("Bis zu drei Ziele."))+'<div class="nb-tiles">'+GOALS.map(g=>obTile('ob-goal',g.k,ob.goals.includes(g.k),OB_GOAL[g.k],g.n)).join('')+'</div>';
+  if(k==='mode')return obAsk(Tx("Wie willst du starten?"),Tx("Du kannst später alles ändern."))+'<div class="nb-rows big">'
+    +obRow('ob-mode','quick',ob.mode==='quick','<i class="nb-ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>',Tx("Direkt starten"),Tx("Leichter Einstieg, ohne Geräte, dreimal pro Woche"))
+    +obRow('ob-mode','full',ob.mode==='full','<i class="nb-ic"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i>',Tx("Auf mich abstimmen"),Tx("Fünf kurze Fragen zu Training und Alltag"))+'</div>';
+  if(k==='level')return obAsk(Tx("Wie fit bist du?"),'')+'<div class="nb-rows">'+LEVELS.map((l,i)=>obRow('ob-lvl',l[0],ob.level===l[0],'<i class="nb-bars n'+(i+1)+'"><u></u><u></u><u></u></i>',l[1],l[2])).join('')+'</div>';
+  if(k==='place')return obAsk(Tx("Wo trainierst du?"),'')+'<div class="nb-rows pics">'+PLACES.map(p=>obRow('ob-place',p[0],ob.place===p[0],obPic(p[3]),p[1],p[2])).join('')+'</div>'
+    +(ob.place!=='gym'?'<div class="nb-grp"><b>'+Tx("Was hast du dabei?")+'</b><div class="pick">'+EQUIP.map(e=>obChip('ob-eq',e[0],ob.equip.includes(e[0]),e[1])).join('')+'</div></div>':'');
+  if(k==='plan')return obAsk(Tx("Wann trainierst du?"),Tx("Tippe auf deine Tage."))+'<div class="nb-wd">'+OB_WD().map((w,i)=>'<button type="button" class="'+(ob.wd.includes(i)?'on':'')+'" aria-pressed="'+ob.wd.includes(i)+'" data-act="ob-wd" data-id="'+i+'">'+w+'</button>').join('')+'</div><p class="nb-cnt">'+(ob.wd.length<2?Tx("Wähle mindestens zwei Tage."):Tx("{0} Tage pro Woche",ob.wd.length))+'</p><div class="nb-grp"><b>'+Tx("Wie lange?")+'</b><div class="nb-seg">'+TIMES.map(t=>'<button type="button" class="'+(ob.time===t[0]?'on':'')+'" aria-pressed="'+(ob.time===t[0])+'" data-act="ob-time" data-id="'+t[0]+'"><b>'+(t[0]>=60?'60+':t[0])+'</b><small>'+Tx("Min.")+'</small></button>').join('')+'</div></div>'
+    +(ob.redo?'':'<div class="nb-rem"><span>'+Tx("Erinnerung")+'</span>'+(ob.rem?'<input type="time" id="ob-remt" value="'+esc(ob.remT)+'" aria-label="'+Tx("Uhrzeit")+'">':'')+'<button type="button" role="switch" aria-checked="'+ob.rem+'" class="nb-sw'+(ob.rem?' on':'')+'" data-act="ob-rem" aria-label="'+Tx("An Trainingstagen erinnern")+'"><i></i></button></div>');
+  if(k==='limits')return obAsk(Tx("Tut dir etwas weh?"),Tx("Dann lasse ich passende Übungen weg."))+'<div class="nb-lims"><button type="button" class="'+(ob.limits.length?'':'on')+'" aria-pressed="'+!ob.limits.length+'" data-act="ob-lim" data-id="none">'+Tx("Alles gut")+'</button>'+LIMITS.map(l=>'<button type="button" class="'+(ob.limits.includes(l[0])?'on':'')+'" aria-pressed="'+ob.limits.includes(l[0])+'" data-act="ob-lim" data-id="'+l[0]+'">'+l[1]+'</button>').join('')+'</div><p class="nb-note">'+HEALTH+'</p>';
+  if(k==='habits'){const h=obHabs();return obAsk(Tx("Und im Alltag?"),Tx("Wähle eine bis drei kleine Quests für jeden Tag."))+'<div class="nb-tiles sm">'+OB_HAB.map(x=>obTile('ob-hab',x[0],h.includes(x[0]),x[1],x[2])).join('')+'</div>'}
+  if(k==='name')return obAsk(Tx("Wie soll ich dich nennen?"),Tx("So sehen dich andere Spieler."))+'<div class="nb-name"><label class="nb-ph"><input type="file" id="ob-photo" accept="image/*" hidden>'+(ob.pic?'<img alt="" src="'+ob.pic+'">':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>')+'<small>'+(ob.pic?Tx("Ändern"):Tx("Foto, wenn du magst"))+'</small></label><input type="text" id="ob-name" maxlength="30" value="'+esc(ob.name)+'" placeholder="'+Tx("Dein Name")+'" aria-label="'+Tx("Dein Name")+'" autocomplete="nickname" enterkeyhint="next"></div>';
+  if(k==='card'){
+    const P=obProf(),qs=obQuests(P,premOn()),W=OB_WD(),row=(im,t,d)=>'<div class="nb-q"><img alt="" src="'+im+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+t+'</b><small>'+d+'</small></span></div>';
+    return '<div class="nb-pc" data-tilt="hold"><div class="nb-pcb">'+obPic('ui-status')+'<i class="nb-gl"></i><span class="nb-pcl">'+Tx("Neuer Spieler")+'</span><span class="nb-em"><img alt="" src="img/emblem-E.webp"><b>E</b></span><b class="nb-pn">'+esc((ob.name||'').trim()||Tx("Spieler"))+'</b><span class="nb-pr">'+Tx("Rang {0}",'E')+' · '+Tx("Level {0}",1)+'</span></div></div>'
+      +'<div class="nb-hd l"><h2>'+Tx("Dein Start")+'</h2></div><div class="nb-qs">'
+      +(premOn()?row('img/quest-weights.webp',Tx("Training"),P.wd.map(i=>W[i]).join(', ')+' · '+(P.time>=60?'60+':P.time)+' '+Tx("Min.")):'')
+      +qs.map(q=>row(qImgSrc(q,true),esc(q.name),q.target>1?q.target+(q.unit?' '+esc(Dx(q.unit)):''):Tx("einmal am Tag"))).join('')+'</div>'
+      +(ob.mode==='quick'?'<p class="nb-note">'+HEALTH+'</p>':'');
+  }
   if(k==='pay'){const st=!!billProv();return obHead(Tx("Starte mit 7 Tagen Premium gratis"),Tx("Training mit Plan und Stoppuhr, Muskelanalyse und Monatsbericht."))+'<ol class="ob-tl"><li><b>'+Tx("Heute")+'</b><small>'+Tx("Alle Premium-Funktionen sind frei.")+'</small></li><li><b>'+Tx("Tag 5")+'</b><small>'+Tx("Die App erinnert dich, dass der Test bald endet.")+'</small></li><li><b>'+Tx("Tag 7")+'</b><small>'+(st?Tx("Ohne Kündigung startet das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Der Test endet von selbst. Es wird nichts abgebucht."))+'</small></li></ol><p class="ob-note" style="text-align:center">'+Tx("Du kannst den Test auch später unter Spieler und Konto starten.")+'</p>'}
   return '';
 }
-function obBuildL(){const L=[Tx("Werte berechnet"),Tx("Quests ausgewählt"),Tx("Trainingsplan gebaut"),Tx("Rang bestimmt")];if(ob.rem)L.push(Tx("Erinnerungen eingestellt"));return L}
-function obRes(){
-  const P=obProf(),qs=buildPlan(P,obTestRec()),W=OB_WD(),r=[];
-  r.push([qs.length,Tx("tägliche Quests")]);
-  r.push([ob.days+'x',Tx("Training pro Woche")]);
-  r.push([P.time>=60?'60+':P.time,Tx("Minuten pro Tag")]);
-  if(!ob.bodySkip&&ob.body.w)r.push([Math.round(ob.body.w*0.035*10)/10+' l',Tx("Wasser pro Tag")]);
-  r.push([(ob.wd||[]).slice().sort((a,b)=>a-b).map(i=>W[i]).join(' · '),Tx("Deine Trainingstage"),1]);
-  return r;
-}
-function obXpDay(){
-  const qs=buildPlan(obProf(),obTestRec());
-  return Math.max(40,qs.reduce((a,q)=>a+(q.xp||0),0));
-}
-const xpDayCapL=l=>400+4*l;
-function obCurve(){
-  const xd=obXpDay(),tr=Math.round((ob.days||3)*60/7);let l=1,x=0,d=0;const pts=[[0,1]],at={};
-  while(l<70&&d<4000){d++;x+=Math.min(xpDayCapL(l),Math.min(200+l*8,xd*(1+Math.min(1,d/120)))+37+tr+18);while(x>=need(l)){x-=need(l);l++;const r=rankOf(l);if(!at[r])at[r]=d}if(d%4===0)pts.push([d,l])}
-  pts.push([d,l]);
-  const W=320,H=190,mx=d,X=v=>24+v/mx*(W-36),Y=v=>H-22-(v-1)/(70-1)*(H-40);
-  const RR=['D','C','B','A','S'];
-  const grid=RR.map(r=>{const lv=RANK_AT[RANKS.indexOf(r)];return '<line x1="24" x2="'+(W-8)+'" y1="'+Y(lv)+'" y2="'+Y(lv)+'" class="cg"/><text x="6" y="'+(Y(lv)+4)+'">'+r+'</text>'}).join('')+'<text x="6" y="'+(Y(1)+4)+'">E</text>';
-  const path='M'+pts.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' L');
-  const dots=RR.filter(r=>at[r]).map(r=>{const lv=RANK_AT[RANKS.indexOf(r)];return '<circle cx="'+X(at[r]).toFixed(1)+'" cy="'+Y(lv).toFixed(1)+'" r="5" class="cd"/>'}).join('');
-  const fmt=n=>n<60?Tx("etwa {0} Tage",n):Tx("etwa {0} Monate",Math.round(n/30.4));
-  const row=r=>at[r]?'<div class="item"><span class="nm">'+Tx("Rang {0}",r)+'</span><span class="num rv">'+fmt(at[r])+'</span></div>':'';
-  return obHead(Tx("Dein Weg nach oben"),Tx("So schnell steigst du auf, wenn du jeden Tag durchziehst: alle Quests und dein Training."))+'<svg class="ob-curve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+Tx("Aufstiegskurve")+'">'+grid+'<path d="'+path+'" class="cl"/>'+dots+'</svg>'+RR.map(row).join('')+'<p class="ob-note" style="text-align:center">'+Tx("Schätzung aus deinem Plan. Deine Ziele steigen mit der Zeit, Pausen machen es langsamer. Nach Rang S warten noch verborgene Ränge.")+'</p>';
-}
 function obFootN(k){
-  const L=obSeq(),last=L.indexOf(k)===L.length-1;
-  let sk='';
-  if(k==='sex')sk='<button type="button" class="ob-link" data-act="ob-bskip">'+Tx("Überspringen")+'</button>';
-  if(k==='test')sk='<button type="button" class="ob-link" data-act="ob-skip">'+Tx("Überspringen")+'</button>';
-  if(k==='pay')return '<button type="button" class="btn ob-go" data-act="ob-trial">'+Tx("7 Tage gratis starten")+'</button><button type="button" class="ob-link" data-act="ob-next">'+Tx("Später")+'</button>';
-  if(k==='oath')return '';
-  const lb=k==='hi'?Tx("Los geht's"):last?(ob.redo?Tx("Quests übernehmen"):Tx("Los geht's")):Tx("Weiter");
-  return sk+'<button type="button" class="btn ob-go" data-act="ob-next"'+(obOk(k)?'':' disabled')+'>'+lb+'</button>';
+  const go=(t,dis)=>'<button type="button" class="btn ok ob-go" data-act="ob-next"'+(dis?' disabled':'')+'>'+t+'</button>',link=(a,t)=>'<button type="button" class="ob-link" data-act="'+a+'">'+t+'</button>';
+  if(k==='start')return go(Tx("Los geht's"))+'<p class="nb-legal">'+Tx("Mit „Los geht's“ bestätigst du, dass du mindestens 14 bist und die <a href=\"{0}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> akzeptierst. <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a>",termsHref())+'</p>';
+  if(k==='coach')return go('<span id="nb-cgo">'+obCoachGo()+'</span>')+link('ob-nocoach',Tx("Ohne Trainer"));
+  if(k==='pay')return '<button type="button" class="btn ok ob-go" data-act="ob-trial">'+Tx("7 Tage gratis starten")+'</button>'+link('ob-next',Tx("Später"));
+  if(k==='card')return go(Tx("Abenteuer starten"))+(ob.mode==='quick'?link('ob-tune',Tx("Genauer einstellen")):'');
+  if((k==='mode'&&!ob.mode)||(k==='level'&&!ob.level))return '';
+  return go(ob.redo&&k==='limits'?Tx("Speichern"):Tx("Weiter"),!obOk(k));
 }
+const obCoachGo=()=>Tx("Mit {0} starten",(COACH[ob.coach]||COACH.kaito).n);
 function obRender(){
   let el=document.getElementById('onb');
-  if(!ob){if(el)el.remove();obLast=-1;obAnimStop();return}
-  if(!ob.k)ob.k=ob.redo?'goal':'hi';
+  if(!ob){if(el)el.remove();obLast='';return}
   const L=obSeq();if(!L.includes(ob.k))ob.k=L[0];
-  const k=ob.k,i=L.indexOf(k),pct=Math.round(i/Math.max(1,L.length-1)*100);
-  const old=document.getElementById('ob-body'),keep=old&&obLast===k+ob.sl?old.scrollTop:0;
-  if(!el){el=document.createElement('div');el.id='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Fragebogen"));document.body.appendChild(el)}
-  const back=(i>0||ob.redo)&&k!=='build'?'<button type="button" class="ob-back" data-act="ob-back" aria-label="'+Tx("Zurück")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>':'<span class="ob-back"></span>';
-  const lg=k==='hi'?'<button type="button" class="btn ghost sm" data-act="lang-toggle" style="padding:2px 8px">DE | EN | KO</button>':'';
-  el.className='obk-'+k;
-  el.innerHTML='<div class="ob-top">'+back+'<div class="ob-bar"><i style="width:'+pct+'%"></i></div>'+lg+'</div><div class="ob-body" id="ob-body"><div class="ob-in">'+obView(k)+'</div></div><div class="ob-foot"><div class="ob-in">'+obFootN(k)+'</div></div>';
-  const b=document.getElementById('ob-body');b.scrollTop=keep;obLast=k+ob.sl;
-  el.querySelectorAll('.dsc').forEach(d=>{d.scrollTop=Number(d.dataset.i)*OB_IH});
-  if(k==='build'&&ob.built<100)obAnimStart();
+  const k=ob.k,i=L.indexOf(k),fresh=obLast!==k,old=document.getElementById('ob-body'),keep=old&&!fresh?old.scrollTop:0;
+  if(!el){el=document.createElement('div');el.id='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Erster Start"));document.body.appendChild(el)}
+  const back=i>0||ob.redo?'<button type="button" class="ob-back" data-act="ob-back" aria-label="'+Tx("Zurück")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>':'';
+  const top=k==='start'?'<button type="button" class="nb-lang" data-act="lang-toggle">DE | EN | KO</button>':back+'<div class="ob-bar"><i style="width:'+Math.round(i/(L.length-1)*100)+'%"></i></div>';
+  const was=el.querySelector('.ob-bar i'),w0=was?was.style.width:'0%';
+  el.className='obk-'+k+(fresh?' fresh':'');el.style.setProperty('--dir',ob.dir);
+  el.innerHTML=(k==='start'?'<div class="nb-bg" aria-hidden="true">'+(OB_VIDEO?'<video autoplay muted loop playsinline poster="img/ui-intro.webp" src="'+OB_VIDEO+'"></video>':'<img alt="" src="img/ui-intro.webp">')+Array.from({length:14},(_,n)=>'<i style="--n:'+n+'"></i>').join('')+'</div>':'')
+    +'<div class="ob-top">'+top+'</div><div class="ob-body" id="ob-body"><div class="ob-in">'+obView(k)+'</div></div><div class="ob-foot"><div class="ob-in">'+obFootN(k)+'</div></div>';
+  const bar=el.querySelector('.ob-bar i');if(bar&&fresh){const w1=bar.style.width;bar.style.width=w0;bar.offsetWidth;bar.style.width=w1}
+  document.getElementById('ob-body').scrollTop=keep;obLast=k;
+  if(k==='coach')obCarInit();
+  if(k==='card'&&fresh)try{navigator.vibrate&&navigator.vibrate([20,60,30])}catch(e){}
+  tiltRun();
 }
-function obAnimStop(){if(obAnim){clearInterval(obAnim);obAnim=null}}
-function obAnimStart(){
-  obAnimStop();
-  const L=obBuildL();
-  obAnim=setInterval(()=>{
-    if(!ob||ob.k!=='build'){obAnimStop();return}
-    ob.built=Math.min(100,ob.built+2);
-    const p=document.getElementById('ob-pct'),bi=document.getElementById('ob-pbi'),c=document.getElementById('ob-chk');
-    if(p)p.textContent=ob.built+' %';if(bi)bi.style.width=ob.built+'%';
-    if(c)[...c.children].forEach((e,i)=>e.classList.toggle('on',ob.built>=(i+1)*100/L.length));
-    if(ob.built>=100){obAnimStop();const g=document.querySelector('#onb [data-act=ob-next]');if(g)g.disabled=false}
-  },60);
+/* Trainer-Karten: die Karte in der Mitte ist gewaehlt. Schnelles Wischen kippt die Karten */
+let obCarX=0;
+function obCarInit(){
+  const c=document.getElementById('nb-car');if(!c)return;
+  const go=(id,b)=>{const e=c.querySelector('[data-id='+id+']');if(e)c.scrollTo({left:e.offsetLeft-(c.clientWidth-e.offsetWidth)/2,behavior:b})};
+  const upd=()=>{
+    const m=c.scrollLeft+c.clientWidth/2;let best=null,bd=1e9;
+    [...c.children].forEach((e,i)=>{const d=(e.offsetLeft+e.offsetWidth/2-m)/e.offsetWidth;e.style.setProperty('--d',Math.min(1,Math.abs(d)).toFixed(3));if(Math.abs(d)<bd){bd=Math.abs(d);best=[e,i]}});
+    if(!best||!ob)return;
+    [...c.children].forEach(e=>{const on=e===best[0];e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
+    document.querySelectorAll('.nb-dots i').forEach((d,i)=>d.classList.toggle('on',i===best[1]));
+    if(ob.coach!==best[0].dataset.id){ob.coach=best[0].dataset.id;const g=document.getElementById('nb-cgo');if(g)g.textContent=obCoachGo()}
+  };
+  if(!COACH[ob.coach])ob.coach='kaito';
+  go(ob.coach,'instant');obCarX=c.scrollLeft;upd();
+  c.addEventListener('scroll',()=>{TILT.v+=(c.scrollLeft-obCarX);obCarX=c.scrollLeft;upd();tiltRun()},{passive:true});
 }
-function drumRead(d){
-  const i=Math.max(0,Math.min(d.querySelectorAll('.dit').length-1,Math.round(d.scrollTop/OB_IH)));
-  d.querySelectorAll('.dit').forEach((e,k)=>e.classList.toggle('on',k===i));
-  const v=Number(d.querySelectorAll('.dit')[i].dataset.v),b=ob&&ob.body;if(!b)return;
-  if(d.id==='dr-born')b.born=v;
-  if(d.id==='dr-hcm')b.h=v;
-  if(d.id==='dr-hft'||d.id==='dr-hin'){const f=document.getElementById('dr-hft'),n=document.getElementById('dr-hin');const fv=f?Number(f.querySelectorAll('.dit')[Math.round(f.scrollTop/OB_IH)].dataset.v):5,iv=n?Number(n.querySelectorAll('.dit')[Math.round(n.scrollTop/OB_IH)].dataset.v):8;b.h=Math.round((fv*12+iv)*2.54)}
-  if(d.id==='dr-wkg')b.w=v;
-  if(d.id==='dr-wlb')b.w=Math.round(v*0.4536*10)/10;
+/* Neigung mit Feder: Finger, Maus, Geraet (nur wo keine Erlaubnis noetig ist) und Wischtempo */
+const TILT={x:0,y:0,vx:0,vy:0,tx:0,ty:0,v:0,on:0,raf:0};
+const tiltOff=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tiltRun(){
+  if(TILT.raf||tiltOff())return;
+  const f=()=>{
+    const L=document.querySelectorAll('#onb [data-tilt]'),T=TILT;
+    if(!L.length){T.raf=0;T.x=T.y=T.vx=T.vy=T.tx=T.ty=T.v=0;return}
+    const car=L[0].dataset.tilt==='car',tx=car?Math.max(-16,Math.min(16,T.v*.5)):T.tx,ty=T.ty;
+    T.v*=.8;T.vx=(T.vx+(tx-T.x)*.09)*.82;T.vy=(T.vy+(ty-T.y)*.09)*.82;T.x+=T.vx;T.y+=T.vy;
+    L.forEach(e=>{e.style.setProperty('--ry',T.x.toFixed(2)+'deg');e.style.setProperty('--rx',(-T.y).toFixed(2)+'deg');e.style.setProperty('--gx',(50+T.x*3).toFixed(1)+'%');e.style.setProperty('--gy',(35+T.y*3).toFixed(1)+'%')});
+    if(Math.abs(T.v)+Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(tx-T.x)+Math.abs(ty-T.y)<.02){T.raf=0;return}
+    T.raf=requestAnimationFrame(f);
+  };
+  TILT.raf=requestAnimationFrame(f);
 }
-document.addEventListener('scroll',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('dsc'))drumRead(d)},true);
-document.addEventListener('input',e=>{
-  if(!ob)return;
-  const t=e.target;
-  if(t.id==='ob-freq'){ob.days=Number(t.value);ob.wd=null;const a=document.getElementById('ob-fq'),c=document.getElementById('ob-fqs');if(a)a.textContent=ob.days+'x';if(c)c.textContent=Tx("{0} Trainings pro Woche",ob.days)}
-  if(t.id==='ob-remt')ob.remT=t.value;
+document.addEventListener('pointermove',e=>{
+  if(!ob)return;const t=document.querySelector('#onb [data-tilt=hold]');if(!t)return;
+  const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,ins=Math.abs(x)<.6&&Math.abs(y)<.6;
+  TILT.tx=ins?x*26:0;TILT.ty=ins?y*20:0;tiltRun();
+},{passive:true});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,e=>{if(ob&&e.pointerType!=='mouse'){TILT.tx=TILT.ty=0;tiltRun()}}));
+if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission!=='function'){
+  let b0=null;
+  window.addEventListener('deviceorientation',e=>{
+    if(!ob||e.gamma==null||!document.querySelector('#onb [data-tilt=hold]')){b0=null;return}
+    if(b0==null)b0=e.beta||0;TILT.tx=Math.max(-14,Math.min(14,e.gamma*.5));TILT.ty=Math.max(-10,Math.min(10,((e.beta||0)-b0)*.5));tiltRun();
+  });
+}
+document.addEventListener('change',e=>{
+  if(!ob||e.target.id!=='ob-photo')return;
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(ob.pic)URL.revokeObjectURL(ob.pic);ob.file=f;ob.pic=URL.createObjectURL(f);obCollect();obRender();
 });
-function obHoldEnd(){if(obHoldT){cancelAnimationFrame(obHoldT.raf);obHoldT=null}const h=document.getElementById('ob-hold');if(h&&!ob.oath)h.style.setProperty('--p',0)}
-document.addEventListener('pointerdown',e=>{
-  const h=e.target.closest&&e.target.closest('#ob-hold');if(!h||!ob||ob.oath)return;
-  e.preventDefault();const t0=performance.now();
-  const f=()=>{const p=Math.min(1,(performance.now()-t0)/1500);h.style.setProperty('--p',p);if(p>=1){obHoldT=null;ob.oath=1;try{navigator.vibrate&&navigator.vibrate(40)}catch(x){}obRender();setTimeout(()=>{if(ob&&ob.k==='oath')obNext()},700);return}obHoldT={raf:requestAnimationFrame(f)}};
-  obHoldT={raf:requestAnimationFrame(f)};
-});
-['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>{if(obHoldT)obHoldEnd()}));
-function obGo(k){ob.k=k;ob.sl=0;obRender();const b=document.getElementById('ob-body');if(b)b.scrollTop=0}
+document.addEventListener('keydown',e=>{if(ob&&e.key==='Enter'&&e.target.id==='ob-name'){e.preventDefault();e.target.blur();obNext()}});
+function obGo(k,dir){ob.k=k;ob.dir=dir||1;ob.mood='';obRender()}
 function obNext(){
-  const k=obKey();
-  if(k==='hi'){if(!ob.agree)return;S.terms={v:TERMS_V,at:dayKey()};save()}
+  const k=ob.k;if(!obOk(k))return;
   obCollect();
-  if(k==='story'&&ob.sl<OB_STORY.length-1){ob.sl++;obRender();return}
-  if(!obOk(k))return;
-  if(k==='freq'&&(!ob.wd||ob.wd.length!==ob.days))ob.wd=(DAYPOS[ob.days]||DAYPOS[3]).slice();
-  if(k==='days')ob.days=ob.wd.length;
+  if(k==='start'){S.terms={v:TERMS_V,at:dayKey()};save()}
   const L=obSeq(),i=L.indexOf(k);
   if(i>=L.length-1){obFinish();return}
   obGo(L[i+1]);
 }
 function obBack(){
-  const k=obKey();obCollect();
-  if(k==='story'&&ob.sl>0){ob.sl--;obRender();return}
-  const L=obSeq(),i=L.indexOf(k);
+  obCollect();
+  const L=obSeq(),i=L.indexOf(ob.k);
   if(i<=0){if(ob.redo){ob=null;obRender()}return}
-  obGo(L[i-1]);
+  obGo(L[i-1],-1);
 }
-const obAuto=()=>setTimeout(()=>{if(ob)obNext()},220);
+/* Antwort kurz zeigen, dann weiter. Nur wenn man noch auf derselben Seite ist */
+function obAuto(){const k=ob.k;setTimeout(()=>{if(ob&&ob.k===k)obNext()},280)}
 function obFinish(){
-  const coach=ob.coach,trial=!!ob.trial,redo=ob.redo,wd=ob.wd,rem=ob.rem,remT=ob.remT;
-  obAnimStop();
-  obFinishOld();
-  if(!redo){
-    S.prem={m:'free',used:0};S.pmPick=0;
-    S.coach=coach||'none';S.coachPick=0;S.cw=coachSnap();
-    if(rem&&/^\d\d:\d\d$/.test(remT||'')){if(!Array.isArray(S.rems))S.rems=[];if(!S.rems.some(x=>x.k==='train'))S.rems.push({id:uid(),k:'train',t:remT,q:'',n:'',on:1});try{remDo()}catch(e){}}
-    try{syncTraining()}catch(e){}
-    save();render();
-    if(trial){if(billProv()){modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody(''):premModalBody(''),nobtn:true})}else{premTrial();try{syncTraining()}catch(e){}save();render();toast(Tx("{0} Tage Test gestartet",PREM_DAYS))}}
-    if(S.coach!=='none')setTimeout(()=>{try{coachTry('welcome')}catch(e){}},1500);
+  const o=ob,P=obProf();
+  if(o.redo){
+    const g0=((S.prof||{}).goals||[]).slice().sort().join();delete P.part;
+    if(g0!==P.goals.slice().sort().join()){delete P.foc;P.mg=[]}
+    S.prof=P;S.tpF=null;tpd=null;ob=null;obRender();save();render();toast(Tx("Angaben gespeichert"));return;
   }
+  const trial=!!o.trial,qs=obQuests(P,premOn()||trial);
+  delete P.part;S.prof=P;S.tpF=null;tpd=null;S.onbSkip=true;S.growAt=dayKey();S.st0=dayKey();
+  S.name=(o.name||'').trim()||Tx("Spieler");S.cls='';S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys=sysNew();
+  S.prem={m:'free',used:0};S.pmPick=0;S.coach=COACH[o.coach]?o.coach:'none';S.coachPick=0;S.cw=coachSnap();
+  if(!S.tp&&!S.tpHide){try{S.tp=genPlan(tpDefaults());tpDay=tpIdxOf(dayKey())}catch(e){}}
+  if(o.rem&&/^\d\d:\d\d$/.test(o.remT||'')){if(!Array.isArray(S.rems))S.rems=[];if(!S.rems.some(x=>x.k==='train'))S.rems.push({id:uid(),k:'train',t:o.remT,q:'',n:'',on:1});try{remDo()}catch(e){}}
+  if(trial&&!billProv())premTrial();
+  try{syncTraining()}catch(e){}
+  ensureLive();ob=null;obRender();tab='quests';save();render();window.scrollTo(0,0);
+  if(o.file)setAvatar(o.file);if(o.pic)URL.revokeObjectURL(o.pic);
+  if(trial){if(billProv())modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody(''):premModalBody(''),nobtn:true});else toast(Tx("{0} Tage Test gestartet",PREM_DAYS))}
+  if(S.coach!=='none')setTimeout(()=>{try{coachTry('welcome')}catch(e){}},1500);
 }
 function trialWarn(){
   const p=S.prem;if(!p||p.m!=='trial'||p.warn||modalOpen||!S.started)return;
@@ -6293,69 +6335,10 @@ function trialWarn(){
   p.warn=1;save();
   modal({kind:'vio',title:Tx("Dein Test endet bald"),body:'<p>'+Tx("Dein Premium-Test läuft bis {0}.",p.until)+'</p><p class="dim">'+(p.src==='store'?Tx("Ohne Kündigung startet danach das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Danach endet der Test von selbst. Es wird nichts abgebucht."))+'</p>'});
 }
-/* Fragebogen: Ablauf */
-let ob=null,obLast=-1;
-function obNewOld(redo){
-  const p=S.prof||{};
-  return {redo:!!redo,step:redo?2:0,name:S.started?S.name:'',file:null,cls:S.cls||'',goals:(p.goals||[]).slice(),place:p.place||'home',equip:(p.equip||[]).slice(),
-    agree:!!S.terms,level:p.level||'anf',time:p.time||30,days:p.days||3,role:p.role||'',limits:(p.limits||[]).slice(),test:{},bodySkip:false,body:{sex:BODY.sex,born:BODY.born,h:BODY.h,w:BODY.w,waist:BODY.waist,act:BODY.act}};
-}
-const obProf=()=>({goals:ob.goals.slice(),place:ob.place,equip:ob.place==='gym'?[]:ob.equip.slice(),level:ob.level,time:ob.time,days:ob.days,role:ob.role,limits:ob.limits.slice(),mg:(ob.mg||[]).slice(),wd:(ob.wd||[]).slice(),at:dayKey()});
-function obCollect(){
-  if(!ob)return;
-  const n=document.getElementById('ob-name');if(n)ob.name=n.value;
-  bodyRead('ob',ob.body);
-  const f=document.getElementById('ob-photo');if(f&&f.files&&f.files[0])ob.file=f.files[0];
-  document.querySelectorAll('#onb [data-ot]').forEach(i=>{const v=String(i.value).trim();if(v)ob.test[i.dataset.ot]=v;else delete ob.test[i.dataset.ot]});
-}
 const tog=(a,v)=>{const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)};
 const obChip=(act,id,on,t)=>'<button type="button" aria-pressed="'+!!on+'" class="'+(on?'on':'')+'" data-act="'+act+'" data-id="'+id+'">'+t+'</button>';
 const obCard=(act,id,on,icon,t,d,cls)=>'<button type="button" aria-pressed="'+!!on+'" class="oc'+(on?' on':'')+(cls?' '+cls:'')+'" data-act="'+act+'" data-id="'+id+'">'+(icon||'')+'<span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span></button>';
 const obHead=(t,sub)=>'<h1 class="ob-t">'+t+'</h1>'+(sub?'<p class="ob-sub">'+sub+'</p>':'');
-function obTestRec(){
-  const rec=Object.assign({},S.pr);
-  Object.keys(ob.test).forEach(k=>{const v=Number(String(ob.test[k]).replace(',','.'));if(v>0&&recOf(k))rec[k]={v}});
-  return rec;
-}
-function obStepOld(){
-  const s=ob.step;
-  if(s===0)return Tx("<div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-intro.webp\" style=\"object-position:50% 62%\" onerror=\"this.parentNode.remove()\"></div>{0}<p class=\"ob-lead\">Step Up: SOLO macht aus deinem Alltag ein Spiel. Du trainierst und erledigst Aufgaben im echten Leben, das System belohnt dich dafür.</p><div class=\"ob-feat\"><div class=\"of\">{1}<span><b>Tägliche Quests</b><small>Übungen, Lernen und Gewohnheiten. Das System stellt sie passend zu dir zusammen.</small></span></div><div class=\"of\">{2}<span><b>Level, Rang und Kämpfe</b><small>Jede Quest bringt Erfahrung. Mit Schlüsseln öffnest du Dungeons und kämpfst gegen Monster.</small></span></div><div class=\"of\">{3}<span><b>Freunde und Rekorde</b><small>Vergleiche deine Bestwerte mit Freunden und fordere sie zum Duell heraus.</small></span></div></div><p class=\"ob-note\">Die nächsten Fragen dauern etwa zwei Minuten. Danach stellt das System deine ersten Quests zusammen.</p><p class=\"ob-note\">Step Up: SOLO ist ein Spiel und keine medizinische Beratung. Alle Werte sind grobe Richtwerte. Bei Vorerkrankungen, Beschwerden oder Unsicherheit sprich vor dem Training mit einer Ärztin oder einem Arzt. Trainiere im Rahmen deiner Möglichkeiten und höre bei Schmerzen auf. Mehr dazu in der <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a> und im <a href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a>.</p>{4}",obHead(Tx("Spieler gefunden"),Tx("The System for your daily Quests")),qico('weights',46),gico('skill-blade',44),gico('class-paladin',44),obAgree());
-  if(s===1)return Tx("{0}<label class=\"f\">Dein Name<input type=\"text\" id=\"ob-name\" maxlength=\"30\" value=\"{1}\" placeholder=\"Spieler\" autocomplete=\"nickname\"></label><div class=\"f\" style=\"margin-top:14px\">Foto für deinen Charakter (optional)<label class=\"obph\"><input type=\"file\" id=\"ob-photo\" accept=\"image/*\" hidden><span class=\"btn ghost sm\">Foto wählen</span>{2}</label></div>",obHead(Tx("Dein Profil"),Tx("So sehen dich andere Spieler.")),esc(ob.name),ob.file?Tx("<small style=\"color:var(--ok)\">Gewählt: {0}</small>",esc(ob.file.name)):'',CLASSES.filter(c=>c[1]<=1).map(c=>'<button type="button" class="cl'+(ob.cls===c[0]?' on':'')+'" data-act="ob-cls" data-id="'+c[0]+'" aria-pressed="'+(ob.cls===c[0])+'">'+clsIco(c[0])+'<span>'+c[0]+'</span></button>').join(''),ob.cls?clsInfo(ob.cls):Tx("<div class=\"dim clsi\">Jede Klasse gibt kleine Boni und eine Spezialfähigkeit im Dungeon. Du kannst sie später ändern.</div>"));
-  if(s===2)return obBodyStep();
-  if(s===3)return obHead(Tx("Was willst du erreichen?"),Tx("Wähle bis zu drei Ziele. Das System gewichtet deine Quests danach."))+
-    '<div class="oc-list">'+GOALS.map(g=>obCard('ob-goal',g.k,ob.goals.includes(g.k),ico2(g.ic,42),g.n,g.d)).join('')+'</div>';
-  if(s===4)return obHead(Tx("Wo trainierst du?"),Tx("Daran richtet sich die Auswahl der Übungen."))+
-    '<div class="oc-list">'+PLACES.map(p=>obCard('ob-place',p[0],ob.place===p[0],ico2(p[3],42),p[1],p[2])).join('')+'</div>'+
-    (ob.place!=='gym'?Tx("<div class=\"ob-grp\"><span class=\"lbl\">Was hast du dabei?</span><div class=\"pick\">{0}</div><p class=\"ob-note\">Nur ankreuzen, was du wirklich hast. Ohne Klimmzugstange plant das System keine Klimmzüge.</p></div>",EQUIP.map(e=>obChip('ob-eq',e[0],ob.equip.includes(e[0]),e[1])).join('')):'');
-  if(s===5)return Tx("{0}<div class=\"oc-list\">{1}</div><div class=\"ob-grp\"><span class=\"lbl\">Zeit pro Tag</span><div class=\"pick\">{2}</div><p class=\"ob-note\">Je mehr Zeit, desto mehr Quests und desto höher die Tagesziele.</p></div><div class=\"ob-grp\"><span class=\"lbl\">Trainingstage pro Woche</span><div class=\"pick\">{3}</div><p class=\"ob-note\">Das System nutzt das später für deinen Trainingsplan.</p></div>",obHead(Tx("Deine Erfahrung"),Tx("Das bestimmt, wie hoch das System die Tagesziele ansetzt.")),LEVELS.map(l=>obCard('ob-lvl',l[0],ob.level===l[0],'',l[1],l[2])).join(''),TIMES.map(t=>obChip('ob-time',t[0],ob.time===t[0],t[1])).join(''),[2,3,4,5,6].map(d=>obChip('ob-days',d,ob.days===d,String(d))).join(''));
-  if(s===6)return Tx("{0}<div class=\"oc-list two\">{1}</div><div class=\"ob-grp\"><span class=\"lbl\">Gibt es Einschränkungen?</span><div class=\"pick\">{2}{3}</div><p class=\"ob-note\">Das System lässt dann passende Übungen weg oder tauscht sie aus.</p><p class=\"ob-note\">{4}</p></div>",obHead(Tx("Dein Alltag"),Tx("Damit das System Lern- und Fokusquests passend einplant.")),ROLES.map(r=>obCard('ob-role',r[0],ob.role===r[0],'',r[1],'','sm')).join(''),obChip('ob-lim','none',!ob.limits.length,Tx("Keine")),LIMITS.map(l=>obChip('ob-lim',l[0],ob.limits.includes(l[0]),l[1])).join(''),HEALTH);
-  if(s===7){
-    const keys=REC.filter(r=>!r.bar||ob.place==='gym'||ob.equip.includes('bar'));
-    return Tx("{0}<p class=\"ob-note\" style=\"margin:-6px 0 12px\">Nur Wiederholungen und Zeit, keine Gewichte. Teste jetzt oder überspringe den Schritt. Du kannst den Test jederzeit im Status nachholen.</p>{1}<div class=\"ob-grp\">{2}</div>",obHead(Tx("Max-Test"),Tx("Wie viele schaffst du? Mit deinen Werten passen die Quests besser zu dir.")),keys.map(r=>Tx("<label class=\"f tst\"><span class=\"th\">{0}<span>{1} ({2})</span></span><small>{3}</small><input type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"{4}\" data-ot=\"{5}\" value=\"{6}\" placeholder=\"Dein Wert\"></label>",qico(r.img,30),esc(r.n),esc(r.u),esc(r.how),r.dec?'0.1':'1',r.k,esc(ob.test[r.k]||''))).join(''),obCard('ob-share','x',S.rcShare!==false,gico('class-paladin',36),Tx("Für Freunde sichtbar"),Tx("Andere Spieler sehen deine Werte, auch in der Rangliste. Du kannst das jederzeit im Profil ändern.")));
-  }
-  const qs=buildPlan(obProf(),obTestRec());
-  return Tx("{0}<div class=\"ob-plan\">{1}</div><p class=\"ob-note\">Tagesziele sind Gesamtmengen. Du trägst sie in mehreren Sätzen ein. Jede Quest lässt sich später ändern, und der Max-Test passt die Ziele an.{2}</p>",obHead(Tx("Dein Start"),Tx("Das System hat {0} Quests für dich zusammengestellt.",qs.length)),qs.map(q=>'<div class="obq"><img alt="" src="'+qImgSrc(q,true)+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(q.name)+'</b><small>'+(q.target>1?q.target+(q.unit?' '+esc(q.unit):''):Tx("einmal am Tag"))+'</small></span><span class="chip xp">+'+q.xp+' XP</span></div>').join(''),ob.redo?Tx(" Deine bisherigen täglichen Quests werden ersetzt."):'');
-}
-function obAgree(){
-  return Tx("<label class=\"ob-agree\"><input type=\"checkbox\" data-act=\"ob-agree\" id=\"ob-agree\"{0}><span>Ich habe die <a href=\"{1}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> gelesen und akzeptiere sie.</span></label>",ob.agree?' checked':'',termsHref());
-}
-function obFinishOld(){
-  obCollect();
-  const P=obProf(),redo=ob.redo,file=ob.file;
-  Object.keys(ob.test).forEach(k=>setRecord(k,ob.test[k]));
-  if(!ob.bodySkip&&(ob.body.sex||ob.body.h||ob.body.w||ob.body.born))applyBody(ob.body);
-  S.prof=P;S.tpF=null;tpd=null;S.onbSkip=true;S.growAt=dayKey();
-  const qs=buildPlan(P,S.pr);
-  if(redo)S.quests=qs.concat(S.quests.filter(q=>q.type!=='daily'));
-  else{
-    S.name=(ob.name||'').trim()||Tx("Spieler");S.cls=clsOk(ob.cls,1)?ob.cls:'';
-    S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys=sysNew();S.prem=null;S.pmPick=BETA?0:1;S.coachPick=1;
-  }
-  if(!S.tp&&!S.tpHide){try{S.tp=genPlan(tpDefaults());tpd=null;tpDay=tpIdxOf(dayKey());syncTraining()}catch(e){}}
-  ensureLive();ob=null;obRender();save();render();
-  if(file&&!redo)setAvatar(file);
-  toast(redo?Tx("Quests aktualisiert"):Tx("Dein Training und dein Wochenplan sind bereit"));
-}
 function showIntro(){
   if(S.started||ob)return;
   if(lgNeed()){lgRender();return}
@@ -7729,6 +7712,7 @@ const helpBtn=k=>HELP[k]?Tx("<button type=\"button\" class=\"hq\" data-act=\"hel
 /* Wochenziel zum Aufklappen */
 let wkOpen=false;
 function weekHtml(){
+  if(S.st0&&dayKey()<addDays(S.st0,3))return ''; /* die ersten drei Tage bleibt es einfach */
   const w=S.quests.filter(q=>q.type==='weekly');
   if(!w.length)return '';
   const left=Math.max(1,dayNum(S.week)+7-dayNum(dayKey())),q0=w[0];
@@ -9686,40 +9670,29 @@ document.addEventListener('click',e=>{
     case 'onb-start':ob=obNew(true);obRender();return;
     case 'prof-edit':{tab='plan';plsOpen=true;tpSetOpen=true;tpMore=false;tpKnown=true;tpd=null;render();const e=document.getElementById('plnew')||document.getElementById('plintro');if(e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.scrollY-70));return}
     case 'onb-later':S.onbSkip=true;save();break;
-    case 'ob-agree':{const c=document.getElementById('ob-agree');if(ob)ob.agree=!!(c&&c.checked);const b=document.querySelector('#onb [data-act=ob-next]');if(b&&obKey()==='hi')b.disabled=!ob.agree;return}
     case 'terms-ok':S.terms={v:TERMS_V,at:dayKey()};save();nextModal();render();return;
-    case 'ob-next':{obNext();return}
-    case 'ob-back':{obBack();return}
-    case 'ob-skip':{ob.test={};obNext();return}
-    case 'ob-bskip':{ob.bodySkip=true;ob.body.sex='';obNext();return}
-    case 'ob-sex1':ob.body.sex=id;obRender();obAuto();return;
-    case 'ob-act1':ob.body.act=Number(id);obRender();obAuto();return;
-    case 'ob-time1':ob.time=Number(id);obRender();obAuto();return;
-    case 'ob-role1':ob.role=id;obRender();obAuto();return;
-    case 'ob-mg':{if(id==='ganz'){ob.mg=[]}else{if(!ob.mg)ob.mg=[];if(!ob.mg.includes(id)&&ob.mg.length>=2){toast(Tx("Höchstens zwei Bereiche"));return}tog(ob.mg,id)}obRender();return}
-    case 'ob-wd':{const n=Number(id);if(!ob.wd)ob.wd=[];if(!ob.wd.includes(n)&&ob.wd.length>=6){toast(Tx("Höchstens sechs Tage"));return}tog(ob.wd,n);obRender();return}
-    case 'ob-rem':ob.rem=!ob.rem;obRender();return;
-    case 'ob-uh':ob.uH=ob.uH==='ft'?'cm':'ft';obRender();return;
-    case 'ob-uw':ob.uW=ob.uW==='lbs'?'kg':'lbs';obRender();return;
-    case 'ob-coach':ob.coach=id;obRender();return;
+    case 'ob-next':obNext();return;
+    case 'ob-back':obBack();return;
+    case 'ob-tune':ob.mode='full';obGo('level');return;
+    case 'ob-nocoach':ob.coach='none';obGo('goal');return;
+    case 'ob-coach':{const c=document.getElementById('nb-car');if(c&&b.classList.contains('on')){obNext();return}if(c)c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'smooth'});return}
+    case 'ob-goal':if(!ob.goals.includes(id)&&ob.goals.length>=3){toast(Tx("Höchstens drei Ziele"));return}tog(ob.goals,id);ob.hab=null;ob.mood=ob.goals.length?'cheer':'';obRender();return;
+    case 'ob-mode':ob.mode=id;if(id==='quick'){ob.level='anf';ob.place='home';ob.equip=[];ob.time=30;ob.wd=DAYPOS[3].slice();ob.limits=[];ob.hab=null;ob.rem=false}obRender();obAuto();return;
+    case 'ob-lvl':ob.level=id;obRender();obAuto();return;
+    case 'ob-wd':obCollect();tog(ob.wd,Number(id));obRender();return;
+    case 'ob-rem':obCollect();ob.rem=!ob.rem;obRender();return;
+    case 'ob-hab':{const h=obHabs().slice();if(!h.includes(id)&&h.length>=3){toast(Tx("Höchstens drei Quests"));return}tog(h,id);ob.hab=h;obRender();return}
     case 'ob-trial':ob.trial=1;obFinish();return;
-    case 'drum-go':{const d=b.parentElement;if(d){d.scrollTo({top:Number(b.dataset.k)*OB_IH,behavior:'smooth'})}return}
     case 'body-edit':bodyForm=true;bf=Object.assign({},BODY);bdArm=false;break;
     case 'body-cancel':bodyForm=false;break;
     case 'body-save':{bodyRead('bf',bf);if(!bodyOk(bf)){toast(Tx("Bitte Werte prüfen"));break}applyBody(bf);bodyForm=false;toast(Tx("Gespeichert"));break}
     case 'body-w':{const e=document.getElementById('bw-quick'),v=e?nz(e.value):0;if(!(v>=30&&v<=300)){toast(Tx("Bitte ein Gewicht zwischen 30 und 300 kg eingeben"));return}BODY.w=v;logWeight(v);saveBody();toast(Tx("Gewicht eingetragen"));break}
     case 'body-del':if(bdArm){wipeBody();bdArm=false;toast(Tx("Körperdaten gelöscht"))}else bdArm=true;break;
     case 'mu-view':BODY.view=id==='f'?'f':'m';saveBody();break;
-    case 'ob-cls':obCollect();ob.cls=ob.cls===id?'':id;obRender();return;
-    case 'ob-goal':{obCollect();if(!ob.goals.includes(id)&&ob.goals.length>=3){toast(Tx("Höchstens drei Ziele"));return}tog(ob.goals,id);obRender();return}
-    case 'ob-place':obCollect();ob.place=id;obRender();return;
-    case 'ob-eq':obCollect();tog(ob.equip,id);obRender();return;
-    case 'ob-lvl':ob.level=id;obRender();if(ob.k==='level')obAuto();return;
-    case 'ob-time':ob.time=Number(id);obRender();return;
-    case 'ob-days':ob.days=Number(id);obRender();return;
-    case 'ob-role':ob.role=ob.role===id?'':id;obRender();return;
+    case 'ob-place':ob.place=id;obRender();return;
+    case 'ob-eq':tog(ob.equip,id);obRender();return;
+    case 'ob-time':obCollect();ob.time=Number(id);obRender();return;
     case 'ob-lim':if(id==='none')ob.limits=[];else tog(ob.limits,id);obRender();return;
-    case 'ob-share':obCollect();S.rcShare=S.rcShare===false;obRender();return;
     case 'rec-test':openTest(id==='all'?REC.filter(r=>!r.bar||hasBar()).map(r=>r.k):[id]);return;
     case 'rec-save':{
       const done=[];
@@ -10232,7 +10205,7 @@ document.addEventListener('click',e=>{
       save();toast(Tx("Gespeichert"));break;
     }
     case 'reset':
-      if(penArmed){wipeBody();S=defaults();S.started=true;S.unl={};S.unlQ=[];S.coachPick=1;S.pmPick=BETA?0:1;S.lastDay=dayKey();S.sys=sysNew();ensureLive();penArmed=false;tab='quests';B=null;save();toast(Tx("Neu gestartet"))}else penArmed=true;break;
+      if(penArmed){wipeBody();S=defaults();penArmed=false;tab='quests';B=null;save();render();ob=null;ob=obNew(false);obRender();return}else penArmed=true;break;
     case 'buy':if(!buyItem(id))return;save();break;
     case 'pen-erlass':if(!usePardon(id))return;save();break;
     case 'decree':if(!useDecree())return;save();break;
