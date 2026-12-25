@@ -2832,6 +2832,82 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .shp{font-size:13px;line-height:1.45;margin:14px 0 4px;text-align:center}
 #chal-zone .chc{background:var(--panel2);border:0;border-radius:18px;padding:14px 16px;margin-top:8px}
 #chal-zone .chc .acts{margin-top:12px}
+/* ===== v151 Kampf, Deck, Figur, Shop ===== */
+.dgx{padding:0;overflow:hidden}
+.dgh{position:relative;height:210px;overflow:hidden;background:#0b0f22}
+.dgh .dgb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dgh:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,var(--panel) 98%)}
+.dgh .dgm{position:absolute;right:4%;bottom:0;height:94%;width:48%;object-fit:contain;object-position:50% 100%;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 56%,#000 52%,transparent 96%);mask-image:radial-gradient(ellipse 62% 70% at 50% 56%,#000 52%,transparent 96%)}
+.dgt{position:absolute;left:18px;right:18px;bottom:8px;z-index:1}
+.dgt h2{font-size:32px;margin:0;text-shadow:0 2px 14px #000}.dgt p{margin:2px 0 0;font-size:15px;color:#d5d9ee;text-shadow:0 1px 8px #000}
+.dgin{padding:4px 18px 18px}
+.dgrs{display:flex;gap:8px}.dgr{flex:1;min-width:0}.dgr b{font-size:20px}
+.dgr.lk{flex-direction:row;gap:6px;color:var(--dim);background:none;box-shadow:inset 0 0 0 1.500px var(--line2)}.dgr .mp-i{width:17px;height:17px}
+.dgds{display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--panel2)}
+.dgds button{flex:1;min-width:0;height:44px;border:0;border-radius:14px;background:none;color:var(--dim);font:600 15px var(--f-b)}
+.dgds button.on{background:#ffffff1c;color:var(--fg)}
+.dgp{display:flex;flex-wrap:wrap;gap:8px 20px}
+.dgp span{display:flex;align-items:center;gap:7px;font:600 16px var(--f-b)}.dgp .mp-i{width:20px;height:20px;color:var(--sky)}
+.dgp span:nth-child(2) .mp-i{color:var(--warn)}.dgp span:nth-child(3) .mp-i{color:var(--sakura)}
+.dggo{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.dgc{display:flex;align-items:center;gap:5px;padding:4px 11px 4px 9px;border-radius:99px;background:#14141f22;font-size:15px}.dgc .mp-i{width:18px;height:18px}
+.dgn{margin:12px 0 0;text-align:center;color:var(--dim);font-size:15px}
+.mp-ts.two{grid-template-columns:1fr 1fr}
+.mp-ts .tutlnk{margin:0}
+/* Figur */
+.fgp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.fgp button{display:grid;justify-items:center;align-content:start;gap:5px;min-width:0;padding:8px 2px 10px;border:0;border-radius:18px;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 2px transparent}
+.fgp button.on{box-shadow:inset 0 0 0 2px var(--sakura)}
+.fgp span{display:block;width:100%;height:74px;overflow:hidden}.fgp img{display:block;width:100%;height:190px;object-fit:contain;object-position:50% 0}
+.fgp b{font:600 13px var(--f-b);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fgp small,.fgc small{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--dim)}.fgp small .mp-i{width:13px;height:13px}
+.fgp .lk span{filter:brightness(.35)}
+.fgc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fgc button{display:grid;justify-items:center;gap:7px;border:0;background:none;color:var(--fg);padding:4px 0}
+.fgc i{width:42px;height:42px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 0 0 3px var(--panel),0 0 0 5px transparent}.fgc .on i{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--fg)}
+.fgc .lk i{background:color-mix(in srgb,var(--c) 28%,#15151f)}.fgc i .mp-i{width:18px;height:18px;color:#ffffffa0}
+#figm .dgl{text-align:left}#figm .dgme{margin-top:0}#figm .dgme span{font-size:12px;line-height:1.25;display:block}
+/* Deck */
+.dkhd{padding:8px 14px 4px;min-height:56px}
+.dksh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 2px 12px}.dksh:first-child{margin-top:6px}
+.dksh b{font:700 19px var(--f-b)}.dksh span{font-size:14.5px;color:var(--dim)}
+.dkc{position:relative;padding-bottom:16px}
+.dkb{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:4px solid #0b0b12;background:#2b2b3a;color:var(--fg);display:grid;place-items:center;padding:0;z-index:2}
+.dkb.ok{background:var(--grad);color:#14141f}.dkb .mp-i{width:19px;height:19px;stroke-width:2.4}
+.dkn{position:absolute;top:-7px;right:-5px;z-index:2;min-width:32px;padding:4px 8px;border-radius:99px;background:var(--fg);color:#14141f;font:700 14px var(--f-b);text-align:center}
+.dkgrid.out .cbc{filter:saturate(.6) brightness(.75)}
+.cbc .cbtx.lg{font-size:7.600cqw;line-height:1.15;padding:1cqw 2cqw}.cbc .cbtx.lg b{font-size:9.600cqw}
+/* Kampf */
+.cbwh{display:grid;justify-items:center;gap:6px}.cbwh b{font:600 15px var(--f-b)}.cbwh .cbsteps i{width:8px;height:8px}
+.cbgo{min-width:64px;display:flex;align-items:center;justify-content:flex-end;gap:5px;color:var(--warn);font:600 15px var(--f-b)}.cbgo .mp-i{width:17px;height:17px}
+.cbint small{display:block;font:600 12px/1.2 var(--f-b);color:#e9ecff}.cbint{text-align:center;border-radius:14px}
+.cbinfo small{font-size:14px;color:var(--fg);font-weight:600}
+.cbhand.fan{--w:min(100vw,640px);gap:0;overflow:visible;touch-action:none}
+.cbhand.fan .cbc{--cw:min(118px,calc((var(--w) - 34px) / 3.100));margin-left:min(8px,calc((var(--w) - 28px - var(--cw)) / max(1,var(--n) - 1) - var(--cw)))}
+.cbhand.fan .cbc:first-child{margin-left:0}
+.cbhand.fan .cbc .cbtx{justify-content:flex-start;text-align:left}
+.cbhand.fan .cbc+.cbc{box-shadow:-7px 0 14px -4px #000c}
+/* Shop */
+.shl{display:grid;gap:12px}
+.shi{display:grid;grid-template-columns:76px 1fr;gap:6px 16px;align-items:center;margin:0;padding:18px}
+.shp1{grid-row:1;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:var(--panel2)}
+.shi b{display:block;font:700 19px/1.2 var(--f-b)}.shi p{margin:4px 0;font-size:14.5px;line-height:1.35;color:var(--dim)}.shi small{font-size:14px;color:var(--sky);font-weight:600}
+.shi .btn{grid-column:1/-1;margin-top:10px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16.5px}
+.shi .btn .mp-i{width:19px;height:19px}.shi em{grid-column:1/-1;font-style:normal;text-align:center;font-size:14px;color:var(--dim)}
+.dgh{height:176px}.dgin{padding:10px 18px 18px}.dgds{margin-top:10px}.dgp{justify-content:space-between;gap:8px;margin:16px 4px 0}.dggo{margin-top:16px}
+.dkc{padding-bottom:0}.dkb{position:static;transform:none;width:100%;height:38px;border:0;border-radius:13px;background:var(--panel2)}
+.dkgrid{gap:18px 10px}
+#figm .figprev{height:168px;margin-top:-10px}#figm .dgl{margin:14px 0 8px}.fgp span{height:62px}.fgp img{height:165px}
+#figm .dgme div{padding:9px 3px}#figm .dgmn{margin:8px 0 0}
+.shi{padding:16px;grid-template-columns:68px 1fr}.shp1{width:68px;height:68px;border-radius:20px}
+.shi .shb{min-height:46px;margin-top:8px;background:var(--panel2);color:var(--fg);box-shadow:none;border:0}.shi .shb .mp-i,.shi .shb span{color:var(--warn)}.shi .shb .mp-i{margin-left:4px}.shi .shb:disabled{opacity:.5}
+.dgh .dgb{-webkit-mask-image:linear-gradient(90deg,#000 40%,#0003 72%);mask-image:linear-gradient(90deg,#000 40%,#0003 72%)}
+.dgh{background:#05060d}.dgh .dgm{right:0;height:112%;bottom:-6%;width:54%;filter:brightness(1.55) contrast(1.05);object-position:60% 0;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.cbinfo .cbpot{background:#3a1420;color:#ffb3bf;border:0;font-weight:600}
+.cbc .cbtx.md{font-size:8.400cqw;line-height:1.1;padding:1cqw 2cqw}.cbc .cbtx.md b{font-size:10.800cqw}
+.cbhand.pick .cbc.cbc.cbc{padding:calc(var(--cw,100px) * .026)}
+@media (max-width:380px){#hdr .pills{gap:5px}#hdr .pills .pill{padding-left:9px;padding-right:9px}}
+@media (max-height:700px){#figm .figprev{height:116px}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3025,7 +3101,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v150-test';
+const APP_V='v151-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4348,16 +4424,19 @@ function dkRender(){
   if(!el){el=document.createElement('div');el.id='dkx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Dein Deck"));document.body.appendChild(el)}
   const sc=el.querySelector('.dkbody'),st0=sc?sc.scrollTop:0,fl=el.querySelector('.dkf'),fl0=fl?fl.scrollLeft:0;
   const d=cbDeckIds(),inD=new Set(d),G=dkGroups();
-  const F=[['all',Tx("Alle")],['deck',Tx("Im Deck")],['atk',Tx("Angriff")],['def',Tx("Abwehr")],['skl',Tx("Fähigkeit")],['sh',Tx("Gefährten")]];
-  const sm=d.filter(x=>x.startsWith('m:')).length;
-  const tile=(g,gi)=>{const n=g.ids.filter(id=>inD.has(id)).length,t=g.ids.length;
-    return '<div class="dkc'+(n?'':' out')+'">'+cbCardHtml(Object.assign({},g.c),'data-act="dk-view" data-id="'+gi+'"')+'<div class="dkst"><button type="button" data-act="dk-rm" data-id="'+gi+'" aria-label="'+Tx("Karte entfernen")+'"'+(n?'':' disabled')+'>−</button><span><b>'+n+'</b>/'+t+'</span><button type="button" class="'+(n<t?'ok':'')+'" data-act="dk-add" data-id="'+gi+'" aria-label="'+Tx("Karte hinzufügen")+'"'+(n<t?'':' disabled')+'>+</button></div></div>'};
-  const rows=G.map((g,gi)=>[g,gi]).filter(([g])=>dkF==='all'||(dkF==='deck'?g.ids.some(id=>inD.has(id)):dkF==='sh'?g.c.g==='sh':g.c.g!=='sh'&&CB_T[g.c.k].t===dkF));
-  const bad=d.length<DECK_MIN;
-  el.innerHTML='<div class="dktop"><button type="button" class="btn ghost sm" data-act="dk-close">'+Tx("Fertig")+'</button><div class="dkh"><b>'+Tx("Dein Deck")+'</b><span>'+d.length+' / '+DECK_MAX+'</span></div><span class="dksm">'+Tx("Beschwörungen {0}/{1}",sm,DECK_SUM)+'</span></div>'
-   +'<div class="dkbody">'+(bad?'<p class="dkmsg bad">'+Tx("Noch {0} Karten bis zum Minimum von {1}.",DECK_MIN-d.length,DECK_MIN)+'</p>':'<p class="dkhint">'+Tx("Mit + und − stellst du dein Deck zusammen. Die besten Karten stehen oben. Tippe auf eine Karte für die Großansicht.")+'</p>')
-   +'<div class="dkf">'+F.map(f=>'<button type="button" class="'+(dkF===f[0]?'on':'')+'" data-act="dk-f" data-id="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>'
-   +(rows.length?'<div class="dkgrid">'+rows.map(([g,gi])=>tile(g,gi)).join('')+'</div>':'<p class="dkhint">'+Tx("Hier ist keine Karte. Neue Karten bekommst du für jeden besiegten Endboss und mit jedem neuen Gefährten.")+'</p>')+'</div>';
+  const F=[['all',Tx("Alle")],['atk',Tx("Angriff")],['def',Tx("Abwehr")],['skl',Tx("Fähigkeit")],['sh',Tx("Gefährten")]],big=G.length>15;
+  if(!big||dkF==='deck')dkF='all';
+  const sm=d.filter(x=>x.startsWith('m:')).length,bad=d.length<DECK_MIN;
+  const fit=g=>dkF==='all'||(dkF==='sh'?g.c.g==='sh':g.c.g!=='sh'&&CB_T[g.c.k].t===dkF);
+  /* jede Karte steht dort, wo sie gerade ist: im Deck oder nicht im Deck */
+  const tile=(g,gi,n,add)=>'<div class="dkc">'+cbCardHtml(Object.assign({},g.c),'data-act="dk-view" data-id="'+gi+'"')+(n>1?'<span class="dkn">×'+n+'</span>':'')+'<button type="button" class="dkb'+(add?' ok':'')+'" data-act="'+(add?'dk-add':'dk-rm')+'" data-id="'+gi+'" aria-label="'+(add?Tx("Karte hinzufügen"):Tx("Karte entfernen"))+'">'+icn(add?'plus':'minus')+'</button></div>';
+  let a='',o='';
+  G.forEach((g,gi)=>{if(!fit(g))return;const n=g.ids.filter(id=>inD.has(id)).length,t=g.ids.length;if(n)a+=tile(g,gi,n,false);if(t>n)o+=tile(g,gi,t-n,true)});
+  el.innerHTML='<div class="mp-h dkhd"><button type="button" class="mp-b" data-act="dk-close" aria-label="'+Tx("Zurück")+'">'+icn('back')+'</button><h2>'+Tx("Dein Deck")+'</h2></div>'
+   +'<div class="dkbody">'+(bad?'<p class="dkmsg bad">'+Tx("Noch {0} Karten bis zum Minimum von {1}.",DECK_MIN-d.length,DECK_MIN)+'</p>':'')
+   +(big?'<div class="dkf">'+F.map(f=>'<button type="button" class="'+(dkF===f[0]?'on':'')+'" data-act="dk-f" data-id="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>':'')
+   +'<div class="dksh"><b>'+Tx("Im Deck")+'</b><span>'+Tx("{0} von {1}",d.length,DECK_MAX)+'</span></div>'+(a?'<div class="dkgrid">'+a+'</div>':'<p class="dkhint">'+Tx("Hier ist keine Karte.")+'</p>')
+   +'<div class="dksh"><b>'+Tx("Nicht im Deck")+'</b>'+(sm>=DECK_SUM&&o?'<span>'+Tx("Höchstens {0} Beschwörungen im Deck.",DECK_SUM)+'</span>':'')+'</div>'+(o?'<div class="dkgrid out">'+o+'</div>':'<p class="dkhint">'+Tx("Besiege einen Boss, dann bekommst du hier eine neue Karte.")+'</p>')+'</div>';
   const nb=el.querySelector('.dkbody');if(nb)nb.scrollTop=st0;const nf=el.querySelector('.dkf');if(nf)nf.scrollLeft=fl0;
 }
 function cbClose(){CBX=null;const el=document.getElementById('cbx');if(el)el.remove();render()}
@@ -4368,14 +4447,14 @@ function cbCardHtml(c,act,dis,k,n){
   if(b)parts.push(Tx("{0} Block",'<b>'+b+'</b>'));if(p)parts.push(Tx("{0} Gift",'<b>'+p+'</b>'));if(h)parts.push(Tx("+{0} Leben",'<b>'+h+'</b>'));if(T.st)parts.push(Tx("+{0} Stärke im Kampf",'<b>'+T.st+'</b>'));if(T.dr)parts.push(Tx("Ziehe {0} Karte",T.dr));if(T.dg)parts.push(Tx("Weicht dem nächsten Angriff aus"));if(T.hpp)parts.push(Tx("Heilt {0} % Leben",'<b>'+T.hpp+'</b>'));if(T.stn)parts.push(Tx("Gegner setzt aus"));if(T.gs)parts.push(Tx("Klaut {0} Gold",'<b>'+cbVal(c,'gs')+'+</b>'));if(T.ex)parts.push('<i>'+Tx("Einmalig")+'</i>');
   if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);parts.unshift(Tx("{0} Leben",'<b>'+st.hp+'</b>'),Tx("Jede Runde:")+' '+cbSumTx(c.sk,st.v))}
   let pos='';if(n>1){const m=(n-1)/2,o=k-m;pos=' style="--i:'+k+';--o:'+o+';--n:'+n+';--rc:'+col+'"'}else pos=' style="--rc:'+col+'"';
-  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+(c.nm?' cmp'+((c.src||'').indexOf('img/sh-')===0?' gen':''):'')+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm'+(T.n.length>19?' ll':T.n.length>14?' ln':'')+'">'+esc(T.n)+'</span><span class="cbty"><span>'+(c.nm?esc(c.nm):({atk:'⚔ ',def:'🛡 ',skl:'✦ ',sum:'☗ '}[T.t]+TY))+'</span><i style="color:'+col+'" title="'+(SRAR[R]||SRAR[0]).n+'">'+'★'.repeat(Math.min(6,R+1))+'</i></span><span class="cbtx"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
+  return '<button type="button" class="cbc t-'+T.t+(dis?' off':'')+' r'+R+(c.nm?' cmp'+((c.src||'').indexOf('img/sh-')===0?' gen':''):'')+'"'+pos+' '+act+'><span class="cbfr"><span class="cbart"><img alt="" src="'+(c.src||T.art||'img/card-'+c.k+'.webp')+'" onerror="this.onerror=null;this.src=\'img/sh-'+T.img+'.webp\'"></span>'+(c.nm?'<span class="cbwho">'+esc(c.nm)+'</span>':'')+'<span class="cbnm'+(T.n.length>19?' ll':T.n.length>14?' ln':'')+'">'+esc(T.n)+'</span><span class="cbty"><span>'+(c.nm?esc(c.nm):({atk:'⚔ ',def:'🛡 ',skl:'✦ ',sum:'☗ '}[T.t]+TY))+'</span><i style="color:'+col+'" title="'+(SRAR[R]||SRAR[0]).n+'">'+'★'.repeat(Math.min(6,R+1))+'</i></span><span class="cbtx'+(parts.length>2||parts.join(' ').replace(/<[^>]*>/g,'').length>26?' lg':parts.length>1?' md':'')+'"><span>'+parts.join('<br>')+'</span></span><span class="cbgem"></span></span><span class="cbe">'+T.c+'</span></button>';
 }
 function cbIntHtml(it,e){
   if(!it)return '';
-  if(it.t==='atk'){const m=it.tg&&S.cb&&S.cb.sum?S.cb.sum.find(x=>x.id===it.tg):null;return '<span class="cbint atk">⚔ '+(it.v+e.str)+(m?' → '+esc(m.nm||''):'')+'</span>'}
-  if(it.t==='big')return '<span class="cbint big">☠ '+(it.v+e.str)+'</span>';
-  if(it.t==='def')return '<span class="cbint def">🛡 '+it.v+'</span>';
-  return '<span class="cbint buf">▲ '+Tx("stärkt sich")+'</span>';
+  if(it.t==='atk'){const m=it.tg&&S.cb&&S.cb.sum?S.cb.sum.find(x=>x.id===it.tg):null;return '<span class="cbint atk"><small>'+(m?Tx("Greift {0} an",esc(m.nm||'')):Tx("Greift an"))+'</small>⚔ '+(it.v+e.str)+'</span>'}
+  if(it.t==='big')return '<span class="cbint big"><small>'+Tx("Starker Angriff")+'</small>☠ '+(it.v+e.str)+'</span>';
+  if(it.t==='def')return '<span class="cbint def"><small>'+Tx("Schützt sich")+'</small>🛡 '+it.v+'</span>';
+  return '<span class="cbint buf">▲ '+Tx("Wird stärker")+'</span>';
 }
 function cbBar(hp,max,blk){return '<div class="cbhp"><i style="width:'+Math.max(0,hp/max*100)+'%"></i><span>'+hp+' / '+max+(blk?' <em>🛡'+blk+'</em>':'')+'</span></div>'}
 function cbRender(){
@@ -4398,12 +4477,12 @@ function cbRender(){
   }
   const steps=[0,1,2,3].map(i=>'<i class="'+(i<R.n?'d':i===R.n?'c':'')+(i===3?' b':'')+'"></i>').join('');
   const tw=R.tut&&R.st==='fight'?chWho():'';
-  el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pause")+'</button><div class="cbsteps">'+steps+'</div><span class="qp num">'+fmtN(R.g)+' G</span></div>')+
+  el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
    '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+RK_BG[ri]+'.webp)">'+((R.sum&&R.sum.length)?'<div class="cbsums">'+R.sum.map(m=>'<div class="cbsm'+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'"><div class="cbsmf"><img alt="" src="'+m.src+'"></div><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div>').join('')+'</div>':'')+
     '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
     '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt="" src="'+e.img+'" style="filter:'+(e.fx||'none')+'" onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">☣'+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
-   (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+(R.tut?'':Tx("Stapel {0} · Ablage {1}",R.draw.length,R.disc.length))+'</small>'+((S.potions||0)>0&&!R.tut?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
+   (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Energie")+'</small>'+((S.potions||0)>0&&!R.tut&&R.hp<p.max?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
   if(R.sum)R.sum.forEach(m=>{m.nw=0});
   figStart();
   const stg=document.getElementById('cb-stage');if(stg)CBF.forEach(f=>{if(f._t0)f.style.animationDelay='-'+Math.round(performance.now()-f._t0)+'ms';stg.appendChild(f)});
@@ -4434,9 +4513,11 @@ function figAct(k){
 function figStart(){}
 function figBody(){
   const cf=figCfg(),ri=rankIdx(S.level);
-  return '<div class="figprev">'+figHtml(cf)+'</div>'+FIG_CAT.map(([cat,lb])=>'<div class="figrow"><div class="lbl">'+lb+'</div><div class="figopts">'+FIG_OPT[cat].map(o=>{const on=cf[cat]===o[0],lk=ri<o[2];return '<button type="button" class="chip'+(on?' on':'')+(lk?' lk':'')+'" data-act="fig-set" data-id="'+cat+':'+o[0]+'"'+(lk?' disabled':'')+(on?' aria-pressed="true"':'')+'>'+(cat==='col'?'<i class="figdot" style="background:'+FIG_COL[o[0]]+'"></i>':'')+o[1]+(lk?' <small>'+Tx("ab Rang {0}",RANKS[o[2]])+'</small>':'')+'</button>'}).join('')+'</div></div>').join('')+'<p class="dim" style="font-size:13px;margin-top:8px">'+Tx("Neue Farben schaltest du mit höherem Rang frei.")+'</p>';
+  const g=FIG_OPT.g.map(o=>{const on=cf.g===o[0],lk=ri<o[2];return '<button type="button" class="'+(on?'on':'')+(lk?' lk':'')+'" data-act="fig-set" data-id="g:'+o[0]+'"'+(lk?' disabled':'')+' aria-pressed="'+on+'"><span><img alt="" src="img/fig/v3-'+o[0]+'.webp"></span><b>'+o[1]+'</b>'+(lk?'<small>'+icn('lock')+Tx("Rang {0}",RANKS[o[2]])+'</small>':'')+'</button>'}).join('');
+  const c=FIG_OPT.col.map(o=>{const on=cf.col===o[0],lk=ri<o[2];return '<button type="button" class="'+(on?'on':'')+(lk?' lk':'')+'" data-act="fig-set" data-id="col:'+o[0]+'"'+(lk?' disabled':'')+' aria-pressed="'+on+'" aria-label="'+o[1]+'"><i style="--c:'+FIG_COL[o[0]]+'">'+(lk?icn('lock'):'')+'</i><small>'+(lk?Tx("Rang {0}",RANKS[o[2]]):o[1])+'</small></button>'}).join('');
+  return '<div class="figprev">'+figHtml(cf)+'</div><div class="fgp">'+g+'</div><div class="dgl">'+Tx("Aura")+'</div><div class="fgc">'+c+'</div><div class="dgl">'+Tx("Deine Werte")+'</div>'+dgMe();
 }
-function figOpen(){modal({kind:'vio',title:Tx("Deine Kampffigur"),body:'<div id="figm">'+figBody()+'</div>',btn:Tx("Fertig")});setTimeout(figStart,30)}
+function figOpen(){modal({kind:'vio',title:Tx("Deine Figur"),body:'<div id="figm">'+figBody()+'</div>',btn:Tx("Fertig")});setTimeout(figStart,30)}
 function figSet(id){const i=id.indexOf(':'),cat=id.slice(0,i),k=id.slice(i+1);if(!FIG_OPT[cat]||!figOk(cat,k))return;S.fig=Object.assign({},S.fig||{},{[cat]:k});save();const m=document.getElementById('figm');if(m)m.innerHTML=figBody();figStart();vib(8)}
 /* ---------- v58: Freischaltung per Level ---------- */
 const UNL={fight:2,shadows:5,arena:7};
@@ -5515,6 +5596,9 @@ async function camStart(id,onDone){
 /* ---------- v148: Training aufgeraeumt ----------
    Hauptseite = Woche + heute. Plaene, Fortschritt, Muskeln, Rekorde haben je eine eigene Seite mit Zurueck-Pfeil */
 const ICN={
+  cards:'<rect x="8" y="5" width="11" height="15" rx="2.2"/><path d="M5.500 17.500 3.700 7.200a2 2 0 0 1 1.600-2.300L8 4.400"/><path d="M13.500 9.500l2 3-2 3-2-3z"/>',user:'<circle cx="12" cy="7.500" r="3.500"/><path d="M5 20.500c.8-4.300 3.400-6.500 7-6.500s6.200 2.200 7 6.500"/>',
+  sword:'<path d="M19.500 4.500 9 15M19.500 4.500l-4 .5L6.500 14M19.500 4.500l-.5 4L10 17.500M5.500 13l5.500 5.500M7.500 16.500 4 20"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2.200"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',
+  key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.500M15 12v2.500"/>',minus:'<path d="M5 12h14"/>',coin:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/>',star:'<path d="M12 3.500l2.500 5.400 5.900.7-4.400 4 1.200 5.900L12 16.500l-5.200 3 1.200-5.900-4.400-4 5.900-.7z"/>',
   trash:'<path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/>',pen:'<path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19z"/>',
   share:'<path d="M12 15V3.500M8 7l4-3.500L16 7M6 11H5v9.500h14V11h-1"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
   spark:'<path d="M12 3l1.900 5.600L19.500 10.500l-5.600 1.900L12 18l-1.900-5.600L4.500 10.500l5.600-1.900zM19 16v4M17 18h4"/>',
@@ -6833,9 +6917,9 @@ async function pwSave(){
 /* ---------- v19: Shop im Spiel, Vorschläge, Sprünge, Grafiken, Wunschziele ---------- */
 let sugOpen=false,stSub='ueber',vSub='kal',vEx='',gForm=false,gArm=null,jump=null;
 const SHOPI=[
- {id:'shield',n:Tx("Straf-Schild"),d:Tx("Fängt die nächste Strafe von selbst ab und rettet deine Serie."),b:300,max:3,ic:'item-shield'},
- {id:'potion',n:Tx("Trank"),d:Tx("Heilt dich im Dungeon-Kampf um 40 %."),b:60,max:20,ic:'item-potion'},
- {id:'key',n:Tx("Dungeon-Schlüssel"),d:Tx("Öffnet eine Tür im Dungeon. Höchstens 2 pro Tag."),b:220,max:99,ic:'item-shadowkey'}
+ {id:'shield',n:Tx("Straf-Schild"),d:Tx("Verpasst du einen Tag, fällt die Strafe aus und deine Serie bleibt."),b:300,max:3,ic:'item-shield'},
+ {id:'potion',n:Tx("Trank"),d:Tx("Gibt dir im Kampf 40 % Leben zurück."),b:60,max:20,ic:'item-potion'},
+ {id:'key',n:Tx("Dungeon-Schlüssel"),d:Tx("Damit betrittst du einen Dungeon. Höchstens 2 pro Tag."),b:220,max:99,ic:'item-shadowkey'}
 ];
 const itemPrice=it=>it.id==='potion'?it.b:Math.round(it.b*(1+S.level*0.02)/10)*10;
 const hasIt=k=>((S.items&&S.items[k])||0);
@@ -6871,8 +6955,8 @@ function useDecree(){
 }
 function viewShop(){
   const lg=S.inv&&S.inv.length;
-  let h=Tx("<section class=\"win\">{0}<div class=\"sub\"><div><div class=\"lbl\">Shop</div><h2>Shop</h2></div><span class=\"lbl ic\" style=\"color:var(--warn)\"><img class=\"mi\" alt=\"\" src=\"img/item-gold.webp\" onerror=\"this.remove()\">Gold: {1}</span></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:4px\">Hier kaufst du Dinge, die dir im Spiel helfen. Gold verdienst du mit Quests und Dungeons.</p>{2}</section>",scene('shop'),S.gold,SHOPI.map(it=>{const pr=itemPrice(it),n=ownedOf(it),full=n>=it.max;
-     return '<div class="si">'+gico(it.ic,46)+'<div class="sm"><b>'+esc(it.n)+(n>0?' <span class="chip" style="vertical-align:middle">×'+n+'</span>':'')+'</b><small>'+esc(it.d)+'</small></div><button class="btn ok sm" data-act="buy" data-id="'+it.id+'"'+(S.gold<pr||full?' disabled':'')+'>'+(full?Tx("Voll"):pr+' G')+'</button></div>'}).join(''));
+  let h='<div class="shl">'+SHOPI.map(it=>{const pr=itemPrice(it),n=ownedOf(it),full=n>=it.max,out=it.id==='key'&&S.buy&&S.buy.day===dayKey()&&S.buy.key>=2,no=!full&&!out&&S.gold<pr;
+    return '<section class="win shi"><span class="shp1">'+gico(it.ic,58)+'</span><div><b>'+esc(it.n)+'</b><p>'+esc(it.d)+'</p>'+(n?'<small>'+Tx("Du hast {0}",n)+'</small>':'')+'</div><button type="button" class="btn shb" data-act="buy" data-id="'+it.id+'"'+(no||full||out?' disabled':'')+' aria-label="'+esc(Tx("{0} kaufen für {1} Gold",it.n,pr))+'">'+(full?Tx("Voll"):out?Tx("Morgen wieder"):Tx("Kaufen")+icn('coin')+'<span>'+fmtN(pr)+'</span>')+'</button>'+(no?'<em>'+Tx("Dir fehlen {0} Gold",fmtN(pr-S.gold))+'</em>':'')+'</section>'}).join('')+'</div>';
   if(lg)h+=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Alte Belohnungen</div></div>{0}</section>",S.inv.map(i=>Tx("<div class=\"item\"><span class=\"nm\">{0}</span><span class=\"chip\">x{1}</span><button class=\"btn sm\" data-act=\"use\" data-id=\"{2}\">Einlösen</button></div>",esc(i.name),i.n,esc(i.name))).join(''));
   return h;
 }
@@ -8362,21 +8446,26 @@ function monBlock(){
 function viewDungeon(){return S.run||B?viewDungeon0():dgCard()}
 function dgMe(){
   const p=cbPlayer(),c=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
-  return '<div class="dgme">'+c(p.max,Tx("Leben"))+c('+'+p.str,Tx("Schaden"))+c(p.en,Tx("Energie"))+c(p.hand,Tx("Karten"))+'</div><p class="dgmn">'+Tx("Sport und Quests machen dich im Kampf stärker.")+'</p>';
+  return '<div class="dgme">'+c(p.max,Tx("Leben"))+c('+'+p.str,Tx("Schaden"))+c(p.en,Tx("Energie pro Zug"))+c(p.hand,Tx("Karten pro Zug"))+'</div><p class="dgmn">'+Tx("Sport und Quests machen dich im Kampf stärker.")+'</p>';
 }
 function dgCard(){
   if(!isUnl('fight'))return '';
-  const mg=maxGate(),ri=Math.max(0,Math.min(mg,S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=S.cbDf||0,n=cbDeckIds().length,k=S.keys||0,rw=DUNGEON_REWARD[RANKS[ri]];
-  const rk=RANKS.map((r,i)=>'<button type="button" class="dgr'+(i===ri?' on':'')+'" data-act="cb-ri" data-id="'+i+'"'+(i>mg?' disabled':'')+' style="--rc:'+RK_COL[i]+'"><b>'+r+'</b>'+(i>mg?'<small>🔒</small>':'')+'</button>').join('');
-  const dfs=CB_DF.map((d,i)=>'<button type="button" class="dgd'+(i===df?' on':'')+' d'+i+'" data-act="cb-df" data-id="'+i+'"><b>'+d.n+'</b><small>'+(i?Tx("Belohnung ×{0}",String(d.rw).replace('.',DS)):Tx("Standard"))+'</small></button>').join('');
-  return '<section class="win dgx" style="--bg:url(img/dungeon-'+RK_BG[ri]+'.webp)"><div class="dgxh"><div><div class="lbl">'+Tx("Dungeon")+'</div><h2>'+Tx("Rang {0}",RANKS[ri])+'</h2></div><span class="dgk"><img alt="" src="img/item-key.webp" onerror="this.remove()">'+k+'</span></div>'
-   +'<p class="dgxs">'+Tx("4 Kämpfe mit deinem Deck: 2 Gegner, eine Elite und der Endboss. Für den Boss bekommst du eine Karte für immer.")+'</p>'
-   +dgMe()+'<div class="dgl">'+Tx("Dungeon-Rang")+'</div><div class="dgrs">'+rk+'</div>'
-   +'<div class="dgl">'+Tx("Schwierigkeit")+'</div><div class="dgds">'+dfs+'</div>'
-   +'<div class="dgrw">'+Tx("Boss: bis {0} XP und {1} Gold, dazu eine Karte und vielleicht ein Gefährte",Math.round(rw[0]*DG_XP*CB_DF[df].rw),Math.round((60+40*ri)*CB_DF[df].rw))+'</div>'
-   +'<button type="button" class="dggo" data-act="cb-start"'+(!S.cb&&k<1?' disabled':'')+'>'+(S.cb?Tx("Kampf fortsetzen"):Tx("Dungeon betreten · 1 Schlüssel"))+'</button>'
-   +(!S.cb&&k<1?'<p class="dgxs" style="text-align:center;margin-top:8px">'+Tx("Keine Schlüssel. Erledige Quests, dann bekommst du neue.")+'</p>':'')
-   +'<div class="dgsub"><button type="button" class="btn ghost" data-act="dk-open">'+Tx("Deck ({0})",n)+'</button><button type="button" class="btn ghost" data-act="fig-open">'+Tx("Figur")+'</button></div>'+(S.cb?'':'<button type="button" class="btn ghost tutlnk" data-act="tut-go">'+Tx("Übungskampf")+'</button>')+'</section>';
+  const mg=maxGate(),R=S.cb&&!S.cb.tut?S.cb:null,ri=R&&R.ri!=null?R.ri:Math.max(0,Math.min(mg,S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=R?R.df||0:S.cbDf||0,k=S.keys||0,rw=DUNGEON_REWARD[RANKS[ri]];
+  /* gesperrt: nur der naechste Rang, damit man das Ziel sieht */
+  const rk=RANKS.map((r,i)=>i>mg+1?'':i>mg?'<button type="button" class="dgr lk" data-act="cb-rlk" data-id="'+i+'">'+icn('lock')+'<b>'+r+'</b></button>':'<button type="button" class="dgr'+(i===ri?' on':'')+'" aria-pressed="'+(i===ri)+'" data-act="cb-ri" data-id="'+i+'"><b>'+r+'</b></button>').join('');
+  const dfs=CB_DF.map((d,i)=>'<button type="button" class="'+(i===df?'on':'')+'" aria-pressed="'+(i===df)+'" data-act="cb-df" data-id="'+i+'">'+d.n+'</button>').join('');
+  const p=(ic,t)=>'<span>'+icn(ic)+t+'</span>';
+  let h='<section class="win dgx"><div class="dgh"><img class="dgb" alt="" src="img/dungeon-'+RK_BG[ri]+'.webp" onerror="this.remove()"><img class="dgm" alt="" src="img/mon-'+RK_MON[ri]+'.webp" onerror="this.remove()"><div class="dgt"><h2>'+Tx("Dungeon {0}",RANKS[ri])+'</h2><p>'+Tx("3 Gegner, dann der Boss")+'</p></div></div><div class="dgin">';
+  if(R)return h+'<p class="dgn">'+(R.n>=3?Tx("Du stehst vor dem Boss."):Tx("Du bist bei Gegner {0} von 3.",R.n+1))+'</p><button type="button" class="dggo" data-act="cb-start">'+Tx("Weiterkämpfen")+'</button></div></section>'+dgTiles();
+  h+='<div class="dgrs" role="group" aria-label="'+Tx("Dungeon-Rang")+'">'+rk+'</div><div class="dgds" role="group" aria-label="'+Tx("Schwierigkeit")+'">'+dfs+'</div>'
+   +'<div class="dgp" role="group" aria-label="'+Tx("Das kannst du gewinnen")+'">'+p('star',fmtN(Math.round(rw[0]*DG_XP*CB_DF[df].rw))+' XP')+p('coin',fmtN(Math.round((60+40*ri)*CB_DF[df].rw))+' '+Tx("Gold"))+p('cards',Tx("1 Karte"))+'</div>';
+  if(k<1)h+='<p class="dgn">'+Tx("Du hast keinen Schlüssel. Du bekommst welche für erledigte Quests.")+'</p><button type="button" class="dggo" data-act="tab" data-id="quests">'+Tx("Zu den Quests")+'</button>';
+  else h+='<button type="button" class="dggo" data-act="cb-start" aria-label="'+Tx("Dungeon betreten · 1 Schlüssel")+'">'+Tx("Dungeon betreten")+'<span class="dgc">'+icn('key')+'1</span></button>';
+  return h+'</div></section>'+dgTiles();
+}
+function dgTiles(){
+  const t=(act,ic,n,c)=>'<button type="button" class="mp-t'+(c||'')+'" data-act="'+act+'">'+icn(ic)+'<b>'+n+'</b></button>';
+  return '<div class="mp-ts'+(S.cb?' two':'')+'">'+t('dk-open','cards',Tx("Deck"))+t('fig-open','user',Tx("Figur"))+(S.cb?'':t('tut-go','sword',Tx("Üben"),' tutlnk'))+'</div>';
 }
 function viewDungeon0(){
   let h='';
@@ -9087,7 +9176,7 @@ function nextModal(){
   if(!m){el.hidden=true;el.innerHTML='';modalOpen=false;return}
   modalOpen=true;el.hidden=false;
   el.innerHTML='<div class="win '+(m.kind||'')+'" role="dialog" aria-modal="true">'+(m.pic?scene(m.pic,'m',m.pos):'')+'<div class="ttl">'+esc(m.title)+'</div><div class="body">'+m.body+'</div>'+(m.nobtn?'':'<div class="btnrow"><button class="btn ok" id="mok" data-act="'+(m.act||'modal-ok')+'">'+esc(m.btn||Tx("Weiter"))+'</button></div>')+'</div>';
-  const i=el.querySelector('input[type=text]'),ok=document.getElementById('mok');if(i)i.focus();else if(ok)ok.focus();
+  const i=el.querySelector('input[type=text]'),ok=document.getElementById('mok');if(i)i.focus();else if(ok)ok.focus({preventScroll:true});
 }
 
 /* ---------- derived values ---------- */
@@ -9921,6 +10010,7 @@ document.addEventListener('click',e=>{
     case 'cb-sel':if(Date.now()<cbBlk)return;cbSel=cbSel===id?null:id;cbRender();return;
     case 'cb-unsel':if(Date.now()<cbBlk)return;cbSel=null;cbRender();return;
     case 'cb-go':if(Date.now()<cbBlk&&b.closest('.cbpvc'))return;cbSel=null;cbPlay(id);return;
+    case 'cb-rlk':toast(Tx("Dungeon {0} öffnet sich, wenn du Rang {1} bist",RANKS[+id],RANKS[+id-1]));return;
     case 'cb-ri':S.cbRi=Number(id);save();break;
     case 'cb-df':S.cbDf=Number(id);save();break;
     case 'dk-open':dkOpen=true;dkRender();return;
