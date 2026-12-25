@@ -2735,6 +2735,19 @@ button.pgk{border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor
 @media (max-width:350px){.nb-wd{gap:5px}.nb-wd button{font-size:14px;border-radius:13px}.nb-tile b,.nb-tiles.sm .nb-tile b{font-size:15px;left:11px;right:8px}.nb-rows.pics img{width:92px}}
 @media (max-height:700px){.nb-rows.big .nb-row{min-height:112px;padding:14px 18px}.nb-rows.big .nb-row b{font-size:19px}.nb-rows.big .nb-ic{width:52px;height:52px}.obk-level .nb-row{min-height:92px}.nb-ph img,.nb-ph svg{width:92px;height:92px}.nb-ph svg{padding:29px}.nb-tilt{height:46vh}.nb-ask{margin-bottom:16px}.nb-av{width:60px;height:60px;border-radius:20px}.nb-pc{width:200px}}
 @media (prefers-reduced-motion:reduce){#onb *,#onb *::before,#onb *::after{animation:none!important;transition:none!important}}
+/* v143 Video zur Uebung */
+.exh.vdb{right:auto;left:10px;display:flex;align-items:center;gap:6px;padding-left:12px}
+.vdb svg{width:17px;height:17px;fill:currentColor}
+.vdp{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
+.vdp.hoch{aspect-ratio:9/16;height:min(56vh,520px);margin:0 auto;max-width:100%}
+.vdp .exb,.vdp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;aspect-ratio:auto}
+.vdgo{position:absolute;inset:0;width:100%;border:0;background:#0b0b1259;display:grid;place-items:center}
+.vdgo svg{width:72px;height:72px;padding:20px 17px 20px 23px;border-radius:50%;background:var(--grad);fill:#14141f}
+.vdn{margin:10px 0 14px;font-size:13px;text-align:center;color:var(--dim)}
+a.pvb{display:grid;place-items:center;text-decoration:none}
+.vdl{margin:18px 0 6px;text-align:left}.vdl label{display:block;font-size:14.5px;line-height:1.4;color:var(--dim);margin-bottom:8px}
+.vdl>div{display:flex;gap:8px}
+#modal .vdl input{flex:1;min-width:0;border:0;border-radius:14px;background:#ffffff12;color:var(--fg);padding:12px 14px;font:500 16px var(--f-b)}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -2928,7 +2941,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v142-test';
+const APP_V='v143-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4651,6 +4664,23 @@ const exCx=e=>String(e.id).indexOf('c_')===0;
 const EQIMG={bw:'img/eq-body.webp',db:'img/eq-dumbbell.webp',bb:'img/eq-barbell.webp',bar:'img/eq-bar.webp',mc:'img/eq-machine.webp',bd:'img/eq-band.webp'};
 const exEq=e=>EQIMG[e.q]||EQIMG.bw;
 const exBanner=e=>exCx(e)?'<img class="exb eqfb" alt="" src="'+exEq(e)+'" onerror="this.remove()">':'<img class="exb" alt="" loading="lazy" src="img/ex-'+e.id+'.webp" data-q="'+exEq(e)+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
+/* v143: Video zur Ausfuehrung. EXV = feste Videos fuer alle (Uebung -> YouTube-Link), S.vid = eigener Link des Nutzers.
+   Der Player laedt erst nach dem Tipp auf Abspielen, vorher geht nichts an YouTube */
+const EXV={};
+const ytId=u=>{const m=String(u||'').trim().match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#\s]*&)?v=))([\w-]{11})(?![\w-])/);return m?{v:m[1],p:/\/shorts\//.test(u)?1:0}:null};
+const vidOf=id=>{const o=S.vid&&hasOwn(S.vid,id)&&S.vid[id];return o&&/^[\w-]{11}$/.test(o.v)?o:hasOwn(EXV,id)?ytId(EXV[id]):null};
+const vidBtn=e=>'<button type="button" class="exh vdb" data-act="vid" data-id="'+esc(e.id)+'" aria-label="'+esc(Tx("Video zu {0}",e.n))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'+Tx("Video")+'</button>';
+function vidOpen(id,ed){
+  const e=exOf(id);if(!e)return;const v=ed?null:vidOf(id),own=S.vid&&hasOwn(S.vid,id);
+  const srch='https://www.youtube.com/results?search_query='+encodeURIComponent(Tx("{0} richtige Ausführung",e.n));
+  const yt='<a class="btn '+(v?'ghost':'ok')+' pvb" target="_blank" rel="noopener" href="'+srch+'">'+(v?Tx("Andere Videos auf YouTube"):Tx("Auf YouTube ansehen"))+'</a>';
+  sheet({title:e.n,nobtn:true,body:(v?'<div class="vdp" id="vdp">'+exBanner(e)+'<button type="button" class="vdgo" data-act="vid-play" data-id="'+esc(id)+'" aria-label="'+Tx("Abspielen")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><p class="vdn">'+Tx("Video von YouTube. Beim Abspielen werden Daten an YouTube übertragen.")+'</p>'
+      :(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':''))
+    +yt+(v?'<button type="button" class="btn ghost pvb" data-act="vid-ed" data-id="'+esc(id)+'">'+Tx("Eigenes Video einfügen")+'</button>'
+      :'<div class="vdl"><label for="vid-u">'+Tx("Lieblingsvideo gefunden? Link einfügen, dann läuft es hier in der App.")+'</label><div><input type="url" id="vid-u" inputmode="url" autocomplete="off" placeholder="youtube.com/shorts/…"><button type="button" class="btn" data-act="vid-save" data-id="'+esc(id)+'">'+Tx("Speichern")+'</button></div></div>')
+    +(own?'<button type="button" class="btn ghost pvb" data-act="vid-del" data-id="'+esc(id)+'">'+Tx("Video entfernen")+'</button>':'')
+    +'<button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Schließen")+'</button>'});
+}
 const exThumb=(e,sz)=>exCx(e)?'<img class="gq eqfb" alt="" loading="lazy" src="'+exEq(e)+'" style="--gs:'+(sz||44)+'px" onerror="this.remove()">':'<img class="gq" alt="" loading="lazy" src="img/ex-'+e.id+'-s.webp" data-q="'+exEq(e)+'" style="--gs:'+(sz||44)+'px" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
 const dayFoc=d=>d&&d.t&&d.f&&FOC[d.f]?d.f:null;
 const dayThumb=(d,sz)=>dayFoc(d)?focThumb(dayFoc(d),sz,mainCat(d)):catThumb(mainCat(d),sz);
@@ -4742,7 +4772,7 @@ function stepHtml(lab,xid,f,stp,val){
   return '<div class="step"><span>'+lab+'</span><button type="button" data-act="tp-step" data-id="'+xid+'|'+f+'|-'+stp+'" aria-label="'+Tx("Weniger")+'">−</button><b>'+val+'</b><button type="button" data-act="tp-step" data-id="'+xid+'|'+f+'|'+stp+'" aria-label="'+Tx("Mehr")+'">+</button></div>';
 }
 function exView(x,e,L){
-  return '<div class="tp-ed"><div class="exw">'+exBanner(e)+'<button type="button" class="exh" data-act="ex-hist" data-id="'+esc(x.e)+'" aria-label="'+esc(Tx("Verlauf von {0}",e.n))+'">'+Tx("Verlauf")+'</button></div>'+(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':'')+lastLine(e,L)+'<div class="chips"><span class="chip">'+esc(CATN[e.c])+'</span><span class="chip">'+gico(EQN[e.q][1],18)+' '+esc(EQN[e.q][0])+'</span></div></div>';
+  return '<div class="tp-ed"><div class="exw">'+exBanner(e)+vidBtn(e)+'<button type="button" class="exh" data-act="ex-hist" data-id="'+esc(x.e)+'" aria-label="'+esc(Tx("Verlauf von {0}",e.n))+'">'+Tx("Verlauf")+'</button></div>'+(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':'')+lastLine(e,L)+'<div class="chips"><span class="chip">'+esc(CATN[e.c])+'</span><span class="chip">'+gico(EQN[e.q][1],18)+' '+esc(EQN[e.q][0])+'</span></div></div>';
 }
 function exEdit(x,i,n,e){
   const stp=({kg:1,bw:1,sec:5,min:5,km:1})[e.m],ar=tpArm==='x:'+x.id;
@@ -5655,7 +5685,7 @@ function sesExHtml(x,i){
   let h='<div class="sx'+(open?' cur':'')+(x.sk?' skip':'')+(fin?' fin':'')+'"><button type="button" class="th" data-act="ses-cur" data-id="'+i+'" aria-expanded="'+open+'">'+exThumb(e,46)+'<span class="tm"><b>'+esc(e.n)+'</b><small>'+sub+'</small></span>'+(fin?'<span class="ck" aria-hidden="true">✓</span>':'')+'</button>';
   if(open){
     const L=(S.exl||{})[x.e];
-    h+='<div class="sx-b"><div class="exw">'+exBanner(e)+'<button type="button" class="exh" data-act="ex-hist" data-id="'+esc(x.e)+'" aria-label="'+esc(Tx("Verlauf von {0}",e.n))+'">'+Tx("Verlauf")+'</button></div>'+(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':'');
+    h+='<div class="sx-b"><div class="exw">'+exBanner(e)+vidBtn(e)+'<button type="button" class="exh" data-act="ex-hist" data-id="'+esc(x.e)+'" aria-label="'+esc(Tx("Verlauf von {0}",e.n))+'">'+Tx("Verlauf")+'</button></div>'+(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':'');
     h+=lastLine(e,L,1);
     {const dt=exTipDone(e,x),tp=dt?dt.t:exTipPre(e,L,x),pos=dt?dt.ok:!!(L&&L.up);if(tp)h+='<div class="tip'+(pos?' ok':' hold')+'"><i aria-hidden="true">'+(pos?'↑':'→')+'</i><span>'+esc(tp)+'</span></div>'}
     h+=x.sets.map((t,j)=>Tx("<div class=\"sr{0}{1}{2}\"><span class=\"n\">{3}</span>{4}<label><input type=\"number\" inputmode=\"{5}\" step=\"{6}\" min=\"0\" data-si=\"{7}:{8}:r\" value=\"{9}\" placeholder=\"0\" aria-label=\"{10} Satz {11}\"><i>{12}</i></label>{13}<button type=\"button\" class=\"sc\" data-act=\"ses-set\" data-id=\"{14}:{15}\" aria-pressed=\"{16}\" aria-label=\"Satz {17}{18}\">{19}</button></div>",t.d?' d':'',e.m==='kg'?'':' nk',!t.d&&(e.m==='sec'||e.m==='min')?' hs':'',j+1,e.m==='kg'?Tx("<label><input type=\"number\" inputmode=\"decimal\" step=\"0.5\" min=\"0\" data-si=\"{0}:{1}:w\" value=\"{2}\" placeholder=\"0\" aria-label=\"Gewicht Satz {3}\"><i>kg</i></label>",i,j,t.w===''?'':t.w,j+1):'',e.m==='km'?'decimal':'numeric',e.m==='km'?'0.1':'1',i,j,t.r,unit,j+1,unit,t.d?'':swBtn('s:'+i+':'+j,MODE[e.m].u),i,j,!!t.d,j+1,t.d?Tx(" zurücknehmen"):Tx(" abhaken"),'✓')).join('');
@@ -10228,6 +10258,11 @@ document.addEventListener('click',e=>{
     case 'fb-send':fbSend();return;
     case 'v-ex':exHistOpen(id);return;
     case 'ex-hist':exHistOpen(id);return;
+    case 'vid':vidOpen(id);return;
+    case 'vid-ed':vidOpen(id,1);return;
+    case 'vid-play':{const v=vidOf(id),p=document.getElementById('vdp');if(!v||!p)return;if(v.p)p.classList.add('hoch');p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.v+'?autoplay=1&playsinline=1&rel=0" title="'+esc((exOf(id)||{}).n||'')+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
+    case 'vid-save':{const e=document.getElementById('vid-u'),v=ytId(e&&e.value);if(!v){toast(Tx("Das ist kein YouTube-Link"));return}if(!S.vid||typeof S.vid!=='object')S.vid={};S.vid[id]=v;save();vidOpen(id);return}
+    case 'vid-del':if(S.vid)delete S.vid[id];save();vidOpen(id);toast(Tx("Video entfernt"));return;
     case 'ex-all':exAllOpen();return;
     case 'ex-from':document.querySelectorAll('#modal [data-act=modal-ok]').forEach(b=>b.click());setTimeout(()=>exHistOpen(id),50);return;
     case 'mu-per':mPer=id==='m'?'m':'w';break;
