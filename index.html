@@ -2941,7 +2941,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v144-test';
+const APP_V='v145-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4664,17 +4664,17 @@ const exCx=e=>String(e.id).indexOf('c_')===0;
 const EQIMG={bw:'img/eq-body.webp',db:'img/eq-dumbbell.webp',bb:'img/eq-barbell.webp',bar:'img/eq-bar.webp',mc:'img/eq-machine.webp',bd:'img/eq-band.webp'};
 const exEq=e=>EQIMG[e.q]||EQIMG.bw;
 const exBanner=e=>exCx(e)?'<img class="exb eqfb" alt="" src="'+exEq(e)+'" onerror="this.remove()">':'<img class="exb" alt="" loading="lazy" src="img/ex-'+e.id+'.webp" data-q="'+exEq(e)+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
-/* v143: Video zur Ausfuehrung. EXV = feste Videos fuer alle (Uebung -> YouTube-Link), S.vid = eigener Link des Nutzers.
+/* v143: Video zur Ausfuehrung. EXV = feste Videos je Sprache ({diamond:{de:'Link',en:'Link'}}), fehlt die Sprache, bleibt die YouTube-Suche, S.vid = eigener Link des Nutzers.
    Der Player laedt erst nach dem Tipp auf Abspielen, vorher geht nichts an YouTube */
 const EXV={};
 const ytId=u=>{const m=String(u||'').trim().match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:shorts\/|embed\/|live\/|watch\?(?:[^#\s]*&)?v=))([\w-]{11})(?![\w-])/);return m?{v:m[1],p:/\/shorts\//.test(u)?1:0}:null};
-const vidOf=id=>{const o=S.vid&&hasOwn(S.vid,id)&&S.vid[id];return o&&/^[\w-]{11}$/.test(o.v)?o:hasOwn(EXV,id)?ytId(EXV[id]):null};
-const vidBtn=e=>'<button type="button" class="exh vdb" data-act="vid" data-id="'+esc(e.id)+'" aria-label="'+esc(Tx("Video zu {0}",e.n))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'+Tx("Video")+'</button>';
+const vidOf=id=>{const o=S.vid&&hasOwn(S.vid,id)&&S.vid[id];return o&&/^[\w-]{11}$/.test(o.v)?o:hasOwn(EXV,id)?ytId(EXV[id][LANG]):null};
+const vidBtn=e=>'<button type="button" class="exh vdb" data-act="vid" data-id="'+esc(e.id)+'" aria-label="'+esc(Tx("Video zu {0}",Dx(e.n)))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'+Tx("Video")+'</button>';
 function vidOpen(id,ed){
   const e=exOf(id);if(!e)return;const v=ed?null:vidOf(id),own=S.vid&&hasOwn(S.vid,id);
-  const srch='https://www.youtube.com/results?search_query='+encodeURIComponent(Tx("{0} richtige Ausführung",e.n));
+  const srch='https://www.youtube.com/results?search_query='+encodeURIComponent(Tx("{0} richtige Ausführung",Dx(e.n)));
   const yt='<a class="btn '+(v?'ghost':'ok')+' pvb" target="_blank" rel="noopener" href="'+srch+'">'+(v?Tx("Andere Videos auf YouTube"):Tx("Auf YouTube ansehen"))+'</a>';
-  sheet({title:e.n,nobtn:true,body:(v?'<div class="vdp" id="vdp">'+exBanner(e)+'<button type="button" class="vdgo" data-act="vid-play" data-id="'+esc(id)+'" aria-label="'+Tx("Abspielen")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><p class="vdn">'+Tx("Video von YouTube. Beim Abspielen werden Daten an YouTube übertragen.")+'</p>'
+  sheet({title:Dx(e.n),nobtn:true,body:(v?'<div class="vdp" id="vdp">'+exBanner(e)+'<button type="button" class="vdgo" data-act="vid-play" data-id="'+esc(id)+'" aria-label="'+Tx("Abspielen")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><p class="vdn">'+Tx("Video von YouTube. Beim Abspielen werden Daten an YouTube übertragen.")+'</p>'
       :(e.cue?'<p class="cue">'+esc(e.cue)+'</p>':''))
     +yt+(v?'<button type="button" class="btn ghost pvb" data-act="vid-ed" data-id="'+esc(id)+'">'+Tx("Eigenes Video einfügen")+'</button>'
       :'<div class="vdl"><label for="vid-u">'+Tx("Lieblingsvideo gefunden? Link einfügen, dann läuft es hier in der App.")+'</label><div><input type="url" id="vid-u" inputmode="url" autocomplete="off" placeholder="youtube.com/shorts/…"><button type="button" class="btn" data-act="vid-save" data-id="'+esc(id)+'">'+Tx("Speichern")+'</button></div></div>')
@@ -10260,7 +10260,7 @@ document.addEventListener('click',e=>{
     case 'ex-hist':exHistOpen(id);return;
     case 'vid':vidOpen(id);return;
     case 'vid-ed':vidOpen(id,1);return;
-    case 'vid-play':{const v=vidOf(id),p=document.getElementById('vdp');if(!v||!p)return;if(v.p)p.classList.add('hoch');p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.v+'?autoplay=1&playsinline=1&rel=0" title="'+esc((exOf(id)||{}).n||'')+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
+    case 'vid-play':{const v=vidOf(id),p=document.getElementById('vdp');if(!v||!p)return;if(v.p)p.classList.add('hoch');p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.v+'?autoplay=1&playsinline=1&rel=0" title="'+esc(Dx((exOf(id)||{}).n||''))+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
     case 'vid-save':{const e=document.getElementById('vid-u'),v=ytId(e&&e.value);if(!v){toast(Tx("Das ist kein YouTube-Link"));return}if(!S.vid||typeof S.vid!=='object')S.vid={};S.vid[id]=v;save();vidOpen(id);return}
     case 'vid-del':if(S.vid)delete S.vid[id];save();vidOpen(id);toast(Tx("Video entfernt"));return;
     case 'ex-all':exAllOpen();return;
