@@ -3101,7 +3101,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v151-test';
+const APP_V='v152-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4246,7 +4246,7 @@ function tutNext(){
   if(R.step===0){R.step=1;R.hand=[cbCard('def',0)]}else if(R.step===1)R.step=2;
   cbRender();
 }
-function tutEnd(){S.tut='done';S.cb=null;cbSel=null;cbAnim=0;save();cbClose()}
+function tutEnd(){S.tut='done';delete S.tutSk;S.cb=null;cbSel=null;cbAnim=0;save();cbClose()}
 /* Angebot, sobald gerade nichts anderes offen ist */
 function tutTick(){
   if(S.tut!=='due'||!S.started||modalOpen||S.cb||CBX||S.coachPick||S.pmPick||(S.ses&&sesOn)||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
@@ -8465,7 +8465,9 @@ function dgCard(){
 }
 function dgTiles(){
   const t=(act,ic,n,c)=>'<button type="button" class="mp-t'+(c||'')+'" data-act="'+act+'">'+icn(ic)+'<b>'+n+'</b></button>';
-  return '<div class="mp-ts'+(S.cb?' two':'')+'">'+t('dk-open','cards',Tx("Deck"))+t('fig-open','user',Tx("Figur"))+(S.cb?'':t('tut-go','sword',Tx("Üben"),' tutlnk'))+'</div>';
+  /* Ueben nur bis zum ersten Kampf: danach kennt man es */
+  const ub=!S.cb&&!S.cbN&&(S.tut!=='done'||!!S.tutSk);
+  return '<div class="mp-ts'+(ub?'':' two')+'">'+t('dk-open','cards',Tx("Deck"))+t('fig-open','user',Tx("Figur"))+(!ub?'':t('tut-go','sword',Tx("Üben"),' tutlnk'))+'</div>';
 }
 function viewDungeon0(){
   let h='';
@@ -9996,7 +9998,7 @@ document.addEventListener('click',e=>{
     case 'ai-do':aiDo(id,Number(b.dataset.i));return;
     case 'ai-qr':aiQr(id,Number(b.dataset.i));return;
     case 'tut-go':nextModal();tutStart();return;
-    case 'tut-skip':S.tut='done';save();nextModal();return;
+    case 'tut-skip':S.tut='done';S.tutSk=1;save();nextModal();return;
     case 'tut-end':tutEnd();return;
     case 'cb-start':cbStart();return;
     case 'fig-open':figOpen();return;
