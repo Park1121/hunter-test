@@ -3015,7 +3015,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v148-test';
+const APP_V='v149-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5125,7 +5125,7 @@ function plShare(code,name){
   plSh={code:code,name:name};
   const fr=online?peers.filter(isFriend):[];
   const toF=fr.length?'<div class="acts" style="margin-bottom:12px"><select id="plF">'+fr.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('')+'</select><button class="btn ok" data-act="pl-tofriend">'+Tx("An Freund senden")+'</button></div>':'';
-  modal({title:Tx("Plan teilen"),nobtn:true,body:toF+Tx("<p style=\"margin-bottom:8px\">Dein Freund kann den Plan gratis ansehen. Zum Übernehmen braucht er Premium.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"pl-send\">Link senden</button><button class=\"btn\" data-act=\"pl-copyl\">Link kopieren</button><button class=\"btn ghost\" data-act=\"pl-copyc\">Nur Code kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin-top:10px\">Der Link öffnet sich im Browser. Wer die App schon auf dem Home-Bildschirm hat, fügt den Code unter Training > Meine Pläne ein.</p><div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>")});
+  modal({title:Tx("Plan teilen"),nobtn:true,body:toF+Tx("<p style=\"margin-bottom:8px\">Dein Freund kann den Plan gratis ansehen. Zum Übernehmen braucht er Premium.</p><div class=\"acts\"><button class=\"btn ok\" data-act=\"pl-send\">Link senden</button><button class=\"btn\" data-act=\"pl-copyl\">Link kopieren</button><button class=\"btn ghost\" data-act=\"pl-copyc\">Nur Code kopieren</button></div><p class=\"dim\" style=\"font-size:13px;margin-top:10px\">Der Link öffnet sich im Browser. Wer die App schon auf dem Home-Bildschirm hat, fügt den Code unter Training > Meine Pläne > Neuer Plan ein.</p><div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost\" data-act=\"modal-ok\">Schließen</button></div>")});
 }
 
 function muClean(s){
