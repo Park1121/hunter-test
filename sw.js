@@ -1,5 +1,5 @@
 /* Step Up: SOLO: Offline-Start. Immer zuerst das Netz, damit Updates sofort ankommen. */
-const CACHE='huntertest-v164a';
+const CACHE='huntertest-v165a';
 self.addEventListener('install',e=>{
   self.skipWaiting();
   /* Kern sofort sichern, damit die App auch direkt nach einem Update offline startet */
