@@ -2903,6 +2903,13 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 /* S-Schimmer liegt hinter der Figur, damit helle Bilder nicht ausbleichen */
 .cbc.cut>span{z-index:1}.cbc.cut>.kg,.cbc.cut>.kb,.cbc.cut>.ko{z-index:0}
 .cbc.cut .ka img{transform-origin:50% 0}
+/* v167: Orte im Dungeon */
+.dgsw{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border:0;border-radius:22px;background:#0b0c16b8;color:#fff;font-size:14.5px;font-weight:600}
+.dgsw .mp-i{width:18px;height:18px}
+.dgh.nw .dgb{-webkit-mask-image:none;mask-image:none;object-position:50% 34%}
+.dgh.nw .dgm{mix-blend-mode:normal;filter:drop-shadow(0 6px 16px #000a);-webkit-mask-image:none;mask-image:none;object-fit:cover;object-position:50% 0;height:165%;bottom:auto;top:8px;width:46%;right:2%}
+.cbu.boss .cbfig img.cut{scale:1.2;transform-origin:62% 100%}
+.cbu.boss:has(img.cut) .cbint{translate:0 -46px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3096,7 +3103,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v166-test';
+const APP_V='v167-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4213,8 +4220,14 @@ function cbEnemy(n){
   const R0=S.cb||{},ri=R0.ri!=null?R0.ri:rankIdx(S.level),DF=CB_DF[R0.df||0],boss=n>=3,elite=n===2;
   let mo=pickMon(elite?'elite':'fight',Math.min(5,ri+(elite?1:0)));let name=mo.n,img=mo.img?'img/mon-'+mo.img+'.webp':'img/en-'+mo.id+'.webp',fb=mo.fb?'img/'+mo.fb+'.webp':'',fx=mo.fx||'';
   if(boss){name=BOSSN[ri];img='img/mon-'+RK_MON[ri]+'.webp';fx='';fb=''}
+  const O=R0.pl?ORT2[ri]:null;
+  if(O){
+    /* im neuen Ort nur freigestellte Bilder, die alten mit schwarzem Grund wirken dort durchsichtig */
+    if(boss){name=O.b[0];img='img/en-'+O.b[1]+'.webp'}
+    else if(mo.kind!=='sup'){const X=n===1?ENX.filter(e=>e.kind!=='sup'&&ri>=e.rk&&ri<=e.rx):[];mo=X.length?X[Math.floor(Math.random()*X.length)]:{};const o=O.f[elite?1:0];name=mo.n||o[0];img='img/en-'+(mo.id||o[1])+'.webp';fb='';fx=''}
+  }
   const hp=Math.round((boss?70+21*ri:elite?46+13*ri:32+11*ri)*DF.hp*((S.cbN||0)<2?.9:1));
-  return {name,img,fb,fx,hp,max:hp,blk:0,str:0,pois:0,boss,elite,turn:0,atk:Math.round(((boss?9:elite?7:6)+ri*2.5)*DF.atk),int:null,sh:mo.shadow||'',rec:mo.rec||null};
+  return {name,img,fb,fx,hp,max:hp,blk:0,str:0,pois:0,boss,elite,turn:0,atk:Math.round(((boss?9:elite?7:6)+ri*2.5)*DF.atk),int:null,sh:mo.shadow||'',rec:mo.rec||null,cut:O?1:0};
 }
 function cbIntent(e){const it=cbIntent0(e),R=S.cb;if(R&&R.sum&&R.sum.length&&it.t==='atk'&&Math.random()<.35)it.tg=R.sum[Math.floor(Math.random()*R.sum.length)].id;return it}
 function cbIntent0(e){
@@ -4270,7 +4283,7 @@ function cbStart(){vfxPre();
   const ri=Math.max(0,Math.min(maxGate(),S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=Math.max(0,Math.min(2,S.cbDf||0));
   S.keys--;S.dg={d:dayKey(),n:dgToday()+1};S.cbN=(S.cbN||0)+1;cbSel=null;
   const p=cbPlayer();
-  S.cb={n:0,ri,df,hp:p.max,deck:cbDeck(),g:0,xp:0,st:'fight',ext:[]};
+  S.cb={n:0,ri,df,pl:ortPl(ri),hp:p.max,deck:cbDeck(),g:0,xp:0,st:'fight',ext:[]};
   cbFight();save();cbOpen();
 }
 function cbFight(){
@@ -4342,7 +4355,7 @@ function cbCheck(){
     {const e=R.e,pr=e.rec?e.rec.p:e.boss?[.5,.65,.8][R.df||0]:e.sh?(e.elite?.7:.45):.05;if(Math.random()<pr){const ty=e.sh||STK[Math.floor(Math.random()*5)];const x=(e.rec&&spOf(e.rec.id))?mkSp(spOf(e.rec.id),ri):mkShadow(ty,ri+((e.elite||e.boss)?1:0),e.boss?'boss':e.elite?'elite':'fight');addShadow(x);(R.ext=R.ext||[]).push(x.id)}}
     R.st='dying';cbRender();cbAnimOn('#cb-en','die',700);
     setTimeout(()=>{
-      if(R.e.boss){R.st='bosscard';figAct('win');const xp=Math.round(DUNGEON_REWARD[RANKS[ri]][0]*DG_XP*DF.rw);R.xp=xp;S.gold+=R.g;grantXP(xp);S.wins=(S.wins||0)+1;if(Math.random()<.4+.1*(R.df||0)){S.keys++;R.key=1}R.offer=cbBossOffer()}
+      if(R.e.boss){R.st='bosscard';if(ORT2[ri])(S.cbPl=S.cbPl||{})[ri]=R.pl?0:1;figAct('win');const xp=Math.round(DUNGEON_REWARD[RANKS[ri]][0]*DG_XP*DF.rw);R.xp=xp;S.gold+=R.g;grantXP(xp);S.wins=(S.wins||0)+1;if(Math.random()<.4+.1*(R.df||0)){S.keys++;R.key=1}R.offer=cbBossOffer()}
       else{R.st='reward';{const mx=cbPlayer().max;R.hp=Math.min(mx,R.hp+Math.round(mx*.1))}R.offer=cbOffer()}
       save();cbRender();cbVfx('win','pl');
     },650);
@@ -4503,9 +4516,9 @@ function cbRender(){
   const steps=[0,1,2,3].map(i=>'<i class="'+(i<R.n?'d':i===R.n?'c':'')+(i===3?' b':'')+'"></i>').join('');
   const tw=R.tut&&R.st==='fight'?chWho():'';
   el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
-   '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+RK_BG[ri]+'.webp)">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" style="translate:0 '+(SPB[String(m.src||'').replace(/^img\/sp-|\.webp$/g,'')]||0)+'%" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
+   '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+(R.pl&&ORT2[ri]?ORT2[ri].bg:RK_BG[ri])+'.webp)">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" style="translate:0 '+(SPB[String(m.src||'').replace(/^img\/sp-|\.webp$/g,'')]||0)+'%" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
     '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
-    '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt="" src="'+e.img+'" style="filter:'+(e.fx||'none')+'" onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
+    '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt=""'+(e.cut?' class="cut"':'')+' src="'+e.img+'"'+(e.cut?'':' style="filter:'+(e.fx||'none')+'"')+' onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
    (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Energie")+'</small>'+((S.potions||0)>0&&!R.tut&&R.hp<p.max?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
   if(R.sum)R.sum.forEach(m=>{m.nw=0});
@@ -6148,6 +6161,11 @@ function pickMon(k,ri){
   return pool[0];
 }
 const RK_COL=['#2a7bd8','#1fa88a','#7a4be0','#e0a020','#d81f3c','#8a2be2'];
+/* v167: zweiter Ort je Rang. f = zwei eigene Gegner (zweiter ist der starke), b = Boss, bg = Hintergrund */
+const ORT1=[Tx("Kristallhöhle"),Tx("Eisfestung"),Tx("Knochenhalle"),Tx("Lavaburg"),Tx("Dämonentor"),Tx("Drachenhort")];
+const ORT2={0:{n:Tx("Verwunschener Wald"),bg:'wald',f:[[Tx("Dornenwicht"),'dornenwicht'],[Tx("Pilzbruder"),'pilzbruder']],b:[Tx("Waldmutter"),'waldmutter']}};
+/* welcher Ort gerade gewaehlt ist: neuer Ort zuerst, nach jedem Sieg ist der andere dran */
+const ortPl=ri=>ORT2[ri]?((S.cbPl||{})[ri]===0?0:1):0;
 const RK_BG=['cave','ice','hall','lava','void','void'];
 const RK_MON=['goblin','orc','skeleton','knight','demon','dragon'];
 const QIMG=[[/gewicht ?(wieg|verlier|halt|kontroll)|wiegen|abnehm|weigh|lose weight|체중|다이어트/i,'custom'],[/kalt|cold|dusch|shower|eisbad|ice bath|냉수|찬물|냉탕/i,'coldshower'],[/fitness.?studio|\bgym\b|헬스|웨이트|덤벨|바벨|벤치/i,'weights'],[/swim|수영/i,'swim'],[/cycl|biking|자전거/i,'bike'],[/yoga|joga|요가/i,'yoga'],[/hiit|crossfit|tabata|circuit|버피/i,'burpee'],[/intervall|interval/i,'run'],[/schulter.{0,3}(kreis|mobil)|shoulder (circle|mobil)/i,'neckmob'],[/\babs\b|six.?pack|\bcore\b|복근|윗몸|크런치|싯업/i,'situp'],[/\bdips\b/i,'dips'],[/deadlift|kreuzheb|bench|bankdr|bizeps|trizeps|\bcurls?\b|schulterdr|shoulder press|\bbrust|chest|latzug|\brudern|\brow\b|armtraining|arm day|back day/i,'weights'],[/\bbeine?\b|leg day|\blegs\b|waden|calf|calves|gesäß|glutes?\b|스쿼트/i,'squat'],[/물 ?마시|수분/i,'water'],[/산책|걷기|걸음|만보|하이킹|등산/i,'walk'],[/독서|책 ?읽|읽기|페이지/i,'reading'],[/명상|마음챙김/i,'meditate'],[/호흡/i,'breathing'],[/스트레칭|스트레치|유연|필라테스/i,'stretch'],[/달리기|조깅|러닝|런닝|뛰기/i,'run'],[/팔굽혀|푸시업|푸쉬업/i,'pushup'],[/턱걸이|풀업|철봉/i,'pullup'],[/플랭크/i,'plank'],[/줄넘기/i,'jumprope'],[/계단/i,'stairs'],[/근력/i,'weights'],[/공부|학습|암기|단어|시험|숙제|외국어|영어/i,'study'],[/일기|감사|할 ?일|투두|계획/i,'journal'],[/일찍 ?일어|기상|아침 ?루틴/i,'wakeup'],[/취침|잠자리|수면|일찍 ?자|낮잠/i,'sleep'],[/양치|칫솔/i,'teeth'],[/청소|정리|빨래|설거지/i,'cleanup'],[/기타|피아노|악기|노래|연주|우쿨렐레/i,'music'],[/식사|요리|채소|샐러드|건강식|단백질/i,'meal'],[/비타민|영양제|크레아틴|마그네슘|오메가/i,'vitamins'],[/친구|전화|가족|부모|만나|약속/i,'social'],[/업무|프로젝트|이메일|회의|코딩|프로그래밍/i,'work'],[/그림|그리기|글쓰기|사진|베이킹|뜨개|공예/i,'create'],[/가계부|예산|저축|지출|청구서/i,'finance'],[/핸드폰|스마트폰|휴대폰|디지털|sns/i,'detox'],[/스킨케어|세안|로션|피부/i,'skincare'],[/춤|댄스/i,'dance'],[/복싱|권투|킥복싱|격투/i,'boxing'],[/클라이밍|암벽|볼더링/i,'climbing'],[/축구|농구|배구|테니스|탁구|야구|배드민턴/i,'ball'],[/햇빛|햇볕|일광/i,'sunlight'],[/hampel|jumping ?jack/i,'jumpingjack'],[/glute|brücke|bridge/i,'glutebridge'],[/hüft.{0,3}mobil|hip.{0,3}mobil/i,'hipmob'],[/nacken|neck/i,'neckmob'],[/mobility.?(flow|routine)/i,'mobflow'],[/kettlebell|kugelhantel/i,'kettlebell'],[/faszien|foam ?roll/i,'foamroll'],[/skin ?care|hautpflege|\bhaut\b|gesicht|eincrem/i,'skincare'],[/zähn|zahn|teeth|tooth|brush/i,'teeth'],[/aufsteh|wecker|morgenroutine|bett mach|get up|wake|alarm|morning routine|make (the )?bed/i,'wakeup'],[/sonne|tageslicht|frische luft|draussen|draußen|\bsun\b|sunlight|daylight|fresh air|outside|outdoor/i,'sunlight'],[/detox|handy|bildschirm|smartphone|social media|doomscroll|medienfrei|phone|screen|device|media free/i,'detox'],[/vitamin|supplement|kreatin|magnesium|omega|nahrungsergänz/i,'vitamins'],[/finanz|budget|geld|ausgaben|sparen|rechnung|financ|money|spend|saving|bill/i,'finance'],[/atem|breath/i,'breathing'],[/tanz|dance|zumba/i,'dance'],[/burpee/i,'burpee'],[/mountain/i,'mountain'],[/kletter|boulder|climb/i,'climbing'],[/hampel|seilspring|jump/i,'jumprope'],[/wandsitz|wall ?sit/i,'wallsit'],[/ausfall|lunge/i,'lunge'],[/dips/i,'dips'],[/liegest|push|stütz/i,'pushup'],[/kniebeug|squat/i,'squat'],[/klimm|pull/i,'pullup'],[/sit-?up|crunch|bauch/i,'situp'],[/plank|rumpf/i,'plank'],[/treppe|stair|stockwerk/i,'stairs'],[/schwimm/i,'swim'],[/lauf|jog|sprint|ausdauer|\brun|endurance/i,'run'],[/box|kampf|sandsack|kick/i,'boxing'],[/kalt|dusch/i,'coldshower'],[/yoga|mobil|flow/i,'yoga'],[/dehn|stretch/i,'stretch'],[/tagebuch|journal|planen|\bplan\b|notiz|reflekt|dankbar|to-?do|gratitude|grateful|\bnote|reflect/i,'journal'],[/wasser|trink|hydrat|flasche|water|drink|bottle/i,'water'],[/\bessen|mittagessen|abendessen|mahlzeit|gemüse|obst|protein|kochen|frühstück|salat|ernähr|gesund|\beat|\bmeal|vegetable|fruit|cook|breakfast|salad|nutrition|healthy|\bdiet/i,'meal'],[/aufräum|putz|ordnung|bett mach|wäsche|abwasch|staubsaug|zimmer|tidy|clean|laundry|dishes|vacuum|room|declutter/i,'cleanup'],[/schlaf|ins bett|nachtruhe|sleep|bedtime|go to bed/i,'sleep'],[/gitarre|klavier|piano|instrument|musik|singen|geige|schlagzeug|ukulele|guitar|music|\bsing|violin|drums/i,'music'],[/fu(ss|ß)ball|basketball|volleyball|handball|tennis|badminton|tischtennis|ballsport|unihockey|hockey|football|soccer/i,'ball'],[/freund|treffen|anruf|telefon|famil|eltern|verabred|\bdate\b|besuch|kolleg|friend|\bmeet\b|meet up|\bcall|phone|family|parent|visit|colleague/i,'social'],[/arbeit|projekt|\bjob\b|büro|bewerbung|programmier|\bcod|e-?mail|meeting|\bwork\b|project|office|application|program/i,'work'],[/zeichn|malen|kreativ|bastel|design|fotograf|backen|nähen|handwerk|skizz|schreiben|gedicht|\bdraw|paint|creative|craft|photo|bak|\bsew|sketch|\bwrit|poem/i,'create'],[/spazier|wander|gassi|zu fu(ss|ß)|zügig|\bgehen\b|schritte|walk|hike|steps|stroll/i,'walk'],[/\bles|buch|lektüre|seiten|\bread|book|pages/i,'reading'],[/lern|fokus|studier|studium|prüf|schule|hausaufg|sprach|learn|focus|study|\bexam|school|homework|language/i,'study'],[/medit|atem|aufsteh|bett|früh|schlaf|ruhe|breath|wake|\bbed\b|\bearly|sleep|\brest/i,'meditate'],[/rad\b|radfahr|bike|velo|fahrrad/i,'bike'],[/hantel|gewicht|gym|kraft|bank|fitness|dumbbell|weight|strength|bench/i,'weights']];
@@ -8515,12 +8533,12 @@ function dgMe(){
 }
 function dgCard(){
   if(!isUnl('fight'))return '';
-  const mg=maxGate(),R=S.cb&&!S.cb.tut?S.cb:null,ri=R&&R.ri!=null?R.ri:Math.max(0,Math.min(mg,S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=R?R.df||0:S.cbDf||0,k=S.keys||0,rw=DUNGEON_REWARD[RANKS[ri]];
+  const mg=maxGate(),R=S.cb&&!S.cb.tut?S.cb:null,ri=R&&R.ri!=null?R.ri:Math.max(0,Math.min(mg,S.cbRi!=null?S.cbRi:rankIdx(S.level))),df=R?R.df||0:S.cbDf||0,k=S.keys||0,rw=DUNGEON_REWARD[RANKS[ri]],O=(R?R.pl:ortPl(ri))?ORT2[ri]:null;
   /* gesperrt: nur der naechste Rang, damit man das Ziel sieht */
   const rk=RANKS.map((r,i)=>i>mg+1?'':i>mg?'<button type="button" class="dgr lk" data-act="cb-rlk" data-id="'+i+'">'+icn('lock')+'<b>'+r+'</b></button>':'<button type="button" class="dgr'+(i===ri?' on':'')+'" aria-pressed="'+(i===ri)+'" data-act="cb-ri" data-id="'+i+'"><b>'+r+'</b></button>').join('');
   const dfs=CB_DF.map((d,i)=>'<button type="button" class="'+(i===df?'on':'')+'" aria-pressed="'+(i===df)+'" data-act="cb-df" data-id="'+i+'">'+d.n+'</button>').join('');
   const p=(ic,t)=>'<span>'+icn(ic)+t+'</span>';
-  let h='<section class="win dgx"><div class="dgh"><img class="dgb" alt="" src="img/dungeon-'+RK_BG[ri]+'.webp" onerror="this.remove()"><img class="dgm" alt="" src="img/mon-'+RK_MON[ri]+'.webp" onerror="this.remove()"><div class="dgt"><h2>'+Tx("Dungeon {0}",RANKS[ri])+'</h2><p>'+Tx("3 Gegner, dann der Boss")+'</p></div></div><div class="dgin">';
+  let h='<section class="win dgx"><div class="dgh'+(O?' nw':'')+'"><img class="dgb" alt="" src="img/dungeon-'+(O?O.bg:RK_BG[ri])+'.webp" onerror="this.remove()"><img class="dgm" alt="" src="img/'+(O?'en-'+O.b[1]:'mon-'+RK_MON[ri])+'.webp" onerror="this.remove()">'+(!R&&ORT2[ri]?'<button type="button" class="dgsw" data-act="cb-pl" data-id="'+ri+'">'+icn('swap')+Tx("Anderer Ort")+'</button>':'')+'<div class="dgt"><h2>'+(O?O.n:ORT1[ri])+'</h2><p>'+Tx("Dungeon {0}",RANKS[ri])+' · '+Tx("3 Gegner, dann der Boss")+'</p></div></div><div class="dgin">';
   if(R)return h+'<p class="dgn">'+(R.n>=3?Tx("Du stehst vor dem Boss."):Tx("Du bist bei Gegner {0} von 3.",R.n+1))+'</p><button type="button" class="dggo" data-act="cb-start">'+Tx("Weiterkämpfen")+'</button></div></section>'+dgTiles();
   h+='<div class="dgrs" role="group" aria-label="'+Tx("Dungeon-Rang")+'">'+rk+'</div><div class="dgds" role="group" aria-label="'+Tx("Schwierigkeit")+'">'+dfs+'</div>'
    +'<div class="dgp" role="group" aria-label="'+Tx("Das kannst du gewinnen")+'">'+p('star',fmtN(Math.round(rw[0]*DG_XP*CB_DF[df].rw))+' XP')+p('coin',fmtN(Math.round((60+40*ri)*CB_DF[df].rw))+' '+Tx("Gold"))+p('cards',Tx("1 Karte"))+'</div>';
@@ -10078,6 +10096,7 @@ document.addEventListener('click',e=>{
     case 'cb-unsel':if(Date.now()<cbBlk)return;cbSel=null;cbRender();return;
     case 'cb-go':if(Date.now()<cbBlk&&b.closest('.cbpvc'))return;cbSel=null;cbPlay(id);return;
     case 'cb-rlk':toast(Tx("Dungeon {0} öffnet sich, wenn du Rang {1} bist",RANKS[+id],RANKS[+id-1]));return;
+    case 'cb-pl':{const r=Number(id);S.cbPl=S.cbPl||{};S.cbPl[r]=ortPl(r)?0:1;save();break}
     case 'cb-ri':S.cbRi=Number(id);save();break;
     case 'cb-df':S.cbDf=Number(id);save();break;
     case 'dk-open':dkOpen=true;dkRender();return;
