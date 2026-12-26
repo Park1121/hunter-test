@@ -2909,8 +2909,6 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .dgh.nw .dgb{-webkit-mask-image:none;mask-image:none;object-position:50% 34%}
 .dgh.nw .dgm{mix-blend-mode:normal;filter:drop-shadow(0 6px 16px #000a);-webkit-mask-image:none;mask-image:none;object-fit:cover;object-position:50% 0;height:165%;bottom:auto;top:8px;width:46%;right:2%}
 .cbu.boss .cbfig img.cut{scale:1.2;transform-origin:62% 100%}
-.cbu.boss:has(img.cut) .cbint{translate:0 -46px}
-.cbu.en:not(.boss):has(img.cut) .cbint{translate:0 -34px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3104,7 +3102,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v168-test';
+const APP_V='v169-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4409,6 +4407,12 @@ function cbPvHtml(){
   return '<div class="cbpv" id="cb-pv"><div class="cbpvbg" data-act="cb-unsel"></div><div class="cbpvc">'+cbCardHtml(c,'data-act="cb-go" data-id="'+c.id+'"',!ok)+'</div><p class="cbpvw">'+cbWords(c)+'</p><div class="cbpva"><button type="button" class="btn ghost" data-act="cb-unsel">'+Tx("Zurück")+'</button><button type="button" class="btn ok" data-act="cb-go" data-id="'+c.id+'"'+(ok?'':' disabled')+'>'+(ok?Tx("Spielen"):Tx("Zu wenig Energie"))+'</button></div><p class="cbpvh">'+Tx("Nach oben wischen zum Spielen")+'</p></div>';
 }
 let cbBlk=0,cbDragOn=false,cbRP=0;
+/* v169: Anzeige „Greift an“ immer knapp ueber den Kopf der Figur setzen, nie davor */
+function cbTop(){
+  const st=document.getElementById('cb-stage'),t=document.querySelector('#cb-en .cbint'),i=document.querySelector('#cb-en .cbfig img.cut');if(!st||!t||!i||!i.naturalWidth)return;
+  t.style.translate='0 0';const a=t.getBoundingClientRect(),y=Math.max(st.getBoundingClientRect().top+6,i.getBoundingClientRect().top-a.height-8);t.style.translate='0 '+Math.round(y-a.top)+'px';
+}
+window.cbTop=cbTop;
 function cbOpen(){CBX=1;cbRender()}
 function dkToggle(id){
   let d=cbDeckIds().slice();const C=cbColl(),c=C.find(x=>x.id===id);if(!c)return;
@@ -4519,11 +4523,11 @@ function cbRender(){
   el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
    '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+(R.pl&&ORT2[ri]?ORT2[ri].bg+'.webp);background-position:0 0,50% '+(ORT2[ri].y||50)+'%':RK_BG[ri]+'.webp)')+'">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" style="translate:0 '+(SPB[String(m.src||'').replace(/^img\/sp-|\.webp$/g,'')]||0)+'%" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
     '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
-    '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt=""'+(e.cut?' class="cut"':'')+' src="'+e.img+'"'+(e.cut?(e.z?' style="scale:'+e.z+'"':''):' style="filter:'+(e.fx||'none')+'"')+' onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
+    '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt=""'+(e.cut?' class="cut" onload="cbTop()"':'')+' src="'+e.img+'"'+(e.cut?(e.z?' style="scale:'+e.z+'"':''):' style="filter:'+(e.fx||'none')+'"')+' onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
    (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Energie")+'</small>'+((S.potions||0)>0&&!R.tut&&R.hp<p.max?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
   if(R.sum)R.sum.forEach(m=>{m.nw=0});
-  figStart();
+  figStart();cbTop();
   const stg=document.getElementById('cb-stage');if(stg)CBF.forEach(f=>{if(f._t0)f.style.animationDelay='-'+Math.round(performance.now()-f._t0)+'ms';stg.appendChild(f)});
 }
 
@@ -6165,7 +6169,9 @@ const RK_COL=['#2a7bd8','#1fa88a','#7a4be0','#e0a020','#d81f3c','#8a2be2'];
 /* v167: zweiter Ort je Rang. f = zwei eigene Gegner (zweiter ist der starke), b = Boss, bg = Hintergrund */
 const ORT1=[Tx("Kristallhöhle"),Tx("Eisfestung"),Tx("Knochenhalle"),Tx("Lavaburg"),Tx("Dämonentor"),Tx("Drachenhort")];
 const ORT2={0:{n:Tx("Verwunschener Wald"),bg:'wald',f:[[Tx("Dornenwicht"),'dornenwicht'],[Tx("Pilzbruder"),'pilzbruder']],b:[Tx("Waldmutter"),'waldmutter']},
- 1:{n:Tx("Versunkener Tempel"),bg:'tempel',y:88,x:['gslime', 'soeldner', 'diebin'],f:[[Tx("Krabbenritter"),'krabbenritter'],[Tx("Tiefseesirene"),'sirene']],b:[Tx("Gezeitenfürst"),'gezeitenfuerst',1.38]}};
+ 1:{n:Tx("Versunkener Tempel"),bg:'tempel',y:88,x:['gslime', 'soeldner', 'diebin'],f:[[Tx("Krabbenritter"),'krabbenritter'],[Tx("Tiefseesirene"),'sirene']],b:[Tx("Gezeitenfürst"),'gezeitenfuerst',1.38]},
+ 2:{n:Tx("Neonstadt"),bg:'neon',x:['diebin', 'jaegerin', 'wegelagerer'],f:[[Tx("Maskenräuber"),'maskenraeuber'],[Tx("Chromlady"),'chromlady']],b:[Tx("Neon-Oni"),'neononi']},
+ 3:{n:Tx("Himmelsinseln"),bg:'himmel',y:80,x:['abtruennig', 'kristallhexe', 'jaegerin'],f:[[Tx("Falkenlady"),'falkenlady'],[Tx("Porzellanprinz"),'porzellanprinz']],b:[Tx("Sturmkaiserin"),'sturmkaiserin',1.32]}};
 /* welcher Ort gerade gewaehlt ist: neuer Ort zuerst, nach jedem Sieg ist der andere dran */
 const ortPl=ri=>ORT2[ri]?((S.cbPl||{})[ri]===0?0:1):0;
 const RK_BG=['cave','ice','hall','lava','void','void'];
