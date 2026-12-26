@@ -2900,6 +2900,8 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 #awk.r5,#awk.r4{--sk:5px}#awk.r5 .aw-fig{animation-timing-function:cubic-bezier(.1,.9,.2,1)}
 .xcard{display:flex;justify-content:center;padding:34px 0 6px}.xcard .cbc{--cw:min(52vw,210px)}
 @media (prefers-reduced-motion:reduce){#awk *{animation:none!important}#awk .aw-card,#awk .aw-ray,#awk .aw-sp{display:none}.cbsm,.cbsm.in,.cbsm.act{animation:none}}
+/* S-Schimmer liegt hinter der Figur, damit helle Bilder nicht ausbleichen */
+.cbc.cut>span{z-index:1}.cbc.cut>.kg,.cbc.cut>.kb,.cbc.cut>.ko{z-index:0}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3093,7 +3095,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v159-test';
+const APP_V='v160-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7596,6 +7598,9 @@ const SPC=[
  {id:'isolde',n:'Isolde',ti:Tx("Frostklinge"),t:'disziplin',rk:3,w:1,fm:'human',fr:4,fb:'shadow-knight',fx:''},
  {id:'kazan',n:'Kazan',ti:Tx("Vulkanfaust"),t:'kraft',rk:3,w:1,fm:'human',fr:4,fb:'mon-orc',fx:''},
  {id:'seraphina',n:'Seraphina',ti:Tx("Gefallener Engel"),t:'beweglichkeit',rk:3,w:1,fm:'human',fr:4,fb:'shadow-assassin',fx:''},
+ {id:'oriana',n:'Oriana',ti:Tx("Feenkönigin"),t:'ausdauer',rk:4,w:0.2,fm:'human',fr:5,fb:'shadow-assassin',fx:''},
+ {id:'tianlong',n:'Tianlong',ti:Tx("Himmelskaiser"),t:'kraft',rk:4,w:0.2,fm:'human',fr:5,fb:'mon-orc',fx:''},
+ {id:'azura',n:'Azura',ti:Tx("Göttin der Tiefe"),t:'geist',rk:4,w:0.2,fm:'human',fr:5,fb:'sh-geist',fx:''},
  {id:'ghulrak',n:'Ghulrak',ti:Tx("Grubenbrecher"),t:'kraft',rk:0,w:3,fm:'beast',fb:'mon-orc',fx:'hue-rotate(20deg) saturate(1.3)'},
  {id:'grauzahn',n:'Grauzahn',ti:Tx("Rudeljäger"),t:'ausdauer',rk:0,w:3,fm:'beast',fb:'mon-wolf',fx:'grayscale(.6) brightness(1.1)'},
  {id:'mira',n:'Mira',ti:Tx("Waldläuferin"),t:'ausdauer',rk:2,w:3,fm:'human',fb:'shadow-assassin',fx:'hue-rotate(80deg) saturate(1.1) brightness(1.1)'},
@@ -7626,7 +7631,7 @@ const SPC=[
  {id:'lyraxia',n:'Lyraxia',ti:Tx("Schattenkönigin"),t:'geist',rk:0,w:0,fm:'human',fb:'sh-geist',fx:'hue-rotate(-100deg) saturate(1.7) brightness(1.3)',r:5,ex:1},
  {id:'aurelion',n:'Aurelion',ti:Tx("Der letzte Monarch"),t:'disziplin',rk:0,w:0,fm:'human',fb:'shadow-knight',fx:'hue-rotate(110deg) saturate(1.5) brightness(1.25)',r:5}
 ];
-const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3};
+const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,oriana:18,azura:6,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3};
 const spOf=id=>SPC.find(x=>x.id===id)||null;
 function rollSpecial(t,ri,ctx){
   if(ctx==='fuse')return null;
