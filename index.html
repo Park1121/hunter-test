@@ -3093,7 +3093,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v154-test';
+const APP_V='v155-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7580,6 +7580,10 @@ const STAT2T={str:'kraft',vit:'ausdauer',agi:'beweglichkeit',int:'geist',dis:'di
 const SRAR=[{n:Tx("Rang {0}","E"),c:'#9fb0c8',b:1.5,seal:'seal-bronze'},{n:Tx("Rang {0}","D"),c:'#6fd08c',b:3,seal:'seal-silver'},{n:Tx("Rang {0}","C"),c:'#5ab0ff',b:5,seal:'seal-gold'},{n:Tx("Rang {0}","B"),c:'#b07bff',b:8,seal:'seal-diamond'},{n:Tx("Rang {0}","A"),c:'#ff6b6b',b:14,seal:'seal-diamond'},{n:Tx("Rang {0}","S"),c:'#ffd15c',b:22,seal:'seal-diamond'}];
 /* v29: Sonder-Gefaehrten. fm: Gestalt (human/beast), fb: Platzhalterbild, eigenes Bild: img/sp-<id>.webp */
 const SPC=[
+ /* v155: fr = fester Rang beim Fund (0 = E ... 5 = S) */
+ {id:'tamo',n:'Tamo',ti:Tx("Dorfwache"),t:'disziplin',rk:0,w:4,fm:'human',fr:0,fb:'shadow-knight',fx:''},
+ {id:'pixa',n:'Pixa',ti:Tx("Laternenfee"),t:'ausdauer',rk:0,w:4,fm:'human',fr:0,fb:'sh-geist',fx:''},
+ {id:'rumpel',n:'Rumpel',ti:Tx("Kistenbeisser"),t:'kraft',rk:0,w:4,fm:'beast',fr:0,fb:'mon-orc',fx:''},
  {id:'ghulrak',n:'Ghulrak',ti:Tx("Grubenbrecher"),t:'kraft',rk:0,w:3,fm:'beast',fb:'mon-orc',fx:'hue-rotate(20deg) saturate(1.3)'},
  {id:'grauzahn',n:'Grauzahn',ti:Tx("Rudeljäger"),t:'ausdauer',rk:0,w:3,fm:'beast',fb:'mon-wolf',fx:'grayscale(.6) brightness(1.1)'},
  {id:'mira',n:'Mira',ti:Tx("Waldläuferin"),t:'ausdauer',rk:2,w:3,fm:'human',fb:'shadow-assassin',fx:'hue-rotate(80deg) saturate(1.1) brightness(1.1)'},
@@ -7622,14 +7626,14 @@ function rollSpecial(t,ri,ctx){
   if(Math.random()>=pS)return null;
   const pool=SPC.filter(c=>c.t===t&&!c.r&&c.rk<=ri&&(!c.src||c.src===ctx||(c.src==='elite'&&ctx==='boss')));
   if(!pool.length)return null;
-  const wt=pool.map(c=>c.w*(c.fm==='human'?.35+.3*ri:Math.max(.25,1.6-.28*ri)));
+  const wt=pool.map(c=>c.w*(c.fr!=null?Math.max(.2,1.4-.35*Math.abs(ri-c.fr)):c.fm==='human'?.35+.3*ri:Math.max(.25,1.6-.28*ri)));
   let y=Math.random()*wt.reduce((a,b)=>a+b,0);
   for(let i=0;i<pool.length;i++){y-=wt[i];if(y<0)return pool[i]}
   return pool[0];
 }
 function mkSp(c,ri){
   const k=S.shadows.filter(s=>s.sp===c.id).length;
-  return {id:uid(),name:k?c.n+' '+(k+1):c.n,t:c.t,r:c.r||Math.max(c.mr||0,rollRar(ri)),lv:1,xp:0,rank:rankOf(S.level),sp:c.id};
+  return {id:uid(),name:k?c.n+' '+(k+1):c.n,t:c.t,r:c.r||(c.fr!=null?c.fr:Math.max(c.mr||0,rollRar(ri))),lv:1,xp:0,rank:rankOf(S.level),sp:c.id};
 }
 window.imgFb=imgFb;
 function imgFb(e,f2){e.onerror=function(){e.remove()};const f=f2||e.getAttribute('data-fb');if(!f){e.remove();return}e.style.setProperty('--mf',e.getAttribute('data-fx')||'');e.src=f}
