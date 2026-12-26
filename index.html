@@ -3093,7 +3093,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v155-test';
+const APP_V='v156-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7584,6 +7584,9 @@ const SPC=[
  {id:'tamo',n:'Tamo',ti:Tx("Dorfwache"),t:'disziplin',rk:0,w:4,fm:'human',fr:0,fb:'shadow-knight',fx:''},
  {id:'pixa',n:'Pixa',ti:Tx("Laternenfee"),t:'ausdauer',rk:0,w:4,fm:'human',fr:0,fb:'sh-geist',fx:''},
  {id:'rumpel',n:'Rumpel',ti:Tx("Kistenbeisser"),t:'kraft',rk:0,w:4,fm:'beast',fr:0,fb:'mon-orc',fx:''},
+ {id:'renzo',n:'Renzo',ti:Tx("Papierninja"),t:'beweglichkeit',rk:0,w:4,fm:'human',fr:1,fb:'shadow-assassin',fx:''},
+ {id:'marla',n:'Marla',ti:Tx("Faust der Taverne"),t:'kraft',rk:0,w:4,fm:'human',fr:1,fb:'sh-kraft',fx:''},
+ {id:'faylin',n:'Faylin',ti:Tx("Blütenfee"),t:'ausdauer',rk:0,w:4,fm:'human',fr:1,fb:'sh-geist',fx:''},
  {id:'ghulrak',n:'Ghulrak',ti:Tx("Grubenbrecher"),t:'kraft',rk:0,w:3,fm:'beast',fb:'mon-orc',fx:'hue-rotate(20deg) saturate(1.3)'},
  {id:'grauzahn',n:'Grauzahn',ti:Tx("Rudeljäger"),t:'ausdauer',rk:0,w:3,fm:'beast',fb:'mon-wolf',fx:'grayscale(.6) brightness(1.1)'},
  {id:'mira',n:'Mira',ti:Tx("Waldläuferin"),t:'ausdauer',rk:2,w:3,fm:'human',fb:'shadow-assassin',fx:'hue-rotate(80deg) saturate(1.1) brightness(1.1)'},
