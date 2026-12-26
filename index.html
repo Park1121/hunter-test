@@ -2870,7 +2870,7 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 /* ===== v154 Erwachen und Gefaehrten im Kampf ===== */
 .cbsums{position:absolute;inset:0;z-index:2;pointer-events:none}
 .cbsm{position:absolute;bottom:34px;height:min(24vh,190px);aspect-ratio:3/4;transform-origin:50% 100%;animation:cbsf 3.4s ease-in-out infinite}
-.cbsm.p0{left:31%;z-index:3}.cbsm.p1{left:15%;z-index:1;height:min(22vh,175px);bottom:92px;animation-delay:-1.500s}.cbsm.p1 .cbsmi{left:26%}
+.cbsm.p0{left:31%;z-index:3}.cbsm.p1{left:13%;z-index:1;height:min(23vh,182px);bottom:min(17vh,142px);animation-delay:-1.500s}.cbsm.p1 .cbsmi{left:26%}
 .cbsums~.cbu.pl .cbfig{translate:-17% 0;transition:translate .4s}.cbsums~.cbu{z-index:2}.cbsums{z-index:auto}
 @keyframes cbsf{50%{transform:translateY(-4px)}}
 .cbsmf{width:100%;height:100%}.cbsmf img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--rc) 75%,transparent)) drop-shadow(0 8px 8px #000a)}
@@ -3093,7 +3093,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v157-test';
+const APP_V='v158-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7590,6 +7590,9 @@ const SPC=[
  {id:'ottokar',n:'Ottokar',ti:Tx("Der Hausmeister"),t:'kraft',rk:1,w:4,fm:'human',fr:2,fb:'mon-orc',fx:''},
  {id:'jinhai',n:'Jinhai',ti:Tx("Drachenfaust"),t:'beweglichkeit',rk:1,w:4,fm:'human',fr:2,fb:'shadow-assassin',fx:''},
  {id:'vesper',n:'Vesper',ti:Tx("Fledermausdiebin"),t:'geist',rk:1,w:4,fm:'human',fr:2,fb:'sh-geist',fx:''},
+ {id:'kiyo',n:'Kiyo',ti:Tx("Fuchspriesterin"),t:'ausdauer',rk:2,w:4,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
+ {id:'hadrian',n:'Hadrian',ti:Tx("Donnerlanze"),t:'kraft',rk:2,w:4,fm:'human',fr:3,fb:'mon-orc',fx:''},
+ {id:'sanja',n:'Sanja',ti:Tx("Sandtänzerin"),t:'beweglichkeit',rk:2,w:4,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
  {id:'ghulrak',n:'Ghulrak',ti:Tx("Grubenbrecher"),t:'kraft',rk:0,w:3,fm:'beast',fb:'mon-orc',fx:'hue-rotate(20deg) saturate(1.3)'},
  {id:'grauzahn',n:'Grauzahn',ti:Tx("Rudeljäger"),t:'ausdauer',rk:0,w:3,fm:'beast',fb:'mon-wolf',fx:'grayscale(.6) brightness(1.1)'},
  {id:'mira',n:'Mira',ti:Tx("Waldläuferin"),t:'ausdauer',rk:2,w:3,fm:'human',fb:'shadow-assassin',fx:'hue-rotate(80deg) saturate(1.1) brightness(1.1)'},
