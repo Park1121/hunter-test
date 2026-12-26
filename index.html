@@ -2909,6 +2909,20 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .dgh.nw .dgb{-webkit-mask-image:none;mask-image:none;object-position:50% 34%}
 .dgh.nw .dgm{mix-blend-mode:normal;filter:drop-shadow(0 6px 16px #000a);-webkit-mask-image:none;mask-image:none;object-fit:cover;object-position:50% 0;height:165%;bottom:auto;top:8px;width:46%;right:2%}
 .cbu.boss .cbfig img.cut{scale:1.2;transform-origin:62% 100%}
+/* v174: Gegner rufen */
+.cbu.en.ari .cbhp,.cbu.en.ari .cbname,.cbu.en.ari .cbtag{visibility:hidden}
+.cbu.en.ari .cbfig img{filter:brightness(.05) drop-shadow(0 0 2px #b79bff) drop-shadow(0 0 14px #8b5cff)!important;transition:filter .4s}
+.cbu.en.ari .cbfig{animation:none}
+.cbu.en.ari::after{content:"";position:absolute;left:0;right:0;bottom:20px;height:34px;border-radius:50%;background:radial-gradient(closest-side,#8b5cffb0,#8b5cff00);z-index:-1}
+.cbu.en.ari.go .cbfig{animation:arup 1s ease-in-out both}.cbu.en.ari.go .cbfig img{filter:brightness(.22) drop-shadow(0 0 4px #d9c9ff) drop-shadow(0 0 30px #a57bff)!important}
+.cbu.en.ari.no .cbfig{animation:arno .45s ease-out both}
+@keyframes arup{0%{translate:0 0}20%{translate:-4px -4px}40%{translate:4px -9px}60%{translate:-4px -14px}80%{translate:4px -19px}100%{translate:0 -22px}}
+@keyframes arno{0%{translate:0 -22px}35%{translate:-7px 0}65%{translate:6px 0}100%{translate:0 0}}
+.arn{display:flex;align-items:center;justify-content:center;gap:16px;font-size:15px;color:var(--dim);margin:2px 0 14px}
+.ard{display:flex;gap:8px}.ard i{width:12px;height:12px;border-radius:50%;background:#ffffff1f}.ard i.on{background:var(--grad)}
+.cbov.aris{min-height:264px;box-sizing:border-box}.cbov.aris .btn:first-of-type{margin-top:auto}#awk .aw-nm.lg b{font-size:min(8.6vw,36px)}
+.cbov.aris .btn{width:100%;min-height:52px}.cbov.aris .arb{font-size:18px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cbu.en.ari .cbfig{animation:none!important}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3102,7 +3116,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v173-test';
+const APP_V='v174-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4182,11 +4196,11 @@ function cbPop(src){const st=document.getElementById('cb-stage');if(!st)return;c
 /* v154: Erwachen. Karte bebt, reisst in Licht auf, Figur tritt heraus. Je hoeher der Rang, desto groesser. Tippen = weiter */
 let cbAwk=null;
 function awaken(c,done){
-  const R=Math.max(0,Math.min(5,c.r||0)),q=SPC.find(x=>'img/sp-'+x.id+'.webp'===c.src),T={3:1.45,4:1.9,5:2.5}[R]||1.3,el=document.createElement('div');
+  const R=Math.max(0,Math.min(5,c.r||0)),q=spOf(String(c.src||'').replace(/^img\/sp-|\.webp$/g,'')),T={3:1.45,4:1.9,5:2.5}[R]||1.3,el=document.createElement('div');
   let out=false;const end=()=>{if(out)return;out=true;clearTimeout(tm);el.classList.add('bye');setTimeout(()=>el.remove(),240);done()};
   el.id='awk';el.className='r'+R;el.setAttribute('style','--rc:'+SRAR[R].c+';--t:'+T+'s');el.setAttribute('role','button');el.setAttribute('aria-label',cbName(c)+', '+Tx("Weiter"));
   let sp='';for(let i=0,n=[8,8,8,10,16,26][R];i<n;i++){const a=i/n*6.283+Math.random()*.5,d=28+Math.random()*34;sp+='<i style="--x:'+(Math.cos(a)*d).toFixed(1)+'vmin;--y:'+(Math.sin(a)*d-8).toFixed(1)+'vmin;--s:'+(3+Math.random()*6).toFixed(1)+'px;--d:'+(Math.random()*.14).toFixed(2)+'s"></i>'}
-  el.innerHTML='<div class="aw-ray"></div><div class="aw-card">'+cbCardHtml(c,'tabindex="-1" aria-hidden="true"')+'</div><div class="aw-ring"></div><div class="aw-sp">'+sp+'</div><img class="aw-fig" alt="" src="'+esc(shcSrc(c.src))+'"><div class="aw-fl"></div><div class="aw-nm"><b>'+esc(cbName(c))+'</b>'+(q?'<span>'+q.ti+'</span>':'')+'<em>'+RANKS[R]+'</em></div>';
+  el.innerHTML='<div class="aw-ray"></div><div class="aw-card">'+cbCardHtml(c,'tabindex="-1" aria-hidden="true"')+'</div><div class="aw-ring"></div><div class="aw-sp">'+sp+'</div><img class="aw-fig" alt="" src="'+esc(shcSrc(c.src))+'"><div class="aw-fl"></div><div class="aw-nm'+(cbName(c).length>11?' lg':'')+'"><b>'+esc(cbName(c))+'</b>'+(q?'<span>'+q.ti+'</span>':'')+'<em>'+RANKS[R]+'</em></div>';
   const tm=setTimeout(end,T*1000);el.addEventListener('click',end);document.body.appendChild(el);
   vib([10,60,10,60,10]);setTimeout(()=>{if(!out)vib(R>=4?[40,30,60]:30)},T*380);
 }
@@ -4219,14 +4233,14 @@ function cbEnemy(n){
   const R0=S.cb||{},ri=R0.ri!=null?R0.ri:rankIdx(S.level),DF=CB_DF[R0.df||0],boss=n>=3,elite=n===2;
   let mo=pickMon(elite?'elite':'fight',Math.min(5,ri+(elite?1:0)));let name=mo.n,img=mo.img?'img/mon-'+mo.img+'.webp':'img/en-'+mo.id+'.webp',fb=mo.fb?'img/'+mo.fb+'.webp':'',fx=mo.fx||'';
   if(boss){name=BOSSN[ri];img='img/mon-'+RK_MON[ri]+'.webp';fx='';fb=''}
-  const O=R0.pl?ORT2[ri]:null;
+  const O=R0.pl?ORT2[ri]:null;let rid=!boss&&mo.rec?mo.rec.id:'';
   if(O){
     /* im neuen Ort nur freigestellte Bilder, die alten mit schwarzem Grund wirken dort durchsichtig */
-    if(boss){name=O.b[0];img='img/en-'+O.b[1]+'.webp'}
-    else if(mo.kind!=='sup'){const X=n===1?ENX.filter(e=>O.x?O.x.includes(e.id):e.kind!=='sup'&&ri>=e.rk&&ri<=e.rx):[];mo=X.length?X[Math.floor(Math.random()*X.length)]:{};const o=O.f[elite?1:0];name=mo.n||o[0];img='img/en-'+(mo.id||o[1])+'.webp';fb='';fx=''}
+    if(boss){name=O.b[0];img='img/en-'+O.b[1]+'.webp';rid=O.b[1]}
+    else if(mo.kind!=='sup'){const X=n===1?ENX.filter(e=>O.x?O.x.includes(e.id):e.kind!=='sup'&&ri>=e.rk&&ri<=e.rx):[];mo=X.length?X[Math.floor(Math.random()*X.length)]:{};const o=O.f[elite?1:0];name=mo.n||o[0];img='img/en-'+(mo.id||o[1])+'.webp';rid=mo.id?'':o[1];fb='';fx=''}
   }
   const hp=Math.round((boss?70+21*ri:elite?46+13*ri:32+11*ri)*DF.hp*((S.cbN||0)<2?.9:1));
-  return {name,img,fb,fx,hp,max:hp,blk:0,str:0,pois:0,boss,elite,turn:0,atk:Math.round(((boss?9:elite?7:6)+ri*2.5)*DF.atk),int:null,sh:mo.shadow||'',rec:mo.rec||null,cut:O?1:0,z:O&&boss?O.b[2]||0:0};
+  return {name,img,fb,fx,hp,max:hp,blk:0,str:0,pois:0,boss,elite,turn:0,atk:Math.round(((boss?9:elite?7:6)+ri*2.5)*DF.atk),int:null,sh:mo.shadow||'',rec:mo.rec||null,rid,cut:O?1:0,z:O&&boss?O.b[2]||0:0};
 }
 function cbIntent(e){const it=cbIntent0(e),R=S.cb;if(R&&R.sum&&R.sum.length&&it.t==='atk'&&Math.random()<.35)it.tg=R.sum[Math.floor(Math.random()*R.sum.length)].id;return it}
 function cbIntent0(e){
@@ -4351,16 +4365,42 @@ function cbCheck(){
   if(R.tut){tutNext();return}
   if(R.e.hp<=0){
     const ri=R.ri!=null?R.ri:rankIdx(S.level),DF=CB_DF[R.df||0],g=Math.round((R.e.boss?60+40*ri:R.e.elite?30+20*ri:18+12*ri)*DF.rw);R.g+=g;
-    {const e=R.e,pr=e.rec?e.rec.p:e.boss?[.5,.65,.8][R.df||0]:e.sh?(e.elite?.7:.45):.05;if(Math.random()<pr){const ty=e.sh||STK[Math.floor(Math.random()*5)];const x=(e.rec&&spOf(e.rec.id))?mkSp(spOf(e.rec.id),ri):mkShadow(ty,ri+((e.elite||e.boss)?1:0),e.boss?'boss':e.elite?'elite':'fight');addShadow(x);(R.ext=R.ext||[]).push(x.id)}}
+    const ar=cbArMk(R.e,ri);
+    if(!ar){const e=R.e,pr=e.rec?e.rec.p:e.boss?[.5,.65,.8][R.df||0]:e.sh?(e.elite?.7:.45):.05;if(Math.random()<pr){const ty=e.sh||STK[Math.floor(Math.random()*5)];const x=(e.rec&&spOf(e.rec.id))?mkSp(spOf(e.rec.id),ri):mkShadow(ty,ri+((e.elite||e.boss)?1:0),e.boss?'boss':e.elite?'elite':'fight');addShadow(x);(R.ext=R.ext||[]).push(x.id)}}
     R.st='dying';cbRender();cbAnimOn('#cb-en','die',700);
     setTimeout(()=>{
       if(R.e.boss){R.st='bosscard';if(ORT2[ri])(S.cbPl=S.cbPl||{})[ri]=R.pl?0:1;figAct('win');const xp=Math.round(DUNGEON_REWARD[RANKS[ri]][0]*DG_XP*DF.rw);R.xp=xp;S.gold+=R.g;grantXP(xp);S.wins=(S.wins||0)+1;if(Math.random()<.4+.1*(R.df||0)){S.keys++;R.key=1}R.offer=cbBossOffer()}
       else{R.st='reward';{const mx=cbPlayer().max;R.hp=Math.min(mx,R.hp+Math.round(mx*.1))}R.offer=cbOffer()}
+      if(ar){R.ar=ar;ar.nx=R.st;R.st='arise'}
       save();cbRender();cbVfx('win','pl');
     },650);
     return;
   }
   cbRender();
+}
+/* v174: "Erhebe dich!" Besiegte Gegner mit eigener Figur kann man rufen. 3 Versuche, jeder kann scheitern.
+   Grundchance je Rang, Boss etwas schwerer, hoehere Schwierigkeit hilft, jedes Entkommen hebt die Chance (S.arP) */
+const AR_P=[.2,.16,.12,.09,.06,.04];
+function cbArP(id,boss,rec){const sp=spOf(id),b=rec?.3:(AR_P[sp.fr]||.1)*(boss?.75:1)*[1,1.25,1.5][(S.cb&&S.cb.df)||0];return Math.min(.6,b*(1+.5*((S.arP||{})[id]||0)))}
+function cbArMk(e,ri){if(!e.rid||!spOf(e.rid)||S.shadows.some(x=>x.sp===e.rid))return null;return {id:e.rid,p:cbArP(e.rid,e.boss,e.rec),n:3,m:''}}
+function cbArTry(){
+  const R=S.cb;if(!R||R.st!=='arise'||cbAnim||R.ar.n<1)return;
+  const A=R.ar,ri=R.ri!=null?R.ri:rankIdx(S.level);A.n--;const ok=Math.random()<A.p;cbAnim=1;A.m='go';cbRender();vib([20,60,30,60,40]);
+  setTimeout(()=>{
+    if(S.cb!==R)return;cbAnim=0;
+    if(ok){
+      const x=mkSp(spOf(A.id),ri);addShadow(x);(R.ext=R.ext||[]).push(x.id);if(S.arP)delete S.arP[A.id];R.st=A.nx;R.ar=null;save();checkAch();
+      const c=cbCard('sum',x.r,cbShSrc(x),x.name);c.sk=x.t;cbAnim=1;awaken(c,()=>{cbAnim=0;if(S.cb===R)cbRender()});return;
+    }
+    A.m='no';if(A.n<1){S.arP=S.arP||{};S.arP[A.id]=(S.arP[A.id]||0)+1}
+    save();cbRender();vib(40);
+  },1000);
+}
+function cbArEnd(){const R=S.cb;if(!R||R.st!=='arise'||cbAnim)return;R.st=R.ar.nx;R.ar=null;save();cbRender()}
+function cbArHtml(R){
+  const A=R.ar,sp=spOf(A.id),out=A.n<1&&A.m!=='go',pc=Math.max(1,Math.round(A.p*100));
+  return '<div class="cbov aris"><h2>'+(out?Tx("{0} ist entkommen",esc(sp.n)):Tx("{0} ist besiegt",esc(sp.n)))+'</h2><p role="status">'+(out?Tx("Beim nächsten Mal ist deine Chance höher."):A.m==='go'?Tx("Die Schatten bewegen sich …"):A.m==='no'?Tx("Das hat nicht geklappt. Versuch es noch einmal!"):Tx("Mit Glück kämpft diese Figur bald für dich."))+'</p>'
+   +(out?'<button class="btn ok" data-act="cb-arx">'+Tx("Weiter")+'</button>':'<div class="arn"><span class="ard" aria-label="'+Tx("Noch {0} Versuche",A.n)+'">'+[2,1,0].map(i=>'<i class="'+(i<A.n?'on':'')+'"></i>').join('')+'</span><span>'+Tx("Chance {0} %",pc)+'</span></div><button class="btn ok arb" data-act="cb-ar"'+(A.m==='go'?' disabled':'')+'>'+Tx("Erhebe dich!")+'</button><button class="btn ghost" data-act="cb-arx"'+(A.m==='go'?' disabled':'')+'>'+Tx("Gehen lassen")+'</button>')+'</div>';
 }
 function cbBossOffer(){const o=[],pool=CB_POOL.slice();cbShuffle(pool);const lv=Math.min(3,2+((S.cb&&S.cb.df)||0)-1+((S.cb&&S.cb.ri)>=3?1:0));for(let i=0;i<3;i++){const c=cbCard(pool[i],cbRoll(Math.max(1,lv)));c.r=Math.max(1,c.r);o.push(c)}o.sort((a,b)=>b.r-a.r);return o}
 function cbOffer(){const o=[],pool=CB_POOL.slice();cbShuffle(pool);const e=S.cb&&S.cb.e,lv=e&&e.boss?2:e&&e.elite?1:0;for(let i=0;i<3;i++)o.push(cbCard(pool[i],cbRoll(lv)));o.sort((a,b)=>a.r-b.r);return o}
@@ -4413,7 +4453,7 @@ function cbTop(){
   t.style.translate='0 0';const a=t.getBoundingClientRect(),y=Math.max(st.getBoundingClientRect().top+6,i.getBoundingClientRect().top-a.height-8);t.style.translate='0 '+Math.round(y-a.top)+'px';
 }
 window.cbTop=cbTop;
-function cbOpen(){CBX=1;cbRender()}
+function cbOpen(){CBX=1;if(S.cb&&S.cb.ar&&S.cb.ar.m==='go')S.cb.ar.m='no';cbRender()}
 function dkToggle(id){
   let d=cbDeckIds().slice();const C=cbColl(),c=C.find(x=>x.id===id);if(!c)return;
   if(d.includes(id)){if(d.length<=DECK_MIN){toast(Tx("Mindestens {0} Karten im Deck.",DECK_MIN));return}d=d.filter(x=>x!==id)}
@@ -4510,6 +4550,7 @@ function cbRender(){
   let mid='';
   if(R.st==='tutwon'){
     mid='<div class="cbov tutwin"><h2>'+Tx("Gewonnen!")+'</h2>'+(R.won?'<p>'+Tx("Diese Karte gehört jetzt dir.")+'</p><div class="cbhand pick">'+cbCardHtml(R.won,'tabindex="-1" aria-hidden="true"').replace('class="cbc ','class="cbc rv ')+'</div>':'')+'<p class="dim">'+(isUnl('fight')?Tx("Jede Quest macht dich auch im Kampf stärker."):Tx("Jede Quest macht dich auch im Kampf stärker. Ab Level 2 wartet der Dungeon."))+'</p><button class="btn ok" data-act="tut-end">'+Tx("Weiter")+'</button></div>';
+  }else if(R.st==='arise'){mid=cbArHtml(R);
   }else if(R.st==='bosscard'){
     mid='<div class="cbov"><h2>'+Tx("Boss besiegt!")+'</h2><p>'+Tx("Wähle eine Karte. Sie bleibt für immer in deiner Sammlung.")+'</p><div class="cbhand pick">'+R.offer.map((c,i)=>'<div class="pkw">'+cbCardHtml(c,'data-act="cb-bpick" data-id="'+i+'"').replace('class="cbc ','data-d="'+i+'" class="cbc rv'+(c.r>=2?' rare':'')+' ')+'<p>'+cbWords(c)+'</p></div>').join('')+'</div></div>';
   }else if(R.st==='reward'){
@@ -4523,7 +4564,7 @@ function cbRender(){
   el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
    '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+(R.pl&&ORT2[ri]?ORT2[ri].bg+'.webp);background-position:0 0,50% '+(ORT2[ri].y||50)+'%':RK_BG[ri]+'.webp)')+'">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" style="translate:0 '+(SPB[String(m.src||'').replace(/^img\/sp-|\.webp$/g,'')]||0)+'%" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
     '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
-    '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt=""'+(e.cut?' class="cut" onload="cbTop()"':'')+' src="'+e.img+'"'+(e.cut?(e.z?' style="scale:'+e.z+'"':''):' style="filter:'+(e.fx||'none')+'"')+' onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
+    '<div class="cbu en'+(e.boss?' boss':'')+(R.st==='arise'&&R.ar.n+(R.ar.m==='go')>0?' ari'+(R.ar.m==='go'?' go':R.ar.m==='no'?' no':''):e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt=""'+(e.cut?' class="cut" onload="cbTop()"':'')+' src="'+e.img+'"'+(e.cut?(e.z?' style="scale:'+e.z+'"':''):' style="filter:'+(e.fx||'none')+'"')+' onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
    (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Energie")+'</small>'+((S.potions||0)>0&&!R.tut&&R.hp<p.max?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
   if(R.sum)R.sum.forEach(m=>{m.nw=0});
@@ -7679,8 +7720,29 @@ const SPC=[
  {id:'lyraxia',n:'Lyraxia',ti:Tx("Schattenkönigin"),t:'geist',rk:0,w:0,fm:'human',fb:'sh-geist',fx:'hue-rotate(-100deg) saturate(1.7) brightness(1.3)',r:5,ex:1},
  {id:'aurelion',n:'Aurelion',ti:Tx("Der letzte Monarch"),t:'disziplin',rk:0,w:0,fm:'human',fb:'shadow-knight',fx:'hue-rotate(110deg) saturate(1.5) brightness(1.25)',r:5}
 ];
-const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,oriana:18,azura:6,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3};const SPZ={kimi:1.32,theo:1.32,milo:1.32,ines:1.07,rika:1.32,rocco:1.32,bruno:1.32,elena:1.32,viktor:1.32,ruben:1.21,valeria:1.32,naomi:1.05,noel:1.20,kenji:1.23,carmen:1.32,yara:1.13,opabo:1.32,reiko:1.06,ghulrak:1.06,kira:1.12,steinwaechter:1.09,pyra:1.31,selene:1.18,eir:1.09};
-const spOf=id=>SPC.find(x=>x.id===id)||null;
+/* v174: besiegte Gegner, die man fuer sich gewinnen kann (nicht im normalen Zufall, nur ueber cbAr) */
+const SPG=[
+ {id:'dornenwicht',n:Tx("Dornenwicht"),ti:Tx("Der Stachlige"),t:'beweglichkeit',rk:0,fm:'human',fr:0,fb:'shadow-assassin',fx:''},
+ {id:'pilzbruder',n:Tx("Pilzbruder"),ti:Tx("Fäuste aus dem Wald"),t:'ausdauer',rk:0,fm:'human',fr:0,fb:'shadow-assassin',fx:''},
+ {id:'waldmutter',n:Tx("Waldmutter"),ti:Tx("Herrin der Wurzeln"),t:'geist',rk:0,fm:'human',fr:0,fb:'sh-geist',fx:''},
+ {id:'krabbenritter',n:Tx("Krabbenritter"),ti:Tx("Klaue der Tiefe"),t:'kraft',rk:0,fm:'human',fr:1,fb:'mon-orc',fx:''},
+ {id:'sirene',n:Tx("Tiefseesirene"),ti:Tx("Stimme der Tiefsee"),t:'ausdauer',rk:0,fm:'human',fr:1,fb:'shadow-assassin',fx:''},
+ {id:'gezeitenfuerst',n:Tx("Gezeitenfürst"),ti:Tx("Herr der Meere"),t:'kraft',rk:0,fm:'human',fr:1,fb:'mon-orc',fx:''},
+ {id:'maskenraeuber',n:Tx("Maskenräuber"),ti:Tx("Schrecken der Gassen"),t:'beweglichkeit',rk:1,fm:'human',fr:2,fb:'shadow-assassin',fx:''},
+ {id:'chromlady',n:Tx("Chromlady"),ti:Tx("Klinge ohne Herz"),t:'kraft',rk:1,fm:'human',fr:2,fb:'mon-orc',fx:''},
+ {id:'neononi',n:Tx("Neon-Oni"),ti:Tx("Pate der Dämonen"),t:'kraft',rk:1,fm:'human',fr:2,fb:'mon-orc',fx:''},
+ {id:'falkenlady',n:Tx("Falkenlady"),ti:Tx("Jägerin der Lüfte"),t:'beweglichkeit',rk:2,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
+ {id:'porzellanprinz',n:Tx("Porzellanprinz"),ti:Tx("Der Zerbrochene"),t:'disziplin',rk:2,fm:'human',fr:3,fb:'shadow-knight',fx:''},
+ {id:'sturmkaiserin',n:Tx("Sturmkaiserin"),ti:Tx("Königin der Winde"),t:'geist',rk:2,fm:'human',fr:3,fb:'sh-geist',fx:''},
+ {id:'laternenmoench',n:Tx("Laternenmönch"),ti:Tx("Hüter der Seelen"),t:'ausdauer',rk:3,fm:'human',fr:4,fb:'shadow-assassin',fx:''},
+ {id:'blutsamurai',n:Tx("Blutsamurai"),ti:Tx("Der Unbesiegte"),t:'beweglichkeit',rk:3,fm:'human',fr:4,fb:'shadow-assassin',fx:''},
+ {id:'spinnenkoenigin',n:Tx("Spinnenkönigin"),ti:Tx("Weberin des Todes"),t:'geist',rk:3,fm:'human',fr:4,fb:'sh-geist',fx:''},
+ {id:'sternenhenker',n:Tx("Sternenhenker"),ti:Tx("Vollstrecker des Throns"),t:'beweglichkeit',rk:4,fm:'human',fr:5,fb:'shadow-assassin',fx:''},
+ {id:'stille',n:Tx("Die Stille"),ti:Tx("Das Ende aller Worte"),t:'disziplin',rk:4,fm:'human',fr:5,fb:'shadow-knight',fx:''},
+ {id:'weltenfresser',n:Tx("Weltenfresser"),ti:Tx("Das Ende von allem"),t:'kraft',rk:4,fm:'human',fr:5,fb:'mon-orc',fx:''},
+];
+const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,oriana:18,azura:6,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3,dornenwicht:29,pilzbruder:22,gezeitenfuerst:19,sturmkaiserin:7};const SPZ={kimi:1.32,theo:1.32,milo:1.32,ines:1.07,rika:1.32,rocco:1.32,bruno:1.32,elena:1.32,viktor:1.32,ruben:1.21,valeria:1.32,naomi:1.05,noel:1.20,kenji:1.23,carmen:1.32,yara:1.13,opabo:1.32,reiko:1.06,ghulrak:1.06,kira:1.12,steinwaechter:1.09,pyra:1.31,selene:1.18,eir:1.09,sirene:1.05,maskenraeuber:1.32,chromlady:1.29,neononi:1.19,falkenlady:1.32,porzellanprinz:1.06,laternenmoench:1.19,sternenhenker:1.19,stille:1.32,weltenfresser:1.23};
+const spOf=id=>SPC.find(x=>x.id===id)||SPG.find(x=>x.id===id)||null;
 function rollSpecial(t,ri,ctx){
   if(ctx==='fuse')return null;
   ri=Math.max(0,Math.min(5,ri));
@@ -10098,6 +10160,8 @@ document.addEventListener('click',e=>{
     case 'fig-set':figSet(id);return;
     case 'cb-pot':{const R=S.cb;if(!R||R.st!=='fight'||cbAnim||(S.potions||0)<1)return;const mx=cbPlayer().max;if(R.hp>=mx)return;const h=Math.round(mx*.4);R.hp=Math.min(mx,R.hp+h);S.potions--;save();cbRender();cbFx('heal','+'+h,'pl');cbVfx('heal','pl');vib(14);return}
     case 'cb-end':cbEnd();return;
+    case 'cb-ar':cbArTry();return;
+    case 'cb-arx':cbArEnd();return;
     case 'cb-pick':cbPick(Number(id));return;
     case 'cb-close':cbClose();return;
     case 'cb-done':{const ex=(S.cb&&S.cb.ext)||[];S.cb=null;cbSel=null;save();cbClose();ex.forEach(i=>{const x=S.shadows.find(z=>z.id===i);if(x)extractModal(x,Tx("Gefährte rekrutiert"),Tx("Du gewinnst den besiegten Gegner für dich. Er dient jetzt dir."))});return}
