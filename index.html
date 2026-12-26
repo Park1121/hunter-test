@@ -3096,7 +3096,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v163-test';
+const APP_V='v164-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4169,7 +4169,7 @@ function cbDeal(){
 }
 function cbSumSt(k,r){return {hp:10+6*r,v:k==='kraft'?2+r:k==='beweglichkeit'?1+Math.ceil(r/2):k==='disziplin'?2+r:k==='geist'?1+Math.floor(r/2):2+Math.floor(r/2)}}
 function cbSumTx(k,v){const b='<b>'+v+'</b>';return k==='kraft'?Tx("{0} Schaden",b):k==='beweglichkeit'?Tx("{0} Schaden",b)+' ×2':k==='disziplin'?Tx("{0} Block",b):k==='geist'?Tx("{0} Gift",b):Tx("+{0} Leben",b)}
-function cbSumIc(m){return (m.k==='kraft'?'⚔ ':m.k==='beweglichkeit'?'⚔×2 ':m.k==='disziplin'?'🛡 ':m.k==='geist'?SVG_GIFT:'✚ ')+m.v}
+function cbSumIc(m){return m.k==='beweglichkeit'?'⚔ '+m.v+' ×2':(m.k==='kraft'?'⚔ ':m.k==='disziplin'?'🛡 ':m.k==='geist'?SVG_GIFT:'✚ ')+m.v}
 const shcSrc=x=>String(x||'').replace('img/sh-','img/shc-');
 /* Gefaehrte greift ein: tritt kurz neben dem Helden hervor und stoesst nach vorn */
 function cbPop(src){const st=document.getElementById('cb-stage');if(!st)return;const f=document.createElement('div');f.className='cbpop';f.innerHTML='<img alt="" src="'+esc(shcSrc(src))+'">';CBF.push(f);st.appendChild(f);setTimeout(()=>{f.remove();const i=CBF.indexOf(f);if(i>=0)CBF.splice(i,1)},950)}
@@ -7611,6 +7611,10 @@ const SPC=[
  {id:'rocco',n:'Rocco',ti:Tx("Der Käfigkämpfer"),t:'kraft',rk:1,w:4,fm:'human',fr:2,fb:'mon-orc',fx:''},
  {id:'bruno',n:'Bruno',ti:Tx("Der Koch"),t:'ausdauer',rk:1,w:4,fm:'human',fr:2,fb:'shadow-assassin',fx:''},
  {id:'elena',n:'Elena',ti:Tx("Die Agentin"),t:'beweglichkeit',rk:1,w:4,fm:'human',fr:2,fb:'shadow-assassin',fx:''},
+ {id:'viktor',n:'Viktor',ti:Tx("Der Anzugträger"),t:'kraft',rk:2,w:4,fm:'human',fr:3,fb:'mon-orc',fx:''},
+ {id:'ruben',n:'Ruben',ti:Tx("Der Tätowierte"),t:'beweglichkeit',rk:2,w:4,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
+ {id:'valeria',n:'Valeria',ti:Tx("Die Leibwächterin"),t:'disziplin',rk:2,w:4,fm:'human',fr:3,fb:'shadow-knight',fx:''},
+ {id:'naomi',n:'Naomi',ti:Tx("Die Sängerin"),t:'ausdauer',rk:2,w:4,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
  {id:'ghulrak',n:'Ghulrak',ti:Tx("Grubenbrecher"),t:'kraft',rk:0,w:3,fm:'beast',fb:'mon-orc',fx:'hue-rotate(20deg) saturate(1.3)'},
  {id:'grauzahn',n:'Grauzahn',ti:Tx("Rudeljäger"),t:'ausdauer',rk:0,w:3,fm:'beast',fb:'mon-wolf',fx:'grayscale(.6) brightness(1.1)'},
  {id:'mira',n:'Mira',ti:Tx("Waldläuferin"),t:'ausdauer',rk:2,w:3,fm:'human',fb:'shadow-assassin',fx:'hue-rotate(80deg) saturate(1.1) brightness(1.1)'},
@@ -7641,7 +7645,7 @@ const SPC=[
  {id:'lyraxia',n:'Lyraxia',ti:Tx("Schattenkönigin"),t:'geist',rk:0,w:0,fm:'human',fb:'sh-geist',fx:'hue-rotate(-100deg) saturate(1.7) brightness(1.3)',r:5,ex:1},
  {id:'aurelion',n:'Aurelion',ti:Tx("Der letzte Monarch"),t:'disziplin',rk:0,w:0,fm:'human',fb:'shadow-knight',fx:'hue-rotate(110deg) saturate(1.5) brightness(1.25)',r:5}
 ];
-const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,oriana:18,azura:6,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3};const SPZ={kimi:1.32,theo:1.32,milo:1.32,ines:1.07,rika:1.32,rocco:1.32,bruno:1.32,elena:1.32,ghulrak:1.06,kira:1.12,steinwaechter:1.09,pyra:1.31,selene:1.18,eir:1.09};
+const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,oriana:18,azura:6,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3};const SPZ={kimi:1.32,theo:1.32,milo:1.32,ines:1.07,rika:1.32,rocco:1.32,bruno:1.32,elena:1.32,viktor:1.32,ruben:1.21,valeria:1.32,naomi:1.05,ghulrak:1.06,kira:1.12,steinwaechter:1.09,pyra:1.31,selene:1.18,eir:1.09};
 const spOf=id=>SPC.find(x=>x.id===id)||null;
 function rollSpecial(t,ri,ctx){
   if(ctx==='fuse')return null;
