@@ -3093,7 +3093,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v158-test';
+const APP_V='v159-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4499,7 +4499,7 @@ function cbRender(){
   const steps=[0,1,2,3].map(i=>'<i class="'+(i<R.n?'d':i===R.n?'c':'')+(i===3?' b':'')+'"></i>').join('');
   const tw=R.tut&&R.st==='fight'?chWho():'';
   el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
-   '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+RK_BG[ri]+'.webp)">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
+   '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+RK_BG[ri]+'.webp)">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" style="translate:0 '+(SPB[String(m.src||'').replace(/^img\/sp-|\.webp$/g,'')]||0)+'%" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
     '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
     '<div class="cbu en'+(e.boss?' boss':'')+(e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt="" src="'+e.img+'" style="filter:'+(e.fx||'none')+'" onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
@@ -7593,6 +7593,9 @@ const SPC=[
  {id:'kiyo',n:'Kiyo',ti:Tx("Fuchspriesterin"),t:'ausdauer',rk:2,w:4,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
  {id:'hadrian',n:'Hadrian',ti:Tx("Donnerlanze"),t:'kraft',rk:2,w:4,fm:'human',fr:3,fb:'mon-orc',fx:''},
  {id:'sanja',n:'Sanja',ti:Tx("Sandtänzerin"),t:'beweglichkeit',rk:2,w:4,fm:'human',fr:3,fb:'shadow-assassin',fx:''},
+ {id:'isolde',n:'Isolde',ti:Tx("Frostklinge"),t:'disziplin',rk:3,w:1,fm:'human',fr:4,fb:'shadow-knight',fx:''},
+ {id:'kazan',n:'Kazan',ti:Tx("Vulkanfaust"),t:'kraft',rk:3,w:1,fm:'human',fr:4,fb:'mon-orc',fx:''},
+ {id:'seraphina',n:'Seraphina',ti:Tx("Gefallener Engel"),t:'beweglichkeit',rk:3,w:1,fm:'human',fr:4,fb:'shadow-assassin',fx:''},
  {id:'ghulrak',n:'Ghulrak',ti:Tx("Grubenbrecher"),t:'kraft',rk:0,w:3,fm:'beast',fb:'mon-orc',fx:'hue-rotate(20deg) saturate(1.3)'},
  {id:'grauzahn',n:'Grauzahn',ti:Tx("Rudeljäger"),t:'ausdauer',rk:0,w:3,fm:'beast',fb:'mon-wolf',fx:'grayscale(.6) brightness(1.1)'},
  {id:'mira',n:'Mira',ti:Tx("Waldläuferin"),t:'ausdauer',rk:2,w:3,fm:'human',fb:'shadow-assassin',fx:'hue-rotate(80deg) saturate(1.1) brightness(1.1)'},
@@ -7623,6 +7626,7 @@ const SPC=[
  {id:'lyraxia',n:'Lyraxia',ti:Tx("Schattenkönigin"),t:'geist',rk:0,w:0,fm:'human',fb:'sh-geist',fx:'hue-rotate(-100deg) saturate(1.7) brightness(1.3)',r:5,ex:1},
  {id:'aurelion',n:'Aurelion',ti:Tx("Der letzte Monarch"),t:'disziplin',rk:0,w:0,fm:'human',fb:'shadow-knight',fx:'hue-rotate(110deg) saturate(1.5) brightness(1.25)',r:5}
 ];
+const SPB={rumpel:13,renzo:6,ottokar:11,jinhai:9,vesper:14,kiyo:5,sanja:4,isolde:23,grauzahn:30,mira:7,cassia:8,noxia:3,torvan:9,sylrik:15,karapax:13,yoruha:3};
 const spOf=id=>SPC.find(x=>x.id===id)||null;
 function rollSpecial(t,ri,ctx){
   if(ctx==='fuse')return null;
