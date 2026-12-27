@@ -2862,6 +2862,8 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .dl-r{margin-top:14px;padding:22px 18px 14px;border-radius:24px;background:var(--panel);text-align:center}.dl-r strong{display:block;font-size:40px;line-height:1.05;letter-spacing:-.02em}.dl-r.w strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.dl-r p{margin:8px 0 0;font-size:16.5px}.dl-r .dim{font-size:14px}.dl-r .btn.ghost{display:inline-flex;align-items:center;gap:8px;margin-top:6px}.dl-r .btn .mp-i{width:18px;height:18px}
 .dl-r strong{line-height:1.25!important}.chm p.dim{margin:16px 0 4px!important}
 @media (max-width:350px){.du-r{gap:9px}.du-r .avatar{width:34px;height:34px}.chc.du .btn.sm{padding:0 12px}#chal-zone .chc.du{padding:12px}}
+/* v182: Figur fuers Duell waehlen */
+.du-ph{margin:18px 0 9px;font:600 16px var(--f-b);text-align:left}.du-p{display:flex;gap:8px;overflow-x:auto;margin:0 -4px;padding:2px 4px;scrollbar-width:none}.du-p::-webkit-scrollbar{display:none}.du-p button{flex:0 0 84px;height:112px;display:flex;flex-direction:column;align-items:center;padding:8px 4px 7px;border:0;border-radius:16px;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 2px transparent}.du-p [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sakura)}.du-p img{flex:1;min-height:0;width:100%;object-fit:contain}.du-p span{max-width:100%;margin-top:5px;font:500 13px/1.2 var(--f-b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3055,7 +3057,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v181-test';
+const APP_V='v182-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5553,7 +5555,7 @@ function camPrep(j){
   modal({title:j.opp?Tx("Duell gegen {0}",j.opp.name):Dx(r.n),act:'cam-run',btn:Tx("Kamera starten"),body:'<div class="cm-p"><p>'+(j.opp?'<b>'+esc(Dx(r.n))+'</b><br>':'')+esc(r.how)+'</p>'
     +li('phone',j.k==='pullup'?Tx("Stell das Handy vor dich, Kamera zu dir"):j.k==='squat'?Tx("Stell das Handy hin, dein ganzer Körper ist im Bild"):Tx("Stell das Handy seitlich hin, dein ganzer Körper ist im Bild"))
     +li(j.k==='plank'?'clock':'dumb',j.k==='plank'?Tx("Die Zeit läuft, solange du sauber hältst"):Tx("Jede saubere Wiederholung zählt automatisch"))
-    +li('up',j.k==='plank'?Tx("Setz ab, dann ist Schluss"):Tx("Hör auf, dann ist nach 8 Sekunden Schluss"))+'</div><p class="dim cm-s">'+icn('lock')+Tx("Das Bild bleibt auf deinem Handy.")+'</p><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button>'});
+    +li('up',j.k==='plank'?Tx("Setz ab, dann ist Schluss"):Tx("Hör auf, dann ist nach 8 Sekunden Schluss"))+'</div>'+(j.opp?duPick():'')+'<p class="dim cm-s">'+icn('lock')+Tx("Das Bild bleibt auf deinem Handy.")+'</p><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button>'});
 }
 function camRun(){const j=camJob;if(modalOpen)nextModal();if(j)camStart(j.k,v=>camDone(j,v),j.opp)}
 /* Ergebnis: Rekord und Aufgabe sind sofort gespeichert, ein Duell schickst du selbst ab */
@@ -8918,7 +8920,7 @@ function chNewModal(pre){
   modal({title:pf?Tx("Duell gegen {0}",cleanCard(pf).name):Tx("Neues Duell"),act:'ch-send',btn:Tx("Zum Duell fordern"),body:'<div class="chm">'
     +(pf?'<input type="hidden" id="chF" value="'+esc(pf.id)+'">':fPick('chF',fr,pre))
     +'<h3>'+Tx("Womit?")+'</h3>'+pk('chK',REC.filter(r=>runOk()||CAM_KINDS[r.k]).map(r=>[r.k,esc(Dx(r.n)),ICN[IC[r.k]]?IC[r.k]:'dumb']).concat(runOk()?[['t',Tx("Lauf auf Zeit"),'clock']]:[]),k0,'')+'<label class="f" id="chDw"'+(k0==='t'?'':' style="display:none"')+'>'+Tx("Strecke")+rtKmSel('chD',3)+'</label>'
-    +'<h3>'+Tx("Gold setzen?")+'</h3>'+pk('chS',CH_STAKES.map(x=>[x,x?String(x):Tx("Nein"),'',x>S.gold]),0,'g')
+    +duPick()+'<h3>'+Tx("Gold setzen?")+'</h3>'+pk('chS',CH_STAKES.map(x=>[x,x?String(x):Tx("Nein"),'',x>S.gold]),0,'g')
     +'<p class="dim">'+Tx("Ihr habt je 3 Tage. Die Kamera zählt mit. Wer mehr schafft, gewinnt {0} Gold.",CH_REW)+'</p></div>'});
 }
 async function chSend(){
@@ -9355,11 +9357,18 @@ async function repSend(tid,reason,note){
   }catch(e){toast(Tx("Das hat nicht geklappt. Versuche es später noch einmal"))}
 }
 function isFriend(p){return S.friends.some(f=>f.id===p.id)||(Array.isArray(p.fl)&&p.fl.includes(myId))}
+/* Figur fuers Duell: selbst gewaehlt, sonst die erste im Team. Steht auf der Karte vorn, damit Freunde sie auch sehen */
+function duTeam(){const t=teamList(),x=S.duFig&&(S.shadows||[]).find(y=>y.sp===S.duFig&&spOf(y.sp));return x?[x].concat(t.filter(y=>y.id!==x.id)).slice(0,3):t}
+function duPick(){
+  const seen={},L=(S.shadows||[]).filter(x=>x.sp&&spOf(x.sp)&&!seen[x.sp]&&(seen[x.sp]=1)).sort((a,b)=>(b.r||0)-(a.r||0)),f=duTeam()[0],on=f&&f.sp;
+  if(!L.length)return '';
+  return '<h3 class="du-ph">'+Tx("Deine Figur")+'</h3><div class="du-p" role="group" aria-label="'+Tx("Deine Figur")+'">'+L.sort((a,b)=>(b.sp===on)-(a.sp===on)).map(x=>'<button type="button" data-act="du-fig" data-id="'+esc(x.sp)+'" aria-pressed="'+(x.sp===on)+'"><img alt="" loading="lazy" src="img/sp-'+esc(x.sp)+'.webp"><span>'+esc(Dx(spOf(x.sp).n))+'</span></button>').join('')+'</div>';
+}
 function myCard(){
   const c=consistency();
   return {name:S.name,level:S.level,rank:rankOf(S.level),stats:Object.assign({},S.stats),cons:c.pct,days:c.days,
     gw:0,ga:0,sh:Math.min(999,Math.round(shadowPow()/1.5)),thumb:S.thumb||null,
-    cls:String(getProfile().klasse||'').slice(0,40),ti:titleOf(),au:null,sp:S.sp||0,pr:prestigeOf(),fc:myFc(),fl:S.friends.map(f=>f.id).slice(0,100),rc:recVals(),wk:S.wkShare===false||!S.wxp?'':S.wxp.k,wxp:S.wkShare===false||!S.wxp?0:(S.wxp.xp|0),pk:S.wkShare===false||!S.wprev?'':S.wprev.k,pxp:S.wkShare===false||!S.wprev?0:(S.wprev.xp|0),ac:Object.keys(S.ach||{}).filter(id=>S.ach[id]&&ACHM[id]).slice(0,60),tm:teamList().map(x=>({n:x.name,t:x.t,r:x.r,l:x.lv,sp:x.sp||''}))};
+    cls:String(getProfile().klasse||'').slice(0,40),ti:titleOf(),au:null,sp:S.sp||0,pr:prestigeOf(),fc:myFc(),fl:S.friends.map(f=>f.id).slice(0,100),rc:recVals(),wk:S.wkShare===false||!S.wxp?'':S.wxp.k,wxp:S.wkShare===false||!S.wxp?0:(S.wxp.xp|0),pk:S.wkShare===false||!S.wprev?'':S.wprev.k,pxp:S.wkShare===false||!S.wprev?0:(S.wprev.xp|0),ac:Object.keys(S.ach||{}).filter(id=>S.ach[id]&&ACHM[id]).slice(0,60),tm:duTeam().map(x=>({n:x.name,t:x.t,r:x.r,l:x.lv,sp:x.sp||''}))};
 }
 function pStats(){
   const s=S.stats,f=cfx();
@@ -10355,6 +10364,7 @@ document.addEventListener('click',e=>{
     case 'ch-send':chSend();return;
     case 'ch-go':chGo(id);return;
     case 'du-show':duShow(id);return;
+    case 'du-fig':S.duFig=id;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));vib(6);return;
     case 'du-x':duClose();return;
     case 'du-ok':duOk();return;
     case 'du-re':duRe();return;
