@@ -3155,7 +3155,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v175-test';
+const APP_V='v176-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4414,27 +4414,28 @@ function cbCheck(){
   cbRender();
 }
 /* v174: "Erhebe dich!" Besiegte Gegner mit eigener Figur kann man rufen. 3 Versuche, jeder kann scheitern.
-   Grundchance je Rang, Boss etwas schwerer, hoehere Schwierigkeit hilft, jedes Entkommen hebt die Chance (S.arP) */
-const AR_P=[.2,.16,.12,.09,.06,.04];
-function cbArP(id,boss,rec){const sp=spOf(id),b=rec?.3:(AR_P[sp.fr]||.1)*(boss?.75:1)*[1,1.25,1.5][(S.cb&&S.cb.df)||0];return Math.min(.6,b*(1+.5*((S.arP||{})[id]||0)))}
-function cbArMk(e,ri){if(!e.rid||!spOf(e.rid)||S.shadows.some(x=>x.sp===e.rid))return null;return {id:e.rid,p:cbArP(e.rid,e.boss,e.rec),n:3,m:''}}
+   Grundchance je Rang, Boss etwas schwerer, hoehere Schwierigkeit hilft.
+   v176: Auf gleichem Rang ist es schwer (AR_P). Jedes eigene Level ueber dem Rang der Figur hebt die Chance (AR_L). Scheitern hilft nicht */
+const AR_P=[.08,.07,.06,.05,.04,.03],AR_L=[.012,.012,.012,.01,.01,.006];
+function cbArP(id,boss,rec){const fr=spOf(id).fr||0,up=Math.max(0,S.level-RANK_AT[fr]);return Math.min(.6,(AR_P[fr]+up*AR_L[fr]+(rec?.15:0))*(boss?.75:1)*[1,1.25,1.5][(S.cb&&S.cb.df)||0])}
+function cbArMk(e,ri){delete S.arP;if(!e.rid||!spOf(e.rid)||S.shadows.some(x=>x.sp===e.rid))return null;return {id:e.rid,p:cbArP(e.rid,e.boss,e.rec),n:3,m:''}}
 function cbArTry(){
   const R=S.cb;if(!R||R.st!=='arise'||cbAnim||R.ar.n<1)return;
   const A=R.ar,ri=R.ri!=null?R.ri:rankIdx(S.level);A.n--;const ok=Math.random()<A.p;cbAnim=1;A.m='go';cbRender();vib([20,60,30,60,40]);
   setTimeout(()=>{
     if(S.cb!==R)return;cbAnim=0;
     if(ok){
-      const x=mkSp(spOf(A.id),ri);addShadow(x);(R.ext=R.ext||[]).push(x.id);if(S.arP)delete S.arP[A.id];R.st=A.nx;R.ar=null;save();checkAch();
+      const x=mkSp(spOf(A.id),ri);addShadow(x);(R.ext=R.ext||[]).push(x.id);R.st=A.nx;R.ar=null;save();checkAch();
       const c=cbCard('sum',x.r,cbShSrc(x),x.name);c.sk=x.t;cbAnim=1;awaken(c,()=>{cbAnim=0;if(S.cb===R)cbRender()});return;
     }
-    A.m='no';if(A.n<1){S.arP=S.arP||{};S.arP[A.id]=(S.arP[A.id]||0)+1}
+    A.m='no';
     save();cbRender();vib(40);
   },1000);
 }
 function cbArEnd(){const R=S.cb;if(!R||R.st!=='arise'||cbAnim)return;R.st=R.ar.nx;R.ar=null;save();cbRender()}
 function cbArHtml(R){
   const A=R.ar,sp=spOf(A.id),out=A.n<1&&A.m!=='go',pc=Math.max(1,Math.round(A.p*100));
-  return '<div class="cbov aris"><h2>'+(out?Tx("{0} ist entkommen",esc(sp.n)):Tx("{0} ist besiegt",esc(sp.n)))+'</h2><p role="status">'+(out?Tx("Beim nächsten Mal ist deine Chance höher."):A.m==='go'?Tx("Die Schatten bewegen sich …"):A.m==='no'?Tx("Das hat nicht geklappt. Versuch es noch einmal!"):Tx("Mit Glück kämpft diese Figur bald für dich."))+'</p>'
+  return '<div class="cbov aris"><h2>'+(out?Tx("{0} ist entkommen",esc(sp.n)):Tx("{0} ist besiegt",esc(sp.n)))+'</h2><p role="status">'+(out?Tx("Werde stärker. Mit jedem Level steigt deine Chance."):A.m==='go'?Tx("Die Schatten bewegen sich …"):A.m==='no'?Tx("Das hat nicht geklappt. Versuch es noch einmal!"):Tx("Mit Glück kämpft diese Figur bald für dich."))+'</p>'
    +(out?'<button class="btn ok" data-act="cb-arx">'+Tx("Weiter")+'</button>':'<div class="arn"><span class="ard" aria-label="'+Tx("Noch {0} Versuche",A.n)+'">'+[2,1,0].map(i=>'<i class="'+(i<A.n?'on':'')+'"></i>').join('')+'</span><span>'+Tx("Chance {0} %",pc)+'</span></div><button class="btn ok arb" data-act="cb-ar"'+(A.m==='go'?' disabled':'')+'>'+Tx("Erhebe dich!")+'</button><button class="btn ghost" data-act="cb-arx"'+(A.m==='go'?' disabled':'')+'>'+Tx("Gehen lassen")+'</button>')+'</div>';
 }
 function cbBossOffer(){const o=[],pool=CB_POOL.slice();cbShuffle(pool);const lv=Math.min(3,2+((S.cb&&S.cb.df)||0)-1+((S.cb&&S.cb.ri)>=3?1:0));for(let i=0;i<3;i++){const c=cbCard(pool[i],cbRoll(Math.max(1,lv)));c.r=Math.max(1,c.r);o.push(c)}o.sort((a,b)=>b.r-a.r);return o}
