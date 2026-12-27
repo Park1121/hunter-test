@@ -2924,7 +2924,6 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .cbov.aris .btn{width:100%;min-height:52px}.cbov.aris .arb{font-size:18px;font-weight:700}
 @media (prefers-reduced-motion:reduce){.cbu.en.ari .cbfig{animation:none!important}}
 /* v175: Ich */
-body[data-tab=status] #hdr,body[data-tab=verlauf] #hdr,body[data-tab=arena] #hdr,body[data-tab=konto] #hdr{display:none}
 .seg .sgi{flex:0 0 52px;display:grid;place-items:center}.seg .sgi .mp-i{width:22px;height:22px}.seg.c4:has(.sgi){display:flex}.seg.c4:has(.sgi) button{flex:1 1 0;min-height:44px}.seg.c4 .sgi{flex:0 0 52px!important}
 .he-top{display:flex;align-items:center;gap:14px}.he-id{flex:1;min-width:0}.he-id h2{font-size:27px;margin:0;overflow-wrap:anywhere;line-height:1.1}.he-id p{margin:5px 0 0;color:var(--dim);font-size:15px}
 .he-av{position:relative;flex:none;padding:0;border:0;background:none;border-radius:50%}.he-hero .avatar.big{width:76px;height:76px}.he-hero .avatar.big .ph{font-size:30px}
@@ -2962,6 +2961,23 @@ body[data-tab=status] #hdr,body[data-tab=verlauf] #hdr,body[data-tab=arena] #hdr
 .he-p[data-he=body] .win>.dim,.he-p[data-he=info] .win>.dim,.he-p[data-he=backup] .win>.dim,.he-p[data-he=rems] .win>.dim{margin-top:0}
 .he-p[data-he] .win>.acts{display:grid;gap:10px}.he-p[data-he] .win>.acts>*{width:100%;margin:0;min-height:48px;text-align:center;justify-content:center}.he-p .win .btn.ghost{background:var(--panel2);color:var(--fg)}.he-dz .btn{width:100%;min-height:48px}
 .hxf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.hxf>*{flex:none}
+/* v177: Spielerleiste auch bei Ich, Staerkenetz */
+.st-str{--sc:#ff8fa6}.st-vit{--sc:#5fe0a8}.st-agi{--sc:#7fd0ff}.st-int{--sc:#bda2ff}.st-dis{--sc:#ffc66e}
+#hdr .he-av{width:max-content}#hdr .he-av>i{width:24px;height:24px;right:-5px;bottom:-5px}#hdr .he-av>i .mp-i{width:13px;height:13px}.avatar img{object-position:50% 0}
+.he-kk .he-k{margin-top:0}.he-kk .he-nx{margin-top:12px;text-align:center}
+.snet{position:relative;width:100%;max-width:330px;aspect-ratio:1;margin:12px auto -8px}.snet svg{display:block;width:100%;height:100%;overflow:visible}
+.snet .r{fill:none;stroke:#ffffff14;stroke-width:1.2;stroke-linejoin:round}.snet .r.o{fill:#ffffff08;stroke:#ffffff24}
+.snet .a{fill:url(#sng);fill-opacity:.34;stroke:url(#sng);stroke-width:3;stroke-linejoin:round}.snet .b{fill:#ff9d5c26;stroke:#ff9d5c;stroke-width:2.2;stroke-linejoin:round}
+.snet .d{fill:var(--sc);stroke:#15151f;stroke-width:2.5}
+.snet button,.snet span{position:absolute;translate:-50% -50%;display:grid;justify-items:center;gap:3px;min-width:62px;padding:0;border:0;background:none;color:var(--fg)}
+.snet i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 15%,var(--panel));color:var(--sc);transition:background .18s,color .18s}.snet i .mp-i{width:24px;height:24px}
+.snet button b{font-size:17px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.snet button[aria-pressed=true] i{background:var(--sc);color:#14141f}.snet span small{font-size:12.5px;color:var(--dim)}
+.he-sd{margin-top:14px;padding:16px;border-radius:18px;background:var(--panel2)}.he-sh{display:flex;justify-content:space-between;align-items:baseline}.he-sh b{font-size:18px;color:var(--sc)}.he-sh strong{font-size:24px;font-variant-numeric:tabular-nums}
+.he-sd p{margin:3px 0 12px;font-size:15px;color:var(--fg)}.he-sd .bar{height:7px}.he-sd .bar i{background:var(--sc)}.he-sd small{display:block;margin-top:7px;font-size:13px;color:var(--dim)}.he-sd .btn{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px}.he-sd .btn .mp-i{width:20px;height:20px}
+.st-ic{display:grid;place-items:center;color:var(--sc)}.st-ic .mp-i{width:22px;height:22px}
+.rleg i.ga{background:var(--grad)}.rleg i.gb{background:#ff9d5c}
+.he-s0 .hs+.hs{margin-top:-2px}.he-s0 .hs:first-of-type .hs-t{margin-top:0}
+.snet button em{font-style:normal;font-size:12.5px;color:var(--dim);white-space:nowrap;line-height:1.1}.snet button em b{font-size:16px;color:var(--fg)}.snet button[aria-pressed=true] em{color:var(--fg)}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3155,7 +3171,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v176-test';
+const APP_V='v177-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5717,6 +5733,7 @@ async function camStart(id,onDone){
 /* ---------- v148: Training aufgeraeumt ----------
    Hauptseite = Woche + heute. Plaene, Fortschritt, Muskeln, Rekorde haben je eine eigene Seite mit Zurueck-Pfeil */
 const ICN={
+  s_str:'<path d="M7 7.500v9M4 9.500v5M17 7.500v9M20 9.500v5M7 12h10"/>',s_vit:'<path d="M12 20C6 15.500 3.500 12.500 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3.500-2.500 6.500-8.500 11z"/><path d="M7 11.500h2.700l1.300-2.300 2 4.300 1.300-2H17"/>',s_agi:'<path d="M13.500 3L5.500 13.500h5.500L10 21l8.500-11H13z"/>',s_int:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/>',s_dis:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1"/>',
   gear:'<path d="M10.300 3.500h3.400l.6 2.500 1.700.7 2.200-1.300 2.400 2.400-1.300 2.200.7 1.700 2.500.6v3.400l-2.500.6-.7 1.700 1.300 2.200-2.400 2.400-2.200-1.300-1.700.7-.6 2.500h-3.400l-.6-2.500-1.700-.7-2.200 1.300-2.400-2.400 1.300-2.200-.7-1.700-2.500-.6v-3.400l2.500-.6.7-1.700-1.300-2.200 2.400-2.400 2.200 1.300 1.700-.7z" transform="translate(1.300 1.300) scale(.89)"/><circle cx="12" cy="12" r="3"/>',bell:'<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4"/>',globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/>',
   sound:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 9v6M19.500 9v6"/>',chat:'<path d="M4 5.500h16v11h-8l-4.500 3.500v-3.500H4z"/>',doc:'<path d="M6.500 3.500h7l4 4v13h-11zM13.500 3.500v4h4M9.500 12h5M9.500 15.500h5"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.200"/><path d="M11 18h2"/>',
   cam:'<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.200"/>',eye:'<path d="M2.800 12C5 8 8.300 6 12 6s7 2 9.200 6C19 16 15.700 18 12 18s-7-2-9.200-6z"/><circle cx="12" cy="12" r="2.800"/>',chev:'<path d="M9.500 6l6 6-6 6"/>',uplus:'<circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.7-4 3-6 6.500-6 1.500 0 2.800.4 3.800 1.100M18 13.500v6M15 16.500h6"/>',flask:'<path d="M9.500 3.500h5M10.500 3.500V9L5 18.500a1.400 1.400 0 0 0 1.200 2h11.600a1.400 1.400 0 0 0 1.200-2L13.500 9V3.500M7.500 15h9"/>',
@@ -8058,16 +8075,19 @@ function miniShadow(s,i){
   return {id:'p'+i,name:s.n,t:s.t,r:s.r,lv:s.l,xp:0};
 }
 /* ---------- v22.1: Profil-Seite, Radar-Vergleich ---------- */
-function radarCmp(a,b,nameB){
-  const mx=Math.max(30,...STATS.map(([k])=>Math.max(a[k],b[k])))*1.1,cx=150,cy=118,R=88;
-  const pt=(i,v)=>{const g=-Math.PI/2+i*2*Math.PI/5;return [cx+Math.cos(g)*R*v,cy+Math.sin(g)*R*v]};
-  const poly=f=>STATS.map((_,i)=>pt(i,f).map(x=>x.toFixed(1)).join(',')).join(' ');
-  let g=[.34,.67,1].map(f=>'<polygon class="ring" points="'+poly(f)+'"/>').join('');
-  g+=STATS.map((_,i)=>{const p=pt(i,1);return '<line class="ax" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'}).join('');
-  const shp=o=>STATS.map(([k],i)=>pt(i,o[k]/mx).map(x=>x.toFixed(1)).join(',')).join(' ');
-  const lab=STATS.map(([k,l],i)=>{const p=pt(i,1.32);return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'">'+l+'</text>'}).join('');
-  return Tx("<svg class=\"radar\" viewBox=\"0 0 300 236\" role=\"img\" aria-label=\"Werte-Vergleich\">{0}<polygon class=\"shape2\" points=\"{1}\"/><polygon class=\"shape\" points=\"{2}\"/>{3}</svg><div class=\"rleg\"><span><i style=\"background:#5ad2ff\"></i>Du</span><span><i style=\"background:#ff8a3d\"></i>{4}</span></div>",g,shp(b),shp(a),lab,esc(nameB));
+/* v177: Staerkenetz. a = eigene Werte, b = Vergleich (oder null), sel = gewaehlte Ecke (dann sind die Ecken Knoepfe) */
+function stNet(a,b,sel){
+  const top=Math.max(...STATS.map(([k])=>Math.max(a[k],b?b[k]:0))),mx=Math.max(20,Math.ceil((top+3)/10)*10),C=160,R=84;
+  const pt=(i,v)=>{const g=-Math.PI/2+i*2*Math.PI/5;return [C+Math.cos(g)*R*v,C+Math.sin(g)*R*v]},f1=p=>p.map(x=>x.toFixed(1)).join(',');
+  const poly=f=>STATS.map((_,i)=>f1(pt(i,f))).join(' '),shp=o=>STATS.map(([k],i)=>f1(pt(i,Math.max(.06,o[k]/mx)))).join(' ');
+  let g=[1,.75,.5,.25].map((f,i)=>'<polygon class="r'+(i?'':' o')+'" points="'+poly(f)+'"/>').join('')+STATS.map((_,i)=>{const p=pt(i,1);return '<path class="r" d="M'+C+' '+C+'L'+f1(p)+'"/>'}).join('');
+  if(b)g+='<polygon class="b" points="'+shp(b)+'"/>';
+  g+='<polygon class="a" points="'+shp(a)+'"/>'+(b?'':STATS.map(([k],i)=>{const p=pt(i,Math.max(.06,a[k]/mx));return '<circle class="d st-'+k+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel===k?6:4)+'"/>'}).join(''));
+  const co=STATS.map(([k,l],i)=>{const p=pt(i,1.52),at='class="st-'+k+'" style="left:'+(p[0]/3.2).toFixed(1)+'%;top:'+(p[1]/3.2).toFixed(1)+'%"',t='<i>'+icn('s_'+k)+'</i>'+(b?'<small>'+l+'</small>':'<em>'+l+' <b>'+a[k]+'</b></em>');
+    return b?'<span '+at+'>'+t+'</span>':'<button type="button" '+at+' data-act="he-st" data-id="'+k+'" aria-pressed="'+(sel===k)+'" aria-label="'+l+' '+a[k]+'">'+t+'</button>'}).join('');
+  return '<div class="snet"><svg viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset="1" stop-color="#86cdff"/></linearGradient></defs>'+g+'</svg>'+co+'</div>';
 }
+const radarCmp=(a,b,nameB)=>stNet(a,b)+'<div class="rleg"><span><i class="ga"></i>'+Tx("Du")+'</span><span><i class="gb"></i>'+esc(nameB)+'</span></div>';
 const TIER_ORD=['diamond','gold','silver','bronze'];
 function viewProfile(p){
   const c=cleanCard(p),f=fighter(c,mult(c.cons)),pw=Math.round(f.max/10+f.atk*2+f.def*3);
@@ -8083,7 +8103,7 @@ function viewProfile(p){
    +'<div class="mp-ts two">'+(isFriend(p)&&online?dt('ch-new','cup',Tx("Herausfordern"),Tx("Wer schafft mehr?")):'')+dt('duel','sword',Tx("Duell"),Tx("Eure Figuren kämpfen"))+'</div>';
   h+=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Beste Erfolge</div><span class=\"qp\">{0} von {1}</span></div>{2}{3}</section>",un.length,ACH.length,top.length?top.map(row).join(''):Tx("<div class=\"empty\">Noch keine Erfolge sichtbar.</div>"),un.length>3?Tx("<details class=\"offd\"><summary>Alle {0} Erfolge</summary><div class=\"achg\">{1}</div></details>",un.length,un.map(a=>'<div class="ag" title="'+esc(a[3])+'">'+gico('seal-'+a[1],30)+'<span>'+esc(a[2])+'</span></div>').join('')):'');
   h+=Tx("<section class=\"win\"><div class=\"sub\"><div class=\"lbl\">Werte im Vergleich</div><span class=\"qp\">{0}: {1} Punkte</span></div>{2}{3}</section>",he>=me?Tx("{0} liegt vorn",esc(c.name)):Tx("Du liegst vorn"),Math.abs(he-me),radarCmp(S.stats,c.stats,c.name),STATS.map(([k,l])=>{const a=c.stats[k],b=S.stats[k];
-      return '<div class="cmp"><div class="cmpn">'+gico('stat-'+k,22)+'<span>'+l+'</span><b>'+a+'</b><small class="dim">du '+b+'</small></div><div class="bar"><i style="width:'+Math.min(100,a/mx*100)+'%"></i><u style="left:'+Math.min(99,b/mx*100)+'%"></u></div></div>'}).join(''));
+      return '<div class="cmp"><div class="cmpn">'+'<i class="st-ic st-'+k+'">'+icn('s_'+k)+'</i>'+'<span>'+l+'</span><b>'+a+'</b><small class="dim">du '+b+'</small></div><div class="bar"><i style="width:'+Math.min(100,a/mx*100)+'%"></i><u style="left:'+Math.min(99,b/mx*100)+'%"></u></div></div>'}).join(''));
   if(c.tm.length)h+='<section class="win"><div class="he-h"><h2>'+Tx("Gefährten")+'</h2></div><div class="he-tm">'+c.tm.map(x=>{const q=x.sp&&spOf(x.sp);return cbCardHtml({id:'p',k:x.t,r:x.r,src:q?'img/sp-'+q.id+'.webp':'img/sh-'+x.t+'.webp',nm:x.n},'tabindex="-1"')}).join('')+'</div></section>';
   if(he===me)h=h.replace(/(vergleich|compared|비교)<\/div><span class="qp">[^<]*<\/span>/i,(m,a)=>a+'</div><span class="qp">'+Tx("Gleichstand")+'</span>');
   const rr=REC.filter(r=>c.rc[r.k]>0),chm=champs()[p.id]||[];
@@ -8104,7 +8124,7 @@ const navSel=k=>GROUPS[k]?GROUPS[k].includes(tab):tab===k;
 function subSeg(){
   const g=grpOf(tab);
   if(!g)return '';
-  lastSub[g]=tab;
+  if(tab!=='konto')lastSub[g]=tab;
   const L=GROUPS[g];
   return '<div class="seg c'+L.length+'" role="tablist">'+L.map(k=>tabUnl(k)?'<button role="tab"'+(k==='konto'?' class="sgi" aria-label="'+GLAB.konto+'"':'')+' aria-selected="'+(tab===k)+'" data-act="sub" data-id="'+k+'">'+(k==='konto'?icn('gear'):GLAB[k])+'</button>':'<button role="tab" aria-selected="false" class="tlock" data-act="unl-info" data-id="'+TAB_F[k]+'">'+GLAB[k]+'<small class="tlv">'+Tx("ab LV {0}",UNL[TAB_F[k]])+'</small></button>').join('')+'</div>';
 }
@@ -9755,6 +9775,7 @@ function renderHdr(){
   const r=rankOf(S.level),n=need(S.level),pct=Math.min(100,S.xp/n*100),pf=getProfile();
   document.getElementById('hdr').innerHTML=
    Tx("{0}<div class=\"hm\"><div class=\"pname{1}\"{2}>{3} {4}</div><div class=\"ptitle\">{5}{6}{7}</div></div><div class=\"lvw\">{8}<div class=\"lvbox\"><small>Level</small><b class=\"num\">{9}</b></div></div><div class=\"xpwrap\"><div class=\"xl\"><span>Erfahrung {10}</span><span class=\"num\">{11} / {12}</span></div><div class=\"bar\" role=\"progressbar\" aria-valuenow=\"{13}\" aria-valuemax=\"{14}\"><i style=\"width:{15}%\"></i></div></div><div class=\"pills\"><span class=\"pill g\" title=\"Gold\" data-act=\"help\" data-id=\"gold\">{16}{17}</span><span class=\"pill s\" title=\"Serie in Tagen\" data-act=\"help\" data-id=\"serie\">{18}{19}</span><span class=\"pill k\" title=\"Schlüssel\" data-act=\"help\" data-id=\"schluessel\">{20}{21}</span></div>",S.avatar?avatarHtml('',S.avatar,r,S.name,S.aura):'<div class="hemb'+auCls(S.aura)+'"'+auAttr(S.aura)+'>'+emblem(rkOf(),72)+'</div>',auCls(S.aura),auAttr(S.aura),esc(S.name),'','',esc(ttlOf()),'',S.avatar?emblem(rkOf(),58):'',S.level,'',S.xp,n,S.xp,n,pct,SVG_COIN,S.gold,SVG_FLAME,S.streak,SVG_KEY,S.keys);
+  if(tab==='status'){const a=document.querySelector('#hdr').firstElementChild,w=document.createElement('button');w.type='button';w.className='he-av';w.dataset.act='he-go';w.dataset.id='name';w.setAttribute('aria-label',Tx("Name und Foto ändern"));a.replaceWith(w);w.append(a);w.insertAdjacentHTML('beforeend','<i>'+icn('pen')+'</i>')}
   try{const pl=document.querySelector('#hdr .pills');if(pl&&S.started&&aiOn()){const w=aiWho();pl.insertAdjacentHTML('beforeend','<button type="button" class="pill ai" data-act="ai-open" aria-label="'+Tx("KI-Trainer öffnen")+'">'+(w.img?'<img alt="" src="'+w.img+'" onerror="this.remove()">':'')+'<span>'+Tx("Trainer")+'</span></button>')}}catch(e){}
 }
 function renderWarn(){
@@ -9951,10 +9972,15 @@ function radar(){
   return Tx("<svg class=\"radar\" viewBox=\"0 0 300 236\" role=\"img\" aria-label=\"Werte-Diagramm\">{0}<polygon class=\"shape\" points=\"{1}\"/>{2}</svg>",g,shape,lab);
 }
 /* ---------- v175: Ich. Profil, Ziele, Freunde und Einstellungen. heSub = offene Unterseite ---------- */
-let heSub='',heY=0,heAn=false;
-const heOn=()=>grpOf(tab)==='hero'&&(!!heSub||(tab==='arena'&&!!profId));
-function heGo(v){const y=window.scrollY,was=heOn();heSub=v;if(!was)heY=y;heAn=true;render();heAn=false;window.scrollTo(0,heOn()?0:heY)}
-function heBack(){if(profId)profId=null;penArmed=false;frArm=null;heGo('')}
+let heSub='',heY=0,heAn=false,heSt='str';
+const heOn=()=>grpOf(tab)==='hero'&&(!!heSub||tab==='konto'||(tab==='arena'&&!!profId));
+function heGo(v){if(v&&!heSub)heY=window.scrollY;heSub=v;heAn=true;render();heAn=false;window.scrollTo(0,v?0:heY)}
+function heBack(){
+  penArmed=false;frArm=null;
+  if(!heSub&&!profId&&tab==='konto'){tab=lastSub.hero;heY=0}
+  if(!heSub)profId=null;
+  heGo('');
+}
 const heT=()=>({ach:Tx("Erfolge"),name:Tx("Name und Foto"),body:Tx("Dein Körper"),info:Tx("Deine Angaben"),coach:Tx("Trainer"),rems:Tx("Erinnerungen"),lang:Tx("Sprache"),prem:Tx("Premium"),acc:Tx("Konto"),backup:Tx("Sicherung"),inst:Tx("Auf den Startbildschirm"),legal:Tx("Rechtliches"),add:Tx("Freunde einladen"),rec:Tx("Rekorde")});
 const heHd=t=>'<div class="mp-h"><button type="button" class="mp-b" data-act="he-back" aria-label="'+Tx("Zurück")+'">'+icn('back')+'</button><h2>'+t+'</h2></div>';
 function hePage(){
@@ -9978,12 +10004,12 @@ function hePage(){
 /* was jeder Wert bringt und wodurch er steigt */
 const STW={str:Tx("Durch Krafttraining. Mehr Schaden im Kampf."),vit:Tx("Durch Cardio. Mehr Leben im Kampf."),agi:Tx("Durch Dehnen. Du weichst öfter aus."),int:Tx("Durch Lernen. Mehr Energie ab 25 und 50."),dis:Tx("Durch gute Gewohnheiten. Eine Karte mehr ab 30.")};
 function viewStatus(){
-  const r=rankOf(S.level),i=rankIdx(S.level),hi=RANK_AT[i+1],nd=need(S.level),un=ACH.filter(a=>S.ach&&S.ach[a[0]]).sort((a,b)=>String(S.ach[b[0]]).localeCompare(String(S.ach[a[0]])));
+  const i=rankIdx(S.level),hi=RANK_AT[i+1],un=ACH.filter(a=>S.ach&&S.ach[a[0]]).sort((a,b)=>String(S.ach[b[0]]).localeCompare(String(S.ach[a[0]])));
   const k=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
-  let h='<section class="win he-hero"><div class="he-top"><button type="button" class="he-av" data-act="he-go" data-id="name" aria-label="'+Tx("Name und Foto ändern")+'">'+avatarHtml('big',S.avatar,r,S.name,S.aura)+'<i>'+icn('pen')+'</i></button><div class="he-id"><h2>'+esc(S.name)+'</h2><p>'+esc(ttlOf())+(titleOf()?' · '+esc(titleOf()):'')+'</p></div>'+emblem(rkOf(),84)+'</div>'
-    +'<div class="he-lv"><b>'+Tx("Level {0}",S.level)+'</b><span>'+S.xp.toLocaleString(LOC())+' / '+nd.toLocaleString(LOC())+' XP</span></div><div class="bar"><i style="width:'+Math.min(100,S.xp/nd*100)+'%"></i></div><p class="he-nx">'+(hi?Tx("Rang {0} erreichst du mit Level {1}.",RANKS[i+1],hi):Tx("Höchster Rang erreicht."))+'</p>'
-    +'<div class="he-k">'+k(fmtN(S.totalDone||0),Tx("Quests erledigt"))+k(S.streak||0,Tx("Tage in Folge"))+(isUnl('fight')?k(S.wins||0,Tx("Dungeons besiegt")):k(S.bestStreak||0,Tx("Beste Serie")))+'</div></section>';
-  h+='<section class="win he-st" id="stat-pts"><div class="he-h"><h2>'+Tx("Deine Werte")+'</h2>'+(S.free>0?'<span class="he-fr">'+(S.free===1?Tx("1 Punkt frei"):Tx("{0} Punkte frei",S.free))+'</span>':'')+'</div>'+STATS.map(([q,l])=>'<div class="he-s">'+gico('stat-'+q,34)+'<div><b>'+l+'</b><small>'+STW[q]+'</small><div class="bar"><i style="width:'+Math.min(100,(S.prog[q]||0)/statNeed(S.stats[q])*100)+'%"></i></div></div><strong>'+S.stats[q]+'</strong>'+(S.free>0?'<button type="button" class="he-pl" data-act="stat" data-id="'+q+'" aria-label="'+Tx("{0} erhöhen",l)+'">'+icn('plus')+'</button>':'')+'</div>').join('')+'</section>';
+  let h='<section class="win he-kk"><div class="he-k">'+k(fmtN(S.totalDone||0),Tx("Quests erledigt"))+k(Math.max(S.bestStreak||0,S.streak||0),Tx("Beste Serie"))+(isUnl('fight')?k(S.wins||0,Tx("Dungeons besiegt")):k(un.length,Tx("Erfolge")))+'</div><p class="he-nx">'+(hi?Tx("Rang {0} erreichst du mit Level {1}.",RANKS[i+1],hi):Tx("Höchster Rang erreicht."))+'</p></section>';
+  const q=heSt,ql=STATS.find(x=>x[0]===q)[1],sv=S.stats[q];
+  h+='<section class="win he-st" id="stat-pts"><div class="he-h"><h2>'+Tx("Deine Werte")+'</h2>'+(S.free>0?'<span class="he-fr">'+(S.free===1?Tx("1 Punkt frei"):Tx("{0} Punkte frei",S.free))+'</span>':'')+'</div>'+stNet(S.stats,null,q)
+    +'<div class="he-sd st-'+q+'" aria-live="polite"><div class="he-sh"><b>'+ql+'</b><strong>'+sv+'</strong></div><p>'+STW[q]+'</p><div class="bar"><i style="width:'+Math.min(100,(S.prog[q]||0)/statNeed(sv)*100)+'%"></i></div><small>'+Tx("Fortschritt bis {0}",sv+1)+'</small>'+(S.free>0?'<button type="button" class="btn ok mp-go" data-act="stat" data-id="'+q+'">'+icn('plus')+Tx("{0} erhöhen",ql)+'</button>':'')+'</div></section>';
   h+='<section class="win he-ach" id="achrow"><button type="button" class="he-h" data-act="he-go" data-id="ach"><h2>'+Tx("Erfolge")+'</h2><span>'+Tx("{0} von {1}",un.length,ACH.length)+icn('chev')+'</span></button>'+(un.length?'<div class="he-bd">'+un.slice(0,4).map(a=>'<button type="button" data-act="ach-open" data-id="'+a[0]+'">'+achBadge(a,64,true)+'<span>'+esc(a[2])+'</span></button>').join('')+'</div>':'<p class="dim">'+Tx("Dein erster Erfolg wartet schon. Tippe hier und sieh nach.")+'</p>')+'</section>';
   return h;
 }
@@ -9994,13 +10020,13 @@ function viewSet(){
   const g=S.prof&&(S.prof.goals||[])[0],gn=g&&GOALS.find(y=>y[0]===g||y.k===g),rn=remsList().filter(x=>x.on).length;
   const ps={beta:Tx("Freigeschaltet"),pro:Tx("Aktiv"),trial:Tx("Testzeitraum"),expired:Tx("Beendet"),free:Tx("Ohne Kauf")}[premMode()];
   const alone=nativeOn()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
-  return hsG(Tx("Über dich"),hsR('user',Tx("Name und Foto"),S.name,'he-go','name')+hsR('list',Tx("Deine Angaben"),gn?(gn.n||gn[1]):Tx("Ausfüllen"),'he-go','info')+hsR('body',Tx("Dein Körper"),BODY.w?fmtK(BODY.w,1)+' kg':Tx("Eintragen"),'he-go','body'))
+  return '<div class="mp he-s0'+(heAn?' in':'')+'">'+heHd(Tx("Einstellungen"))+hsG(Tx("Über dich"),hsR('user',Tx("Name und Foto"),S.name,'he-go','name')+hsR('list',Tx("Deine Angaben"),gn?(gn.n||gn[1]):Tx("Ausfüllen"),'he-go','info')+hsR('body',Tx("Dein Körper"),BODY.w?fmtK(BODY.w,1)+' kg':Tx("Eintragen"),'he-go','body'))
    +hsG(Tx("App"),hsR('spark',Tx("Trainer"),COACH[S.coach]?COACH[S.coach].n:Tx("Keiner"),'he-go','coach')+hsR('bell',Tx("Erinnerungen"),rn?Tx("{0} aktiv",rn):Tx("Aus"),'he-go','rems')+hsR('globe',Tx("Sprache"),{de:'Deutsch',en:'English',ko:'한국어'}[LANG],'he-go','lang')
      +hsT('swap',Tx("Quests automatisch wählen"),S.auto,'auto-ask')+hsT('sound',Tx("Töne im Kampf"),S.fx&&S.fx.snd===true,'fx','snd')+hsT('vib',Tx("Vibration"),!(S.fx&&S.fx.vib===false),'fx','vib'))
    +(online?hsG(Tx("Das sehen Freunde"),hsT('chart',Tx("Mein Platz im Ranking"),S.wkShare!==false,'wkshare')+hsT('cup',Tx("Meine Rekorde"),S.rcShare!==false,'rcshare')):'')
    +hsG(Tx("Konto"),hsR('lock',Tx("Konto"),online?(acct.guest?Tx("Gast"):Tx("Angemeldet")):Tx("Nicht angemeldet"),'he-go','acc')+hsR('star',Tx("Premium"),ps,'he-go','prem')+hsR('share',Tx("Sicherung"),S.bk||'','he-go','backup')+(alone?'':hsR('phone',Tx("Auf den Startbildschirm"),'','he-go','inst')))
    +hsG(Tx("Hilfe"),hsR('chat',Tx("Feedback senden"),'','fb-open')+hsR('doc',Tx("Datenschutz und Rechtliches"),'','he-go','legal')+(BETA?hsR('flask',Tx("Level 7 setzen (Test)"),'','beta-lvl'):''))
-   +'<p class="pfoot">Step Up: SOLO · '+APP_V+'</p>';
+   +'<p class="pfoot">Step Up: SOLO · '+APP_V+'</p></div>';
 }
 function accSection(){
   return (online?(acct.guest
@@ -10218,6 +10244,7 @@ document.addEventListener('click',e=>{
     case 'cb-pot':{const R=S.cb;if(!R||R.st!=='fight'||cbAnim||(S.potions||0)<1)return;const mx=cbPlayer().max;if(R.hp>=mx)return;const h=Math.round(mx*.4);R.hp=Math.min(mx,R.hp+h);S.potions--;save();cbRender();cbFx('heal','+'+h,'pl');cbVfx('heal','pl');vib(14);return}
     case 'he-go':heGo(id);return;
     case 'he-back':heBack();return;
+    case 'he-st':heSt=id;break;
     case 'cb-end':cbEnd();return;
     case 'cb-ar':cbArTry();return;
     case 'cb-arx':cbArEnd();return;
