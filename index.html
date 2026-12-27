@@ -3171,7 +3171,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v177-test';
+const APP_V='v178-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7113,7 +7113,6 @@ function tabDot(k){
   if(k==='quests'&&S.penalties.length)return 'pen-zone';
   if(k==='quests'&&chAttention())return 'chal-zone';
   if(k==='plan'&&S.tp){const q=S.quests.find(x=>x.type==='gym');if(q&&!q.done)return 'gymc'}
-  if(k==='status'&&S.free>0)return 'stat-pts';
   if(k==='dungeon'&&((S.keys>0&&!S.run&&!B)||(S.run&&!B)))return 'doors';
   if(k==='shadows'&&expReady())return 'exp';
   if(k==='arena'&&duelsIn.some(d=>d.t>(S.duelSeen||0)))return 'duel-in';
@@ -10008,8 +10007,8 @@ function viewStatus(){
   const k=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
   let h='<section class="win he-kk"><div class="he-k">'+k(fmtN(S.totalDone||0),Tx("Quests erledigt"))+k(Math.max(S.bestStreak||0,S.streak||0),Tx("Beste Serie"))+(isUnl('fight')?k(S.wins||0,Tx("Dungeons besiegt")):k(un.length,Tx("Erfolge")))+'</div><p class="he-nx">'+(hi?Tx("Rang {0} erreichst du mit Level {1}.",RANKS[i+1],hi):Tx("Höchster Rang erreicht."))+'</p></section>';
   const q=heSt,ql=STATS.find(x=>x[0]===q)[1],sv=S.stats[q];
-  h+='<section class="win he-st" id="stat-pts"><div class="he-h"><h2>'+Tx("Deine Werte")+'</h2>'+(S.free>0?'<span class="he-fr">'+(S.free===1?Tx("1 Punkt frei"):Tx("{0} Punkte frei",S.free))+'</span>':'')+'</div>'+stNet(S.stats,null,q)
-    +'<div class="he-sd st-'+q+'" aria-live="polite"><div class="he-sh"><b>'+ql+'</b><strong>'+sv+'</strong></div><p>'+STW[q]+'</p><div class="bar"><i style="width:'+Math.min(100,(S.prog[q]||0)/statNeed(sv)*100)+'%"></i></div><small>'+Tx("Fortschritt bis {0}",sv+1)+'</small>'+(S.free>0?'<button type="button" class="btn ok mp-go" data-act="stat" data-id="'+q+'">'+icn('plus')+Tx("{0} erhöhen",ql)+'</button>':'')+'</div></section>';
+  h+='<section class="win he-st" id="stat-pts"><div class="he-h"><h2>'+Tx("Deine Werte")+'</h2>'+'</div>'+stNet(S.stats,null,q)
+    +'<div class="he-sd st-'+q+'" aria-live="polite"><div class="he-sh"><b>'+ql+'</b><strong>'+sv+'</strong></div><p>'+STW[q]+'</p><div class="bar"><i style="width:'+Math.min(100,(S.prog[q]||0)/statNeed(sv)*100)+'%"></i></div><small>'+Tx("Fortschritt bis {0}",sv+1)+'</small>'+'</div></section>';
   h+='<section class="win he-ach" id="achrow"><button type="button" class="he-h" data-act="he-go" data-id="ach"><h2>'+Tx("Erfolge")+'</h2><span>'+Tx("{0} von {1}",un.length,ACH.length)+icn('chev')+'</span></button>'+(un.length?'<div class="he-bd">'+un.slice(0,4).map(a=>'<button type="button" data-act="ach-open" data-id="'+a[0]+'">'+achBadge(a,64,true)+'<span>'+esc(a[2])+'</span></button>').join('')+'</div>':'<p class="dim">'+Tx("Dein erster Erfolg wartet schon. Tippe hier und sieh nach.")+'</p>')+'</section>';
   return h;
 }
@@ -10716,7 +10715,7 @@ document.addEventListener('click',e=>{
       sheet({title:Tx("Training schon gemacht?"),nobtn:true,body:'<p>'+Tx("Ohne eingetragene Sätze gibt es {0} statt bis zu {1} XP, und deine Fortschritte fehlen in der Auswertung.",Math.round(x*.6),x)+'</p><button type="button" class="btn ok pvb" data-act="gym-check-go">'+Tx("Ja, abhaken")+'</button><button type="button" class="btn ghost pvb" data-act="gym-check-log">'+Tx("Sätze eintragen")+'</button><button type="button" class="btn ghost pvb pvx" data-act="modal-ok">'+Tx("Zurück")+'</button>'});return}
     case 'gym-check-log':nextModal();sesOpen();return;
     case 'gym-check-go':nextModal();sesFinish(true);return;
-    case 'stat':if(S.free>0&&S.stats[id]!=null){S.free--;S.stats[id]++;save()}break;
+
     case 'lang-toggle':case 'lang':{const nl=a==='lang-toggle'?(LANG==='de'?'en':LANG==='en'?'ko':'de'):id;if(nl==='de'||nl==='en'||nl==='ko'){try{localStorage.setItem('huntertest-lang',nl)}catch(e){}save();Promise.race([flush(),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(()=>location.reload())}return}
     case 'settings':{
       S.name=(document.getElementById('setName').value.trim()||Tx("Spieler"));
