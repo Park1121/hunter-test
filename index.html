@@ -3012,6 +3012,8 @@ function calcXP(target,unit,type,rank){
   return Math.round(Math.max(8,Math.min(50,5+1.1*effortMin(target,unit))));
 }
 const GOLD_K=.45;
+/* v186: Gold fuer einen Gegner im Dungeon. Bewusst wenig: Training und Quests sollen die Hauptquelle sein */
+const dgG=(ri,df,kind)=>Math.round((kind==='boss'?14+6*ri:kind==='elite'?8+4*ri:4+2*ri)*CB_DF[df||0].rw);
 function calcGold(xp,type,rank){return type==='dungeon'?DUNGEON_REWARD[DUNGEON_REWARD[rank]?rank:'E'][1]:Math.round(xp*GOLD_K)}
 const dayCap=()=>200+S.level*8;
 function capState(){const t=dayKey();if(!S.cap||S.cap.day!==t)S.cap={day:t,xp:0,dg:0,sx:{}};return S.cap}
@@ -3078,7 +3080,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v185-test';
+const APP_V='v186-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4217,7 +4219,7 @@ function cbSumAct(i,done){
 }
 /* ---------- v183: Karten-Duell. Du gegen das Deck eines Freundes, die App spielt fuer ihn.
    Laeuft auf derselben Buehne wie der Dungeon (S.cb.vs). Ein pausierter Dungeon wartet solange in S.cbK */
-const VS_REW=20,VS_HP=1.5;
+const VS_REW=10,VS_HP=1.5;
 /* eigenes Deck, kurz verpackt fuer die Spielerkarte: [Karte, Rang, Figur, Art der Figur, Name] */
 function myDeck(){try{return cbDeck().slice(0,DECK_MAX).map(c=>{const sp=(String(c.src||'').match(/^img\/sp-(.+)\.webp$/)||[])[1]||'';return [c.k,c.r||0].concat(c.src||c.sk?[sp,c.sk||'',c.nm||'']:[])})}catch(e){return []}}
 function vsClean(a){
@@ -4455,7 +4457,7 @@ function cbPlay(id,tries){
   if(T.dg){R.dodge=1;cbFx('buff',Tx("Ausweichen bereit"),'pl')}
   if(T.hpp){const mx=cbPlayer().max,hh=Math.round(mx*T.hpp/100);R.hp=Math.min(mx,R.hp+hh);cbFx('heal','+'+hh,'pl');cbVfx('heal','pl');fx=true}
   if(T.stn){R.e.stun=1;setTimeout(()=>{cbFx('buff',Tx("Betäubt"),'en');cbVfx('cast','en',{s:.7,y:.6})},300)}
-  if(T.gs&&!R.vs){const g=cbVal(c,'gs')+Math.floor(Math.random()*7);R.g+=g;setTimeout(()=>cbFx('buff','+'+g+' G','pl'),260)}
+  if(T.gs&&!R.vs){const g=Math.min(cbVal(c,'gs')+Math.floor(Math.random()*3),15-(R.gs||0));R.gs=(R.gs||0)+Math.max(0,g);if(g>0){R.g+=g;setTimeout(()=>cbFx('buff','+'+g+' G','pl'),260)}}
   if(!fx&&!T.stn)cbVfx('cast','pl',{s:.72,y:.62});
   (T.ex?R.exh:R.disc).push(c);
   save();cbRender();
@@ -4466,12 +4468,12 @@ function cbCheck(){
   if(R.tut){tutNext();return}
   if(R.vs&&R.e.hp<=0){R.st='dying';cbRender();cbAnimOn('#cb-en','die',700);setTimeout(()=>{if(S.cb===R){figAct('win');vsDone(true)}},650);return}
   if(R.e.hp<=0){
-    const ri=R.ri!=null?R.ri:rankIdx(S.level),DF=CB_DF[R.df||0],g=Math.round((R.e.boss?60+40*ri:R.e.elite?30+20*ri:18+12*ri)*DF.rw);R.g+=g;
+    const ri=R.ri!=null?R.ri:rankIdx(S.level),DF=CB_DF[R.df||0],g=dgG(ri,R.df,R.e.boss?'boss':R.e.elite?'elite':'');R.g+=g;
     const ar=cbArMk(R.e,ri);
     if(!ar){const e=R.e,pr=e.rec?e.rec.p:e.boss?[.5,.65,.8][R.df||0]:e.sh?(e.elite?.7:.45):.05;if(Math.random()<pr){const ty=e.sh||STK[Math.floor(Math.random()*5)];const x=(e.rec&&spOf(e.rec.id))?mkSp(spOf(e.rec.id),ri):mkShadow(ty,ri+((e.elite||e.boss)?1:0),e.boss?'boss':e.elite?'elite':'fight');addShadow(x);(R.ext=R.ext||[]).push(x.id)}}
     R.st='dying';cbRender();cbAnimOn('#cb-en','die',700);
     setTimeout(()=>{
-      if(R.e.boss){R.st='bosscard';if(ORT2[ri])(S.cbPl=S.cbPl||{})[ri]=R.pl?0:1;figAct('win');const xp=Math.round(DUNGEON_REWARD[RANKS[ri]][0]*DG_XP*DF.rw);R.xp=xp;S.gold+=R.g;grantXP(xp);S.wins=(S.wins||0)+1;if(Math.random()<.4+.1*(R.df||0)){S.keys++;R.key=1}R.offer=cbBossOffer()}
+      if(R.e.boss){R.st='bosscard';if(ORT2[ri])(S.cbPl=S.cbPl||{})[ri]=R.pl?0:1;figAct('win');const xp=Math.round(DUNGEON_REWARD[RANKS[ri]][0]*DG_XP*DF.rw);R.xp=xp;S.gold+=R.g;grantXP(xp);S.wins=(S.wins||0)+1;if(Math.random()<.25+.05*(R.df||0)){S.keys++;R.key=1}R.offer=cbBossOffer()}
       else{R.st='reward';{const mx=cbPlayer().max;R.hp=Math.min(mx,R.hp+Math.round(mx*.1))}R.offer=cbOffer()}
       if(ar){R.ar=ar;ar.nx=R.st;R.st='arise'}
       save();cbRender();cbVfx('win','pl');
@@ -7125,7 +7127,7 @@ async function pwSave(){
 let sugOpen=false,vSub='kal',vEx='',gForm=null,gArm=null,gId='',gAll=false,calM=0,jump=null;
 const SHOPI=[
  {id:'shield',n:Tx("Straf-Schild"),d:Tx("Schützt deine Serie, wenn du einen Tag verpasst."),b:300,max:3,ic:'item-shield'},
- {id:'key',n:Tx("Dungeon-Schlüssel"),d:Tx("Für einen Dungeon. 2 pro Tag."),b:220,max:99,ic:'item-shadowkey'}
+ {id:'key',n:Tx("Dungeon-Schlüssel"),d:Tx("Für einen Dungeon. 2 pro Tag."),b:150,max:99,ic:'item-shadowkey'}
 ];
 const itemPrice=it=>Math.round(it.b*(1+S.level*0.02)/10)*10;
 const hasIt=k=>((S.items&&S.items[k])||0);
@@ -7464,7 +7466,7 @@ const goalLine=g=>g.t<g.s?goalN(g)+': '+gVal(g,goalCur(g)):Tx("{0}: {1} von {2}"
 const goalBars=ch=>ch.map(x=>'<div class="zi-up"><span>'+esc(goalN(x.g))+'</span><b>'+gF(goalCur(x.g))+' / '+esc(gVal(x.g,x.g.t))+'</b><div class="bar"><i style="width:'+x.a+'%"></i></div></div>').join('');
 function goalTell(ch,quiet){
   ch.forEach(x=>{
-    if(x.dn){S.gold+=100;grantXP(150);modal({pic:'victory',kind:'vio',title:Tx("Ziel erreicht"),body:'<p style="font-size:21px;font-weight:600">'+esc(goalN(x.g))+': '+esc(gVal(x.g,x.g.t))+'</p><div class="big">+150 XP</div><p>'+Tx("+100 Gold. Setz dir das nächste Ziel.")+'</p>',btn:Tx("Weiter")})}
+    if(x.dn){S.gold+=50;grantXP(150);modal({pic:'victory',kind:'vio',title:Tx("Ziel erreicht"),body:'<p style="font-size:21px;font-weight:600">'+esc(goalN(x.g))+': '+esc(gVal(x.g,x.g.t))+'</p><div class="big">+150 XP</div><p>'+Tx("+50 Gold. Setz dir das nächste Ziel.")+'</p>',btn:Tx("Weiter")})}
     else if(!quiet)toast(goalLine(x.g));
     try{const a=aiSt(),k='g'+x.g.id;if(aiOn()&&a.pro!==0&&(x.dn||(x.b<50&&x.a>=50))&&a.px[k]!==(x.dn?'z':'h')){a.px[k]=x.dn?'z':'h';aiPush('a',x.dn?Tx("Ziel erreicht: {0}. Das hast du dir erarbeitet. Was kommt als Nächstes?",goalN(x.g)):Tx("Halbzeit bei {0}. Bleib dran, die zweite Hälfte schaffst du auch.",goalN(x.g)),null,1)}}catch(e){}
   });
@@ -7999,7 +8001,7 @@ function mkSp(c,ri){
 window.imgFb=imgFb;
 function imgFb(e,f2){e.onerror=function(){e.remove()};const f=f2||e.getAttribute('data-fb');if(!f){e.remove();return}e.style.setProperty('--mf',e.getAttribute('data-fx')||'');e.src=f}
 /* Aufloesen gegen wenig Gold */
-const DIS_V=[4,8,16,30,45,60],DIS_CAP=100;
+const DIS_V=[2,4,8,15,22,30],DIS_CAP=40;
 const disVal=s=>DIS_V[s.r]+Math.min(10,s.lv-1);
 function disLeft(){const d=dayKey();if(!S.dis||S.dis.day!==d)S.dis={day:d,g:0};return Math.max(0,DIS_CAP-S.dis.g)}
 function disBusy(){return new Set((S.exp||[]).map(e=>e.id))}
@@ -8852,7 +8854,7 @@ function dgCard(){
   let h='<section class="win dgx"><div class="dgh'+(O?' nw':'')+'"><img class="dgb" alt="" src="img/dungeon-'+(O?O.bg:RK_BG[ri])+'.webp" onerror="this.remove()"><img class="dgm" alt="" src="img/'+(O?'en-'+O.b[1]:'mon-'+RK_MON[ri])+'.webp" onerror="this.remove()">'+(!R&&ORT2[ri]?'<button type="button" class="dgsw" data-act="cb-pl" data-id="'+ri+'">'+icn('swap')+Tx("Anderer Ort")+'</button>':'')+'<div class="dgt"><h2>'+(O?O.n:ORT1[ri])+'</h2><p>'+Tx("Dungeon {0}",RANKS[ri])+' · '+Tx("3 Gegner, dann der Boss")+'</p></div></div><div class="dgin">';
   if(R)return h+'<p class="dgn">'+(R.n>=3?Tx("Du stehst vor dem Boss."):Tx("Du bist bei Gegner {0} von 3.",R.n+1))+'</p><button type="button" class="dggo" data-act="cb-start">'+Tx("Weiterkämpfen")+'</button></div></section>'+dgTiles();
   h+='<div class="dgrs" role="group" aria-label="'+Tx("Dungeon-Rang")+'">'+rk+'</div><div class="dgds" role="group" aria-label="'+Tx("Schwierigkeit")+'">'+dfs+'</div>'
-   +'<div class="dgp" role="group" aria-label="'+Tx("Das kannst du gewinnen")+'">'+p('star',fmtN(Math.round(rw[0]*DG_XP*CB_DF[df].rw))+' XP')+p('coin',fmtN(Math.round((60+40*ri)*CB_DF[df].rw))+' '+Tx("Gold"))+p('cards',Tx("1 Karte"))+'</div>';
+   +'<div class="dgp" role="group" aria-label="'+Tx("Das kannst du gewinnen")+'">'+p('star',fmtN(Math.round(rw[0]*DG_XP*CB_DF[df].rw))+' XP')+p('coin',fmtN(3*dgG(ri,df)+dgG(ri,df,'boss'))+' '+Tx("Gold"))+p('cards',Tx("1 Karte"))+'</div>';
   if(k<1)h+='<p class="dgn">'+Tx("Du hast keinen Schlüssel. Du bekommst welche für erledigte Quests.")+'</p><button type="button" class="dggo" data-act="tab" data-id="quests">'+Tx("Zu den Quests")+'</button>';
   else h+='<button type="button" class="dggo" data-act="cb-start" aria-label="'+Tx("Dungeon betreten · 1 Schlüssel")+'">'+Tx("Dungeon betreten")+'<span class="dgc">'+icn('key')+'1</span></button>';
   return h+'</div></section>'+dgTiles();
@@ -9060,7 +9062,7 @@ function gearNoteCheck(){
 
 /* ---------- Herausforderungen an Freunde ---------- */
 let chal=[],chalLoaded=false,chalErr='',chalSeen=null,chBusy=false;
-const CH_DAY=864e5,CH_WIN=3*CH_DAY,CH_REW=25,CH_DRAW=10,CH_STAKES=[0,10,25,50];
+const CH_DAY=864e5,CH_WIN=3*CH_DAY,CH_REW=15,CH_DRAW=5,CH_STAKES=[0,10,25,50];
 const chDone=()=>{if(!S.chDone||typeof S.chDone!=='object')S.chDone={};return S.chDone};
 function chParse(k,v){
   const r=recOf(k);if(!r)return null;
@@ -9915,7 +9917,7 @@ function autoProfile(){
 }
 /* ---------- v184: Rahmen ums Profilbild. Gezeichnet als SVG, Bild-Radius 40, Flaeche 120x120 ---------- */
 const FR_DAYS={d7:7,d30:30,d100:100,d365:365};
-const FR_GOLD={kirsch:600,eis:600,feuer:900,neon:900,stern:1500,drache:3000};
+const FR_GOLD={kirsch:800,eis:800,feuer:1200,neon:1200,stern:2000,drache:5000};
 const FR_ALL=['rE','rD','rC','rB','rA','rS','d7','d30','d100','d365','kirsch','eis','feuer','neon','stern','drache','ev','evg'];
 const frMemo={};
 function frSvg(id){
