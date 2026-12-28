@@ -2849,21 +2849,26 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .rc-in{margin:0 0 4px;font-size:14.5px}.rc-h{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font:600 15px var(--f-b);color:var(--dim)}.rc-h .mp-i{width:19px;height:19px}.rcv .mp-i{width:18px;height:18px;opacity:.7}
 .cm-p{display:grid;gap:14px;text-align:left}.cm-p p{margin:0 0 4px;text-align:center}.cm-p p b{font-size:18px}.cm-p>div{display:flex;align-items:center;gap:14px;font-size:15.5px;line-height:1.35}.cm-p>div .mp-i{width:44px;height:44px;padding:11px;box-sizing:border-box;flex:none;border-radius:50%;background:var(--panel2);color:var(--sky)}.cm-s{display:flex;align-items:center;justify-content:center;gap:7px;margin:18px 0 6px;font-size:13.5px}.cm-s .mp-i{width:16px;height:16px}
 #cam .cmh small{display:block;font-size:17px;color:#ffffffd0}#cam .cmh b.hit{animation:cmn .3s ease-out}@keyframes cmn{40%{transform:scale(1.18)}}
-.cmo{position:absolute;z-index:1;right:4px;bottom:calc(100px + env(safe-area-inset-bottom));width:36%;max-width:190px;text-align:center;pointer-events:none}.cmo img{display:block;width:100%;height:30vh;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 12px #000a)}.cmo .avatar{margin:0 auto 8px}.cmo b{font-size:14px;color:#fff;text-shadow:0 1px 6px #000}.cmo.hit{animation:dlhit .35s ease-out}
 #dl{position:fixed;inset:0;z-index:48;overflow:auto;background:var(--bg);display:flex;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
 .dl-in{width:100%;max-width:460px}.dl-in .mp-go{width:100%;margin-top:18px}
-.dl-s{position:relative;height:min(52vh,430px);border-radius:24px;overflow:hidden;background:linear-gradient(#0b0c16b0,#0b0c1622 42%,#0b0c1666),url(img/dungeon-himmel.webp) 50% 76%/cover}
-.dl-hd{position:absolute;z-index:3;left:16px;right:16px;top:14px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.dl-h{min-width:0;color:#fff}.dl-h.h2{text-align:right}.dl-h b{display:block;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dl-h .bar{display:flex;height:9px;margin:7px 0 4px;background:#0b0c1699}.dl-h .bar i{background:#6fe6b3;transition:width .15s linear}.dl-h.h2 .bar i{background:#ff7d93;margin-left:auto}.dl-h strong{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px #0009}
-.dl-f{position:absolute;bottom:14px;width:47%;height:62%;display:flex;align-items:flex-end;justify-content:center}.dl-f.f1{left:2%}.dl-f.f2{right:2%}.dl-f img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 14px #000a)}.dl-f.f2 img{scale:-1 1}.dl-f .avatar{width:112px;height:112px;margin-bottom:14%}
-.dl-f.atk1{animation:dlatk1 .3s ease-out}.dl-f.atk2{animation:dlatk2 .3s ease-out}.dl-f.hit{animation:dlhit .32s ease-out}.dl-f.ko{opacity:.35;filter:grayscale(1);translate:0 10px;transition:.5s}
-@keyframes dlatk1{40%{transform:translateX(34px)}}
-@keyframes dlatk2{40%{transform:translateX(-34px)}}
-@keyframes dlhit{30%{transform:translateX(-7px);filter:brightness(1.8)}60%{transform:translateX(6px)}100%{transform:none}}
 .dl-r{margin-top:14px;padding:22px 18px 14px;border-radius:24px;background:var(--panel);text-align:center}.dl-r strong{display:block;font-size:40px;line-height:1.05;letter-spacing:-.02em}.dl-r.w strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.dl-r p{margin:8px 0 0;font-size:16.5px}.dl-r .dim{font-size:14px}.dl-r .btn.ghost{display:inline-flex;align-items:center;gap:8px;margin-top:6px}.dl-r .btn .mp-i{width:18px;height:18px}
 .dl-r strong{line-height:1.25!important}.chm p.dim{margin:16px 0 4px!important}
 @media (max-width:350px){.du-r{gap:9px}.du-r .avatar{width:34px;height:34px}.chc.du .btn.sm{padding:0 12px}#chal-zone .chc.du{padding:12px}}
-/* v182: Figur fuers Duell waehlen */
-.du-ph{margin:18px 0 9px;font:600 16px var(--f-b);text-align:left}.du-p{display:flex;gap:8px;overflow-x:auto;margin:0 -4px;padding:2px 4px;scrollbar-width:none}.du-p::-webkit-scrollbar{display:none}.du-p button{flex:0 0 84px;height:112px;display:flex;flex-direction:column;align-items:center;padding:8px 4px 7px;border:0;border-radius:16px;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 2px transparent}.du-p [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sakura)}.du-p img{flex:1;min-height:0;width:100%;object-fit:contain}.du-p span{max-width:100%;margin-top:5px;font:500 13px/1.2 var(--f-b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v183: Karten-Duell und Sieger-Saeulen */
+#cam .cmh em{display:block;margin-bottom:4px;font:600 15px var(--f-b);color:#ffffffc4}
+.du-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:min(50vh,400px);margin-top:10px;padding:20px 24px 16px;border-radius:24px;background:var(--panel)}
+.du-c{position:relative;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column}.du-t{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.du-c strong{font:800 44px/1 var(--f-b);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:10px}.du-t>i{display:block;width:100%;height:calc((100% - 92px)*var(--h,0)/100);flex:none;border-radius:18px;background:var(--panel2)}.c1 .du-t>i{background:var(--grad)}.c2 .du-t>i{background:#565a78}
+.du-n{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;height:40px;flex:none;margin-top:12px}.du-n b{min-width:0;font:600 16px var(--f-b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.du-c .avatar{width:34px;height:34px;flex:none}
+.du-k{height:34px;flex:none;color:#ffcf6b;opacity:0}.du-k svg{width:36px;height:36px}.du-c.top .du-k{opacity:1;animation:duk .5s cubic-bezier(.2,1.4,.4,1)}.du-c.top .du-t>i{background:var(--grad)}.du-c.top strong{color:#fff}.du-c.ko .du-t>i{background:#3a3d54}.du-c.ko strong{color:var(--dim)}
+@keyframes duk{from{opacity:0;transform:translateY(-26px) rotate(-14deg) scale(1.5)}}
+.du-w{display:grid;gap:10px;margin:6px 0 8px;text-align:left}.du-w button{display:flex;align-items:center;gap:14px;min-height:92px;padding:14px 16px;border:0;border-radius:20px;background:var(--panel2);color:var(--fg);text-align:left}.du-w .mp-i{width:48px;height:48px;padding:12px;box-sizing:border-box;flex:none;border-radius:50%;background:var(--grad);color:#14151f}.du-w .mp-i:last-child{width:20px;height:20px;padding:0;background:none;color:var(--dim)}.du-w span{flex:1;min-width:0}.du-w b{display:block;font:600 18px var(--f-b)}.du-w small{display:block;margin-top:3px;font-size:14.5px;line-height:1.35;color:var(--dim)}
+.vsc{position:absolute;z-index:6;left:50%;top:46%;width:112px;translate:-50% -50%;pointer-events:none;animation:vsc 1s ease-out both}.vsc .cbc{position:relative;width:100%;margin:0;transform:none}
+@keyframes vsc{0%{opacity:0;transform:translateX(70px) scale(.6)}18%{opacity:1;transform:scale(1.12)}75%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(.9)}}
+.cbsums.en .cbsm.p0{left:auto;right:31%}.cbsums.en .cbsm.p1{left:auto;right:13%}.cbsums.en .cbsmf img{scale:-1 1}.cbsums.en .cbsm.act{animation:cbsb .5s ease-out}@keyframes cbsb{40%{transform:translateX(-34%) scale(1.08)}}
+.cbsums.en~.cbu.pl .cbfig{translate:none}.cbsums:not(.en)~.cbu.pl .cbfig{translate:-17% 0}.cbsums.en~.cbu.en .cbfig{translate:14% 0;transition:translate .4s}
+.vse h2{font-size:38px}.vse.w h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.vse .btn{width:100%;min-height:50px}
+@media (prefers-reduced-motion:reduce){.vsc,.du-c.top .du-k{animation:none}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3057,7 +3062,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v182-test';
+const APP_V='v183-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4155,7 +4160,7 @@ function cbDeckIds(){
 /* Der laufende Dungeon spielt immer mit dem gewaehlten Deck. Vor der ersten Karte sofort, sonst ab dem naechsten Kampf */
 const cbDeckSig=()=>cbDeckIds().join();
 function cbSync(){
-  const R=S.cb;if(!R||R.st!=='fight'||R.ds===cbDeckSig()||cbDeckIds().length<DECK_MIN)return;
+  const R=S.cb;if(!R||R.vs||R.st!=='fight'||R.ds===cbDeckSig()||cbDeckIds().length<DECK_MIN)return;
   const p=cbPlayer();
   if(R.turn===1&&!R.disc.length&&!R.exh.length&&!R.sum.length&&R.en===p.en&&R.hand.length===p.hand){cbDeal();cbSel=null;save()}
   else toast(Tx("Dein neues Deck gilt ab dem nächsten Kampf."));
@@ -4198,7 +4203,109 @@ function cbSumAct(i,done){
     setTimeout(()=>cbSumAct(i+1,done),320);
   },260);
 }
-function cbPlayer(){const st=S.stats||{};return {max:40+Math.round((st.vit||10)*2),en:3+((st.int||10)>=25?1:0)+((st.int||10)>=50?1:0),hand:5+((st.dis||10)>=30?1:0),str:Math.floor((st.str||10)/10),dodge:Math.min(.15,(st.agi||10)*.005)}}
+/* ---------- v183: Karten-Duell. Du gegen das Deck eines Freundes, die App spielt fuer ihn.
+   Laeuft auf derselben Buehne wie der Dungeon (S.cb.vs). Ein pausierter Dungeon wartet solange in S.cbK */
+const VS_REW=20,VS_HP=1.5;
+/* eigenes Deck, kurz verpackt fuer die Spielerkarte: [Karte, Rang, Figur, Art der Figur, Name] */
+function myDeck(){try{return cbDeck().slice(0,DECK_MAX).map(c=>{const sp=(String(c.src||'').match(/^img\/sp-(.+)\.webp$/)||[])[1]||'';return [c.k,c.r||0].concat(c.src||c.sk?[sp,c.sk||'',c.nm||'']:[])})}catch(e){return []}}
+function vsClean(a){
+  return (Array.isArray(a)?a:[]).slice(0,DECK_MAX).map(x=>{
+    if(!Array.isArray(x)||!Object.prototype.hasOwnProperty.call(CB_T,x[0]))return null;const o=[x[0],clampN(x[1],0,5,0)];
+    if(x[0]==='sum'&&!STK.includes(x[3]))return null;
+    return x.length>2?o.concat([typeof x[2]==='string'&&spOf(x[2])?x[2]:'',STK.includes(x[3])?x[3]:'',String(x[4]||'').slice(0,20)]):o}).filter(Boolean);
+}
+function vsDeck(o){
+  let L=o.dk||[];
+  if(L.length<DECK_MIN){L=['hit','hit','hit','hit','def','def','def','slash','power','rage'].map(k=>[k,0]);(o.tm||[]).forEach(x=>{L.push([x.t,x.r,x.sp,'',x.n]);if(x.r>=3)L.push(['sum',x.r,x.sp,x.t,x.n])})}
+  return L.map(x=>{const c=cbCard(x[0],x[1],x.length>2?(x[2]?'img/sp-'+x[2]+'.webp':'img/sh-'+(x[3]||CB_T[x[0]].img)+'.webp'):'',x[4]);if(x[3])c.sk=x[3];return c});
+}
+function vsStart(pid){
+  const p=peers.find(x=>x.id===pid);if(!p||CBX)return;
+  if(cbDeckIds().length<DECK_MIN){toast(Tx("Dein Deck braucht mindestens {0} Karten.",DECK_MIN));return}
+  vfxPre();const o=cleanCard(p),st=cbStats(o.stats),me=cbStats(S.stats),ri=Math.max(0,RANKS.indexOf(o.rank));
+  if(S.cb&&!S.cb.vs)S.cbK=S.cb;cbSel=null;cbAnim=0;vsSeen(pid);[st,me].forEach(x=>{x.max=Math.round(x.max*VS_HP)});
+  S.cb={vs:pid,n:0,ri,df:0,pl:ORT2[ri]?1:0,hp:me.max,deck:cbDeck(),g:0,xp:0,st:'fight',ext:[],sum:[],blk:0,str:0,pois:0,en:me.en,turn:1,log:'',
+    e:{name:o.name,img:'img/fig/v3-'+o.fg+'.webp',fb:'',fx:'',hp:st.max,max:st.max,blk:0,str:0,pois:0,boss:false,elite:false,turn:0,atk:0,int:null,sh:'',rec:null,rid:'',cut:1,z:'-1 1',ps:st,draw:cbShuffle(vsDeck(o)),disc:[],sum:[]}};
+  cbDeal();S.cb.e.int=vsPlan(S.cb.e);save();cbOpen();
+}
+/* Zug des Freundes im Voraus planen: Karten ziehen und die wirksamsten spielen, solange die Energie reicht */
+function vsPlan(e){
+  const R=S.cb,H=[],pull=n=>{for(let i=0;i<n;i++){if(!e.draw.length){if(!e.disc.length)return;e.draw=cbShuffle(e.disc);e.disc=[]}H.push(e.draw.pop())}};
+  pull(e.ps.hand);let en=e.ps.en,str=e.str+e.ps.str,d=0,b=0,heal=e.max-e.hp;const P=[];
+  const val=c=>{const T=CB_T[c.k],hit=(cbVal(c,'d')?cbVal(c,'d')+str:0)*(T.x||1);
+    if(d+hit>=R.hp&&hit)return 90;
+    return (hit+cbVal(c,'b')*(e.hp<e.max*.5?1.1:.8)+cbVal(c,'p')*1.7+Math.min(heal,cbVal(c,'h')+(T.hpp?e.max*T.hpp/100:0))*.9+(T.st?(e.hp>e.max*.4?14:3):0)+(T.dr?3:0)+(T.dg?6:0)+(T.stn?9:0)+(T.t==='sum'?(e.hp>e.max*.35?34:14):0))/T.c};
+  for(let g=0;g<12;g++){
+    const L=H.filter(c=>CB_T[c.k].c<=en&&val(c)>0).sort((x,y)=>val(y)-val(x)),c=L[L.length>1&&Math.random()<.3&&val(L[0])<90?1:0];if(!c)break;
+    const T=CB_T[c.k];H.splice(H.indexOf(c),1);en-=T.c;c.es=str;P.push(c);
+    d+=(cbVal(c,'d')?cbVal(c,'d')+str:0)*(T.x||1);b+=cbVal(c,'b');heal-=cbVal(c,'h');if(T.st)str+=T.st;if(T.dr)pull(T.dr);
+  }
+  e.disc=e.disc.concat(H);
+  return {t:'vs',d,b,cards:P};
+}
+/* gespielte Karte des Freundes gross zeigen */
+function vsShow(c){const st=document.getElementById('cb-stage');if(!st)return;const f=document.createElement('div');f.className='vsc';f.innerHTML=cbCardHtml(c,'tabindex="-1" aria-hidden="true"');f._t0=performance.now();CBF.push(f);st.appendChild(f);setTimeout(()=>{f.remove();const i=CBF.indexOf(f);if(i>=0)CBF.splice(i,1)},1000)}
+/* ein Treffer auf dich oder deinen Gefaehrten */
+function vsHit(v){
+  const R=S.cb,tg=R.sum&&R.sum.length&&Math.random()<.3?R.sum[Math.floor(Math.random()*R.sum.length)]:null;
+  if(tg){tg.hp=Math.max(0,tg.hp-v);if(tg.hp<=0)R.sum=R.sum.filter(m=>m!==tg);cbRender();cbFx('dmg','-'+v,'sm');cbVfx('hit',tg.id,{s:.9});return}
+  if(R.dodge||Math.random()<cbPlayer().dodge){R.dodge=0;figAct('dodge');cbFx('dmg',Tx("Ausgewichen"),'pl');return}
+  let d=v,ab=Math.min(R.blk,d);R.blk-=ab;d-=ab;R.hp=Math.max(0,R.hp-d);cbRender();cbAnimOn('#cb-pl','hurt');figAct(R.hp>0?'hurt':'die');cbFx('dmg',d>0?'-'+d:Tx("Geblockt"),'pl');cbVfx(d>0?'hit':'def','pl');vib(18);sfx('hit');
+}
+function vsTurn(i){
+  const R=S.cb,e=R&&R.e;if(!R||!R.vs)return;
+  if(R.hp<=0){cbAfter();return}
+  const c=e.int.cards[i],go=(f,ms)=>setTimeout(()=>{if(S.cb===R)f()},ms);
+  if(!c){vsAllies(0);return}
+  const T=CB_T[c.k];vsShow(c);
+  go(()=>{
+    const d=cbVal(c,'d'),b=cbVal(c,'b'),p=cbVal(c,'p'),h=Math.min(e.max-e.hp,cbVal(c,'h')+(T.hpp?Math.round(e.max*T.hpp/100):0));
+    if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);if(e.sum.length>=2)e.sum.shift();e.sum.push({id:c.id,k:c.sk,r:c.r,src:c.src,v:st.v,hp:st.hp,max:st.hp,nw:1});cbRender()}
+    if(d){cbAnimOn('#cb-en','elunge');for(let k=0;k<(T.x||1);k++)go(()=>{if(R.hp>0)vsHit(d+c.es)},k*230)}
+    if(b){e.blk+=b;cbRender();cbFx('shield','+'+b,'en');cbVfx('def','en')}
+    if(p){R.pois+=p;cbRender();cbFx('poison','+'+p,'pl');cbVfx('poi','pl')}
+    if(h>0){e.hp+=h;cbRender();cbFx('heal','+'+h,'en');cbVfx('heal','en')}
+    if(T.st){e.str+=T.st;cbRender();cbFx('buff','+'+T.st,'en');cbVfx('str','en')}
+    if(T.dg)e.dodge=1;if(T.stn)R.stun=1;
+    if(!T.ex)e.disc.push(c);
+    go(()=>vsTurn(i+1),(T.x||1)*230+420);
+  },420);
+}
+/* Gefaehrten des Freundes helfen nach seinem Zug */
+function vsAllies(i){
+  const R=S.cb,e=R.e,m=e.sum[i],go=(f,ms)=>setTimeout(()=>{if(S.cb===R)f()},ms);
+  if(!m||R.hp<=0){e.int=null;cbAfter();return}
+  cbAnimOn('#cb-s-'+m.id,'act',520);
+  go(()=>{
+    if(m.k==='kraft'||m.k==='beweglichkeit')vsHit(m.v*(m.k==='beweglichkeit'?2:1));
+    else if(m.k==='disziplin'){e.blk+=m.v;cbRender();cbFx('shield','+'+m.v,'en')}
+    else if(m.k==='geist'){R.pois+=m.v;cbRender();cbFx('poison','+'+m.v,'pl')}
+    else{e.hp=Math.min(e.max,e.hp+m.v);cbRender();cbFx('heal','+'+m.v,'en')}
+    go(()=>vsAllies(i+1),380);
+  },240);
+}
+/* Ende: erster Sieg pro Tag und Freund bringt Gold. Der Freund erfaehrt es beim naechsten Oeffnen */
+function vsDone(win){
+  const R=S.cb,d=dayKey();if(!S.vsD||S.vsD.d!==d)S.vsD={d,w:[]};
+  if(win&&!S.vsD.w.includes(R.vs)&&S.vsD.w.length<3){S.vsD.w.push(R.vs);R.g=VS_REW;S.gold+=VS_REW}
+  R.st=win?'vswon':'vslost';save();cbRender();cbVfx(win?'win':'die','pl');sfx(win?'win':'lose');
+  if(online&&sb)(async()=>{try{await sb.from('duels').upsert({id:myId+'_'+R.vs+'_'+d,from_id:myId,to_id:R.vs,data:{kd:1,fromName:S.name,fromWin:!!win,t:Date.now()},updated_at:new Date().toISOString()})}catch(e){}})();
+}
+function vsQuit(){if(S.cb&&S.cb.vs){S.cb=S.cbK||null;delete S.cbK}cbSel=null;cbAnim=0;CBF=[];save();cbClose()}
+function vsAgain(){const id=S.cb&&S.cb.vs;vsQuit();if(id)vsStart(id)}
+/* wer gegen mein Deck gespielt hat */
+let vsIn=[];
+function vsSeen(id){S.vsS=S.vsS&&typeof S.vsS==='object'?S.vsS:{};S.vsS[id]=Date.now()}
+function vsNews(){return vsIn.filter(x=>Date.now()-x.t<7*864e5&&x.t>((S.vsS||{})[x.id]||0)&&peers.some(p=>p.id===x.id&&isFriend(p)))}
+async function vsLoad(){try{const d=await sb.from('duels').select('data,from_id').eq('to_id',myId).limit(50);if(!d.error)vsIn=(d.data||[]).filter(x=>x.data&&x.data.kd&&!isBlocked(x.from_id)).map(x=>({id:x.from_id,w:!!x.data.fromWin,t:Math.min(Date.now(),Number(x.data.t)||0)})).sort((a,b)=>b.t-a.t)}catch(e){}}
+/* Welches Duell? */
+function duPickModal(id){
+  const p=peers.find(x=>x.id===id);if(!p)return;const o=cleanCard(p),t=(a,ic,n,s)=>'<button type="button" data-act="'+a+'" data-id="'+esc(id)+'">'+icn(ic)+'<span><b>'+n+'</b><small>'+s+'</small></span>'+icn('chev')+'</button>';
+  modal({title:Tx("Duell gegen {0}",o.name),nobtn:true,body:'<div class="du-w">'+t('vs-go','card',Tx("Karten-Duell"),Tx("Dein Deck gegen das Deck von {0}. Du kannst sofort spielen.",esc(o.name)))+t('ch-new','dumb',Tx("Sport-Duell"),Tx("Wer schafft mehr? Die Kamera zählt. Ihr habt 3 Tage."))+'</div><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button>'});
+}
+/* im Duell haben beide mehr Leben, sonst ist es nach drei Runden vorbei */
+function cbPlayer(){const p=cbStats(S.stats);if(S.cb&&S.cb.vs)p.max=Math.round(p.max*VS_HP);return p}
+function cbStats(st){st=st||{};return {max:40+Math.round((st.vit||10)*2),en:3+((st.int||10)>=25?1:0)+((st.int||10)>=50?1:0),hand:5+((st.dis||10)>=30?1:0),str:Math.floor((st.str||10)/10),dodge:Math.min(.15,(st.agi||10)*.005)}}
 function cbCard(k,r,src,nm){const c={id:uid(),k,r:r||0};if(src)c.src=src;if(nm)c.nm=nm;return c}
 function cbShSrc(sh){const sp=sh.sp?spOf(sh.sp):null;return sp?'img/sp-'+sp.id+'.webp':'img/sh-'+sh.t+'.webp'}
 function cbRoll(lvl){const W=[[62,28,9,1,0],[40,35,20,5,0],[15,30,35,15,5],[5,20,35,25,15]][lvl||0],x=Math.random()*100;let a=0;for(let i=0;i<W.length;i++){a+=W[i];if(x<a)return i}return 0}
@@ -4308,7 +4415,10 @@ function cbHitEnemy(dmg){
   setTimeout(()=>{if(S.cb&&S.cb.e.hp>0&&S.cb.st==='fight')cbVfx('atk','en')},150);
   setTimeout(()=>{
     const R=S.cb;if(!R||!R.e||R.e.hp<=0||R.st!=='fight')return;
-    const e=R.e;let d=dmg,ab=Math.min(e.blk,d);e.blk-=ab;d-=ab;e.hp=Math.max(0,e.hp-d);
+    const e=R.e,al=R.vs&&e.sum.length&&Math.random()<.3?e.sum[Math.floor(Math.random()*e.sum.length)]:null;
+    if(al){al.hp=Math.max(0,al.hp-dmg);if(al.hp<=0)e.sum=e.sum.filter(m=>m!==al);cbRender();cbFx('dmg','-'+dmg,'en');cbVfx('hit',al.id,{s:.9});vib(12);sfx('hit');save();return}
+    if(R.vs&&(e.dodge||Math.random()<e.ps.dodge)){e.dodge=0;cbRender();cbFx('dmg',Tx("Ausgewichen"),'en');return}
+    let d=dmg,ab=Math.min(e.blk,d);e.blk-=ab;d-=ab;e.hp=Math.max(0,e.hp-d);
     cbRender();cbAnimOn('#cb-en','hurt');cbFx('dmg',d>0?'-'+d:Tx("Geblockt"),'en');if(d>0)cbVfx('hit','en');else cbVfx('def','en',{s:.8});vib(12);sfx('hit');save();
   },320);
 }
@@ -4333,7 +4443,7 @@ function cbPlay(id,tries){
   if(T.dg){R.dodge=1;cbFx('buff',Tx("Ausweichen bereit"),'pl')}
   if(T.hpp){const mx=cbPlayer().max,hh=Math.round(mx*T.hpp/100);R.hp=Math.min(mx,R.hp+hh);cbFx('heal','+'+hh,'pl');cbVfx('heal','pl');fx=true}
   if(T.stn){R.e.stun=1;setTimeout(()=>{cbFx('buff',Tx("Betäubt"),'en');cbVfx('cast','en',{s:.7,y:.6})},300)}
-  if(T.gs){const g=cbVal(c,'gs')+Math.floor(Math.random()*7);R.g+=g;setTimeout(()=>cbFx('buff','+'+g+' G','pl'),260)}
+  if(T.gs&&!R.vs){const g=cbVal(c,'gs')+Math.floor(Math.random()*7);R.g+=g;setTimeout(()=>cbFx('buff','+'+g+' G','pl'),260)}
   if(!fx&&!T.stn)cbVfx('cast','pl',{s:.72,y:.62});
   (T.ex?R.exh:R.disc).push(c);
   save();cbRender();
@@ -4342,6 +4452,7 @@ function cbPlay(id,tries){
 function cbCheck(){
   const R=S.cb;if(!R||R.st!=='fight')return;
   if(R.tut){tutNext();return}
+  if(R.vs&&R.e.hp<=0){R.st='dying';cbRender();cbAnimOn('#cb-en','die',700);setTimeout(()=>{if(S.cb===R){figAct('win');vsDone(true)}},650);return}
   if(R.e.hp<=0){
     const ri=R.ri!=null?R.ri:rankIdx(S.level),DF=CB_DF[R.df||0],g=Math.round((R.e.boss?60+40*ri:R.e.elite?30+20*ri:18+12*ri)*DF.rw);R.g+=g;
     const ar=cbArMk(R.e,ri);
@@ -4391,7 +4502,8 @@ function cbEnd(){
   cbSumAct(0,()=>setTimeout(()=>{
     if(e.pois>0){e.hp=Math.max(0,e.hp-e.pois);cbFx('poison','-'+e.pois,'en');cbVfx('poi','en',{s:.75});e.pois--;if(e.hp<=0){cbAnim=0;cbCheck();return}}
     e.blk=0;
-    if(e.stun){e.stun=0;cbFx('buff',Tx("Betäubt"),'en');setTimeout(cbAfter,350);return}
+    if(e.stun){e.stun=0;cbFx('buff',Tx("Betäubt"),'en');if(R.vs)e.disc=e.disc.concat(e.int.cards);setTimeout(cbAfter,350);return}
+    if(R.vs){vsTurn(0);return}
     const it=e.int;
     if(it.t==='atk'||it.t==='big'){
       cbAnimOn('#cb-en','elunge');
@@ -4408,6 +4520,11 @@ function cbEnd(){
 function cbAfter(){
   const R=S.cb;cbAnim=0;
   if(R.tut){R.hp=Math.max(1,R.hp);R.blk=0;R.en=cbPlayer().en;R.turn++;R.step=3;R.hand=[cbCard(TUT_CARD[0],TUT_CARD[1])];cbRender();return}
+  if(R.vs){
+    if(R.hp>0&&R.pois>0){R.hp=Math.max(0,R.hp-R.pois);cbFx('poison','-'+R.pois,'pl');R.pois--}
+    if(R.hp<=0){R.st='dying';cbRender();figAct('die');setTimeout(()=>{if(S.cb===R)vsDone(false)},700);return}
+    R.e.int=vsPlan(R.e);R.blk=0;R.en=R.stun?1:cbPlayer().en;if(R.stun){R.stun=0;cbFx('buff',Tx("Betäubt"),'pl')}R.turn++;cbDrawN(cbPlayer().hand);save();cbRender();return;
+  }
   if(R.hp<=0){R.st='lost';const keep=Math.round(R.g/2);S.gold+=keep;R.g=keep;save();cbRender();return}
   R.e.int=cbIntent(R.e);R.blk=0;R.en=cbPlayer().en;R.turn++;cbDrawN(cbPlayer().hand);save();cbRender();
 }
@@ -4492,7 +4609,7 @@ const SVG_GIFT='<svg class="mp-i kgift" viewBox="0 0 24 24" aria-hidden="true"><
 function cbWords(c){
   const T=CB_T[c.k],p=[],d=cbVal(c,'d'),b=cbVal(c,'b'),g=cbVal(c,'p'),h=cbVal(c,'h');
   if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);p.push(Tx("Kämpft an deiner Seite mit {0} Leben",'<b>'+st.hp+'</b>'),Tx("Jede Runde:")+' '+cbSumTx(c.sk,st.v))}
-  if(d)p.push(Tx("{0} Schaden",'<b>'+(d+(S.cb?(S.cb.str||0)+cbPlayer().str:0))+'</b>')+(T.x?' ×'+T.x:''));
+  if(d)p.push(Tx("{0} Schaden",'<b>'+(d+(c.es!=null?c.es:S.cb?(S.cb.str||0)+cbPlayer().str:0))+'</b>')+(T.x?' ×'+T.x:''));
   if(b)p.push(Tx("{0} Schutz",'<b>'+b+'</b>'));if(g)p.push(Tx("{0} Gift: schadet jede Runde, jedes Mal 1 weniger",'<b>'+g+'</b>'));if(h)p.push(Tx("+{0} Leben",'<b>'+h+'</b>'));if(T.st)p.push(Tx("+{0} Schaden für alle Angriffe",'<b>'+T.st+'</b>'));
   if(T.dr)p.push(Tx("Ziehe {0} Karte",T.dr));if(T.dg)p.push(Tx("Weicht dem nächsten Angriff aus"));if(T.hpp)p.push(Tx("Heilt {0} % Leben",'<b>'+T.hpp+'</b>'));if(T.stn)p.push(Tx("Gegner setzt aus"));if(T.gs)p.push(Tx("Klaut {0} Gold",'<b>'+cbVal(c,'gs')+'+</b>'));if(T.ex)p.push(Tx("Einmal pro Kampf"));
   return p.join(' · ');
@@ -4505,7 +4622,7 @@ function cbCardHtml(c,act,dis,k,n){
   const F=[],e=(i,v,x)=>F.push('<span>'+(i==='gift'?SVG_GIFT:icn(i))+(v===''?'':'<b>'+v+'</b>')+(x?'<em>'+x+'</em>':'')+'</span>');
   const d=cbVal(c,'d'),b=cbVal(c,'b'),p=cbVal(c,'p'),h=cbVal(c,'h');
   if(T.t==='sum'){const st=cbSumSt(c.sk,c.r);e('heart',st.hp);c.sk==='disziplin'?e('shield',st.v):c.sk==='geist'?e('gift',st.v):c.sk==='ausdauer'?e('heart','+'+st.v):e('sword',st.v,c.sk==='beweglichkeit'?'×2':'')}
-  if(d)e('sword',d+(S.cb?(S.cb.str||0)+cbPlayer().str:0),T.x?'×'+T.x:'');
+  if(d)e('sword',d+(c.es!=null?c.es:S.cb?(S.cb.str||0)+cbPlayer().str:0),T.x?'×'+T.x:'');
   if(b)e('shield',b);if(p)e('gift',p);if(h)e('heart','+'+h);if(T.hpp)e('heart',T.hpp,'%');if(T.st)e('up','+'+T.st);if(T.gs)e('coin','+'+cbVal(c,'gs'));if(T.dr)e('card','+'+T.dr);if(T.dg)e('dodge','');if(T.stn)e('stun','');
   const zo=cut&&SPZ[c.src.replace(/^img\/sp-|\.webp$/g,'')];
   const nl=nm.replace(/[\u1100-\uffdc]/g,'mm').length,len=F.join('').replace(/<svg.*?<\/svg>|<[^>]*>/g,'').length;
@@ -4514,6 +4631,7 @@ function cbCardHtml(c,act,dis,k,n){
 }
 function cbIntHtml(it,e){
   if(!it)return '';
+  if(it.t==='vs')return '<span class="cbint '+(it.d?'atk':'def')+'"><small>'+(it.d?Tx("Greift an"):it.b?Tx("Schützt sich"):Tx("Bereitet sich vor"))+'</small>'+(it.d?'⚔ '+it.d:'')+(it.b?(it.d?'  ':'')+'🛡 '+it.b:'')+'</span>';
   if(it.t==='atk'){const m=it.tg&&S.cb&&S.cb.sum?S.cb.sum.find(x=>x.id===it.tg):null;return '<span class="cbint atk"><small>'+(m?Tx("Greift {0} an",esc(m.nm||'')):Tx("Greift an"))+'</small>⚔ '+(it.v+e.str)+'</span>'}
   if(it.t==='big')return '<span class="cbint big"><small>'+Tx("Starker Angriff")+'</small>☠ '+(it.v+e.str)+'</span>';
   if(it.t==='def')return '<span class="cbint def"><small>'+Tx("Schützt sich")+'</small>🛡 '+it.v+'</span>';
@@ -4530,6 +4648,9 @@ function cbRender(){
   let mid='';
   if(R.st==='tutwon'){
     mid='<div class="cbov tutwin"><h2>'+Tx("Gewonnen!")+'</h2>'+(R.won?'<p>'+Tx("Diese Karte gehört jetzt dir.")+'</p><div class="cbhand pick">'+cbCardHtml(R.won,'tabindex="-1" aria-hidden="true"').replace('class="cbc ','class="cbc rv ')+'</div>':'')+'<p class="dim">'+(isUnl('fight')?Tx("Jede Quest macht dich auch im Kampf stärker."):Tx("Jede Quest macht dich auch im Kampf stärker. Ab Level 2 wartet der Dungeon."))+'</p><button class="btn ok" data-act="tut-end">'+Tx("Weiter")+'</button></div>';
+  }else if(R.st==='vswon'||R.st==='vslost'){
+    const w=R.st==='vswon';
+    mid='<div class="cbov vse '+(w?'w':'')+'"><h2>'+(w?Tx("Sieg"):Tx("Niederlage"))+'</h2><p>'+(w?R.g?Tx("+{0} Gold",R.g):Tx("Gold gibt es morgen wieder."):Tx("Ändere dein Deck oder versuch es nochmal."))+'</p><button class="btn ok" data-act="vs-x">'+Tx("Fertig")+'</button><button class="btn ghost" data-act="vs-re">'+(w?Tx("Nochmal spielen"):Tx("Revanche"))+'</button></div>';
   }else if(R.st==='arise'){mid=cbArHtml(R);
   }else if(R.st==='bosscard'){
     mid='<div class="cbov"><h2>'+Tx("Boss besiegt!")+'</h2><p>'+Tx("Wähle eine Karte. Sie bleibt für immer in deiner Sammlung.")+'</p><div class="cbhand pick">'+R.offer.map((c,i)=>'<div class="pkw">'+cbCardHtml(c,'data-act="cb-bpick" data-id="'+i+'"').replace('class="cbc ','data-d="'+i+'" class="cbc rv'+(c.r>=2?' rare':'')+' ')+'<p>'+cbWords(c)+'</p></div>').join('')+'</div></div>';
@@ -4541,13 +4662,15 @@ function cbRender(){
   }
   const steps=[0,1,2,3].map(i=>'<i class="'+(i<R.n?'d':i===R.n?'c':'')+(i===3?' b':'')+'"></i>').join('');
   const tw=R.tut&&R.st==='fight'?chWho():'';
-  el.innerHTML=(R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
+  const top=R.vs?'<div class="cbtop"><button class="btn ghost sm" data-act="vs-x">'+Tx("Beenden")+'</button><div class="cbwh"><b>'+Tx("Karten-Duell")+'</b></div><span class="cbgo"></span></div>':'';
+  el.innerHTML=(top?top:R.tut?'<div class="cbtop"><b class="tutt">'+Tx("Übungskampf")+'</b>'+(R.st==='fight'?'<button class="btn ghost sm" data-act="tut-end">'+Tx("Überspringen")+'</button>':'')+'</div>':'<div class="cbtop"><button class="btn ghost sm" data-act="cb-close">'+Tx("Pausieren")+'</button><div class="cbwh"><b>'+(R.n>=3?Tx("Boss"):Tx("Gegner {0} von 3",R.n+1))+'</b><div class="cbsteps" aria-hidden="true">'+steps+'</div></div><span class="cbgo">'+(R.g?icn('coin')+fmtN(R.g):'')+'</span></div>')+
    '<div class="cbstage" id="cb-stage" style="--bg:url(img/dungeon-'+(R.pl&&ORT2[ri]?ORT2[ri].bg+'.webp);background-position:0 0,50% '+(ORT2[ri].y||50)+'%':RK_BG[ri]+'.webp)')+'">'+((R.sum&&R.sum.length)?'<div class="cbsums n'+R.sum.length+'">'+R.sum.map((m,x)=>m.id===cbAwk?'':'<div class="cbsm p'+x+(m.nw?' in':'')+(e.int&&e.int.tg===m.id&&e.hp>0?' tg':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" style="translate:0 '+(SPB[String(m.src||'').replace(/^img\/sp-|\.webp$/g,'')]||0)+'%" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
-    '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
+    (e.sum&&e.sum.length?'<div class="cbsums en">'+e.sum.map((m,x)=>'<div class="cbsm p'+x+(m.nw?' in':'')+'" id="cb-s-'+m.id+'" style="--rc:'+SRAR[Math.min(5,m.r||0)].c+'"><div class="cbsmi"><div class="cbsmhp"><i style="width:'+(m.hp/m.max*100)+'%"></i><span>'+m.hp+'</span></div><span class="cbsmv">'+cbSumIc(m)+'</span></div><div class="cbsmf"><img alt="" src="'+esc(shcSrc(m.src))+'"></div></div>').join('')+'</div>':'')+
+    '<div class="cbu pl" id="cb-pl"><div class="cbfig hasfig">'+figHtml()+'</div>'+cbBar(R.hp,p.max,R.blk)+(R.pois?'<span class="cbtag pois">'+SVG_GIFT+R.pois+'</span>':'')+(R.str?'<span class="cbtag">▲'+R.str+'</span>':'')+'</div>'+
     '<div class="cbu en'+(e.boss?' boss':'')+(R.st==='arise'&&R.ar.n+(R.ar.m==='go')>0?' ari'+(R.ar.m==='go'?' go':R.ar.m==='no'?' no':''):e.hp<=0?' gone':'')+'" id="cb-en">'+(e.hp>0?cbIntHtml(e.int,e):'')+'<div class="cbfig"><img alt=""'+(e.cut?' class="cut" onload="cbTop()"':'')+' src="'+e.img+'"'+(e.cut?(e.z?' style="scale:'+e.z+'"':''):' style="filter:'+(e.fx||'none')+'"')+' onerror="this.onerror=null;'+(e.fb?'this.src=\''+e.fb+'\'':'this.remove()')+'"></div><div class="cbname">'+esc(e.name)+'</div>'+cbBar(e.hp,e.max,e.blk)+(e.pois?'<span class="cbtag pois">'+SVG_GIFT+e.pois+'</span>':'')+(e.str?'<span class="cbtag">▲'+e.str+'</span>':'')+'</div>'+
    '</div>'+
-   (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Energie")+'</small>'+((S.potions||0)>0&&!R.tut&&R.hp<p.max?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
-  if(R.sum)R.sum.forEach(m=>{m.nw=0});
+   (mid||('<div class="cbbot'+(R.tut?' tut s'+R.step:'')+'">'+(tw?'<div class="tutsay" role="status"><img alt="" src="'+coachImg(tw,'encourage',1)+'" onerror="this.remove()"><p>'+TUT_SAY[R.step]()+'</p></div>':'')+'<div class="cbinfo"><span class="cben" id="cb-en0"><b>'+R.en+'</b>/'+p.en+'</span><small>'+Tx("Energie")+'</small>'+((S.potions||0)>0&&!R.tut&&!R.vs&&R.hp<p.max?'<button class="btn ghost sm cbpot" data-act="cb-pot"'+(cbAnim||R.hp>=p.max?' disabled':'')+' aria-label="'+Tx("Trank trinken, heilt 40 %")+'">'+Tx("Trank")+' ×'+S.potions+'</button>':'')+'<button class="btn ok" data-act="cb-end"'+(cbAnim||(R.tut&&R.step!==2)?' disabled':'')+'>'+Tx("Zug beenden")+'</button></div><div class="cbhand fan" id="cb-hand" style="--n:'+R.hand.length+'">'+R.hand.map((c,k)=>cbCardHtml(c,'data-act="cb-sel" data-id="'+c.id+'"',CB_T[c.k].c>R.en,k,R.hand.length).replace('class="cbc ','class="cbc'+(cbSel===c.id?' selx':'')+' ')).join('')+'</div></div>'+cbPvHtml()));
+  if(R.sum)R.sum.forEach(m=>{m.nw=0});if(e.sum)e.sum.forEach(m=>{m.nw=0});
   figStart();cbTop();
   const stg=document.getElementById('cb-stage');if(stg)CBF.forEach(f=>{if(f._t0)f.style.animationDelay='-'+Math.round(performance.now()-f._t0)+'ms';stg.appendChild(f)});
 }
@@ -5555,7 +5678,7 @@ function camPrep(j){
   modal({title:j.opp?Tx("Duell gegen {0}",j.opp.name):Dx(r.n),act:'cam-run',btn:Tx("Kamera starten"),body:'<div class="cm-p"><p>'+(j.opp?'<b>'+esc(Dx(r.n))+'</b><br>':'')+esc(r.how)+'</p>'
     +li('phone',j.k==='pullup'?Tx("Stell das Handy vor dich, Kamera zu dir"):j.k==='squat'?Tx("Stell das Handy hin, dein ganzer Körper ist im Bild"):Tx("Stell das Handy seitlich hin, dein ganzer Körper ist im Bild"))
     +li(j.k==='plank'?'clock':'dumb',j.k==='plank'?Tx("Die Zeit läuft, solange du sauber hältst"):Tx("Jede saubere Wiederholung zählt automatisch"))
-    +li('up',j.k==='plank'?Tx("Setz ab, dann ist Schluss"):Tx("Hör auf, dann ist nach 8 Sekunden Schluss"))+'</div>'+(j.opp?duPick():'')+'<p class="dim cm-s">'+icn('lock')+Tx("Das Bild bleibt auf deinem Handy.")+'</p><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button>'});
+    +li('up',j.k==='plank'?Tx("Setz ab, dann ist Schluss"):Tx("Hör auf, dann ist nach 8 Sekunden Schluss"))+'</div>'+'<p class="dim cm-s">'+icn('lock')+Tx("Das Bild bleibt auf deinem Handy.")+'</p><button class="btn ghost" data-act="modal-ok">'+Tx("Abbrechen")+'</button>'});
 }
 function camRun(){const j=camJob;if(modalOpen)nextModal();if(j)camStart(j.k,v=>camDone(j,v),j.opp)}
 /* Ergebnis: Rekord und Aufgabe sind sofort gespeichert, ein Duell schickst du selbst ab */
@@ -5624,8 +5747,7 @@ async function camStart(id,onDone,opp){
   if(camS)return;
   if(!recOf(id)||!CAM_KINDS[id])return;
   const box=document.createElement('div');box.id='cam';
-  const fig=opp&&opp.tm&&opp.tm[0]&&opp.tm[0].sp;
-  box.innerHTML='<video playsinline muted autoplay></video><div class="cmh"><b id="cm-n">0</b><small>'+esc(id==='plank'?Tx("Sekunden"):Dx(recOf(id).n))+'</small><span id="cm-m"></span></div>'+(opp?'<div class="cmo" id="cm-o">'+(fig?'<img alt="" src="img/sp-'+esc(fig)+'.webp">':avatarHtml('big',opp.thumb,opp.rank,opp.name))+'<b>'+esc(opp.name)+'</b></div>':'')+'<div class="cmb"><button type="button" class="btn ghost" id="cm-x"></button><button type="button" class="btn ok" id="cm-f"></button></div>';
+  box.innerHTML='<video playsinline muted autoplay></video><div class="cmh">'+(opp?'<em>'+Tx("Duell gegen {0}",esc(opp.name))+'</em>':'')+'<b id="cm-n">0</b><small>'+esc(id==='plank'?Tx("Sekunden"):Dx(recOf(id).n))+'</small><span id="cm-m"></span></div>'+'<div class="cmb"><button type="button" class="btn ghost" id="cm-x"></button><button type="button" class="btn ok" id="cm-f"></button></div>';
   document.body.appendChild(box);
   const $=s=>box.querySelector(s);
   $('#cm-x').textContent=Tx("Abbrechen");$('#cm-f').textContent=Tx("Fertig");
@@ -5639,7 +5761,7 @@ async function camStart(id,onDone,opp){
   let was=0,at=0;
   camS.upd=(t,s)=>{
     const n=id==='plank'?Math.floor(core.sec):core.n;$('#cm-n').textContent=n;
-    if(n>was){was=n;at=t;if(id!=='plank'||n%5===0){sfx('hit');const o=$('#cm-o'),e=$('#cm-n');[o,e].forEach(x=>{if(x){x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit')}})}}
+    if(n>was){was=n;at=t;if(id!=='plank'||n%5===0){sfx('hit');const e=$('#cm-n');e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}}
     const lim=id==='plank'?4000:8000,left=Math.ceil((lim-(t-at))/1000);
     if(n>=(id==='plank'?3:1)&&t-at>=lim){fin();return}
     msg(n>=(id==='plank'?3:1)&&left<=(id==='plank'?3:5)?Tx("Schluss in {0}",Math.max(1,left)):s&&s.valid?'':s&&s.why==='pose'?Tx("Nimm die richtige Haltung ein"):Tx("Dein ganzer Körper muss im Bild sein"));
@@ -8165,7 +8287,7 @@ function viewProfile(p){
   const top=un.slice().sort((a,b)=>{const x=TIER_ORD.indexOf(a[1]),y=TIER_ORD.indexOf(b[1]);return (x<0?9:x)-(y<0?9:y)||ACH.indexOf(b)-ACH.indexOf(a)}).slice(0,3);
   let h=heHd(esc(c.name));
   h+='<section class="win he-hero"><div class="he-top">'+avatarHtml('big',c.thumb,c.rank,c.name,c.au)+'<div class="he-id"><h2>'+Tx("Level {0}",c.level)+'</h2><p>'+esc(c.sp?SPR[c.sp-1].n:TITLES[c.rank])+(c.ti&&c.ti!==TITLES[c.rank]?' · '+esc(c.ti):'')+'</p></div>'+emblem(rkLab(c.rank,c.sp),84)+'</div><div class="he-k"><div><b>'+pw+'</b><span>'+Tx("Kampfkraft")+'</span></div><div><b>'+c.cons+' %</b><span>'+Tx("Quests geschafft")+'</span></div><div><b>'+un.length+'</b><span>'+Tx("Erfolge")+'</span></div></div></section>'
-   +(isFriend(p)&&online?'<button class="btn ok mp-go fr-ic fr-du" data-act="ch-new" data-id="'+esc(p.id)+'">'+icn('sword')+Tx("Zum Duell fordern")+'</button>':'');;
+   +(isFriend(p)&&online?'<button class="btn ok mp-go fr-ic fr-du" data-act="du-new" data-id="'+esc(p.id)+'">'+icn('sword')+Tx("Zum Duell fordern")+'</button>':'');;
   const tr='<section class="win"><div class="he-h"><h2>'+Tx("Erfolge")+'</h2><span>'+Tx("{0} von {1}",un.length,ACH.length)+'</span></div>'+(top.length?'<div class="he-bd">'+un.slice(-4).reverse().map(a=>'<div>'+achBadge(a,64,true)+'<span>'+esc(a[2])+'</span></div>').join('')+'</div>':'<div class="empty">'+Tx("Noch keine Erfolge sichtbar.")+'</div>')+'</section>';
   h+='<section class="win"><div class="he-h"><h2>'+Tx("Du und {0}",esc(c.name))+'</h2><span>'+(he===me?Tx("Gleichstand"):he>me?Tx("{0} liegt vorn",esc(c.name)):Tx("Du liegst vorn"))+'</span></div>'+radarCmp(S.stats,c.stats,c.name)+'</section>';
   if(c.tm.length)h+='<section class="win"><div class="he-h"><h2>'+Tx("Gefährten")+'</h2></div><div class="he-tm">'+c.tm.map(x=>{const q=x.sp&&spOf(x.sp);return cbCardHtml({id:'p',k:x.t,r:x.r,src:q?'img/sp-'+q.id+'.webp':'img/sh-'+x.t+'.webp',nm:x.n},'tabindex="-1"')}).join('')+'</div></section>';
@@ -8775,40 +8897,38 @@ function expCollect(sid){
   return true;
 }
 
-/* ---------- v181: Sport-Duell. Gemessene Leistung entscheidet, die Buehne zeigt sie als Kampf eins gegen eins ---------- */
+/* ---------- v183: Sport-Duell. Zwei Saeulen wachsen gleich schnell, die hoehere bekommt die Krone ---------- */
 let du=null;
-const duFig=(c,n)=>{const x=(c.tm||[])[0],q=x&&x.sp&&spOf(x.sp);return '<div class="dl-f f'+n+'" id="duf'+n+'">'+(q?'<img alt="" src="img/sp-'+q.id+'.webp">':avatarHtml('big',c.thumb,c.rank,c.name))+'</div>'};
-const duHud=(c,n)=>'<div class="dl-h h'+n+'"><b>'+esc(c.name)+'</b><div class="bar"><i id="duh'+n+'" style="width:100%"></i></div><strong id="dun'+n+'">0</strong></div>';
+const duCol=(c,n)=>'<div class="du-c c'+n+'" id="duf'+n+'"><div class="du-t"><span class="du-k">'+CROWN+'</span><strong id="dun'+n+'">0</strong><i id="duh'+n+'"></i></div><div class="du-n">'+avatarHtml('sm',c.thumb,c.rank,c.name)+'<b>'+esc(c.name)+'</b></div></div>';
 function duShow(id){
   const c=chal.find(x=>x.id===id);if(!c||du)return;const i=chInfo(c),r=recOf(c.k);if(i.st!=='done'||!r)return;
   const o=chOpp(c,i),me=cleanCard(myCard()),e=document.createElement('div');
   e.id='dl';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',Tx("Duell"));
   du={id,c,i,r,o,el:e,peer:i.me==='from'?c.to_id:c.from_id};
-  e.innerHTML='<div class="dl-in"><div class="mp-h"><button type="button" class="mp-b" data-act="du-x" aria-label="'+Tx("Zurück")+'">'+icn('back')+'</button><h2>'+esc(Dx(r.n))+'</h2></div><div class="dl-s"><div class="dl-hd">'+duHud(me,1)+duHud(o,2)+'</div>'+duFig(me,1)+duFig(o,2)+'</div><div id="duend"></div></div>';
+  e.innerHTML='<div class="dl-in"><div class="mp-h"><button type="button" class="mp-b" data-act="du-x" aria-label="'+Tx("Zurück")+'">'+icn('back')+'</button><h2>'+esc(Dx(r.n))+'</h2></div><div class="du-g">'+duCol(me,1)+duCol(o,2)+'</div><div id="duend"></div></div>';
   document.body.appendChild(e);
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(i.forfeit||still){duEnd();return}
-  const a=i.myV,b=i.oV,W=r.low?1:Math.max(a,b),A=r.low?Math.min(a,b)/a:a,Bv=r.low?Math.min(a,b)/b:b,T=3400,$=x=>document.getElementById(x);
+  const a=i.myV,b=i.oV,H=duH(i,r),T=2600,$=x=>document.getElementById(x);
   let t0=0,hit=0;
   const step=t=>{
     if(!du||du.id!==id||du.end)return;if(!t0)t0=t;
-    const p=Math.min(1,(t-t0)/T),x=p*W,n1=Math.min(A,x),n2=Math.min(Bv,x);
-    if(!r.low){$('dun1').textContent=fmtRec(r,r.dec?Math.round(n1*10)/10:Math.floor(n1));$('dun2').textContent=fmtRec(r,r.dec?Math.round(n2*10)/10:Math.floor(n2))}
-    $('duh1').style.width=duHp(n2/W)+'%';$('duh2').style.width=duHp(n1/W)+'%';
-    const h=Math.floor(p*10);
-    if(h>hit){hit=h;const s=x<=A&&x<=Bv?(h%2?1:2):x<=A?1:2,f=$('duf'+s),g=$('duf'+(3-s));[f,g].forEach(z=>z.classList.remove('atk1','atk2','hit'));void f.offsetWidth;f.classList.add('atk'+s);g.classList.add('hit');sfx('hit');vib(12)}
-    if(p<1)requestAnimationFrame(step);else setTimeout(duEnd,250);
+    const p=Math.min(1,(t-t0)/T),x=p*Math.max(...H);
+    [[1,a],[2,b]].forEach(([n,v])=>{const h=H[n-1],q=Math.min(1,x/h),z=v*q;$('duh'+n).style.setProperty('--h',Math.min(h,x));if(!r.low)$('dun'+n).textContent=fmtRec(r,q===1?v:r.dec?Math.round(z*10)/10:Math.floor(z))});
+    const h=Math.floor(p*12);if(h>hit){hit=h;vib(6)}
+    if(p<1)requestAnimationFrame(step);else setTimeout(duEnd,200);
   };
   requestAnimationFrame(step);
 }
-const duHp=x=>Math.max(0,Math.round(100-x*100));
+/* Hoehe der Saeulen in Prozent, im echten Verhaeltnis. Bei Zeiten ist schneller hoeher */
+function duH(i,r){const lo=r.low&&!i.forfeit,m=i.myV||0,q=i.oV||0,a=lo?q:m,b=lo?m:q,w=Math.max(a,b)||1;return [a,b].map(x=>Math.max(4,Math.round(x/w*100)))}
 function duEnd(){
   if(!du||du.end)return;du.end=1;
   const {c,i,r,o}=du,win=i.win===i.me,draw=i.win==='draw',$=x=>document.getElementById(x),nm=esc(o.name),F=v=>v==null?'–':fmtRec(r,v),un=chNeedsAck(c,i);
-  const m=i.myV||0,q=i.oV||0,w=Math.max(m,q)||1,lo=r.low&&!i.forfeit;
+  const m=i.myV||0,q=i.oV||0,lo=r.low&&!i.forfeit;
   $('dun1').textContent=F(i.myV);$('dun2').textContent=F(i.oV);
-  $('duh1').style.width=(draw?6:win?Math.max(6,lo?Math.round((1-m/q)*100):duHp(q/w)):0)+'%';$('duh2').style.width=(draw?6:win?0:Math.max(6,lo?Math.round((1-q/m)*100):duHp(m/w)))+'%';
-  if(!draw)$('duf'+(win?2:1)).classList.add('ko');
+  duH(i,r).forEach((h,n)=>{$('duh'+(n+1)).style.setProperty('--h',h)});
+  $('duf1').parentNode.classList.add('end');if(!draw){$('duf'+(win?1:2)).classList.add('top');$('duf'+(win?2:1)).classList.add('ko')}
   const d=lo?Math.abs(m-q):Math.round(Math.abs(m-q)*10)/10,u=esc(Dx(r.low?'Sek.':r.u));
   const why=i.forfeit?(win?Tx("{0} ist nicht angetreten.",nm):Tx("Du bist nicht angetreten.")):draw?Tx("Ihr seid genau gleich stark."):r.low?(win?Tx("{0} Min. schneller",fmtRec(r,d)):Tx("{0} Min. langsamer",fmtRec(r,d))):win?Tx("{0} {1} mehr als {2}",fmtN(d),u,nm):Tx("Dir fehlten {0} {1}",fmtN(d),u);
   const opp=chOppClaim(c,i),full=win&&S.chwD&&S.chwD.d===dayKey()&&S.chwD.n>=3,g=draw?CH_DRAW:win?(full?0:CH_REW)+(opp?c.stake:0):0,cl=un&&(win||draw);
@@ -8872,6 +8992,7 @@ function chNeedsAck(c,i){
   return false;
 }
 function chAttention(){
+  if(vsNews().length)return true;
   if(online&&plInbox.length)return true;
   if(!online||!chalLoaded)return false;
   return chal.some(c=>{
@@ -8908,6 +9029,7 @@ function chalHtml(){
     }else if(i.st==='done'&&(chNeedsAck(c,i)||duIsNew(c)))row(Tx("Duell gegen {0}",nm),what+' · '+Tx("entschieden"),B('du-show',c.id,Tx("Ansehen"),' ok'));
     else if(chNeedsAck(c,i))row(i.st==='void'?Tx("Duell gegen {0} abgelaufen",nm):i.st==='declined'?Tx("{0} hat abgelehnt",nm):Tx("{0} hat nicht reagiert",nm),what,B('ch-claim',c.id,Tx("OK")));
   });
+  vsNews().slice(0,3).forEach(x=>{const o=cleanCard(peers.find(p=>p.id===x.id)),nm=esc(o.name);rows.push('<div class="chc du"><div class="du-r">'+avatarHtml('sm',o.thumb,o.rank,o.name)+'<div><b>'+(x.w?Tx("{0} hat dein Deck besiegt",nm):Tx("Dein Deck hat {0} besiegt",nm))+'</b><div class="dim chs">'+Tx("Karten-Duell")+'</div></div></div><div class="acts">'+B('vs-go',x.id,x.w?Tx("Revanche"):Tx("Spielen"),' ok')+B('vs-ok',x.id,Tx("OK"),' ghost')+'</div></div>')});
   if(!rows.length)return '';
   return Tx("<section id=\"chal-zone\" class=\"win vio\"><div class=\"sub\"><div><h2>Neues von Freunden</h2></div></div>{0}</section>",rows.join(''));
 }
@@ -8917,10 +9039,10 @@ function chNewModal(pre){
   const k0=CAM_KINDS[recSel]||(runOk()&&(recSel==='t'||recSel==='run'))?recSel:REC[0].k;
   const pf=fr.find(p=>p.id===pre),pk=(f,l,v,cl)=>'<input type="hidden" id="'+f+'" value="'+esc(v)+'"><div class="chp '+cl+'" role="group">'+l.map(([k,n,ic,off])=>'<button type="button" data-act="chp" data-id="'+esc(k)+'" aria-pressed="'+(String(k)===String(v))+'"'+(off?' disabled':'')+'>'+(ic?icn(ic):'')+'<span>'+n+'</span></button>').join('')+'</div>';
   const IC={pushup:'dumb',squat:'legs',plank:'clock',pullup:'up',situp:'core',run:'run'};
-  modal({title:pf?Tx("Duell gegen {0}",cleanCard(pf).name):Tx("Neues Duell"),act:'ch-send',btn:Tx("Zum Duell fordern"),body:'<div class="chm">'
+  modal({title:pf?Tx("Sport-Duell gegen {0}",cleanCard(pf).name):Tx("Sport-Duell"),act:'ch-send',btn:Tx("Zum Duell fordern"),body:'<div class="chm">'
     +(pf?'<input type="hidden" id="chF" value="'+esc(pf.id)+'">':fPick('chF',fr,pre))
     +'<h3>'+Tx("Womit?")+'</h3>'+pk('chK',REC.filter(r=>runOk()||CAM_KINDS[r.k]).map(r=>[r.k,esc(Dx(r.n)),ICN[IC[r.k]]?IC[r.k]:'dumb']).concat(runOk()?[['t',Tx("Lauf auf Zeit"),'clock']]:[]),k0,'')+'<label class="f" id="chDw"'+(k0==='t'?'':' style="display:none"')+'>'+Tx("Strecke")+rtKmSel('chD',3)+'</label>'
-    +duPick()+'<h3>'+Tx("Gold setzen?")+'</h3>'+pk('chS',CH_STAKES.map(x=>[x,x?String(x):Tx("Nein"),'',x>S.gold]),0,'g')
+    +'<h3>'+Tx("Gold setzen?")+'</h3>'+pk('chS',CH_STAKES.map(x=>[x,x?String(x):Tx("Nein"),'',x>S.gold]),0,'g')
     +'<p class="dim">'+Tx("Ihr habt je 3 Tage. Die Kamera zählt mit. Wer mehr schafft, gewinnt {0} Gold.",CH_REW)+'</p></div>'});
 }
 async function chSend(){
@@ -9219,15 +9341,15 @@ function demoSb(){
 function demoBot(c){setTimeout(()=>{if(!SB_DEMO)return;const p=SB_DEMO.hunters.find(x=>x.user_id===c.to_id),r=recOf(c.k);if(!p||!r)return;const lo=String(c.k).startsWith('t:'),v=lo?Number(String(c.k).slice(2))*360:(p.card.rc[c.k]||20)*(.85+Math.random()*.2);Object.assign(c,{status:'active',accepted_at:new Date().toISOString(),tv:r.dec?Math.round(v*10)/10:Math.round(v)});toast(Tx("{0} hat angenommen",p.card.name));refreshOnline(false)},3500)}
 function demoOn(){
   if(!TESTAPP||online)return;
-  const mk=(n,d,xp,rc,tm,ac,stn)=>{const lv=Math.max(1,S.level+d),sc=1+d*.03;return Object.assign(clone(myCard()),{name:n,level:lv,rank:rankOf(lv),stats:STATS.reduce((o,[k],i)=>(o[k]=Math.max(5,Math.round(S.stats[k]*sc+[3,-2,4,-1,2][(i+n.length)%5])),o),{}),thumb:null,cons:55+n.length*4,rc,stn,ac,ti:'',tm:tm.map(i=>{const q=spOf(i);return {n:q.n,t:q.t,r:q.fr,l:3,sp:i}}),wk:wkKey(),wxp:xp,pk:'',pxp:0})};
+  const mk=(n,d,xp,rc,tm,ac,stn)=>{const lv=Math.max(1,S.level+d),sc=1+d*.03;return Object.assign(clone(myCard()),{name:n,level:lv,rank:rankOf(lv),stats:STATS.reduce((o,[k],i)=>(o[k]=Math.max(5,Math.round(S.stats[k]*sc+[3,-2,4,-1,2][(i+n.length)%5])),o),{}),thumb:null,cons:55+n.length*4,rc,ac,dk:[],fg:n==='Tom'?'m':'f',ti:'',tm:tm.map(i=>{const q=spOf(i);return {n:q.n,t:q.t,r:q.fr,l:3,sp:i}}),wk:wkKey(),wxp:xp,pk:'',pxp:0})};
   const ac=ACH.slice(0,8).map(a=>a[0]),now=Date.now(),iso=h=>new Date(now-h*36e5).toISOString();
   SB_DEMO={hunters:[['lena',mk('Lena',2,420,{pushup:28,squat:45,plank:90,run:6.5},['ines','rika','naomi'],ac,'a')],['tom',mk('Tom',-1,310,{pushup:35,pullup:8,situp:40},['kenji','ruben'],ac.slice(0,4),'d')],['mira',mk('Mira',5,150,{squat:60,plank:120,run:10},['reiko'],ac.slice(0,6),'b')]].map(x=>({user_id:'demo-'+x[0],card:x[1]})),
-    friend_challenges:[{id:'cdemo1',from_id:'demo-lena',to_id:'demo00me',k:'pushup',stake:0,status:'open',fv:28,tv:null,from_name:'Lena',to_name:S.name,created_at:iso(2)},{id:'cdemo2',from_id:'demo-tom',to_id:'demo00me',k:'squat',stake:0,status:'active',fv:22,tv:26,from_name:'Tom',to_name:S.name,created_at:iso(9),accepted_at:iso(8)}],plan_shares:[],saves:[],reports:[]};
+    friend_challenges:[{id:'cdemo1',from_id:'demo-lena',to_id:'demo00me',k:'pushup',stake:0,status:'open',fv:28,tv:null,from_name:'Lena',to_name:S.name,created_at:iso(2)},{id:'cdemo2',from_id:'demo-tom',to_id:'demo00me',k:'squat',stake:0,status:'active',fv:22,tv:26,from_name:'Tom',to_name:S.name,created_at:iso(9),accepted_at:iso(8)}],plan_shares:[],saves:[],reports:[],duels:[{id:'d1',from_id:'demo-mira',to_id:'demo00me',data:{kd:1,fromName:'Mira',fromWin:true,t:now-36e5}}]};
   sb=demoSb();myId='demo00me';acct={guest:true,email:''};online=true;peersLoaded=false;chalSeen=null;S.demoFr=1;
   SB_DEMO.hunters.forEach(h=>{if(!S.friends.some(f=>f.id===h.user_id))S.friends.push({id:h.user_id,name:h.card.name})});
   save();refreshOnline(true).then(()=>render());
 }
-function demoOff(){['cdemo1','cdemo2'].forEach(k=>delete chDone()[k]);S.friends=S.friends.filter(f=>!/^demo-/.test(f.id));delete S.demoFr;online=false;SB_DEMO=null;sb=null;myId=null;peers=[];chal=[];chalLoaded=false;plInbox=[];profId=null;save();render()}
+function demoOff(){vsIn=[];if(S.vsS)Object.keys(S.vsS).forEach(k=>{if(/^demo-/.test(k))delete S.vsS[k]});['cdemo1','cdemo2'].forEach(k=>delete chDone()[k]);S.friends=S.friends.filter(f=>!/^demo-/.test(f.id));delete S.demoFr;online=false;SB_DEMO=null;sb=null;myId=null;peers=[];chal=[];chalLoaded=false;plInbox=[];profId=null;save();render()}
 async function initRemote(){
   if(window.__TEST_LOCAL){onlineErr=Tx("Du spielst lokal, ohne Konto.");render();showIntro();return}
   if(!SUPABASE_URL||!SUPABASE_KEY){onlineErr=Tx("Keine Zugangsdaten in der Datei.");render();return}
@@ -9274,6 +9396,7 @@ async function refreshOnline(first){
     const a=await sb.from('hunters').select('user_id,card').neq('user_id',myId).limit(100);
     if(!a.error){peers=(a.data||[]).filter(x=>!isBlocked(x.user_id)).map(x=>Object.assign({},x.card,{id:x.user_id}));peersLoaded=true;try{if(wkClaim()&&tab==='arena')render()}catch(e){}}
     await loadPlIn();plInNews();
+    await vsLoad();
     if(await loadChal()){
       chAuto();chRun();
       const ids=new Set(chal.map(c=>c.id));
@@ -9357,18 +9480,11 @@ async function repSend(tid,reason,note){
   }catch(e){toast(Tx("Das hat nicht geklappt. Versuche es später noch einmal"))}
 }
 function isFriend(p){return S.friends.some(f=>f.id===p.id)||(Array.isArray(p.fl)&&p.fl.includes(myId))}
-/* Figur fuers Duell: selbst gewaehlt, sonst die erste im Team. Steht auf der Karte vorn, damit Freunde sie auch sehen */
-function duTeam(){const t=teamList(),x=S.duFig&&(S.shadows||[]).find(y=>y.sp===S.duFig&&spOf(y.sp));return x?[x].concat(t.filter(y=>y.id!==x.id)).slice(0,3):t}
-function duPick(){
-  const seen={},L=(S.shadows||[]).filter(x=>x.sp&&spOf(x.sp)&&!seen[x.sp]&&(seen[x.sp]=1)).sort((a,b)=>(b.r||0)-(a.r||0)),f=duTeam()[0],on=f&&f.sp;
-  if(!L.length)return '';
-  return '<h3 class="du-ph">'+Tx("Deine Figur")+'</h3><div class="du-p" role="group" aria-label="'+Tx("Deine Figur")+'">'+L.sort((a,b)=>(b.sp===on)-(a.sp===on)).map(x=>'<button type="button" data-act="du-fig" data-id="'+esc(x.sp)+'" aria-pressed="'+(x.sp===on)+'"><img alt="" loading="lazy" src="img/sp-'+esc(x.sp)+'.webp"><span>'+esc(Dx(spOf(x.sp).n))+'</span></button>').join('')+'</div>';
-}
 function myCard(){
   const c=consistency();
   return {name:S.name,level:S.level,rank:rankOf(S.level),stats:Object.assign({},S.stats),cons:c.pct,days:c.days,
     gw:0,ga:0,sh:Math.min(999,Math.round(shadowPow()/1.5)),thumb:S.thumb||null,
-    cls:String(getProfile().klasse||'').slice(0,40),ti:titleOf(),au:null,sp:S.sp||0,pr:prestigeOf(),fc:myFc(),fl:S.friends.map(f=>f.id).slice(0,100),rc:recVals(),wk:S.wkShare===false||!S.wxp?'':S.wxp.k,wxp:S.wkShare===false||!S.wxp?0:(S.wxp.xp|0),pk:S.wkShare===false||!S.wprev?'':S.wprev.k,pxp:S.wkShare===false||!S.wprev?0:(S.wprev.xp|0),ac:Object.keys(S.ach||{}).filter(id=>S.ach[id]&&ACHM[id]).slice(0,60),tm:duTeam().map(x=>({n:x.name,t:x.t,r:x.r,l:x.lv,sp:x.sp||''}))};
+    cls:String(getProfile().klasse||'').slice(0,40),ti:titleOf(),au:null,sp:S.sp||0,pr:prestigeOf(),fc:myFc(),fl:S.friends.map(f=>f.id).slice(0,100),rc:recVals(),wk:S.wkShare===false||!S.wxp?'':S.wxp.k,wxp:S.wkShare===false||!S.wxp?0:(S.wxp.xp|0),pk:S.wkShare===false||!S.wprev?'':S.wprev.k,pxp:S.wkShare===false||!S.wprev?0:(S.wprev.xp|0),ac:Object.keys(S.ach||{}).filter(id=>S.ach[id]&&ACHM[id]).slice(0,60),dk:myDeck(),fg:figCfg().g,tm:teamList().map(x=>({n:x.name,t:x.t,r:x.r,l:x.lv,sp:x.sp||''}))};
 }
 function pStats(){
   const s=S.stats,f=cfx();
@@ -9618,6 +9734,7 @@ function cleanCard(c){
   return {name:String(c.name||Tx("Spieler")).slice(0,30),level:clampN(c.level,1,999,1),rank:RANKS.includes(c.rank)?c.rank:'E',stats:st,cons:clampN(c.cons,0,100,50),days:clampN(c.days,0,30,0),
     gw:0,ga:0,sh:clampN(c.sh,0,999,0),thumb:typeof c.thumb==='string'&&c.thumb.startsWith('data:image/')&&c.thumb.length<20000?c.thumb:null,cls:String(c.cls||'').slice(0,40),ti:(ACH.some(a=>a[4]===c.ti)?String(c.ti):''),au:null,sp:clampN(c.sp,0,2,0),pr:clampN(c.pr,0,PRESTIGE.length,0),fc:String(c.fc||'').replace(/[^A-Za-z0-9]/g,'').slice(0,8),fl:Array.isArray(c.fl)?c.fl.slice(0,100).map(x=>String(x).slice(0,40)):[],
     ac:Array.isArray(c.ac)?c.ac.filter(id=>ACH.some(a=>a[0]===id)).slice(0,60):[],
+    dk:vsClean(c.dk),fg:['m','f','a','s'].includes(c.fg)?c.fg:'m',
     tm:Array.isArray(c.tm)?c.tm.slice(0,3).map(x=>({n:String(x&&x.n||Tx("Gefährte")).slice(0,20),t:STK.includes(x&&x.t)?x.t:'kraft',r:clampN(x&&x.r,0,5,0),sp:x&&typeof x.sp==='string'&&spOf(x.sp)?x.sp:'',l:clampN(x&&x.l,1,SMAXLV,1)})):[],
     wk:wkOk(c.wk),wxp:clampN(c.wxp,0,1e6,0),pk:wkOk(c.pk),pxp:clampN(c.pxp,0,1e6,0),
     rc:(()=>{const o={};if(c.rc&&typeof c.rc==='object')REC.forEach(r=>{const v=Number(c.rc[r.k]);if(v>0&&v<=r.max)o[r.k]=r.dec?Math.round(v*10)/10:Math.round(v)});return o})()};
@@ -9978,13 +10095,13 @@ function addSection(){
    +'<section class="win he-add"><h2>'+Tx("Code von einem Freund")+'</h2><div class="he-in"><input type="text" id="friendIn" maxlength="8" placeholder="'+Tx("Code eingeben")+'" aria-label="'+Tx("Code von einem Freund")+'" autocapitalize="characters" autocomplete="off"><button class="btn" data-act="addfriend">'+Tx("Hinzufügen")+'</button></div></section>'
    +'<section class="hs-g">'+hsT('eye',Tx("Alle Spieler anzeigen"),showAll,'toggleall')+'</section>';
 }
-const FR_CAN=()=>'<div class="fr-c">'+[['sword',Tx("Duell"),Tx("Wer schafft mehr Liegestütze? Die Kamera zählt mit.")],['cup',Tx("Rekorde"),Tx("Vergleicht, was ihr gemessen habt")],['chart',Tx("Wochenranking"),Tx("Wer sammelt am meisten XP?")],['share',Tx("Pläne teilen"),Tx("Schick deinen Trainingsplan weiter")]].map(x=>'<div>'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></div>').join('')+'</div>';
+const FR_CAN=()=>'<div class="fr-c">'+[['card',Tx("Karten-Duell"),Tx("Dein Deck gegen das Deck deiner Freunde")],['dumb',Tx("Sport-Duell"),Tx("Wer schafft mehr Liegestütze? Die Kamera zählt mit.")],['chart',Tx("Wochenranking"),Tx("Wer sammelt am meisten XP?")],['share',Tx("Pläne teilen"),Tx("Schick deinen Trainingsplan weiter")]].map(x=>'<div>'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></div>').join('')+'</div>';
 function viewArena(){
   if(profId){const pp=peers.find(x=>x.id===profId);if(pp)return viewProfile(pp);profId=null}
   const rl='<section class="hs-g">'+hsR('cup',Tx("Deine Rekorde"),'','he-go','rec')+'</section>',dm=TESTAPP&&!SB_DEMO?'<button class="btn ghost" data-act="demo-on">'+Tx("Mit Testfreunden ausprobieren")+'</button>':'';
   if(!online)return '<section class="win he-emp"><h2>'+Tx("Zusammen geht es leichter")+'</h2>'+FR_CAN()+(TESTAPP?dm.replace('btn ghost','btn ok mp-go'):'<button class="btn ok mp-go" data-act="acc-in">'+Tx("Anmelden und loslegen")+'</button>')+'</section>'+rl;
   const shown=peers.filter(p=>showAll||isFriend(p));
-  const row=p=>{const c=cleanCard(p);return '<div class="he-f"><button type="button" class="he-fo" data-act="peer-open" data-id="'+esc(p.id)+'">'+avatarHtml('sm',c.thumb,c.rank,c.name,c.au)+'<span><b>'+esc(c.name)+'</b><small>'+Tx("Level {0} · Rang {1}",c.level,c.rank)+'</small></span></button>'+(isFriend(p)?'<button type="button" class="btn sm" data-act="ch-new" data-id="'+esc(p.id)+'">'+Tx("Duell")+'</button>':icn('chev'))+'</div>'};
+  const row=p=>{const c=cleanCard(p);return '<div class="he-f"><button type="button" class="he-fo" data-act="peer-open" data-id="'+esc(p.id)+'">'+avatarHtml('sm',c.thumb,c.rank,c.name,c.au)+'<span><b>'+esc(c.name)+'</b><small>'+Tx("Level {0} · Rang {1}",c.level,c.rank)+'</small></span></button>'+(isFriend(p)?'<button type="button" class="btn sm" data-act="du-new" data-id="'+esc(p.id)+'">'+Tx("Duell")+'</button>':icn('chev'))+'</div>'};
   let h=(SB_DEMO?'<div class="fr-dm"><span>'+Tx("Testfreunde. Sie sind nicht echt.")+'</span><button type="button" data-act="demo-off">'+Tx("Beenden")+'</button></div>':'')+chalHtml();
   if(shown.length)h+='<section class="win he-fl"><div class="he-h"><h2>'+(showAll?Tx("Spieler"):Tx("Freunde"))+'</h2><button type="button" class="he-ad" data-act="he-go" data-id="add">'+icn('uplus')+Tx("Einladen")+'</button></div>'+shown.map(row).join('')+'</section>'+wkSection();
   else h+=peersLoaded?'<section class="win he-emp"><h2>'+Tx("Zusammen geht es leichter")+'</h2>'+FR_CAN()+'<button class="btn ok mp-go" data-act="he-go" data-id="add">'+Tx("Freunde einladen")+'</button></section>':'<section class="win"><div class="empty">'+Tx("Lade ...")+'</div></section>';
@@ -10359,12 +10476,16 @@ document.addEventListener('click',e=>{
     case 'acc-del-go':accDelGo();return;
     case 'addfriend':{addFriendByCode((document.getElementById('friendIn')||{}).value||'',false);return}
     case 'delfriend-no':break;
-    case 'ch-new':chNewModal(id);break;
+    case 'du-new':duPickModal(id);return;
+    case 'vs-go':if(modalOpen)nextModal();vsStart(id);return;
+    case 'vs-x':vsQuit();return;
+    case 'vs-re':vsAgain();return;
+    case 'vs-ok':vsSeen(id);save();render();return;
+    case 'ch-new':if(modalOpen)nextModal();chNewModal(id);break;
     case 'pl-open':plModal(id);break;
     case 'ch-send':chSend();return;
     case 'ch-go':chGo(id);return;
     case 'du-show':duShow(id);return;
-    case 'du-fig':S.duFig=id;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));vib(6);return;
     case 'du-x':duClose();return;
     case 'du-ok':duOk();return;
     case 'du-re':duRe();return;
@@ -10742,7 +10863,7 @@ document.addEventListener('change',e=>{
   }
 });
 
-if(S.cb&&S.cb.tut)S.cb=null;if(S.tut==='asked')S.tut='due';
+if(S.cb&&S.cb.tut)S.cb=null;if(S.cb&&S.cb.vs){S.cb=S.cbK||null;delete S.cbK}if(S.tut==='asked')S.tut='due';
 if(S.started){wkRoll();rollover();sysTick();syncTraining();ensureLive();save()}
 if(S.started&&S.seenW!=='ui2'&&!navigator.webdriver){
   S.seenW='ui2';S.seenV=APP_V;save();
