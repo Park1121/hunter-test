@@ -3080,7 +3080,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v186-test';
+const APP_V='v187-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3254,7 +3254,7 @@ const emptyPlan=()=>({d:[[],[],[],[],[],[],[]]});
 const WDL=[Tx("Montag"),Tx("Dienstag"),Tx("Mittwoch"),Tx("Donnerstag"),Tx("Freitag"),Tx("Samstag"),Tx("Sonntag")];
 const CATS=[['brust',Tx("Brust")],['ruecken',Tx("Rücken")],['beine',Tx("Beine")],['schultern',Tx("Schultern")],['arme',Tx("Arme")],['rumpf',Tx("Rumpf")],['ausdauer',Tx("Ausdauer")],['beweglichkeit',Tx("Beweglichkeit")]];
 const CATN={};CATS.forEach(c=>{CATN[c[0]]=c[1]});
-const EQN={bw:[Tx("Körpergewicht"),'eq-body'],db:[Tx("Kurzhanteln"),'eq-dumbbell'],bb:[Tx("Langhantel"),'eq-barbell'],bar:[Tx("Klimmzugstange"),'eq-bar'],mc:[Tx("Geräte"),'eq-machine'],bd:[Tx("Band"),'eq-band']};
+const EQN={bw:[Tx("Körpergewicht"),'eq-body'],db:[Tx("Kurzhanteln"),'eq-dumbbell'],bb:[Tx("Langhantel"),'eq-barbell'],bar:[Tx("Klimmzugstange"),'eq-bar'],mc:[Tx("Geräte"),'eq-machine'],bd:[Tx("Band"),'eq-band'],kb:[Tx("Kettlebell"),'quest-kettlebell']};
 const LIMN={knee:Tx("Knie"),back:Tx("Rücken"),shoulder:Tx("Schulter"),wrist:Tx("Handgelenk")};
 const MODE={kg:{u:'Wdh.',n:Tx("Wiederholungen mit Gewicht")},bw:{u:'Wdh.',n:Tx("Wiederholungen ohne Gewicht")},sec:{u:'Sek.',n:Tx("Sekunden halten")},min:{u:'Min.',n:Tx("Minuten")},km:{u:'km',n:Tx("Kilometer")}};
 const EXD=[],EXM={};
@@ -3422,27 +3422,79 @@ X('wall_angels',Tx("Wall Angels"),'beweglichkeit','bw','bw',2,12,'o','shoulder',
 X('kindshaltung',Tx("Kindshaltung"),'beweglichkeit','bw','sec',2,45,'o','',Tx("Gesäß zu den Fersen, Arme nach vorn, ruhig atmen."));
 X('ham_dehnung',Tx("Dehnung hintere Oberschenkel"),'beweglichkeit','bw','sec',2,40,'o','',Tx("Bein gestreckt auflegen, mit geradem Rücken nach vorn neigen."));
 X('brust_dehnung',Tx("Brustdehnung am Türrahmen"),'beweglichkeit','bw','sec',2,30,'o','shoulder',Tx("Unterarm am Türrahmen, den Körper langsam nach vorn drehen."));
+/* v187: 50 weitere Uebungen. Kommen nur auf Wunsch in den Plan, nicht von selbst (NEWX). EXHARD schlaegt die App auch nicht vor */
+X('negativbank',Tx("Negativ-Bankdrücken"),'brust','bb','kg',3,8,'c','shoulder',Tx("Bank leicht nach unten geneigt, Stange kontrolliert zur unteren Brust."));
+X('multi_bank',Tx("Bankdrücken an der Multipresse"),'brust','mc','kg',3,10,'c','',Tx("Bank so stellen, dass die Stange zur Mitte der Brust kommt."));
+X('kabel_tief',Tx("Kabelzug-Fliegende von unten"),'brust','mc','kg',3,12,'i','shoulder',Tx("Griffe von unten nach vorn oben führen, Arme leicht gebeugt."));
+X('dips_gewicht',Tx("Dips mit Gewicht"),'brust','mc','kg',3,6,'c','shoulder,wrist',Tx("Gewicht am Gürtel, langsam absenken, Schultern bleiben unten."));
+X('klimm_gewicht',Tx("Klimmzüge mit Gewicht"),'ruecken','bar','kg',3,5,'c','shoulder',Tx("Gewicht am Gürtel, ganz ausgehängt starten, Kinn über die Stange."));
+X('klimm_hilfe',Tx("Klimmzüge mit Unterstützung"),'ruecken','mc','bw',3,8,'c','',Tx("Knie auf das Polster, kontrolliert hoch und langsam ab."));
+X('rackpull',Tx("Rack Pulls"),'ruecken','bb','kg',3,6,'c','back',Tx("Stange startet auf Kniehöhe, Rücken gerade, Hüfte nach vorn."));
+X('shrugs_lh',Tx("Schulterheben mit Langhantel"),'ruecken','bb','kg',3,10,'i','',Tx("Schultern gerade nach oben ziehen, Arme bleiben lang."));
+X('rudern_ein',Tx("Einarmiges Rudern am Kabelzug"),'ruecken','mc','kg',3,10,'c','',Tx("Griff zur Hüfte ziehen, Oberkörper bleibt ruhig."));
+X('muscle_up',Tx("Muscle-up"),'ruecken','bar','bw',3,3,'c','shoulder,wrist',Tx("Explosiv ziehen, Brust über die Stange, dann hochdrücken."));
+X('band_pull',Tx("Band auseinanderziehen"),'ruecken','bd','bw',3,15,'i','',Tx("Arme gestreckt auf Schulterhöhe, Band bis zur Brust ziehen."));
+X('multi_kniebeuge',Tx("Kniebeugen an der Multipresse"),'beine','mc','kg',3,10,'c','knee',Tx("Füße etwas vor die Stange, Rücken gerade, tief absenken."));
+X('beinbeuger_sitz',Tx("Beinbeuger sitzend"),'beine','mc','kg',3,12,'i','',Tx("Polster fest auf den Oberschenkeln, Fersen nach unten ziehen."));
+X('wade_sitz',Tx("Wadenheben sitzend"),'beine','mc','kg',3,15,'i','',Tx("Fersen tief absenken, oben eine Sekunde halten."));
+X('hip_thrust_masch',Tx("Hip Thrust an der Maschine"),'beine','mc','kg',3,10,'c','',Tx("Polster auf der Hüfte, Hüfte ganz strecken, Gesäß anspannen."));
+X('trapbar',Tx("Kreuzheben mit Trap-Bar"),'beine','bb','kg',3,6,'c','back',Tx("In der Mitte stehen, Brust hoch, Beine drücken den Boden weg."));
+X('ausfall_lh',Tx("Ausfallschritte mit Langhantel"),'beine','bb','kg',3,8,'c','knee,back',Tx("Stange auf dem oberen Rücken, großer Schritt, Oberkörper aufrecht."));
+X('kabel_pull',Tx("Kabelzug durch die Beine"),'beine','mc','kg',3,12,'c','back',Tx("Hüfte nach hinten schieben, dann nach vorn strecken."));
+X('nordic',Tx("Nordic Curls"),'beine','bw','bw',3,5,'i','knee',Tx("Füße fixiert, Körper gerade, langsam nach vorn ablassen."));
+X('box_jump',Tx("Box Jumps"),'beine','bw','bw',3,8,'c','knee',Tx("Mit den Armen Schwung holen, weich landen, herunter steigen."));
+X('band_kniebeuge',Tx("Kniebeugen mit Band"),'beine','bd','bw',3,15,'c','knee',Tx("Auf dem Band stehen, das andere Ende auf den Schultern halten."));
+X('band_seit',Tx("Seitliche Schritte mit Band"),'beine','bd','bw',3,12,'i','knee',Tx("Band über den Knien, leicht gebeugt, kleine Schritte zur Seite."));
+X('band_kick',Tx("Gesäß-Kickback mit Band"),'beine','bd','bw',3,15,'i','',Tx("Auf allen vieren, Fuß gegen das Band nach hinten strecken."));
+X('kb_swing',Tx("Kettlebell-Swing"),'beine','kb','kg',3,15,'c','back',Tx("Hüfte explosiv nach vorn, die Arme führen nur."));
+X('kb_goblet',Tx("Goblet-Kniebeugen mit Kettlebell"),'beine','kb','kg',3,10,'c','knee',Tx("Kettlebell vor der Brust halten, tief gehen, aufrecht bleiben."));
+X('thruster',Tx("Thruster mit Kurzhanteln"),'beine','db','kg',3,10,'c','knee,shoulder',Tx("Kniebeuge und Drücken über Kopf in einem Zug."));
+X('multi_schulter',Tx("Schulterdrücken an der Multipresse"),'schultern','mc','kg',3,10,'c','shoulder',Tx("Sitz so stellen, dass die Stange knapp vor dem Gesicht läuft."));
+X('push_press',Tx("Push Press"),'schultern','bb','kg',3,5,'c','shoulder,back',Tx("Kurz in die Knie, mit Schwung aus den Beinen über Kopf drücken."));
+X('kabel_reverse',Tx("Reverse Fly am Kabelzug"),'schultern','mc','kg',3,12,'i','',Tx("Kabel über Kreuz greifen, Arme auf Schulterhöhe nach außen ziehen."));
+X('handstand_ls',Tx("Handstand-Liegestütze"),'schultern','bw','bw',3,5,'c','shoulder,wrist',Tx("Fersen an der Wand, Kopf langsam zum Boden senken."));
+X('kb_press',Tx("Kettlebell-Drücken über Kopf"),'schultern','kb','kg',3,8,'c','shoulder',Tx("Kettlebell liegt am Unterarm, gerade nach oben drücken."));
+X('kb_clean',Tx("Kettlebell Clean and Press"),'schultern','kb','kg',3,8,'c','back,shoulder',Tx("Mit der Hüfte zur Schulter holen, dann über Kopf drücken."));
+X('sz_curl',Tx("SZ-Curls"),'arme','bb','kg',3,10,'i','',Tx("Ellbogen am Körper, ohne Schwung nach oben."));
+X('schraeg_curl',Tx("Schrägbank-Curls"),'arme','db','kg',3,10,'i','shoulder',Tx("Bank auf 45 Grad, Arme hängen lang, Oberarm bleibt ruhig."));
+X('kabel_hammer',Tx("Hammer-Curls mit Seil"),'arme','mc','kg',3,12,'i','',Tx("Daumen zeigen nach oben, Ellbogen bleiben am Körper."));
+X('enge_bank',Tx("Enges Bankdrücken"),'arme','bb','kg',3,8,'c','wrist',Tx("Hände schulterbreit, Ellbogen nah am Körper."));
+X('trizeps_kabel',Tx("Überkopf-Trizeps am Kabel"),'arme','mc','kg',3,12,'i','shoulder',Tx("Rücken zum Turm, Ellbogen neben dem Kopf, Arme strecken."));
+X('abwheel',Tx("Bauchroller"),'rumpf','mc','bw',3,8,'c','back,shoulder',Tx("Bauch fest, langsam nach vorn rollen, kein Hohlkreuz."));
+X('dragonflag',Tx("Dragon Flag"),'rumpf','bw','bw',3,4,'c','back',Tx("Nur die Schultern liegen auf, Körper gerade, langsam ablassen."));
+X('toes_bar',Tx("Zehen zur Stange"),'rumpf','bar','bw',3,6,'c','shoulder,back',Tx("An der Stange hängen, gestreckte Beine bis zur Stange heben."));
+X('kb_getup',Tx("Turkish Get-up"),'rumpf','kb','kg',3,3,'c','shoulder,knee',Tx("Arm bleibt gestreckt, Blick zum Gewicht, Schritt für Schritt aufstehen."));
+X('airbike',Tx("Air Bike"),'ausdauer','mc','min',1,12,'o','',Tx("Arme und Beine arbeiten zusammen, gleichmäßig atmen."));
+X('ropes',Tx("Battle Ropes"),'ausdauer','mc','min',1,8,'o','shoulder',Tx("Leicht in die Knie, die Arme schlagen schnelle Wellen."));
+X('schlitten',Tx("Schlitten schieben"),'ausdauer','mc','min',1,8,'o','',Tx("Arme gestreckt, Körper schräg, kräftige kurze Schritte."));
+X('taube',Tx("Taube"),'beweglichkeit','bw','sec',2,45,'o','knee',Tx("Vorderes Bein gebeugt ablegen, Hüfte sinken lassen."));
+X('neunzig',Tx("90/90-Hüftdehnung"),'beweglichkeit','bw','sec',2,40,'o','knee',Tx("Beide Knie im rechten Winkel, Oberkörper aufrecht nach vorn."));
+X('quad_dehnung',Tx("Dehnung vordere Oberschenkel"),'beweglichkeit','bw','sec',2,30,'o','knee',Tx("Ferse zum Gesäß ziehen, Knie bleiben nebeneinander."));
+X('wade_dehnung',Tx("Dehnung der Waden"),'beweglichkeit','bw','sec',2,30,'o','',Tx("Hände an die Wand, hinteres Bein gestreckt, Ferse am Boden."));
+X('bws',Tx("Brustwirbelsäule drehen"),'beweglichkeit','bw','bw',2,8,'o','',Tx("Auf allen vieren, eine Hand am Kopf, Ellbogen zur Decke drehen."));
+X('welt',Tx("Die beste Dehnung der Welt"),'beweglichkeit','bw','bw',2,6,'o','knee',Tx("Tiefer Ausfallschritt, eine Hand am Boden, Arm zur Decke drehen."));
+const NEWX=new Set('negativbank,multi_bank,kabel_tief,dips_gewicht,klimm_gewicht,klimm_hilfe,rackpull,shrugs_lh,rudern_ein,muscle_up,band_pull,multi_kniebeuge,beinbeuger_sitz,wade_sitz,hip_thrust_masch,trapbar,ausfall_lh,kabel_pull,nordic,box_jump,band_kniebeuge,band_seit,band_kick,kb_swing,kb_goblet,thruster,multi_schulter,push_press,kabel_reverse,handstand_ls,kb_press,kb_clean,sz_curl,schraeg_curl,kabel_hammer,enge_bank,trizeps_kabel,abwheel,dragonflag,toes_bar,kb_getup,airbike,ropes,schlitten,taube,neunzig,quad_dehnung,wade_dehnung,bws,welt'.split(',')),EXHARD=new Set('muscle_up,handstand_ls,dragonflag,toes_bar,nordic,kb_getup,klimm_gewicht,dips_gewicht'.split(','));
 
 const FOC={
- fb_a:{n:Tx("Ganzkörper A"),sh:Tx("GK A"),d:Tx("Beine, Brust, Rücken, Schultern, Rumpf"),sl:[['kniebeuge_lh','goblet','beinpresse','kniebeuge'],['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['klimmzuege','latzug','rudern_kh','australian','band_latzug','band_rudern','superman'],['schulter_kh','schulterpresse','seitheben','pike','band_schulter'],['plank','hollow','deadbug'],['laufen','seilspringen','hampel']]},
- fb_b:{n:Tx("Ganzkörper B"),sh:Tx("GK B"),d:Tx("Beinbeuger, Rücken, Brust, Arme, Rumpf"),sl:[['rdl','rdl_kh','hip_thrust','glute_bridge'],['rudern_lh','rudern_kabel','rudern_kh','australian','band_rudern','superman'],['schraegbank','dips','enge_ls','liegestuetze','band_brust'],['ausfall_kh','bulgarian','ausfallschritte','step_up','wandsitzen'],['bizeps_kh','trizeps_druecken','trizeps_kh','bankdips','band_curl'],['crunches','beinheben','russian','seitstuetz']]},
- push:{n:Tx("Push"),sh:Tx("Push"),d:Tx("Brust, Schultern, Trizeps"),sl:[['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['schulter_kh','schulter_lh','schulterpresse','pike','band_schulter'],['schraegbank','fliegende','butterfly','enge_ls','band_brust'],['seitheben','band_seitheben'],['trizeps_druecken','trizeps_kh','bankdips','band_trizeps'],['plank','deadbug']]},
+ fb_a:{n:Tx("Ganzkörper A"),sh:Tx("GK A"),d:Tx("Beine, Brust, Rücken, Schultern, Rumpf"),sl:[['kniebeuge_lh','goblet','kb_goblet','beinpresse','kniebeuge'],['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['klimmzuege','latzug','rudern_kh','australian','band_latzug','band_rudern','superman'],['schulter_kh','kb_press','schulterpresse','seitheben','pike','band_schulter'],['plank','hollow','deadbug'],['laufen','seilspringen','hampel']]},
+ fb_b:{n:Tx("Ganzkörper B"),sh:Tx("GK B"),d:Tx("Beinbeuger, Rücken, Brust, Arme, Rumpf"),sl:[['rdl','rdl_kh','kb_swing','hip_thrust','glute_bridge'],['rudern_lh','rudern_kabel','rudern_kh','australian','band_rudern','superman'],['schraegbank','dips','enge_ls','liegestuetze','band_brust'],['ausfall_kh','bulgarian','ausfallschritte','step_up','wandsitzen'],['bizeps_kh','trizeps_druecken','trizeps_kh','bankdips','band_curl'],['crunches','beinheben','russian','seitstuetz']]},
+ push:{n:Tx("Push"),sh:Tx("Push"),d:Tx("Brust, Schultern, Trizeps"),sl:[['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['schulter_kh','kb_press','schulter_lh','schulterpresse','pike','band_schulter'],['schraegbank','fliegende','butterfly','enge_ls','band_brust'],['seitheben','band_seitheben'],['trizeps_druecken','trizeps_kh','bankdips','band_trizeps'],['plank','deadbug']]},
  pull:{n:Tx("Pull"),sh:Tx("Pull"),d:Tx("Rücken, hintere Schulter, Bizeps"),sl:[['klimmzuege','latzug','australian','band_latzug','superman'],['rudern_lh','rudern_kabel','rudern_kh','band_rudern'],['rudern_kh','reverse_fly','face_pull'],['face_pull','reverse_fly','shrugs','superman'],['bizeps_kh','curl_lh','kabel_curl','band_curl'],['hammer','chin_ups']]},
- legs:{n:Tx("Beine"),sh:Tx("Beine"),d:Tx("Quadrizeps, Beinbeuger, Gesäß, Waden"),sl:[['kniebeuge_lh','goblet','beinpresse','kniebeuge'],['rdl','rdl_kh','hip_thrust','glute_bridge'],['ausfall_kh','bulgarian','ausfallschritte','step_up'],['beinbeuger','glute_bridge','wandsitzen'],['beinstrecker','wandsitzen','step_up'],['wadenheben']]},
- upper:{n:Tx("Oberkörper"),sh:Tx("Ober"),d:Tx("Brust, Rücken, Schultern, Arme"),sl:[['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['klimmzuege','latzug','rudern_kh','australian','band_rudern','superman'],['schulter_kh','schulterpresse','pike','band_schulter'],['rudern_kabel','rudern_kh','face_pull','reverse_fly','band_latzug'],['bizeps_kh','kabel_curl','band_curl','chin_ups'],['trizeps_druecken','trizeps_kh','bankdips','enge_ls','band_trizeps']]},
- lower:{n:Tx("Unterkörper"),sh:Tx("Unter"),d:Tx("Beine, Gesäß, Waden, Rumpf"),sl:[['kniebeuge_lh','goblet','beinpresse','kniebeuge'],['rdl','rdl_kh','hip_thrust','glute_bridge'],['ausfall_kh','bulgarian','ausfallschritte','step_up'],['beinbeuger','glute_bridge'],['wadenheben'],['plank','hollow','deadbug']]},
+ legs:{n:Tx("Beine"),sh:Tx("Beine"),d:Tx("Quadrizeps, Beinbeuger, Gesäß, Waden"),sl:[['kniebeuge_lh','goblet','kb_goblet','beinpresse','kniebeuge'],['rdl','rdl_kh','kb_swing','hip_thrust','glute_bridge'],['ausfall_kh','bulgarian','ausfallschritte','step_up'],['beinbeuger','glute_bridge','wandsitzen'],['beinstrecker','wandsitzen','step_up'],['wadenheben']]},
+ upper:{n:Tx("Oberkörper"),sh:Tx("Ober"),d:Tx("Brust, Rücken, Schultern, Arme"),sl:[['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['klimmzuege','latzug','rudern_kh','australian','band_rudern','superman'],['schulter_kh','kb_press','schulterpresse','pike','band_schulter'],['rudern_kabel','rudern_kh','face_pull','reverse_fly','band_latzug'],['bizeps_kh','kabel_curl','band_curl','chin_ups'],['trizeps_druecken','trizeps_kh','bankdips','enge_ls','band_trizeps']]},
+ lower:{n:Tx("Unterkörper"),sh:Tx("Unter"),d:Tx("Beine, Gesäß, Waden, Rumpf"),sl:[['kniebeuge_lh','goblet','kb_goblet','beinpresse','kniebeuge'],['rdl','rdl_kh','kb_swing','hip_thrust','glute_bridge'],['ausfall_kh','bulgarian','ausfallschritte','step_up'],['beinbeuger','glute_bridge'],['wadenheben'],['plank','hollow','deadbug']]},
  cardio:{n:Tx("Cardio und Rumpf"),sh:Tx("Cardio"),d:Tx("Ausdauer und Bauch"),sl:[['laufen','laufband','crosstrainer','seilspringen','intervalle','gehen'],['plank','hollow','deadbug'],['russian','crunches','beinheben','knieheben'],['burpees','hampel','mountain']]},
  mobility:{n:Tx("Beweglichkeit"),sh:Tx("Mobil"),d:Tx("Dehnen und Gelenke locker"),sl:[['mobility','yoga','dehnen'],['huefte','katze'],['schulter_mob','katze','dehnen']]},
- chest:{n:Tx("Brust und Trizeps"),sh:Tx("Brust"),d:Tx("Brust, vordere Schulter, Trizeps"),sl:[['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['schraegbank','kh_bankdruecken','liegestuetze','band_brust'],['fliegende','butterfly','enge_ls','knie_liegestuetze'],['schulter_kh','pike','band_schulter'],['trizeps_druecken','trizeps_kh','bankdips','band_trizeps'],['dips','enge_ls','bankdips']]},
+ chest:{n:Tx("Brust und Trizeps"),sh:Tx("Brust"),d:Tx("Brust, vordere Schulter, Trizeps"),sl:[['bankdruecken','kh_bankdruecken','brustpresse','liegestuetze','knie_liegestuetze'],['schraegbank','kh_bankdruecken','liegestuetze','band_brust'],['fliegende','butterfly','enge_ls','knie_liegestuetze'],['schulter_kh','kb_press','pike','band_schulter'],['trizeps_druecken','trizeps_kh','bankdips','band_trizeps'],['dips','enge_ls','bankdips']]},
  back:{n:Tx("Rücken und Bizeps"),sh:Tx("Rücken"),d:Tx("Lat, oberer Rücken, hintere Schulter, Bizeps"),sl:[['klimmzuege','latzug','australian','band_latzug','superman'],['rudern_lh','rudern_kabel','rudern_kh','band_rudern','tischrudern'],['rudern_kh','rudern_kabel','tischrudern','band_rudern'],['reverse_fly','face_pull','shrugs','superman'],['bizeps_kh','curl_lh','kabel_curl','band_curl'],['hammer','chin_ups','bizeps_kh']]},
- delts:{n:Tx("Schultern und Rumpf"),sh:Tx("Schulter"),d:Tx("Schultern, Nacken, Bauch"),sl:[['schulter_kh','schulter_lh','schulterpresse','pike','band_schulter'],['seitheben','band_seitheben'],['reverse_fly','face_pull','yraise'],['shrugs','face_pull','farmer'],['plank','hollow','deadbug'],['russian','crunches','beinheben','knieheben']]},
+ delts:{n:Tx("Schultern und Rumpf"),sh:Tx("Schulter"),d:Tx("Schultern, Nacken, Bauch"),sl:[['schulter_kh','kb_press','schulter_lh','schulterpresse','pike','band_schulter'],['seitheben','band_seitheben'],['reverse_fly','face_pull','yraise'],['shrugs','face_pull','farmer'],['plank','hollow','deadbug'],['russian','crunches','beinheben','knieheben']]},
  arms:{n:Tx("Arme"),sh:Tx("Arme"),d:Tx("Bizeps, Trizeps, Unterarme"),sl:[['curl_lh','bizeps_kh','kabel_curl','chin_ups','band_curl'],['trizeps_druecken','trizeps_kh','enge_ls','bankdips','band_trizeps'],['hammer','bizeps_kh','band_curl'],['dips','bankdips','trizeps_kh','band_trizeps'],['kabel_curl','curl_lh','chin_ups'],['handgelenk','hang','farmer']]},
- fb_c:{v:1,n:Tx("Ganzkörper C"),sh:'GK C',d:Tx("Beine, Schultern, Rücken, Brust, Gesäß"),sl:[['goblet','kniebeuge_lh','beinpresse','kniebeuge','step_up'],['schulter_kh','schulterpresse','schulter_lh','pike','band_schulter'],['rudern_kabel','rudern_kh','rudern_lh','australian','band_rudern','tischrudern'],['kh_bankdruecken','schraegbank','brustpresse','liegestuetze','band_brust'],['hip_thrust','rdl_kh','glute_bridge'],['hollow','plank','deadbug']]},
- upper_b:{v:1,n:Tx("Oberkörper B"),sh:Tx("Ober B"),d:Tx("Rücken, Schultern, Brust, Arme"),sl:[['rudern_lh','rudern_kabel','rudern_kh','australian','band_rudern'],['schulter_lh','schulter_kh','schulterpresse','pike','band_schulter'],['schraegbank','kh_bankdruecken','brustpresse','liegestuetze','band_brust'],['klimmzuege','latzug','band_latzug','tischrudern'],['seitheben','band_seitheben','reverse_fly'],['curl_lh','bizeps_kh','band_curl'],['trizeps_kh','trizeps_druecken','bankdips','band_trizeps']]},
- lower_b:{v:1,n:Tx("Unterkörper B"),sh:Tx("Unter B"),d:Tx("Gesäß, Beinbeuger, Quadrizeps, Rumpf"),sl:[['rdl','rdl_kh','rdl_ein','hip_thrust'],['hip_thrust','glute_bridge','beinpresse'],['bulgarian','ausfall_kh','ausfallschritte','step_up'],['beinbeuger','glute_bridge'],['beinstrecker','wandsitzen','step_up'],['wadenheben'],['hollow','plank','deadbug']]},
- push_b:{v:1,n:Tx("Push B"),sh:Tx("Push B"),d:Tx("Schultern, Brust, Trizeps mit anderen Übungen"),sl:[['schulter_lh','schulter_kh','schulterpresse','pike','band_schulter'],['schraegbank','kh_bankdruecken','brustpresse','liegestuetze','band_brust'],['fliegende','butterfly','enge_ls','knie_liegestuetze'],['seitheben','band_seitheben'],['trizeps_kh','trizeps_druecken','bankdips','band_trizeps'],['dips','enge_ls','bankdips']]},
+ fb_c:{v:1,n:Tx("Ganzkörper C"),sh:'GK C',d:Tx("Beine, Schultern, Rücken, Brust, Gesäß"),sl:[['goblet','kb_goblet','kniebeuge_lh','beinpresse','kniebeuge','step_up'],['schulter_kh','kb_press','schulterpresse','schulter_lh','pike','band_schulter'],['rudern_kabel','rudern_kh','rudern_lh','australian','band_rudern','tischrudern'],['kh_bankdruecken','schraegbank','brustpresse','liegestuetze','band_brust'],['hip_thrust','rdl_kh','kb_swing','glute_bridge'],['hollow','plank','deadbug']]},
+ upper_b:{v:1,n:Tx("Oberkörper B"),sh:Tx("Ober B"),d:Tx("Rücken, Schultern, Brust, Arme"),sl:[['rudern_lh','rudern_kabel','rudern_kh','australian','band_rudern'],['schulter_lh','schulter_kh','kb_press','schulterpresse','pike','band_schulter'],['schraegbank','kh_bankdruecken','brustpresse','liegestuetze','band_brust'],['klimmzuege','latzug','band_latzug','tischrudern'],['seitheben','band_seitheben','reverse_fly'],['curl_lh','bizeps_kh','band_curl'],['trizeps_kh','trizeps_druecken','bankdips','band_trizeps']]},
+ lower_b:{v:1,n:Tx("Unterkörper B"),sh:Tx("Unter B"),d:Tx("Gesäß, Beinbeuger, Quadrizeps, Rumpf"),sl:[['rdl','rdl_kh','kb_swing','rdl_ein','hip_thrust'],['hip_thrust','glute_bridge','beinpresse'],['bulgarian','ausfall_kh','ausfallschritte','step_up'],['beinbeuger','glute_bridge'],['beinstrecker','wandsitzen','step_up'],['wadenheben'],['hollow','plank','deadbug']]},
+ push_b:{v:1,n:Tx("Push B"),sh:Tx("Push B"),d:Tx("Schultern, Brust, Trizeps mit anderen Übungen"),sl:[['schulter_lh','schulter_kh','kb_press','schulterpresse','pike','band_schulter'],['schraegbank','kh_bankdruecken','brustpresse','liegestuetze','band_brust'],['fliegende','butterfly','enge_ls','knie_liegestuetze'],['seitheben','band_seitheben'],['trizeps_kh','trizeps_druecken','bankdips','band_trizeps'],['dips','enge_ls','bankdips']]},
  pull_b:{v:1,n:Tx("Pull B"),sh:Tx("Pull B"),d:Tx("Rücken und Bizeps mit anderen Übungen"),sl:[['rudern_lh','rudern_kabel','rudern_kh','band_rudern','tischrudern'],['klimmzuege','latzug','australian','band_latzug'],['reverse_fly','face_pull','yraise'],['shrugs','face_pull','superman'],['hammer','kabel_curl','bizeps_kh','band_curl'],['curl_lh','chin_ups','bizeps_kh']]},
- legs_b:{v:1,n:Tx("Beine B"),sh:Tx("Beine B"),d:Tx("Gesäß, Beinbeuger, Quadrizeps mit anderen Übungen"),sl:[['rdl','rdl_kh','rdl_ein','hip_thrust'],['bulgarian','ausfall_kh','ausfallschritte','step_up'],['beinpresse','goblet','kniebeuge','kniebeuge_lh'],['hip_thrust','glute_bridge'],['beinbeuger','wandsitzen'],['wadenheben']]},
+ legs_b:{v:1,n:Tx("Beine B"),sh:Tx("Beine B"),d:Tx("Gesäß, Beinbeuger, Quadrizeps mit anderen Übungen"),sl:[['rdl','rdl_kh','kb_swing','rdl_ein','hip_thrust'],['bulgarian','ausfall_kh','ausfallschritte','step_up'],['beinpresse','goblet','kb_goblet','kniebeuge','kniebeuge_lh'],['hip_thrust','glute_bridge'],['beinbeuger','wandsitzen'],['wadenheben']]},
  custom:{n:Tx("Eigener Tag"),sh:Tx("Eigen"),d:Tx("Leer, du wählst alle Übungen selbst"),sl:[]}
 };
 const SPLITS={
@@ -3489,7 +3541,7 @@ const AESX={fb_a:[['seitheben','band_seitheben']],fb_b:[['hip_thrust','glute_bri
 const exLoad=(x,mus)=>{const e=exOf(x.e);if(!e)return 0;const w=muW(e);let v=0;mus.forEach(k=>{v=Math.max(v,w[k]||0)});return v};
 function mgPick(mus,set,used,n){
   const av=eqSet(set),lim=limsOf();
-  const c=EXD.filter(e=>!used.has(e.id)&&e.c!=='ausdauer'&&e.c!=='beweglichkeit'&&e.m!=='min'&&e.m!=='km'&&av.has(e.q)&&!e.x.some(x=>lim.includes(x))&&exLoad({e:e.id},mus)>=.8);
+  const c=EXD.filter(e=>!used.has(e.id)&&!NEWX.has(e.id)&&e.c!=='ausdauer'&&e.c!=='beweglichkeit'&&e.m!=='min'&&e.m!=='km'&&av.has(e.q)&&!e.x.some(x=>lim.includes(x))&&exLoad({e:e.id},mus)>=.8);
   c.sort((a,b)=>(b.t==='c'?1:0)-(a.t==='c'?1:0));
   return c.length?c[n%Math.min(c.length,4)]:null;
 }
@@ -3546,8 +3598,8 @@ const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%
 const wdOf=k=>{const [y,m,d]=k.split('-').map(Number);return (new Date(y,m-1,d).getDay()+6)%7};
 function eqSet(set){
   const s=new Set(['bw']);
-  if(!set||set.place==='gym')['db','bb','bar','mc','bd'].forEach(k=>s.add(k));
-  else (set.eq||[]).forEach(k=>{if(k==='db'||k==='bar'||k==='bd')s.add(k)});
+  if(!set||set.place==='gym')['db','bb','bar','mc','bd','kb'].forEach(k=>s.add(k));
+  else (set.eq||[]).forEach(k=>{if(k==='db'||k==='bar'||k==='bd'||k==='kb')s.add(k)});
   return s;
 }
 function recSplit(s){
@@ -3585,7 +3637,7 @@ function profSync(){
 function tpDefaults(){
   const P=S.prof||{};
   const days=Math.min(7,Math.max(2,Number(P.days)||3));
-  const set={place:P.place==='gym'?'gym':'home',eq:(P.equip||[]).map(k=>k==='band'?'bd':k).filter(k=>k==='db'||k==='bar'||k==='bd'),days,level:P.level||'anf',time:[15,30,45,60].includes(P.time)?P.time:45};
+  const set={place:P.place==='gym'?'gym':'home',eq:(P.equip||[]).map(k=>k==='band'?'bd':k).filter(k=>k==='db'||k==='bar'||k==='bd'||k==='kb'),days,level:P.level||'anf',time:[15,30,45,60].includes(P.time)?P.time:45};
   const rf=recFoc(set);set.foc=rf.k;set.mg=(rf.mg||[]).slice();
   if(P.foc&&hasOwn(FOCN,P.foc)){set.foc=P.foc;set.mg=(P.mg||[]).slice(0,2)}
   else if(Array.isArray(P.mg)&&P.mg.length){set.foc='mus';set.mg=P.mg.slice(0,2)}
@@ -3605,7 +3657,7 @@ function pickEx(f,set){
   if(fo==='aes'&&AESX[f])SL=SL.slice(0,2).concat(AESX[f].filter(x=>!F.sl.some(y=>y.includes(x[0]))),SL.slice(2));
   for(const slot of SL){
     if(out.length>=N)break;
-    const id=slot.find(i=>{const e=EXM[i];return e&&!used.has(i)&&av.has(e.q)&&!e.x.some(x=>lim.includes(x))&&!(fo==='str'&&e.t==='i')});
+    const id=slot.find(i=>{const e=EXM[i];return e&&!used.has(i)&&av.has(e.q)&&(e.q!=='kb'||set.place!=='gym')&&!e.x.some(x=>lim.includes(x))&&!(fo==='str'&&e.t==='i')});
     if(!id)continue;
     used.add(id);out.push(mkEntry(id,set));
   }
@@ -5028,7 +5080,7 @@ function wkSection(){
   return '<section class="win" id="wk-sec"><div class="he-h"><h2>'+Tx("Diese Woche")+'</h2><span>'+(left<=1?Tx("endet heute"):Tx("endet in {0} Tagen",left))+helpBtn('ranking')+'</span></div><p class="dim">'+(B.share?Tx("Wer sammelt am meisten XP? Die ersten drei gewinnen Gold."):Tx("Du bist im Ranking ausgeblendet."))+'</p>'+seg+(oth?rd:'<div class="empty">'+emp+'</div>')+(rs&&rs.pl?'<p class="dim he-lw">'+Tx("Letzte Woche: {0}.",Tx("Platz {0} von {1} ({2}), +{3} Gold{4}",rs.pl,rs.n,esc(rs.b),rs.g,rs.key?Tx(" und +{0} Schlüssel",rs.key):''))+'</p>':'')+'</section>';
 }
 const exCx=e=>String(e.id).indexOf('c_')===0;
-const EQIMG={bw:'img/eq-body.webp',db:'img/eq-dumbbell.webp',bb:'img/eq-barbell.webp',bar:'img/eq-bar.webp',mc:'img/eq-machine.webp',bd:'img/eq-band.webp'};
+const EQIMG={bw:'img/eq-body.webp',db:'img/eq-dumbbell.webp',bb:'img/eq-barbell.webp',bar:'img/eq-bar.webp',mc:'img/eq-machine.webp',bd:'img/eq-band.webp',kb:'img/quest-kettlebell-s.webp'};
 const exEq=e=>EQIMG[e.q]||EQIMG.bw;
 const exBanner=e=>exCx(e)?'<img class="exb eqfb" alt="" src="'+exEq(e)+'" onerror="this.remove()">':'<img class="exb" alt="" loading="lazy" src="img/ex-'+e.id+'.webp" data-q="'+exEq(e)+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.classList.add(\'eqfb\');this.src=this.dataset.q}">';
 /* v143: Video zur Ausfuehrung. EXV = feste Videos je Sprache ({diamond:{de:'Link',en:'Link'}}), fehlt die Sprache, bleibt die YouTube-Suche, S.vid = eigener Link des Nutzers.
@@ -5100,7 +5152,7 @@ function setForm(){
   const d=tpDraft(),rec=recSplit(d);
   const chipBtn=(act,id,on,t,sm)=>'<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-act="'+act+'" data-id="'+id+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
   let h=Tx("<div class=\"ob-grp\" style=\"margin-top:6px\"><span class=\"lbl\">Wo trainierst du?</span><div class=\"oc-list two\">{0}{1}</div></div>",obCard('tps-place','gym',d.place==='gym',gico('eq-machine',34),Tx("Studio"),Tx("Alle Geräte"),'sm'),obCard('tps-place','home',d.place==='home',gico('eq-body',34),Tx("Zuhause"),Tx("Dein Equipment"),'sm'));
-  if(d.place==='home')h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Was hast du zu Hause?</span><div class=\"pick\">{0}</div><p class=\"ob-note\">Ohne Geräte trainierst du mit dem Körpergewicht. Mit Stange oder Band wird das Rückentraining besser.</p></div>",[['bar',Tx("Klimmzugstange"),'eq-bar'],['db',Tx("Kurzhanteln"),'eq-dumbbell'],['bd',Tx("Widerstandsband"),'eq-band']].map(a=>'<button type="button" class="cl'+(d.eq.includes(a[0])?' on':'')+'" aria-pressed="'+d.eq.includes(a[0])+'" data-act="tps-eq" data-id="'+a[0]+'">'+gico(a[2],46)+'<span>'+a[1]+'</span></button>').join(''));
+  if(d.place==='home')h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Was hast du zu Hause?</span><div class=\"pick\">{0}</div><p class=\"ob-note\">Ohne Geräte trainierst du mit dem Körpergewicht. Mit Stange oder Band wird das Rückentraining besser.</p></div>",[['bar',Tx("Klimmzugstange"),'eq-bar'],['db',Tx("Kurzhanteln"),'eq-dumbbell'],['bd',Tx("Widerstandsband"),'eq-band'],['kb',Tx("Kettlebell"),'quest-kettlebell-s']].map(a=>'<button type="button" class="cl'+(d.eq.includes(a[0])?' on':'')+'" aria-pressed="'+d.eq.includes(a[0])+'" data-act="tps-eq" data-id="'+a[0]+'">'+gico(a[2],46)+'<span>'+a[1]+'</span></button>').join(''));
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Trainingstage pro Woche</span><div class=\"pick\">{0}</div></div>",[2,3,4,5,6,7].map(n=>chipBtn('tps-days',n,d.days===n,n)).join(''));
   const hc=[];{const cy=d.cyc&&d.cyc.on?d.cyc.on+'-'+d.cyc.off:'0';hc[0]='<div class="ob-grp"><span class="lbl">'+Tx("Rhythmus")+'</span><div class="pick">'+[['0',Tx("Feste Wochentage")],['2-1',Tx("2 Tage an, 1 Pause")],['3-1',Tx("3 Tage an, 1 Pause")],['2-2',Tx("2 an, 2 Pause")],['1-1',Tx("Jeden 2. Tag")]].map(a=>chipBtn('tps-cyc',a[0],cy===a[0],a[1])).join('')+'</div><p class="ob-note">'+Tx("Fortlaufend heißt: Deine Einheiten laufen der Reihe nach weiter, unabhängig vom Wochentag. Gestartet wird heute.")+'</p></div>'}
   h+=Tx("<div class=\"ob-grp\"><span class=\"lbl\">Zeit pro Einheit</span><div class=\"pick\">{0}</div></div>",[15,30,45,60].map(n=>chipBtn('tps-time',n,d.time===n,n===60?Tx("60+ Min."):Tx("{0} Min.",n))).join(''));
@@ -5199,7 +5251,7 @@ function planUnpack(raw){
     const nt=days.filter(isTrain).length;
     if(!nt)return null;
     const s=o.s||{};
-    const set={place:s.p==='gym'?'gym':'home',eq:(Array.isArray(s.q)?s.q:[]).filter(k=>k==='db'||k==='bar'||k==='bd').slice(0,3),days:Math.min(7,Math.max(2,nt)),level:['anf','mid','adv'].includes(s.l)?s.l:'anf',time:[15,30,45,60].includes(s.t)?s.t:45};
+    const set={place:s.p==='gym'?'gym':'home',eq:(Array.isArray(s.q)?s.q:[]).filter(k=>k==='db'||k==='bar'||k==='bd'||k==='kb').slice(0,3),days:Math.min(7,Math.max(2,nt)),level:['anf','mid','adv'].includes(s.l)?s.l:'anf',time:[15,30,45,60].includes(s.t)?s.t:45};
     if(typeof s.f==='string'&&hasOwn(FOCN,s.f))set.foc=s.f;
     if(Array.isArray(s.m))set.mg=s.m.filter(k=>typeof k==='string'&&/^[a-z_]{2,16}$/.test(k)).slice(0,12);
     set.split=(typeof s.sp==='string'&&hasOwn(SPLITS,s.sp))?s.sp:'fb';
@@ -5597,7 +5649,7 @@ function muNames(e,n){
 }
 function pkRows(){
   const av=eqSet(S.tp&&S.tp.set),lim=limsOf(),q=(pk.q||'').trim().toLowerCase(),d=S.tp.days[tpDay];
-  const all=EXD.concat(S.cx||[]).filter(e=>(pk.cat==='all'||e.c===pk.cat)&&(!pk.mine||av.has(e.q)||e.cx)&&(!q||e.n.toLowerCase().includes(q)));
+  const all=EXD.concat(S.cx||[]).filter(e=>(pk.cat==='all'||e.c===pk.cat)&&(!pk.mine||av.has(e.q)||e.cx)&&(!q||(e.n+' '+EQN[e.q][0]).toLowerCase().includes(q)));
   if(!all.length)return Tx("<div class=\"empty\">Keine Übung gefunden. Schalte „Nur mein Equipment“ aus oder lege eine eigene Übung an.</div>{0}",q?Tx("<button type=\"button\" class=\"btn ghost pknew\" data-act=\"pk-new\">„{0}“ als eigene Übung anlegen</button>",esc(pk.q.trim())):'');
   const row=e=>{
     const w=(e.x||[]).filter(x=>lim.includes(x)),nu=!!(pk.ad&&pk.ad[e.id]),inn=!nu&&d&&d.t&&d.ex.some(x=>x.e===e.id);
@@ -6051,7 +6103,7 @@ function pkPick(id){
 /* ---------- Session ---------- */
 /* v100: Fortschritts-Tipp (Gewicht oder Wiederholungen) */
 function exMode(e,L){return e.m==='kg'?(L&&L.w>0?'w':'r'):e.m==='bw'?'r':e.m==='sec'?'s':''}
-function exStep(e,w){return e.q==='db'?(w<10?1:2):2.5}
+function exStep(e,w){return e.q==='kb'?4:e.q==='db'?(w<10?1:2):2.5}
 function exUp(e,L){
   const m=exMode(e,L);
   if(m==='w')return {m,v:Math.round((L.w+exStep(e,L.w))*10)/10};
@@ -6469,7 +6521,7 @@ const GOALS=[
   {k:'alltag',n:Tx("Gesunder Alltag"),d:Tx("Routinen, Ernährung, Disziplin"),ic:'stat-dis'}
 ];
 const PLACES=[['home',Tx("Zu Hause"),Tx("Wenig oder keine Geräte"),'quest-yoga'],['gym',Tx("Im Fitnessstudio"),Tx("Geräte und Hanteln vor Ort"),'quest-weights'],['out',Tx("Im Freien"),Tx("Park, Wald, Laufstrecke"),'quest-run']];
-const EQUIP=[['bar',Tx("Klimmzugstange")],['db',Tx("Kurzhanteln")],['mat',Tx("Matte")],['band',Tx("Widerstandsband")]];
+const EQUIP=[['bar',Tx("Klimmzugstange")],['db',Tx("Kurzhanteln")],['kb',Tx("Kettlebell")],['mat',Tx("Matte")],['band',Tx("Widerstandsband")]];
 const LEVELS=[['anf',Tx("Anfänger"),Tx("Ich fange gerade an oder starte neu")],['mid',Tx("Fortgeschritten"),Tx("Ich trainiere schon regelmäßig")],['adv',Tx("Erfahren"),Tx("Ich trainiere seit Jahren")]];
 const TIMES=[[15,Tx("15 Min.")],[30,Tx("30 Min.")],[45,Tx("45 Min.")],[60,Tx("60+ Min.")]];
 const ROLES=[['schule',Tx("Schüler/in")],['uni',Tx("Student/in")],['job',Tx("Berufstätig")],['other',Tx("Etwas anderes")]];
@@ -7615,6 +7667,7 @@ const MUX={};
 MUX.handgelenk='unterarm:1';MUX.hang='unterarm:1,lat:.4,schulter:.2';MUX.farmer='unterarm:1,trap:.7,bauch:.3';
 MUX.yraise='trap:1,schulter:.5,uruecken:.5';MUX.tischrudern='lat:1,trap:.6,bizeps:.5';MUX.rdl_ein='hamstring:1,gesaess:.7,uruecken:.3';
 MUX.kabel_fly='brust:1,schulter:.3';MUX.kh_schraeg='brust:1,schulter:.6,trizeps:.5';MUX.pullover='brust:1,lat:.6,trizeps:.3';MUX.diamond='trizeps:1,brust:.7,schulter:.4';MUX.decline_ls='brust:1,schulter:.7,trizeps:.5,bauch:.3';MUX.archer='brust:1,trizeps:.5,schulter:.5';MUX.brustpresse_schraeg='brust:1,schulter:.6,trizeps:.4';MUX.latzug_eng='lat:1,bizeps:.7';MUX.tbar='lat:.9,trap:.7,uruecken:.4,bizeps:.4';MUX.rudern_maschine='lat:.9,trap:.6,bizeps:.4';MUX.hyperext='uruecken:1,gesaess:.6,hamstring:.5';MUX.gerade_arme='lat:1,trizeps:.3';MUX.rudern_unter='lat:.9,bizeps:.7,trap:.5,uruecken:.5';MUX.rudern_vorgebeugt='lat:.8,trap:.7,uruecken:.4,bizeps:.4';MUX.neg_klimm='lat:1,bizeps:.6,trap:.3';MUX.frontkniebeuge='quad:1,gesaess:.6,bauch:.4';MUX.sumo_kh='quad:.8,gesaess:.8,hamstring:.3';MUX.sumo_kreuz='gesaess:1,quad:.7,hamstring:.6,uruecken:.5,trap:.4';MUX.hackensch='quad:1,gesaess:.6';MUX.adduktoren='gesaess:.5,quad:.4';MUX.abduktoren='gesaess:1';MUX.glute_kick='gesaess:1,hamstring:.4';MUX.wade_maschine='wade:1';MUX.good_morning='hamstring:1,uruecken:.8,gesaess:.7';MUX.ausfall_seit='quad:.8,gesaess:.8,hamstring:.3';MUX.curtsy='gesaess:1,quad:.7';MUX.sprung_kb='quad:1,gesaess:.7,wade:.4';MUX.einbein_bridge='gesaess:1,hamstring:.6';MUX.pistol='quad:1,gesaess:.8,bauch:.3';MUX.wade_einbein='wade:1';MUX.hip_thrust_bw='gesaess:1,hamstring:.4';MUX.ausfall_rueck='quad:.8,gesaess:.8';MUX.db_swing='gesaess:1,hamstring:.7,uruecken:.4,schulter:.4';MUX.arnold='schulter:1,trizeps:.5,trap:.3';MUX.frontheben='schulter:1,brust:.2';MUX.upright='schulter:1,trap:.8,bizeps:.3';MUX.kabel_seitheben='schulter:1';MUX.reverse_maschine='schulter:.8,trap:.6,lat:.3';MUX.pike_erh='schulter:1,trizeps:.6,trap:.3';MUX.preacher='bizeps:1,unterarm:.4';MUX.konz_curl='bizeps:1';MUX.skull='trizeps:1';MUX.trizeps_seil='trizeps:1';MUX.kickback='trizeps:1';MUX.overhead_tri='trizeps:1,schulter:.2';MUX.bicycle='bauch:1,seite:.7';MUX.bird_dog='bauch:.6,uruecken:.6,gesaess:.4,schulter:.3';MUX.flutter='bauch:1,quad:.3';MUX.vups='bauch:1';MUX.shoulder_tap='bauch:.9,schulter:.5,seite:.4';MUX.woodchop='seite:1,bauch:.7,schulter:.3';MUX.hang_leg='bauch:1,unterarm:.4';MUX.pallof='seite:1,bauch:.7';MUX.rev_crunch='bauch:1';MUX.high_knees='quad:.6,wade:.5,bauch:.3';MUX.skater='gesaess:.7,quad:.6,wade:.4';MUX.bear_crawl='schulter:.6,bauch:.6,quad:.5';MUX.schattenboxen='schulter:.6,bauch:.4,wade:.4';MUX.inchworm='hamstring:.5,bauch:.5,schulter:.4';MUX.wall_angels='trap:.6,schulter:.5';MUX.kindshaltung='uruecken:.5,lat:.4';MUX.ham_dehnung='hamstring:.8';MUX.brust_dehnung='brust:.6,schulter:.4';
+Object.assign(MUX,{"negativbank":"brust:1,trizeps:.5,schulter:.3","multi_bank":"brust:1,trizeps:.5,schulter:.5","kabel_tief":"brust:1,schulter:.5","dips_gewicht":"trizeps:1,brust:.8,schulter:.5","klimm_gewicht":"lat:1,bizeps:.6,trap:.4,unterarm:.4","klimm_hilfe":"lat:1,bizeps:.6,trap:.4","rackpull":"uruecken:1,trap:.8,gesaess:.7,hamstring:.5,unterarm:.4","shrugs_lh":"trap:1,unterarm:.4","rudern_ein":"lat:1,trap:.5,bizeps:.4","muscle_up":"lat:1,trizeps:.8,brust:.5,bizeps:.5","band_pull":"trap:1,schulter:.6","multi_kniebeuge":"quad:1,gesaess:.7","beinbeuger_sitz":"hamstring:1,wade:.3","wade_sitz":"wade:1","hip_thrust_masch":"gesaess:1,hamstring:.5","trapbar":"quad:.8,gesaess:1,hamstring:.6,uruecken:.6,trap:.5","ausfall_lh":"quad:1,gesaess:.8,hamstring:.4","kabel_pull":"gesaess:1,hamstring:.8","nordic":"hamstring:1,wade:.3","box_jump":"quad:.9,gesaess:.8,wade:.5","band_kniebeuge":"quad:1,gesaess:.7","band_seit":"gesaess:1,quad:.4","band_kick":"gesaess:1,hamstring:.4","kb_swing":"gesaess:1,hamstring:.8,uruecken:.6,schulter:.3","kb_goblet":"quad:1,gesaess:.7,bauch:.3","thruster":"quad:1,schulter:.9,gesaess:.6,trizeps:.4","multi_schulter":"schulter:1,trizeps:.5,trap:.3","push_press":"schulter:1,trizeps:.6,quad:.5","kabel_reverse":"schulter:1,trap:.6","handstand_ls":"schulter:1,trizeps:.8,trap:.4","kb_press":"schulter:1,trizeps:.5,seite:.4","kb_clean":"schulter:1,gesaess:.7,hamstring:.5,trizeps:.4","sz_curl":"bizeps:1,unterarm:.5","schraeg_curl":"bizeps:1,unterarm:.3","kabel_hammer":"bizeps:1,unterarm:.7","enge_bank":"trizeps:1,brust:.6,schulter:.4","trizeps_kabel":"trizeps:1","abwheel":"bauch:1,seite:.4,lat:.4,schulter:.4","dragonflag":"bauch:1,seite:.6,uruecken:.4","toes_bar":"bauch:1,unterarm:.4,lat:.3","kb_getup":"bauch:.8,seite:1,schulter:.8,gesaess:.5","airbike":"quad:.7,schulter:.4,wade:.4,gesaess:.4","ropes":"schulter:.8,unterarm:.5,bauch:.5","schlitten":"quad:.9,gesaess:.8,wade:.7"});
 const MUC={brust:'brust:1,trizeps:.4',ruecken:'lat:1,bizeps:.4',beine:'quad:1,gesaess:.6',schultern:'schulter:1',arme:'bizeps:1,trizeps:.6',rumpf:'bauch:1',ausdauer:'quad:.5,wade:.5',beweglichkeit:''};
 function muW(e){
   const s=e?(MUX[e.id]!=null?MUX[e.id]:(typeof e.mu==='string'?e.mu:MUC[e.c])):'',o={};
@@ -7736,7 +7789,7 @@ function muFig(side,st){
 }
 function muSug(k,det){
   const av=eqSet(S.tp&&S.tp.set),lim=limsOf(),done=new Set(Object.keys(det[k]||{}));
-  const all=EXD.concat(S.cx||[]).filter(e=>muW(e)[k]>=1&&e.t!=='x'&&(!e.q||av.has(e.q))&&!(e.x||[]).some(x=>lim.includes(x)));
+  const all=EXD.concat(S.cx||[]).filter(e=>muW(e)[k]>=1&&!EXHARD.has(e.id)&&e.t!=='x'&&(!e.q||av.has(e.q))&&!(e.x||[]).some(x=>lim.includes(x)));
   return all.map(e=>({e,s:(done.has(e.id)?0:2)+(e.t==='c'?1:0)})).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.e);
 }
 const muD=k=>k?fmtDM(k.slice(8),k.slice(5,7)):'';
