@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "The camera counts your push-ups, squats and planks. The picture stays on your iPhone and is not saved.";
+"NSPhotoLibraryUsageDescription" = "Choose a photo for your player profile.";
+"NSHealthShareUsageDescription" = "Reads your runs, rides, swims, walks and weight so they count for goals, records and duels.";
+"NSHealthUpdateUsageDescription" = "The app does not write to Apple Health.";

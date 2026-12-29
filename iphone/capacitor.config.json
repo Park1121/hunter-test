@@ -1,0 +1,27 @@
+{
+ "appId": "app.dailyquests.training",
+ "appName": "Step Up",
+ "webDir": "www",
+ "backgroundColor": "#04060f",
+ "ios": {
+  "contentInset": "never",
+  "backgroundColor": "#04060f",
+  "limitsNavigationsToAppBoundDomains": false
+ },
+ "plugins": {
+  "SplashScreen": {
+   "launchShowDuration": 600,
+   "backgroundColor": "#04060f",
+   "showSpinner": false
+  },
+  "LocalNotifications": {
+   "presentationOptions": [
+    "banner",
+    "sound"
+   ]
+  },
+  "SystemBars": {
+   "style": "DARK"
+  }
+ }
+}

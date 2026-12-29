@@ -1,0 +1,7 @@
+node_modules/
+www/
+mp/
+ios/App/App/public/
+ios/App/build/
+ios/DerivedData/
+ios/App/CapApp-SPM/symlinks/

@@ -1,0 +1,30 @@
+{
+ "name": "stepup-iphone",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "engines": {
+  "node": ">=24"
+ },
+ "scripts": {
+  "www": "python3 bau_www.py",
+  "sync": "python3 bau_www.py && cap sync ios"
+ },
+ "dependencies": {
+  "@capacitor/app": "^9.0.3",
+  "@capacitor/core": "^9.2.1",
+  "@capacitor/filesystem": "^9.0.0",
+  "@capacitor/haptics": "^9.0.0",
+  "@capacitor/ios": "^9.2.1",
+  "@capacitor/local-notifications": "^9.0.1",
+  "@capacitor/splash-screen": "^9.0.3",
+  "@capgo/capacitor-health": "^9.0.1",
+  "@mediapipe/tasks-vision": "^0.10.14",
+  "@revenuecat/purchases-capacitor": "^15.5.2",
+  "@supabase/supabase-js": "^2.45.4",
+  "esbuild": "^0.28.2"
+ },
+ "devDependencies": {
+  "@capacitor/cli": "^9.2.1"
+ }
+}

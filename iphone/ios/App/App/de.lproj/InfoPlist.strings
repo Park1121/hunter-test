@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "Die Kamera zählt deine Liegestütze, Kniebeugen und Planks. Das Bild bleibt auf deinem iPhone und wird nicht gespeichert.";
+"NSPhotoLibraryUsageDescription" = "Wähle ein Foto für dein Spielerprofil.";
+"NSHealthShareUsageDescription" = "Liest deine Läufe, Radfahrten, Schwimmen, Spaziergänge und dein Gewicht, damit sie für Ziele, Rekorde und Duelle zählen.";
+"NSHealthUpdateUsageDescription" = "Die App schreibt nichts in Apple Health.";

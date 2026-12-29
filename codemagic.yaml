@@ -1,0 +1,40 @@
+# Baut die iPhone-App auf einem gemieteten Mac und schickt sie zu TestFlight.
+# Schluessel stehen nur in Codemagic (Integration "appstore"), nie in dieser Datei.
+workflows:
+  iphone:
+    name: iPhone zu TestFlight
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    working_directory: iphone
+    integrations:
+      app_store_connect: appstore
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.dailyquests.training
+    scripts:
+      - name: Bausteine laden
+        script: npm ci
+      - name: Kamera-Modell laden
+        script: |
+          mkdir -p mp
+          curl -fsSL -o mp/pose.task https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+          test $(stat -f%z mp/pose.task) -gt 1000000
+      - name: App zusammenstellen
+        script: npm run sync
+      - name: Signieren
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Version hochzaehlen und bauen
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER || sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/" App.xcodeproj/project.pbxproj
+          xcode-project build-ipa --project App.xcodeproj --scheme App
+    artifacts:
+      - ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
