@@ -2888,6 +2888,12 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .ev-w{display:grid;justify-items:center;gap:4px}.ev-w svg{width:44px;height:44px;color:#ffcf6b}.ev-ok{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}.ev-ok .fl{width:64px;height:64px}
 /* v185: Rahmen als Raster */
 .fr-g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px -8px -6px}.fr-g.all{grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}.fr-g button{display:grid;justify-items:center;align-content:start;gap:12px;min-width:0;padding:14px 2px 10px;border:0;border-radius:18px;background:none;color:var(--fg);box-shadow:inset 0 0 0 2px transparent}.fr-g [aria-pressed=true]{background:var(--panel2);box-shadow:inset 0 0 0 2px var(--sakura)}.fr-g .avatar{width:56px;height:56px}.fr-g.all .avatar{width:68px;height:68px}.fr-g .ph,.sh-f .ph{font-size:24px}.fr-g button>span{display:flex;align-items:center;justify-content:center;gap:3px;max-width:100%;font:500 13px/1.2 var(--f-b);text-align:center;overflow-wrap:anywhere}.fr-g .lk{color:var(--dim)}.fr-g .lk .avatar{opacity:.6}.fr-g .lk .mp-i{width:13px;height:13px;flex:none}
+
+/* v193: Fenster fuer Rechtsseiten in der Handy-App */
+.docw{position:fixed;inset:0;z-index:100000;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.docw-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}.docw-h b{font-size:17px}
+body:has(#aichat) #modal{z-index:100001}
+.docw iframe{flex:1;width:100%;border:0}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3080,7 +3086,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v192-test';
+const APP_V='v193-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3923,7 +3929,7 @@ function aiChat(){return !!(S.prem&&S.prem.ai&&premOn())||(BETA&&!!S.aiTest)}
 function aiSt(){if(!S.ai||typeof S.ai!=='object')S.ai={m:[],d:'',n:0,u:0,px:{},pro:1};if(!Array.isArray(S.ai.m))S.ai.m=[];if(!S.ai.px)S.ai.px={};return S.ai}
 function aiLeft(){const a=aiSt();return a.d===dayKey()?Math.max(0,AI_LIM-a.n):AI_LIM}
 function aiWho(){const c=COACH[S.coach];return c?{id:S.coach,n:c.n,img:coachImg(S.coach,'neutral',1)}:{id:'',n:Tx("Dein Trainer"),img:''}}
-let aiOpen=false,aiBusy=false;
+let aiOpen=false,aiBusy=false,aiWait='';
 function aiPush(r,t,act,pro){const a=aiSt();a.m.push({id:uid(),r,t,ts:Date.now(),act:act||null,pro:pro?1:0});if(a.m.length>AI_KEEP)a.m=a.m.slice(-AI_KEEP);if(r==='a'&&!aiOpen)a.u=(a.u||0)+1;save()}
 /* --- Daten fuer den Trainer --- */
 const AI_LV=()=>({anf:0,fort:1,erf:2})[(S.prof&&S.prof.level)||'anf']||0;
@@ -4017,6 +4023,7 @@ async function aiAsk(txt){
 async function aiSend(txt){
   txt=String(txt||'').trim().slice(0,500);if(!txt||aiBusy)return;
   if(!aiOn()){aiRender();return}
+  if((AI_URL||window.__aiC)&&!S.aiC){aiWait=txt;modal({title:Tx("Dein KI-Trainer"),nobtn:true,body:'<p>'+Tx("Damit er antworten kann, gehen deine Nachricht, dein Spielername, dein Plan, deine Quests, Ziele, Werte und angegebenen Beschwerden an Anthropic in den USA. Dort läuft die KI Claude.")+'</p><p class="dim" style="margin:10px 0 14px">'+Tx("Dein Gewicht wird nie geschickt. Die KI kann sich irren und ersetzt keine Ärztin und keinen Arzt.")+' <a href="'+(LANG==='de'?'datenschutz.html':'privacy.html')+'" target="_blank" rel="noopener">'+Tx("Datenschutz")+'</a></p><div style="display:grid;gap:8px"><button class="btn ok" data-act="ai-yes">'+Tx("Einverstanden")+'</button><button class="btn ghost" data-act="ai-no">'+Tx("Nein, danke")+'</button></div>'});return}
   const a=aiSt();if(a.d!==dayKey()){a.d=dayKey();a.n=0}
   if(a.n>=AI_LIM){toast(Tx("Für heute ist das Limit erreicht. Morgen geht es weiter."));return}
   a.n++;aiPush('u',txt);aiBusy=true;aiRender();
@@ -4887,6 +4894,7 @@ function billProv(){
   if(window.__BILLING_MOCK)return window.__BILLING_MOCK;
   const P=NAT.plug('Purchases');
   if(!P||!nativeOn())return null;
+  if(BETA&&!(NAT.os()==='android'?BILL_CFG.keyAndroid:BILL_CFG.keyIos))return null;
   const pks={};
   const stFrom=ci=>{const e=ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active[BILL_CFG.ent];if(!e)return {entitled:false};return {entitled:true,trial:String(e.periodType||'').toUpperCase()==='TRIAL',until:e.expirationDate?String(e.expirationDate).slice(0,10):null}};
   return {
@@ -5869,9 +5877,9 @@ async function camStart(id,onDone,opp){
     const v=$('video');
     camS.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
     v.srcObject=camS.stream;await v.play();
-    const M=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
-    const fs=await M.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-    const lm=await M.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'VIDEO',numPoses:1});
+    const M=await import(new URL(nativeOn()?'mp/vision_bundle.mjs':'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs',location.href).href);
+    const fs=await M.FilesetResolver.forVisionTasks(nativeOn()?new URL('mp/wasm',location.href).href:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+    const lm=await M.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:nativeOn()?new URL('mp/pose.task',location.href).href:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'VIDEO',numPoses:1});
     if(!camS||camS.box!==box)return;
     for(let c=5;c>0&&camS;c--){msg(Tx("Stell dein Handy ab. Los geht es in {0}",c));await new Promise(r=>setTimeout(r,1000))}
     let last=0;
@@ -6891,7 +6899,7 @@ function obFinish(){
   }
   const trial=!!o.trial,qs=obQuests(P,premOn()||trial);
   delete P.part;S.prof=P;S.tpF=null;tpd=null;S.onbSkip=true;S.growAt=dayKey();S.st0=dayKey();
-  S.name=(o.name||'').trim()||Tx("Spieler");S.cls='';S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys=sysNew();
+  S.name=(nameOk(o.name)?(o.name||'').trim():'')||Tx("Spieler");S.cls='';S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys=sysNew();
   S.prem={m:'free',used:0};S.pmPick=0;S.coach=COACH[o.coach]?o.coach:'none';S.coachPick=0;S.cw=coachSnap();
   if(!S.tp&&!S.tpHide){try{S.tp=genPlan(tpDefaults());tpDay=tpIdxOf(dayKey())}catch(e){}}
   if(o.rem&&/^\d\d:\d\d$/.test(o.remT||'')){if(!Array.isArray(S.rems))S.rems=[];if(!S.rems.some(x=>x.k==='train'))S.rems.push({id:uid(),k:'train',t:o.remT,q:'',n:'',on:1});try{remDo()}catch(e){}}
@@ -8234,6 +8242,71 @@ function reviewCard(){
   return Tx("<section class=\"win gold\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--warn)\">Wochenrückblick</div><h2>Deine letzte Woche</h2></div><span class=\"qp\">{0} – {1}</span></div><div class=\"kv\"><div><span class=\"lbl\">Volle Tage</span><span class=\"num\">{2} / {3}</span></div><div><span class=\"lbl\">Quests</span><span class=\"num\">{4} %</span></div><div><span class=\"lbl\">Einheiten</span><span class=\"num\">{5}{6}</span></div></div><p class=\"dim\" style=\"font-size:14px;margin:10px 0 0\">{7}{8}</p><p style=\"margin:10px 0 0;font-size:15px\"><b>Tipp:</b> {9}</p><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"wr-ok\">Neue Woche starten</button></div></section>",shortD(r.w0),shortD(r.w1),r.full,r.days,r.pct,r.units,r.plan?' / '+r.plan:'',r.vol?Tx("Du hast {0} t bewegt. ",fmtN(Math.round(r.vol/100)/10)):'',dd==null?'':dd>0?Tx("Das sind {0} volle Tage mehr als davor.",dd):dd<0?Tx("Das sind {0} volle Tage weniger als davor.",-dd):Tx("Gleich viele volle Tage wie davor."),esc(weekTip(r)));
 }
 
+/* ---------- v193: iPhone-App ---------- */
+const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+/* Apple Health: nur lesen. Der Schalter gilt fuer dieses Geraet und wandert nicht auf den Server */
+const hkP=()=>nativeOn()&&NAT.os()==='ios'?NAT.plug('Health'):null;
+const hkOn=()=>!!hkP()&&lsG('huntertest-hk')==='1';
+const HK_W={running:'run',runningTreadmill:'run',cycling:'ride',bikingStationary:'ride',swimming:'swim',swimmingPool:'swim',swimmingOpenWater:'swim',walking:'walk',hiking:'walk'};
+let hkAt=0,hkBusy=false;
+async function hkSync(force){
+  const H=hkP();if(!H||!hkOn()||hkBusy||!S.started)return 0;
+  if(!force&&Date.now()-hkAt<60000)return 0;
+  if(/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))return 0;
+  hkBusy=true;hkAt=Date.now();const out=[],from=new Date(Date.now()-30*864e5).toISOString(),to=new Date().toISOString();
+  try{
+    const r=await H.queryWorkouts({startDate:from,endDate:to,limit:300});
+    ((r&&r.workouts)||[]).forEach(w=>{
+      const t=HK_W[w.workoutType];if(!t)return;
+      /* von Hand eingetragene Trainings zaehlen nicht */
+      if(/^(1|true)$/i.test(String((w.metadata||{}).HKWasUserEntered||'')))return;
+      out.push({t,d:dayKey(new Date(w.startDate)),km:Math.round((Number(w.totalDistance)||0)/10)/100,min:Math.round((Number(w.duration)||0)/6)/10});
+    });
+  }catch(e){}
+  try{const r=await H.readSamples({dataType:'weight',startDate:from,endDate:to,limit:200});((r&&r.samples)||[]).forEach(x=>out.push({t:'weight',kg:Number(x.value),d:dayKey(new Date(x.startDate))}))}catch(e){}
+  hkBusy=false;return healthIn(out);
+}
+function hkAsk(){
+  if(hkOn()){lsS('huntertest-hk',null);toast(Tx("Apple Health ist getrennt"));render();return}
+  modal({title:Tx("Mit Apple Health verbinden"),nobtn:true,body:'<p>'+Tx("Deine Läufe, Radfahrten, Schwimmen, Spaziergänge und dein Gewicht kommen dann von selbst in die App. So zählen Läufe für Rekorde und Duelle.")+'</p><p class="dim" style="margin:10px 0 14px">'+Tx("Die App liest nur und schreibt nichts. Dein Gewicht bleibt auf diesem Gerät. Du entscheidest gleich selbst, was sie sehen darf.")+'</p><button class="btn ok" data-act="hk-ok" style="width:100%">'+Tx("Weiter")+'</button>'});
+}
+async function hkGo(){
+  nextModal();
+  try{const H=hkP(),a=await H.isAvailable();if(!a||!a.available)throw 0;await H.requestAuthorization({read:['workouts','distance','distanceCycling','weight'],write:[]});lsS('huntertest-hk','1');const n=await hkSync(true);toast(n?Tx("{0} Einträge übernommen",n):Tx("Apple Health ist verbunden"));render()}
+  catch(e){toast(Tx("Das hat nicht geklappt. Erlaube den Zugriff in der Health-App."))}
+}
+/* iOS darf den Browser-Speicher bei Platzmangel leeren. Deshalb liegt eine Kopie des Spielstands im Geraet */
+const BK_F={path:'spielstand.json',directory:'LIBRARY_NO_CLOUD'};let bkT=0;
+const fsP=()=>nativeOn()?NAT.plug('Filesystem'):null;
+function bkSave(){
+  if(!fsP()||!S.started)return;clearTimeout(bkT);
+  bkT=setTimeout(()=>{if(window.__wiped)return;const o={};try{Object.keys(localStorage).filter(k=>/^huntertest-/.test(k)).forEach(k=>o[k]=localStorage.getItem(k))}catch(e){return}fsP().writeFile(Object.assign({data:JSON.stringify(o),encoding:'utf8',recursive:true},BK_F)).catch(()=>{})},2500);
+}
+async function bkLoad(){
+  const F=fsP();if(!F)return;
+  if(lsG('nat-wiped')){lsS('nat-wiped',null);try{await F.deleteFile(BK_F)}catch(e){}return}
+  if(S.started||lsG(KEY))return;
+  try{const r=await F.readFile(Object.assign({encoding:'utf8'},BK_F)),o=JSON.parse(r.data);if(!o||!o[KEY]||!JSON.parse(o[KEY]).started)return;Object.keys(o).forEach(k=>{if(/^huntertest-/.test(k))lsS(k,o[k])});location.reload()}catch(e){}
+}
+/* Rechtsseiten oeffnen in der App ein Fenster, fremde Seiten den Browser */
+function docOpen(u,t){
+  const e=document.createElement('div');e.className='docw';e.setAttribute('role','dialog');e.setAttribute('aria-label',t);
+  e.innerHTML='<div class="docw-h"><b>'+esc(t)+'</b><button type="button" class="btn ghost sm">'+Tx("Schließen")+'</button></div><iframe title="'+esc(t)+'" src="'+esc(u)+'"></iframe>';
+  const f=e.querySelector('iframe');f.onload=()=>{try{const d=f.contentDocument;d.querySelectorAll('.back').forEach(x=>x.remove());d.querySelectorAll('a[target]').forEach(x=>{if(!/^https?:/.test(x.getAttribute('href')))x.removeAttribute('target')})}catch(x){}};
+  e.querySelector('button').onclick=()=>e.remove();document.body.appendChild(e);e.querySelector('button').focus();
+}
+document.addEventListener('click',e=>{
+  if(!nativeOn())return;const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a)return;
+  const h=a.getAttribute('href')||'';if(/^[a-z-]+\.html/.test(h)){e.preventDefault();e.stopPropagation();docOpen(h,a.textContent.trim())}
+},true);
+if(nativeOn()){
+  setTimeout(()=>{bkLoad();hkSync(true)},600);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)hkSync()});
+}
+/* Namen, die andere sehen: grobe Beleidigungen nicht zulassen */
+const NAME_NO=/hitler|(?<!g)nazi(?!r|m|a|h)|n[i1]gg|neger|fotze|hurens|wichs|schlampe|missgeburt|arschl|kanak|schwuchtel|vergewalt|faggot|fuck|^cunt|whore|rapist|kike|retard|porn|씨발|병신|개새|니거/;
+const nameOk=n=>!NAME_NO.test(String(n||'').toLowerCase().normalize('NFC').replace(/[\s._\-*]+/g,'').replace(/0/g,'o').replace(/3/g,'e').replace(/4|@/g,'a').replace(/5|\$/g,'s'));
+
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 /* Neue Version da? Beim Start und bei jeder Rueckkehr in die App pruefen */
 let updN=0,updAt=0;
@@ -9349,6 +9422,7 @@ function save(){if(window.__wiped)return;
   try{remKick()}catch(e){}
   S.savedAt=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  try{bkSave()}catch(e){}
   if(!online)return;
   dirty=true;clearTimeout(tmr);tmr=setTimeout(flush,500);
 }
@@ -9500,7 +9574,7 @@ async function accDelGo(){
   window.__wiped=true;
   try{clearTimeout(tmr)}catch(e){}
   dirty=false;
-  try{Object.keys(localStorage).filter(k=>/^huntertest-/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{Object.keys(localStorage).filter(k=>/^huntertest-/.test(k)).forEach(k=>localStorage.removeItem(k));if(nativeOn())localStorage.setItem('nat-wiped','1')}catch(e){}
   location.reload();
 }
 function loadScript(src){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=src;e.onload=res;e.onerror=()=>rej(new Error('load'));document.head.appendChild(e)})}
@@ -10375,7 +10449,7 @@ function mePickAc(){const on=showAc();return '<p class="dim me-p">'+Tx("Tippe bi
   document.addEventListener('click',e=>{if(mv){mv=false;e.preventDefault();e.stopPropagation()}},true);
 })();
 /* Name gleich beim Verlassen des Feldes speichern */
-function meName(){const f=document.getElementById('setName');if(!f)return;const v=f.value.trim();if(v&&v!==S.name){S.name=v.slice(0,30);save()}}
+function meName(){const f=document.getElementById('setName');if(!f)return;const v=f.value.trim();if(v&&v!==S.name){if(!nameOk(v)){f.value=S.name;toast(Tx("Diesen Namen kannst du nicht nehmen"));return}S.name=v.slice(0,30);save()}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='setName')meName()});
 /* was jeder Wert bringt und wodurch er steigt */
 const STW={str:Tx("Durch Krafttraining. Mehr Schaden im Kampf."),vit:Tx("Durch Cardio. Mehr Leben im Kampf."),agi:Tx("Durch Dehnen. Du weichst öfter aus."),int:Tx("Durch Lernen. Mehr Energie ab 25 und 50."),dis:Tx("Durch gute Gewohnheiten. Eine Karte mehr ab 30.")};
@@ -10397,7 +10471,7 @@ function viewSet(){
   const ps={beta:Tx("Freigeschaltet"),pro:Tx("Aktiv"),trial:Tx("Testzeitraum"),expired:Tx("Beendet"),free:Tx("Ohne Kauf")}[premMode()];
   const alone=nativeOn()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   return '<div class="mp he-s0'+(heAn?' in':'')+'">'+heHd(Tx("Einstellungen"))+hsG(Tx("Über dich"),hsR('user',Tx("Dein Profil"),S.name,'he-go','name')+hsR('list',Tx("Deine Angaben"),gn?(gn.n||gn[1]):Tx("Ausfüllen"),'he-go','info')+hsR('body',Tx("Dein Körper"),BODY.w?fmtK(BODY.w,1)+' kg':Tx("Eintragen"),'he-go','body'))
-   +hsG(Tx("App"),hsR('spark',Tx("Trainer"),COACH[S.coach]?COACH[S.coach].n:Tx("Keiner"),'he-go','coach')+hsR('bell',Tx("Erinnerungen"),rn?Tx("{0} aktiv",rn):Tx("Aus"),'he-go','rems')+hsR('globe',Tx("Sprache"),{de:'Deutsch',en:'English',ko:'한국어'}[LANG],'he-go','lang')
+   +hsG(Tx("App"),hsR('spark',Tx("Trainer"),COACH[S.coach]?COACH[S.coach].n:Tx("Keiner"),'he-go','coach')+hsR('bell',Tx("Erinnerungen"),rn?Tx("{0} aktiv",rn):Tx("Aus"),'he-go','rems')+(hkP()?hsT('heart','Apple Health',hkOn(),'hk'):'')+hsR('globe',Tx("Sprache"),{de:'Deutsch',en:'English',ko:'한국어'}[LANG],'he-go','lang')
      +hsT('swap',Tx("Quests automatisch wählen"),S.auto,'auto-ask')+hsT('sound',Tx("Töne im Kampf"),S.fx&&S.fx.snd===true,'fx','snd')+hsT('vib',Tx("Vibration"),!(S.fx&&S.fx.vib===false),'fx','vib'))
    +(online?hsG(Tx("Das sehen Freunde"),hsT('chart',Tx("Mein Platz im Ranking"),S.wkShare!==false,'wkshare')+hsT('cup',Tx("Meine Rekorde"),S.rcShare!==false,'rcshare')):'')
    +hsG(Tx("Konto"),hsR('lock',Tx("Konto"),online?(acct.guest?Tx("Gast"):Tx("Angemeldet")):Tx("Nicht angemeldet"),'he-go','acc')+hsR('star',Tx("Premium"),ps,'he-go','prem')+hsR('share',Tx("Sicherung"),S.bk||'','he-go','backup')+(alone?'':hsR('phone',Tx("Auf den Startbildschirm"),'','he-go','inst')))
@@ -10593,6 +10667,10 @@ document.addEventListener('click',e=>{
     case 'fig-open':figOpen();return;
     case 'fig-set':figSet(id);return;
     case 'he-go':heGo(id);return;
+    case 'hk':hkAsk();return;
+    case 'hk-ok':hkGo();return;
+    case 'ai-yes':S.aiC=dayKey();save();nextModal();if(aiWait){const t=aiWait;aiWait='';aiSend(t)}return;
+    case 'ai-no':aiWait='';nextModal();return;
     case 'fr-wear':frWear(id);return;
     case 'fr-open':frOpen(id);return;
     case 'fr-buy':frBuy(id);return;
