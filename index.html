@@ -3090,7 +3090,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v194-test';
+const APP_V='v195-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7203,16 +7203,17 @@ function remSection(){
   const t=(S.rem&&S.rem.t)||'18:00';
   return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Erinnerung</div><h2>Trainingszeit</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Eine Web-App kann dich nicht wecken, solange sie geschlossen ist. Darum legst du einen Kalender-Eintrag an, der an deinen Trainingstagen klingelt. Das geht auf Android und auf dem iPhone.</p><div class=\"grid\"><label class=\"f\">Uhrzeit<input type=\"time\" id=\"remT\" value=\"{0}\"></label><div style=\"display:flex;align-items:flex-end\"><button class=\"btn\" data-act=\"rem-ics\" style=\"width:100%\">Kalender-Eintrag laden</button></div></div><p class=\"ob-note\">Änderst du deinen Plan, lade den Eintrag neu. Den alten kannst du im Kalender löschen.</p></section>",esc(t));
 }
-/* Passwort */
+/* Passwort: neue brauchen 8 Zeichen, alte kuerzere bleiben zum Anmelden gueltig */
+const PW_MIN=8;
 function pwModal(){
-  modal({title:Tx("Neues Passwort"),nobtn:true,body:Tx("<p class=\"dim\">Wähle ein neues Passwort mit mindestens 6 Zeichen.</p><label class=\"f\" style=\"text-align:left\">Neues Passwort<input type=\"password\" id=\"newPw\" autocomplete=\"new-password\"></label><p id=\"pwMsg\" style=\"color:var(--warn);min-height:20px\"></p><div class=\"btnrow\"><button class=\"btn ok\" data-act=\"pw-save\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>")});
+  modal({title:Tx("Neues Passwort"),nobtn:true,body:Tx("<p class=\"dim\">Wähle ein neues Passwort mit mindestens 8 Zeichen.</p><label class=\"f\" style=\"text-align:left\">Neues Passwort<input type=\"password\" id=\"newPw\" autocomplete=\"new-password\"></label><p id=\"pwMsg\" style=\"color:var(--warn);min-height:20px\"></p><div class=\"btnrow\"><button class=\"btn ok\" data-act=\"pw-save\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>")});
 }
 async function pwSave(){
   const v=(document.getElementById('newPw')||{}).value||'',m=t=>{const e=document.getElementById('pwMsg');if(e)e.textContent=t};
-  if(v.length<6){m(Tx("Mindestens 6 Zeichen."));return}
+  if(v.length<PW_MIN){m(Tx("Mindestens 8 Zeichen."));return}
   if(!sb){m(Tx("Du bist nicht online."));return}
   m(Tx("Einen Moment ..."));
-  try{const r=await sb.auth.updateUser({password:v});if(r.error)throw r.error;nextModal();toast(Tx("Passwort geändert"));render()}
+  try{const r=await sb.auth.updateUser({password:v});if(r.error)throw r.error;try{await sb.auth.signOut({scope:'others'})}catch(e){}nextModal();toast(Tx("Passwort geändert. Andere Geräte sind abgemeldet."));render()}
   catch(e){m(authErr(e))}
 }
 
@@ -9468,7 +9469,7 @@ function authErr(e){
   if(/load failed|failed to fetch|networkerror|network request failed/i.test(m))return Tx("Keine Verbindung zum Server. Prüfe dein Internet. Wenn das Internet geht, ist der Server gerade nicht erreichbar.");
   if(/Invalid login/i.test(m))return Tx("E-Mail oder Passwort stimmt nicht.");
   if(/already registered|already been registered/i.test(m))return Tx("Diese E-Mail hat schon ein Konto. Nutze Anmelden.");
-  if(/at least 6|weak/i.test(m))return Tx("Das Passwort ist zu schwach (mindestens 6 Zeichen).");
+  if(/at least 6|weak/i.test(m))return Tx("Das Passwort ist zu schwach (mindestens 8 Zeichen).");
   if(/not confirmed/i.test(m))return Tx("Die E-Mail ist noch nicht bestätigt. Prüfe dein Postfach.");
   if(/rate limit|too many|seconds/i.test(m))return Tx("Zu viele Versuche. Warte kurz und versuche es erneut.");
   if(/invalid/i.test(m)&&/email/i.test(m))return Tx("Diese E-Mail-Adresse wird nicht akzeptiert.");
@@ -9499,7 +9500,7 @@ function auShow(){
      +'<p class="au-switch">'+Tx("Noch kein Konto?")+' <button type="button" class="au-link" data-act="au-go" data-id="signup">'+Tx("Neues Konto erstellen")+'</button></p>';
   }else if(auScr==='signup'){
     b='<h2 class="au-h">'+Tx("Neues Konto")+'</h2><p class="au-sub">'+Tx("Erstelle dein Konto und starte deine Reise als Jäger.")+'</p>'
-     +auField('authMail',Tx("E-Mail"),'text','email','name@beispiel.ch')+auField('authPw',Tx("Passwort"),'password','new-password',Tx("mindestens 6 Zeichen"))+auField('authPw2',Tx("Passwort wiederholen"),'password','new-password','••••••')
+     +auField('authMail',Tx("E-Mail"),'text','email','name@beispiel.ch')+auField('authPw',Tx("Passwort"),'password','new-password',Tx("mindestens 8 Zeichen"))+auField('authPw2',Tx("Passwort wiederholen"),'password','new-password','••••••')
      +'<p id="authMsg" class="au-msg" role="alert"></p><button type="button" class="au-btn au-pri" data-act="auth-signup">'+Tx("Konto erstellen")+'</button>'
      +'<p class="au-switch">'+Tx("Schon ein Konto?")+' <button type="button" class="au-link" data-act="au-go" data-id="login">'+Tx("Anmelden")+'</button></p>';
   }else{
@@ -9530,7 +9531,7 @@ async function authAct(kind){
       msg(Tx("Wir haben dir einen Link geschickt. Öffne ihn auf diesem Gerät, dann kannst du ein neues Passwort wählen."));
       return;
     }
-    if(password.length<6){msg(Tx("Das Passwort braucht mindestens 6 Zeichen."));return}
+    if(password.length<(kind==='signup'?PW_MIN:1)){msg(kind==='signup'?Tx("Das Passwort braucht mindestens 8 Zeichen."):Tx("Bitte gib dein Passwort ein."));return}
     if(kind==='signup'&&password!==((document.getElementById('authPw2')||{}).value||'')){msg(Tx("Die Passwörter stimmen nicht überein."));return}
     msg('');busy(true);
     if(kind==='login'){
@@ -9546,7 +9547,7 @@ async function authAct(kind){
 async function upgradeAccount(){
   const email=((document.getElementById('accMail')||{}).value||'').trim(),password=(document.getElementById('accPw')||{}).value||'';
   if(!/^\S+@\S+\.\S+$/.test(email)){toast(Tx("Bitte eine gültige E-Mail eintragen"));return}
-  if(password.length<6){toast(Tx("Das Passwort braucht mindestens 6 Zeichen"));return}
+  if(password.length<PW_MIN){toast(Tx("Das Passwort braucht mindestens 8 Zeichen"));return}
   try{
     const r=await sb.auth.updateUser({email,password});
     if(r.error)throw r.error;
