@@ -2894,6 +2894,10 @@ button.mp-w{width:100%;padding:0;border:0;background:none;color:inherit}
 .docw-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}.docw-h b{font-size:17px}
 body:has(#aichat) #modal{z-index:100001}
 .docw iframe{flex:1;width:100%;border:0}
+
+/* v194 */
+.ev-r{font-size:12.5px;text-align:center;margin:4px 12px 18px;text-wrap:balance}
+.bdyl{position:relative;display:block;height:18px}.bdyl span{position:absolute;transform:translateX(-50%)}.bdyl span:nth-child(1){left:0;transform:none}.bdyl span:nth-child(2){left:14%}.bdyl span:nth-child(3){left:40%}.bdyl span:nth-child(4){left:60%}.bdyl span:nth-child(5){left:100%;transform:translateX(-100%)}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3086,7 +3090,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v193-test';
+const APP_V='v194-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4945,11 +4949,11 @@ function paywallBody(f){
   const pv=LANG==='de'?'datenschutz.html':'privacy.html',im=LANG==='de'?'impressum.html':'imprint.html';
   const prov=billProv();
   let off;
-  if(!prov)off=Tx("<p class=\"dim\" style=\"font-size:14px\">Premium kaufst du in der App aus dem App Store oder von Google Play.</p>");
+  if(!prov)off=Tx("<p class=\"dim\" style=\"font-size:14px\">Premium kaufst du in der App aus dem Store.</p>");
   else if(billOffers===null){off=Tx("<p class=\"dim\" style=\"font-size:14px\">Die Preise werden geladen ...</p>");billLoad()}
   else if(!billOffers.length)off=Tx("<p class=\"dim\" style=\"font-size:14px\">Gerade ist kein Angebot verfügbar. Versuche es später noch einmal.</p>");
   else off=billOffers.filter(o=>(/ai|ki/i.test(o.id)?'ai':'p')===pwTier).map(o=>'<button class="btn'+(o.period==='year'?'':' ghost')+'" data-act="prem-offer" data-id="'+esc(o.id)+'" style="display:grid;gap:2px;justify-items:center"><b>'+billName(o.period)+'</b><span>'+esc(o.price)+billPer(o.period)+'</span>'+(o.trialDays?Tx("<small>{0} Tage gratis, danach {1}{2}</small>",o.trialDays,esc(o.price),billPer(o.period)):'')+'</button>').join('');
-  return Tx("<div id=\"pw-box\"><p class=\"pwlead\">Wähle, was du freischalten willst.</p>{0}<div style=\"display:grid;gap:8px\">{1}<button class=\"btn ghost sm\" data-act=\"prem-restore\">Käufe wiederherstellen</button><button class=\"btn ghost sm\" data-act=\"modal-ok\">Schließen</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:10px;text-align:left\">Das Abo verlängert sich automatisch um denselben Zeitraum, bis du es kündigst. Die Zahlung läuft über dein Apple- oder Google-Konto. Kündigen kannst du jederzeit in den Abo-Einstellungen deines Store-Kontos, mindestens 24 Stunden vor Ende des laufenden Zeitraums. Eine kostenlose Testphase geht danach in das bezahlte Abo über, wenn du nicht vorher kündigst.</p><p class=\"dim\" style=\"font-size:12.5px;margin-top:6px\"><a href=\"{2}\" target=\"_blank\" rel=\"noopener\">Abo verwalten</a> · <a href=\"{3}\" target=\"_blank\" rel=\"noopener\">AGB</a> · <a href=\"{4}\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"{5}\" target=\"_blank\" rel=\"noopener\">Impressum</a></p></div>",L,off,subsUrl(),termsHref(),pv,im);
+  return Tx("<div id=\"pw-box\"><p class=\"pwlead\">Wähle, was du freischalten willst.</p>{0}<div style=\"display:grid;gap:8px\">{1}<button class=\"btn ghost sm\" data-act=\"prem-restore\">Käufe wiederherstellen</button><button class=\"btn ghost sm\" data-act=\"modal-ok\">Schließen</button></div><p class=\"dim\" style=\"font-size:12px;margin-top:10px;text-align:left\">Das Abo verlängert sich automatisch um denselben Zeitraum, bis du es kündigst. Die Zahlung läuft über dein Store-Konto. Kündigen kannst du jederzeit in den Abo-Einstellungen deines Store-Kontos, mindestens 24 Stunden vor Ende des laufenden Zeitraums. Eine kostenlose Testphase geht danach in das bezahlte Abo über, wenn du nicht vorher kündigst.</p><p class=\"dim\" style=\"font-size:12.5px;margin-top:6px\"><a href=\"{2}\" target=\"_blank\" rel=\"noopener\">Abo verwalten</a> · <a href=\"{3}\" target=\"_blank\" rel=\"noopener\">AGB</a> · <a href=\"{4}\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"{5}\" target=\"_blank\" rel=\"noopener\">Impressum</a></p></div>",L,off,subsUrl(),termsHref(),pv,im);
 }
 
 const PREM_DAYS=7;
@@ -5483,7 +5487,7 @@ let plInbox=[];
 async function loadPlIn(){
   if(!online||!myId||!sb)return;
   try{const r=await sb.from('plan_shares').select('*').eq('to_id',myId).order('created_at',{ascending:false}).limit(20);
-    if(!r.error)plInbox=(r.data||[]).filter(x=>!isBlocked(x.from_id));
+    if(!r.error)plInbox=(r.data||[]).filter(x=>!isBlocked(x.from_id)).map(x=>Object.assign(x,{from_name:nameSafe(x.from_name),name:nameOk(x.name)?x.name:Tx("Trainingsplan")}));
   }catch(e){}
 }
 async function plToFriend(){
@@ -6065,10 +6069,11 @@ function remsDownload(){
   const txt=remsIcs();
   if(!txt){toast(Tx("Lege zuerst eine Erinnerung an"));return}
   try{
+    if(natFile('huntertest-erinnerungen.ics',txt,'text/calendar'))return;
     const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),a=document.createElement('a');
     a.href=u;a.download='huntertest-erinnerungen.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
     toast(Tx("Kalender-Eintrag geladen. Öffne die Datei und speichere ihn."));
-  }catch(e){toast(Tx("Das Laden ging nicht. Versuche es in einem anderen Browser."))}
+  }catch(e){toast(Tx("Das Laden ging nicht. Versuche es später noch einmal."))}
 }
 function remsSection(){
   const L=remsList(),nat=nativeOn();
@@ -6701,6 +6706,7 @@ function bodySection0(){
   if(c.bmr)h+=Tx("<div class=\"item\"><span class=\"nm\">Grundumsatz<small class=\"dim\">Energie, die dein Körper in Ruhe braucht. Richtwert nach Mifflin-St Jeor.</small></span><span class=\"num rv\">{0}<small>kcal</small></span></div><div class=\"item\"><span class=\"nm\">Tagesbedarf<small class=\"dim\">Mit deiner Alltagsaktivität, ohne Training.</small></span><span class=\"num rv\">{1}<small>kcal</small></span></div>",Math.round(c.bmr/10)*10,Math.round(c.tdee/10)*10);
   if(c.bmi<17||c.bmi>=35)h+=Tx("<p class=\"ob-note\" style=\"color:var(--warn)\">Dein Wert liegt deutlich außerhalb des Normbereichs. Wenn du dir Sorgen machst, sprich mit einer Ärztin oder einem Arzt.</p>");
   h+=Tx("<p class=\"dim\" style=\"font-size:12.5px;margin:10px 0\">{0}Das ersetzt keine ärztliche Beratung. Step Up: SOLO ist ein Spiel, kein Medizinprodukt. Bei Vorerkrankungen oder Beschwerden sprich vor dem Training mit einer Ärztin oder einem Arzt.</p>",c.age&&c.age<18?Tx("Für unter 18-Jährige gelten Altersperzentile, deshalb gibt es hier keine Einstufung. Eine Ärztin oder ein Arzt kann das einordnen. "):Tx("Der BMI ist ein grober Richtwert für Erwachsene. Er unterscheidet nicht zwischen Muskeln und Fett. "));
+  h+='<p class="dim" style="font-size:12.5px;margin:0 0 10px">'+Tx("Quellen")+': '+[['https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight','BMI (WHO)'],['https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity',Tx("Taille zu Größe")+' (NICE)'],['https://pubmed.ncbi.nlm.nih.gov/2305711/',Tx("Grundumsatz")+' (Mifflin-St Jeor)']].map(x=>'<a href="'+x[0]+'" target="_blank" rel="noopener">'+x[1]+'</a>').join(' · ')+'</p>';
   const L=BODY.log;
   h+=Tx("<div class=\"lbl\" style=\"margin-top:12px\">Gewicht eintragen</div><div class=\"bdyq\"><input type=\"number\" inputmode=\"decimal\" step=\"0.1\" id=\"bw-quick\" placeholder=\"{0} kg\" aria-label=\"Neues Gewicht in kg\"><button class=\"btn sm\" data-act=\"body-w\">Eintragen</button></div>",fmtK(BODY.w,1));
   if(L.length>1){const d=Math.round((L[L.length-1].w-L[0].w)*10)/10;h+=Tx("<div class=\"item\" style=\"margin-top:8px\"><span class=\"nm\">Verlauf<small class=\"dim\">Seit {0} ({1} Einträge)</small></span>{2}<span class=\"num rv\">{3}{4}<small>kg</small></span></div>",muD(L[0].d),L.length,spark(L.map(x=>({sc:x.w}))),d>0?'+':d<0?'−':'',fmtK(Math.abs(d),1))}
@@ -7186,10 +7192,11 @@ function downloadIcs(t){
   const txt=icsBuild(t);
   if(!txt){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
   try{
+    if(natFile('huntertest-training.ics',txt,'text/calendar'))return;
     const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),a=document.createElement('a');
     a.href=u;a.download='huntertest-training.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
     toast(Tx("Kalender-Eintrag geladen. Öffne die Datei und speichere ihn."));
-  }catch(e){toast(Tx("Das Laden ging nicht. Versuche es in einem anderen Browser."))}
+  }catch(e){toast(Tx("Das Laden ging nicht. Versuche es später noch einmal."))}
 }
 function remSection(){
   if(nativeOn())return remNative();
@@ -8156,6 +8163,7 @@ function extractModal(s,title,txt){
 function backupSave(){
   try{
     const j=JSON.stringify(Object.assign({},S,{ses:null}));
+    if(natFile('huntertest-sicherung-'+dayKey()+'.json',j,'application/json',()=>{S.bk=dayKey();save();toast(Tx("Sicherung gespeichert"));render()}))return;
     const u=URL.createObjectURL(new Blob([j],{type:'application/json'})),a=document.createElement('a');
     a.href=u;a.download='huntertest-sicherung-'+dayKey()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
     S.bk=dayKey();save();toast(Tx("Sicherung gespeichert"));
@@ -8198,7 +8206,7 @@ function fbInfo(){
   return 'App '+APP_V+' | Lang '+LANG+' | '+(m?m[0]:'Browser')+(o?' iOS '+o[1].replace(/_/g,'.'):'')+' | '+(sa?'Installed':'Browser tab')+' | Level '+S.level+' | Tab '+tab+(onlineErr?' | Online error: '+onlineErr:'');
 }
 function fbModal(){
-  modal({title:Tx("Beta-Feedback"),nobtn:true,body:Tx("<p class=\"dim\" style=\"font-size:14px;margin-bottom:8px\">Was ist dir aufgefallen? Schreib kurz, was passiert ist und was du erwartet hast. Gerät und Version hängen wir automatisch an.</p><div class=\"seg c4\" id=\"fbT\" role=\"tablist\" style=\"margin-bottom:10px\">{0}</div><textarea id=\"fbTxt\" rows=\"5\" style=\"width:100%\" placeholder=\"Zum Beispiel: Beim Tippen auf Dungeon passiert nichts\"></textarea><div class=\"btnrow\" style=\"margin-top:10px\"><button class=\"btn\" data-act=\"fb-send\">Senden</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",FBT.map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(k===fbType)+'" data-act="fb-t" data-id="'+k+'">'+l+'</button>').join(''))});
+  modal({title:Tx("Feedback"),nobtn:true,body:Tx("<p class=\"dim\" style=\"font-size:14px;margin-bottom:8px\">Was ist dir aufgefallen? Schreib kurz, was passiert ist und was du erwartet hast. Gerät und Version hängen wir automatisch an.</p><div class=\"seg c4\" id=\"fbT\" role=\"tablist\" style=\"margin-bottom:10px\">{0}</div><textarea id=\"fbTxt\" rows=\"5\" style=\"width:100%\" placeholder=\"Zum Beispiel: Beim Tippen auf Dungeon passiert nichts\"></textarea><div class=\"btnrow\" style=\"margin-top:10px\"><button class=\"btn\" data-act=\"fb-send\">Senden</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",FBT.map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(k===fbType)+'" data-act="fb-t" data-id="'+k+'">'+l+'</button>').join(''))});
 }
 function fbSend(){
   const ta=document.getElementById('fbTxt'),t=((ta&&ta.value)||'').trim();
@@ -8303,7 +8311,12 @@ if(nativeOn()){
   setTimeout(()=>{bkLoad();hkSync(true)},600);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)hkSync()});
 }
+function natFile(name,txt,mime,ok){
+  if(!nativeOn())return false;
+  try{const f=new File([txt],name,{type:mime});if(!navigator.canShare||!navigator.canShare({files:[f]}))return false;navigator.share({files:[f]}).then(()=>{if(ok)ok()}).catch(()=>{});return true}catch(e){return false}
+}
 /* Namen, die andere sehen: grobe Beleidigungen nicht zulassen */
+const nameSafe=n=>nameOk(n)?String(n||''):Tx("Spieler");
 const NAME_NO=/hitler|(?<!g)nazi(?!r|m|a|h)|n[i1]gg|neger|fotze|hurens|wichs|schlampe|missgeburt|arschl|kanak|schwuchtel|vergewalt|faggot|fuck|^cunt|whore|rapist|kike|retard|porn|씨발|병신|개새|니거/;
 const nameOk=n=>!NAME_NO.test(String(n||'').toLowerCase().normalize('NFC').replace(/[\s._\-*]+/g,'').replace(/0/g,'o').replace(/3/g,'e').replace(/4|@/g,'a').replace(/5|\$/g,'s'));
 
@@ -9067,13 +9080,14 @@ function evMine(){
 }
 function viewEvent(){
   const e=evOf();if(!e)return '<section class="win he-emp"><h2>'+Tx("Das nächste Event kommt bald")+'</h2></section>';
+  const rul='<p class="dim ev-r">'+Tx("Teilnahme freiwillig und gratis. Es gibt nur Spielinhalte zu gewinnen. Apple ist weder Veranstalter noch beteiligt.")+' <a href="'+termsHref()+'" target="_blank" rel="noopener">'+Tx("Regeln")+'</a></p>';
   const c=S.ev.c,t=dayKey(),how='<div class="fr-c">'+[['cam',Tx("Kamera zählt"),Tx("Mach so viele Runden, wie du willst")],['flag',Tx("Jede hilft deinem Land"),Tx("Du sammelst einen ganzen Monat")],['cup',Tx("Jeder kann mitmachen"),Tx("Vom ersten bis zum letzten Tag")]].map(x=>'<div>'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></div>').join('')+'</div>';
   const test=e.test?'<div class="fr-dm"><span>'+Tx("Testlauf. Die Zahlen der Länder sind erfunden.")+'</span><button type="button" data-act="ev-toff">'+Tx("Beenden")+'</button></div>':'';
   const mine=c?'<button type="button" class="ev-me" data-act="ev-pick"'+(e.ph!=='pre'&&S.ev.n>0?' disabled':'')+'>'+evFlag(c)+'<span><small>'+Tx("Dein Land")+'</small><b>'+esc(evName(c))+'</b></span>'+(e.ph!=='pre'&&S.ev.n>0?'':'<em>'+Tx("Ändern")+'</em>')+'</button>':'<button class="btn ok mp-go" data-act="ev-pick">'+Tx("Mein Land wählen")+'</button>';
   if(e.ph==='pre'){
     const d=evDays(t,e.a);
     return '<section class="win ev-h"><div class="ev-fan">'+['br','jp','de','ch','kr','us','th'].map(k=>evFlag(k)).join('')+'</div><h2>'+Tx("Liegestütz-Weltkampf")+'</h2><p>'+Tx("Welches Land schafft am meisten?")+'</p><div class="ev-cd"><b>'+d+'</b><span>'+(d===1?Tx("Tag bis zum Start"):Tx("Tage bis zum Start"))+'</span><small>'+evDate(e.a)+' – '+evDate(e.b)+'</small></div>'+mine+'</section><section class="win">'+how+'<button class="btn mp-go fr-ic" data-act="cam-go" data-id="pushup">'+icn('cam')+Tx("Jetzt schon üben")+'</button>'+(TESTAPP?'<button class="btn ghost" data-act="ev-ton">'+Tx("Testlauf starten")+'</button>':'')+'</section>'
-     +'<section class="win"><div class="he-h"><h2>'+Tx("Das kannst du gewinnen")+'</h2></div><div class="ev-ms big">'+EV_M.map(m=>'<div class="on"><span>'+(typeof m[1]==='number'?icn('coin'):'<img alt="" src="'+frUrl(m[1])+'">')+'</span><b>'+(typeof m[1]==='number'?Tx("{0} Gold",m[1]):FR_N(m[1]))+'</b><small>'+Tx("ab {0} Liegestützen",evN(m[0]))+'</small></div>').join('')+'</div></section>';
+     +'<section class="win"><div class="he-h"><h2>'+Tx("Das kannst du gewinnen")+'</h2></div><div class="ev-ms big">'+EV_M.map(m=>'<div class="on"><span>'+(typeof m[1]==='number'?icn('coin'):'<img alt="" src="'+frUrl(m[1])+'">')+'</span><b>'+(typeof m[1]==='number'?Tx("{0} Gold",m[1]):FR_N(m[1]))+'</b><small>'+Tx("ab {0} Liegestützen",evN(m[0]))+'</small></div>').join('')+'</div></section>'+rul;
   }
   if(!evB||evB.id!==e.id)evB=null;
   if(e.test?!evB:Date.now()-evAt>3e5)evSync();
@@ -9081,10 +9095,10 @@ function viewEvent(){
   const list=R.length?'<section class="win"><div class="he-h"><h2>'+Tx("Rangliste")+'</h2><span>'+Tx("{0} weltweit",evN(sum))+'</span></div>'+R.slice(0,10).map(evRow).join('')+(i>9?'<div class="ev-gap">···</div>'+evRow(R[i],i):'')+'<p class="dim ev-n">'+Tx("Jede Liegestütze zählt.")+'</p></section>':'<section class="win"><div class="empty">'+(!online&&!e.test?Tx("Melde dich an, damit deine Liegestütze für dein Land zählen."):evErr?Tx("Die Rangliste ist gerade nicht erreichbar."):evB?Tx("Noch hat niemand angefangen. Hol dir den ersten Platz!"):Tx("Lade ..."))+'</div></section>';
   if(e.ph==='end'){
     const w=R[0],win=w&&w.c===c&&S.ev.n>=100;
-    return test+'<section class="win ev-h">'+(w?'<div class="ev-w">'+CROWN+evFlag(w.c,'xl')+'</div><p>'+Tx("Gewonnen hat")+'</p><h2>'+esc(evName(w.c))+'</h2>':'<h2>'+Tx("Liegestütz-Weltkampf")+'</h2>')+(win&&!S.ev.w?'<button class="btn ok mp-go" data-act="ev-win">'+Tx("+{0} Gold holen",EV_WIN)+'</button>':'')+'</section>'+evMine()+list;
+    return test+'<section class="win ev-h">'+(w?'<div class="ev-w">'+CROWN+evFlag(w.c,'xl')+'</div><p>'+Tx("Gewonnen hat")+'</p><h2>'+esc(evName(w.c))+'</h2>':'<h2>'+Tx("Liegestütz-Weltkampf")+'</h2>')+(win&&!S.ev.w?'<button class="btn ok mp-go" data-act="ev-win">'+Tx("+{0} Gold holen",EV_WIN)+'</button>':'')+'</section>'+evMine()+list+rul;
   }
   return test+'<section class="win ev-h">'+(c&&i>=0?evFlag(c,'xl')+'<h2>'+esc(evName(c))+'</h2><div class="ev-pl"><b>'+Tx("Platz {0}",i+1)+'</b><span>'+(i?Tx("Noch {0} bis Platz {1}",evN(R[i-1].n-R[i].n+1),i):Tx("Ihr führt. Bleibt dran!"))+'</span></div>':'<h2>'+Tx("Liegestütz-Weltkampf")+'</h2><p>'+Tx("Welches Land schafft am meisten?")+'</p>'+(c?mine:''))
-    +(c?'<button class="btn ok mp-go fr-ic" data-act="ev-go">'+icn('cam')+Tx("Liegestütze machen")+'</button>':mine)+'<p class="ev-l">'+(left===1?Tx("Letzter Tag"):Tx("Noch {0} Tage",left))+(c&&!S.ev.n?' · <button type="button" class="lnk" data-act="ev-pick">'+Tx("Land ändern")+'</button>':'')+'</p></section>'+(c?evMine():'<section class="win">'+how+'</section>')+list;
+    +(c?'<button class="btn ok mp-go fr-ic" data-act="ev-go">'+icn('cam')+Tx("Liegestütze machen")+'</button>':mine)+'<p class="ev-l">'+(left===1?Tx("Letzter Tag"):Tx("Noch {0} Tage",left))+(c&&!S.ev.n?' · <button type="button" class="lnk" data-act="ev-pick">'+Tx("Land ändern")+'</button>':'')+'</p></section>'+(c?evMine():'<section class="win">'+how+'</section>')+list+rul;
 }
 function evAct(a,id){
   if(a==='ev-pick'){evOf()&&evPick();return}
@@ -9263,7 +9277,7 @@ async function loadChal(){
   try{
     const r=await sb.from('friend_challenges').select('*').or('from_id.eq.'+myId+',to_id.eq.'+myId).order('created_at',{ascending:false}).limit(40);
     if(r.error)throw r.error;
-    chal=(r.data||[]).filter(c=>!isBlocked(c.from_id===myId?c.to_id:c.from_id));chalLoaded=true;chalErr='';
+    chal=(r.data||[]).filter(c=>!isBlocked(c.from_id===myId?c.to_id:c.from_id)).map(c=>Object.assign(c,{from_name:c.from_name&&nameSafe(c.from_name),to_name:c.to_name&&nameSafe(c.to_name)}));chalLoaded=true;chalErr='';
     return true;
   }catch(e){chalErr=String((e&&(e.message||e.code))||e).slice(0,120);return false}
 }
@@ -9610,7 +9624,7 @@ function demoOff(){vsIn=[];if(S.vsS)Object.keys(S.vsS).forEach(k=>{if(/^demo-/.t
 async function initRemote(){
   if(window.__TEST_LOCAL){onlineErr=Tx("Du spielst lokal, ohne Konto.");render();showIntro();return}
   if(!SUPABASE_URL||!SUPABASE_KEY){onlineErr=Tx("Keine Zugangsdaten in der Datei.");render();return}
-  if(!window.supabase){try{await loadScript('https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js')}catch(e){}}
+  if(!window.supabase&&!nativeOn()){try{await loadScript('https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js')}catch(e){}}
   if(!window.supabase){onlineErr=Tx("Die Online-Bibliothek konnte nicht geladen werden (Netzwerk oder Werbeblocker?).");render();showIntro();return}
   let step=Tx("Start");
   try{
@@ -9651,7 +9665,7 @@ async function refreshOnline(first){
   if(!online)return;
   try{
     const a=await sb.from('hunters').select('user_id,card').neq('user_id',myId).limit(100);
-    if(!a.error){peers=(a.data||[]).filter(x=>!isBlocked(x.user_id)).map(x=>Object.assign({},x.card,{id:x.user_id}));peersLoaded=true;try{if(wkClaim()&&tab==='arena')render()}catch(e){}}
+    if(!a.error){peers=(a.data||[]).filter(x=>!isBlocked(x.user_id)).map(x=>Object.assign({},x.card,{id:x.user_id,name:nameSafe((x.card||{}).name)}));peersLoaded=true;try{if(wkClaim()&&tab==='arena')render()}catch(e){}}
     await loadPlIn();plInNews();
     await vsLoad();
     if(await loadChal()){
@@ -10472,7 +10486,7 @@ function viewSet(){
   const alone=nativeOn()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   return '<div class="mp he-s0'+(heAn?' in':'')+'">'+heHd(Tx("Einstellungen"))+hsG(Tx("Über dich"),hsR('user',Tx("Dein Profil"),S.name,'he-go','name')+hsR('list',Tx("Deine Angaben"),gn?(gn.n||gn[1]):Tx("Ausfüllen"),'he-go','info')+hsR('body',Tx("Dein Körper"),BODY.w?fmtK(BODY.w,1)+' kg':Tx("Eintragen"),'he-go','body'))
    +hsG(Tx("App"),hsR('spark',Tx("Trainer"),COACH[S.coach]?COACH[S.coach].n:Tx("Keiner"),'he-go','coach')+hsR('bell',Tx("Erinnerungen"),rn?Tx("{0} aktiv",rn):Tx("Aus"),'he-go','rems')+(hkP()?hsT('heart','Apple Health',hkOn(),'hk'):'')+hsR('globe',Tx("Sprache"),{de:'Deutsch',en:'English',ko:'한국어'}[LANG],'he-go','lang')
-     +hsT('swap',Tx("Quests automatisch wählen"),S.auto,'auto-ask')+hsT('sound',Tx("Töne im Kampf"),S.fx&&S.fx.snd===true,'fx','snd')+hsT('vib',Tx("Vibration"),!(S.fx&&S.fx.vib===false),'fx','vib'))
+     +(S.aiC?hsT('chat',Tx("KI-Trainer darf antworten"),true,'ai-off'):'')+hsT('swap',Tx("Quests automatisch wählen"),S.auto,'auto-ask')+hsT('sound',Tx("Töne im Kampf"),S.fx&&S.fx.snd===true,'fx','snd')+hsT('vib',Tx("Vibration"),!(S.fx&&S.fx.vib===false),'fx','vib'))
    +(online?hsG(Tx("Das sehen Freunde"),hsT('chart',Tx("Mein Platz im Ranking"),S.wkShare!==false,'wkshare')+hsT('cup',Tx("Meine Rekorde"),S.rcShare!==false,'rcshare')):'')
    +hsG(Tx("Konto"),hsR('lock',Tx("Konto"),online?(acct.guest?Tx("Gast"):Tx("Angemeldet")):Tx("Nicht angemeldet"),'he-go','acc')+hsR('star',Tx("Premium"),ps,'he-go','prem')+hsR('share',Tx("Sicherung"),S.bk||'','he-go','backup')+(alone?'':hsR('phone',Tx("Auf den Startbildschirm"),'','he-go','inst')))
    +hsG(Tx("Hilfe"),hsR('chat',Tx("Feedback senden"),'','fb-open')+hsR('doc',Tx("Datenschutz und Rechtliches"),'','he-go','legal')+(BETA?hsR('flask',Tx("Level 7 setzen (Test)"),'','beta-lvl'):''))
@@ -10670,6 +10684,7 @@ document.addEventListener('click',e=>{
     case 'hk':hkAsk();return;
     case 'hk-ok':hkGo();return;
     case 'ai-yes':S.aiC=dayKey();save();nextModal();if(aiWait){const t=aiWait;aiWait='';aiSend(t)}return;
+    case 'ai-off':delete S.aiC;save();toast(Tx("Erlaubnis zurückgenommen. Der KI-Trainer fragt vor der nächsten Nachricht."));break;
     case 'ai-no':aiWait='';nextModal();return;
     case 'fr-wear':frWear(id);return;
     case 'fr-open':frOpen(id);return;
@@ -10703,7 +10718,7 @@ document.addEventListener('click',e=>{
     case 'dkv-tg':dkToggle(id);return;
     case 'rep-open':repOpen();return;
     case 'rep-close':repClose();return;
-    case 'rep-print':{try{window.print()}catch(e){toast(Tx("Drucken ist hier nicht möglich"))}return}
+    case 'rep-print':{const PR=nativeOn()&&NAT.plug('Printer');if(PR){PR.printWebView({name:Tx("Monatsbericht")}).catch(()=>toast(Tx("Drucken ist hier nicht möglich")));return}try{window.print()}catch(e){toast(Tx("Drucken ist hier nicht möglich"))}return}
     case 'tab':case 'sub':if(!tabUnl(id)){unlInfo(TAB_F[id]);return}subReset();jump=tabDot(id)||null;if(id==='plan'&&tab!=='plan'&&S.tp)tpDay=Math.max(0,tpIdxOf(dayKey()));tab=id;tpEdit=false;form=null;profId=null;heSub='';break;
     case 'sw':{
       if(sw&&sw.key===id){
@@ -11020,6 +11035,7 @@ document.addEventListener('click',e=>{
       if(!rnT)return;
       const nm=((document.getElementById('rn-name')||{}).value||'').trim().slice(0,30);
       if(!nm){toast(Tx("Gib einen Namen ein"));return}
+      if(!nameOk(nm)){toast(Tx("Diesen Namen kannst du nicht nehmen"));return}
       if(rnT.k==='day'){const d=S.tp&&S.tp.days[tpDay];if(isTrain(d))d.n=nm}
       else if(rnT.k==='pl'){const x=libL().find(y=>y.id===rnT.id);if(x){x.n=nm;try{const o=JSON.parse(b64d(x.p));o.w=nm;x.p=b64e(JSON.stringify(o))}catch(e){}}}
       else if(rnT.k==='dl'){const x=dlL().find(y=>y.id===rnT.id);if(x)x.n=nm}
