@@ -2953,6 +2953,14 @@ body:has(#aichat) #modal{z-index:100001}
 #rems .rmi{position:relative;text-align:center}#rems .rmi::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .hs-swb{flex:none;display:grid;place-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
 .rmh{display:flex;gap:12px;align-items:center;margin:4px 4px 14px;font-size:14px;line-height:1.4;color:var(--dim)}.rmh .mp-i{flex:none;width:22px;height:22px}.rmc{width:100%;margin-top:14px}
+
+/* v206: Karten im Trainer-Chat */
+.aicd{align-self:stretch;display:grid;gap:12px;padding:16px;border-radius:20px;background:var(--panel);width:min(320px,82vw)}
+.aict b{display:block;font:600 18px/1.25 var(--f-b)}.aict small{display:block;margin-top:3px;font-size:14px;color:var(--dim)}
+.aicr{display:flex;align-items:center;gap:12px;min-width:0}.aicr .gq{flex:none;width:40px;height:40px;border-radius:12px;object-fit:cover}.aicr b{flex:1;min-width:0;font:500 15px/1.25 var(--f-b)}.aicr span{flex:none;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.aicl{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.35}.aicl .mp-i{flex:none;width:20px;height:20px;color:var(--sky)}.aicl small{display:block;font-size:13px;color:var(--dim)}.aicl b{font-weight:600}
+.aicd>.btn{width:100%;margin-top:2px}.aicx{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.aicx .aiok{color:var(--ok);font:600 15px var(--f-b)}
+.aimsg:has(.aicd){max-width:92%}.aimm{display:flex;gap:7px;align-items:flex-start;margin:0 6px;font-size:13px;line-height:1.35;color:var(--dim)}.aimm .mp-i{flex:none;width:15px;height:15px;margin-top:1px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3145,7 +3153,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v205-test';
+const APP_V='v206-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3987,7 +3995,9 @@ function aiSt(){if(!S.ai||typeof S.ai!=='object')S.ai={m:[],d:'',n:0,u:0,px:{},p
 function aiLeft(){const a=aiSt();return a.d===dayKey()?Math.max(0,AI_LIM-a.n):AI_LIM}
 function aiWho(){const c=COACH[S.coach];return c?{id:S.coach,n:c.n,img:coachImg(S.coach,'neutral',1)}:{id:'',n:Tx("Dein Trainer"),img:''}}
 let aiOpen=false,aiBusy=false,aiWait='';
-function aiPush(r,t,act,pro){const a=aiSt();a.m.push({id:uid(),r,t,ts:Date.now(),act:act||null,pro:pro?1:0});if(a.m.length>AI_KEEP)a.m=a.m.slice(-AI_KEEP);if(r==='a'&&!aiOpen)a.u=(a.u||0)+1;save();aiBadge()}
+function aiPush(r,t,act,pro){const a=aiSt();let mem=null;
+  if(act&&act.length){mem=act.filter(x=>x.type==='note').map(x=>aiNote(x.t)).filter(Boolean);act=act.map(aiClean).filter(Boolean)}
+  a.m.push(Object.assign({id:uid(),r,t,ts:Date.now(),act:act&&act.length?act:null,pro:pro?1:0},mem&&mem.length?{mem}:null));if(a.m.length>AI_KEEP)a.m=a.m.slice(-AI_KEEP);if(r==='a'&&!aiOpen)a.u=(a.u||0)+1;save();aiBadge()}
 /* --- Daten fuer den Trainer --- */
 const AI_LV=()=>({anf:0,fort:1,erf:2})[(S.prof&&S.prof.level)||'anf']||0;
 function aiWeak(){let k='str',v=1e9;STATS.forEach(([s])=>{if(S.stats[s]<v){v=S.stats[s];k=s}});return k}
@@ -4006,13 +4016,24 @@ function aiUsual(){
   return u;
 }
 function aiPRs(day){const o=[];Object.keys(S.exb||{}).forEach(id=>{const p=S.exb[id];if(p&&p.at===day){const e=exOf(id);if(e)o.push({id,n:e.n,w:p.w,r:p.r})}});return o}
+/* v206: Der Trainer kennt Plan, letzte Trainings, Rueckmeldungen und seine Notizen */
+function aiAv0(){return eqSet((S.tp&&S.tp.set)||tpDefaults())}
+const aiExOk=e=>!!e&&aiAv0().has(e.q)&&!(e.x||[]).some(x=>limsOf().includes(x));
+function aiLib(){
+  const o={};EXD.concat(S.cx||[]).filter(aiExOk).forEach(e=>{(o[e.c]=o[e.c]||[]).push(e.id+'='+String(Dx(e.n)).replace(/[|=]/g,' ')+(e.m==='kg'?'':'/'+e.m))});
+  return Object.keys(o).map(k=>k+': '+o[k].join('|')).join('\n').slice(0,11000);
+}
+const aiMem=()=>{const a=aiSt();if(!Array.isArray(a.mem))a.mem=[];return a.mem};
+function aiNote(x){x=String(x||'').replace(/\s+/g,' ').trim().slice(0,140);if(!x)return '';const m=aiMem();if(!m.some(y=>y.t.toLowerCase()===x.toLowerCase())){m.push({t:x,d:dayKey()});if(m.length>25)m.shift()}return x}
+function aiLast(){return (S.tlog||[]).slice(-6).map(e=>({d:e.d,n:Dx(e.n),min:Math.round((e.ms||0)/6e4),sets:e.sets,ex:(e.ex||[]).slice(0,9).map(x=>{const b=(x[1]||[]).reduce((a,y)=>y[0]*(1+y[1]/30)>a[0]*(1+a[1]/30)||(!a[0]&&!y[0]&&y[1]>a[1])?y:a,[0,0]);return x[0]+' '+(b[0]?b[0]+'kgx':'')+b[1]})}))}
 function aiCtx(){
   const P=S.prof||{},d=dailyOn();
   /* Gewichtsziele nur als Prozent, das Gewicht selbst verlaesst das Geraet nicht */
   const targets=allGoals().map(g=>g.k==='w'?{id:g.id,n:g.tp==='lose'?'lose weight':'gain weight',pct:Math.round(gPct(g)),private:true}:{id:g.id,n:goalN(g),now:goalCur(g),target:g.t,start:g.s,unit:goalU(g),pct:Math.round(gPct(g)),by:g.dl||'',pace:(gPace(g)||[])[0]||'',last:(goalLog(g).slice(-1)[0]||[])[0]||''});
   return {targets,name:S.name,lang:LANG,level:S.level,rank:rankOf(S.level),streak:S.streak||0,stats:S.stats,goals:P.goals||[],place:P.place||'',exp:P.level||'',limits:P.limits||[],days:P.days||0,time:P.time||0,equip:P.equip||[],focus:P.foc||'',focusMuscles:P.mg||[],
     today:d.map(q=>({n:q.name,done:!!q.done,cur:q.cur,target:q.target,unit:q.unit})),trainWeek:aiWeekN(0),trainLastWeek:aiWeekN(1),
-    plan:S.tp&&S.tp.days?S.tp.days.map(x=>isTrain(x)?(x.n||'T'):null):null,prs:aiPRs(dayKey()).map(p=>p.n+' '+(p.w?p.w+'kg x ':'')+p.r)};
+    todaySlot:tpIdxOf(dayKey()),weekday:WDL[wdToday()],planSet:S.tp&&S.tp.set?{days:trainDays(),time:S.tp.set.time,place:S.tp.set.place,focus:S.tp.set.foc}:null,
+    plan:S.tp&&S.tp.days?S.tp.days.map((x,i)=>isTrain(x)?{slot:i,day:wdL(i),n:Dx(x.n),ex:x.ex.map(y=>[y.e,y.s,y.r])}:null).filter(Boolean):null,last:aiLast(),felt:Object.entries(aiSt().fb||{}).slice(-5),notes:aiMem().map(x=>x.d+': '+x.t),lastSuggestion:(()=>{const m=aiSt().m.filter(x=>x.act&&x.act.length).pop();return m?m.act.map(x=>({type:x.type,accepted:!!x.done})):null})(),prs:aiPRs(dayKey()).map(p=>p.n+' '+(p.w?p.w+'kg x ':'')+p.r)};
 }
 /* Ziele im Gespraech: anlegen, eintragen, Rueckmeldung geben */
 function goalSay(g){
@@ -4046,12 +4067,38 @@ function aiGoalOk(x){
   if(!x.name)return null;return {tp:'own',k:'',n:String(x.name),u:String(x.unit||''),s,t,dl:d};
 }
 /* --- Testmodus-Antworten (ohne KI, ohne Kosten) --- */
+function aiDayFor(f,time){const set=Object.assign(tpDefaults(),time?{time}:null);let L=pickEx(f,set);
+  /* Zeit einhalten: zuerst Zusatzuebungen weg, dann Saetze */
+  while(dayMin({ex:L})>set.time&&L.length>3)L.splice(L.length>4?L.length-2:L.length-1,1);
+  while(dayMin({ex:L})>set.time&&L.some(x=>x.s>2)){const m=L.reduce((a,x)=>x.s>=a.s?x:a,L[0]);m.s--}
+  return {type:'day',name:FOC[f].n,ex:L.map(x=>({id:x.e,sets:x.s,reps:x.r}))}}
+function aiMock2(t,has){
+  const nm=t.match(/\d+/),n=nm?Number(nm[0]):0,D=S.tp&&S.tp.days;
+  const bp=/knie|knee|무릎/.test(t)?'knee':/rücken|kreuz|\bback\b|허리/.test(t)?'back':/schulter|shoulder|어깨/.test(t)?'shoulder':/handgelenk|wrist|손목/.test(t)?'wrist':'';
+  if(bp&&has('schmerz','weh','zieht','verletz','pain','hurt','아파','통증')){aiNote(LIMN[bp]+': '+Tx("macht Beschwerden"));return {t:Tx("Danke, dass du es sagst. Wir schonen die Stelle und trainieren drum herum. Wird es nicht besser, geh bitte zu einer Ärztin oder einem Arzt."),act:[{type:'note',t:LIMN[bp]+': '+Tx("macht Beschwerden")},{type:'limit',k:bp}]}}
+  if(has('merk dir','merke dir','remember','기억해')){const x=t.replace(/.*(merke? dir|remember|기억해)[,:]?\s*(dass|that)?\s*/,'').trim();if(x)return {t:Tx("Gemerkt. Das behalte ich im Kopf."),act:[{type:'note',t:x.charAt(0).toUpperCase()+x.slice(1)}]}}
+  if(has('weißt du noch','weisst du noch','was weißt du','what do you know','뭘 알아')){const m=aiMem();return {t:m.length?Tx("Das habe ich mir gemerkt:")+'\n'+m.slice(-6).map(x=>'• '+x.t).join('\n'):Tx("Noch nichts Besonderes. Erzähl mir von deinen Zielen, Vorlieben oder Beschwerden.")}}
+  if(has('erinner','remind','알림')){const h=t.match(/(\d{1,2})(?:[:.](\d\d))?/);const tm=h&&+h[1]<24?String(h[1]).padStart(2,'0')+':'+(h[2]||'00'):'18:00';return {t:Tx("Mache ich. So vergisst du es nicht."),act:[{type:'remind',k:has('quest','퀘스트')?'open':'train',t:tm}]}}
+  if(has('training für heute','heute trainieren','workout','einheit','오늘 운동')){
+    const last=(S.tlog||[]).slice(-1)[0],f=has('bein','leg','하체')?'legs':has('oberkörper','upper','상체')?'upper':has('brust','chest','가슴')?'chest':has('rücken','back','등')?'back':has('arm')?'arms':has('ausdauer','cardio','유산소')?'cardio':last&&last.d===addDays(dayKey(),-1)?'fb_b':'fb_a';
+    return {t:Tx("Das passt heute zu dir. Zwei Aufwärmsätze, dann los. Hör bei jedem Satz auf, wenn du noch etwa zwei saubere Wiederholungen schaffen würdest."),act:[aiDayFor(f,[15,30,45,60].includes(n)?n:0)]};
+  }
+  const pl={type:'plan'},nd=t.match(/([2-7])\s*(?:tag|mal|x\b|day|times|일|번)/),nt=t.match(/(\d{2,3})\s*(?:min|분)/),mt=nt?+nt[1]:0;if(nd)pl.days=+nd[1];if(mt>=10)pl.time=mt<23?15:mt<38?30:mt<53?45:60;if(has('zuhause','zu hause','at home','집에서'))pl.place='home';if(has('studio','gym','헬스장'))pl.place='gym';
+  if(D&&has('mehr '))['brust','ruecken','schultern','arme','beine','gesaess'].forEach(k=>{if(t.includes(MG[k].n.toLowerCase())){pl.focus='mus';pl.mg=[k]}});
+  if(D&&has('tausch','ersetz','ohne ','mag kein','swap','replace','바꿔')){
+    const e=goalFind(t);if(e){const ops=[];D.forEach((d,i)=>{if(isTrain(d)&&d.ex.some(y=>y.e===e.id))ops.push({op:'swap',slot:i,ex:e.id})});if(ops.length)return {t:Tx("Kein Problem. Diese Übung trainiert dieselben Muskeln."),act:[{type:'edit',ops}]};return {t:Tx("Diese Übung ist gar nicht in deinem Plan.")}}
+  }
+  if(pl.days||pl.time||pl.place||pl.focus)return {t:Tx("Gute Idee. So würde dein neuer Plan aussehen."),act:[pl]};
+  if(D&&has('plan anpassen','plan an','ändere','adjust','change my plan','계획 바꿔'))return {t:Tx("Gern. Was soll anders werden? Zum Beispiel: 4 Tage, 30 Minuten, zu Hause, mehr Rücken oder eine Übung tauschen.")};
+  return null;
+}
 function aiMock(txt){
   const t=String(txt).toLowerCase(),has=(...w)=>w.some(x=>t.includes(x)),c=COACH[S.coach],motto=c?c.q:'';
+  {const z=aiMock2(t,has);if(z)return z}
   {const z=aiGoal(txt);if(z)return z}
   if(has('plan','programm','routine','계획','루틴'))
-    return S.tp?{t:Tx("Dein Plan steht: {0} Trainingstage pro Woche. Diese Woche hast du {1} geschafft. Willst du etwas ändern, sag mir was: mehr Beine, weniger Tage, anderer Ort.",S.tp.days.filter(isTrain).length,aiWeekN(0))}
-      :{t:Tx("Du hast noch keinen Trainingsplan. Ich baue dir einen aus deinem Fragebogen. Tippe unten auf Übernehmen."),act:[{type:'plan'}]};
+    return S.tp?{t:Tx("Dein Plan steht: {0} Trainingstage pro Woche. Diese Woche hast du {1} geschafft. Sag mir einfach, was ich ändern soll.",S.tp.days.filter(isTrain).length,aiWeekN(0))}
+      :{t:Tx("Ich habe dir einen Plan gebaut, der zu deinen Angaben passt. Schau ihn dir an."),act:[{type:'plan'}]};
   if(has('quest','aufgabe','herausforderung','challenge','퀘스트','도전'))
     {const q=aiQuest(aiWeak());return {t:Tx("Dein schwächster Wert ist {0}. Hier ist eine Quest dafür. Keine Ausreden.",(STATS.find(x=>x[0]===aiWeak())||['',''])[1]),act:[q]}}
   if(has('woche','week','bilanz','fortschritt','progress','주','진행'))
@@ -4072,8 +4119,8 @@ async function aiAsk(txt){
   if(!AI_URL)return new Promise(r=>setTimeout(()=>{const o=aiMock(txt);if(Math.random()<.5&&!o.act)o.t+=' '+aiAskQ();r(o)},700));
   let tok='';try{if(sb){const ss=(await sb.auth.getSession()).data.session;tok=ss?ss.access_token:''}}catch(e){}
   if(!tok&&!window.__AI_URL)return {t:Tx("Melde dich zuerst an, dann kann ich dir antworten. Das geht unter Ich, Einstellungen, Konto."),free:1};
-  const hist=aiSt().m.filter(m=>!m.lk&&!m.er).slice(-12).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
-  const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({coach:S.coach||'',lang:LANG,ctx:aiCtx(),msgs:hist})});
+  const hist=aiSt().m.filter(m=>!m.lk&&!m.er).slice(-20).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
+  const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({coach:S.coach||'',lang:LANG,ctx:aiCtx(),lib:aiLib(),msgs:hist})});
   if(r.status===429)return {t:Tx("Für heute ist das Limit erreicht. Morgen geht es weiter.")};
   if(r.status===402){billSync();return {t:Tx("Ich sehe gerade kein aktives Abo mit KI-Trainer. Tippe in den Einstellungen unter Premium auf „Käufe wiederherstellen“."),free:1}}
   if(r.status===503)return {t:Tx("Heute fragen mich sehr viele. Versuch es morgen wieder."),free:1};
@@ -4083,13 +4130,89 @@ async function aiAsk(txt){
 async function aiSend(txt){
   txt=String(txt||'').trim().slice(0,500);if(!txt||aiBusy)return;
   if(!aiOn()){aiRender();return}
-  if((AI_URL||window.__aiC)&&!S.aiC){aiWait=txt;modal({title:Tx("Dein KI-Trainer"),nobtn:true,body:'<p>'+Tx("Damit er antworten kann, gehen deine Nachricht, dein Spielername, dein Plan, deine Quests, Ziele, Werte und angegebenen Beschwerden an Anthropic in den USA. Dort läuft die KI Claude.")+'</p><p class="dim" style="margin:10px 0 14px">'+Tx("Dein Gewicht wird nie geschickt. Die KI kann sich irren und ersetzt keine Ärztin und keinen Arzt.")+' <a href="'+(LANG==='de'?'datenschutz.html':'privacy.html')+'" target="_blank" rel="noopener">'+Tx("Datenschutz")+'</a></p><div style="display:grid;gap:8px"><button class="btn ok" data-act="ai-yes">'+Tx("Einverstanden")+'</button><button class="btn ghost" data-act="ai-no">'+Tx("Nein, danke")+'</button></div>'});return}
+  if((AI_URL||window.__aiC)&&!S.aiC){aiWait=txt;modal({title:Tx("Dein KI-Trainer"),nobtn:true,body:'<p>'+Tx("Damit er antworten kann, gehen deine Nachrichten, dein Spielername, dein Plan, deine letzten Trainings, Quests, Ziele, Werte, angegebene Beschwerden und seine Notizen über dich an Anthropic in den USA. Dort läuft die KI Claude.")+'</p><p class="dim" style="margin:10px 0 14px">'+Tx("Dein Gewicht wird nie geschickt. Die KI kann sich irren und ersetzt keine Ärztin und keinen Arzt.")+' <a href="'+(LANG==='de'?'datenschutz.html':'privacy.html')+'" target="_blank" rel="noopener">'+Tx("Datenschutz")+'</a></p><div style="display:grid;gap:8px"><button class="btn ok" data-act="ai-yes">'+Tx("Einverstanden")+'</button><button class="btn ghost" data-act="ai-no">'+Tx("Nein, danke")+'</button></div>'});return}
   const a=aiSt();if(a.d!==dayKey()){a.d=dayKey();a.n=0}
   if(a.n>=AI_LIM){toast(Tx("Für heute ist das Limit erreicht. Morgen geht es weiter."));return}
   a.n++;aiPush('u',txt);aiBusy=true;aiRender();
   const eb=()=>{const l=aiSt().m;l[l.length-1].er=1;a.n=Math.max(0,a.n-1);save()};
   try{const r=await aiAsk(txt);aiPush('a',r.t||'…',r.act);if(r.free)eb()}catch(e){aiPush('a',Tx("Ich bin gerade nicht erreichbar. Versuch es gleich nochmal."));eb()}
   aiBusy=false;aiRender();
+}
+/* --- Vorschlaege pruefen: Uebungen muessen existieren, zum Geraet passen und Beschwerden schonen --- */
+const AI_RNG={kg:[1,30],bw:[1,60],sec:[5,300],min:[2,120],km:[.5,42]};
+function aiExC(x){
+  const e=exOf(String(x.id||x.ex||''));if(!aiExOk(e))return null;const R=AI_RNG[e.m],r=Number(x.reps)||e.r;
+  return {e:e.id,s:e.m==='min'||e.m==='km'?1:Math.max(1,Math.min(6,Math.round(Number(x.sets)||e.s))),r:Math.max(R[0],Math.min(R[1],e.m==='km'?Math.round(r*10)/10:Math.round(r)))};
+}
+/* Ersatz: gleiche Muskeln, gleiche Art, noch nicht im Training */
+function aiAlt(id,used){
+  const o=exOf(id);if(!o)return null;const w=muW(o),ks=Object.keys(w);let best=null,bs=0;
+  EXD.forEach(e=>{if(e.id===id||used.includes(e.id)||!aiExOk(e)||(e.m==='min'||e.m==='km')!==(o.m==='min'||o.m==='km'))return;const v=muW(e);let sc=0;ks.forEach(k=>{sc+=Math.min(w[k],v[k]||0)});if(e.c===o.c)sc+=.6;if(e.t===o.t)sc+=.3;if(e.q===o.q)sc+=.1;if(NEWX.has(e.id))sc-=.15;if(sc>bs){bs=sc;best=e}});
+  return bs>.7?best:null;
+}
+function aiClean(x){
+  if(!x||x.type==='note')return null;
+  const D=S.tp&&S.tp.days;
+  if(x.type==='day'){
+    const seen={},ex=(Array.isArray(x.ex)?x.ex:[]).map(aiExC).filter(y=>y&&!seen[y.e]&&(seen[y.e]=1)).slice(0,9);if(!ex.length)return null;
+    const slot=Number.isInteger(x.slot)&&x.slot>=0&&x.slot<7&&D?x.slot:null;return {type:'day',name:String(x.name||Tx("Training")).slice(0,30),ex,slot};
+  }
+  if(x.type==='edit'){
+    if(!D)return null;const cur=D.map(d=>(d.ex||[]).map(y=>y.e)),ok=i=>Number.isInteger(i)&&i>=0&&i<7;
+    const ops=(Array.isArray(x.ops)?x.ops:[]).map(o=>{
+      const i=o.slot;
+      if(o.op==='move'){if(!ok(i)||!ok(o.to)||i===o.to||!isTrain(D[i]))return null;return {op:'move',slot:i,to:o.to}}
+      if(!ok(i)||!isTrain(D[i]))return null;
+      if(o.op==='add'){const y=aiExC(o);if(!y||cur[i].includes(y.e)||cur[i].length>=9)return null;cur[i].push(y.e);return Object.assign({op:'add',slot:i},y)}
+      if(!cur[i].includes(o.ex))return null;
+      if(o.op==='remove'){if(cur[i].length<2)return null;cur[i]=cur[i].filter(z=>z!==o.ex);return {op:'remove',slot:i,e:o.ex}}
+      if(o.op==='swap'){let n=exOf(String(o.with||''));if(!aiExOk(n)||cur[i].includes(n.id))n=aiAlt(o.ex,cur[i]);if(!n)return null;cur[i]=cur[i].map(z=>z===o.ex?n.id:z);return {op:'swap',slot:i,e:o.ex,n:n.id}}
+      if(o.op==='sets'){const e=exOf(o.ex),R=AI_RNG[e.m];return {op:'sets',slot:i,e:o.ex,s:o.sets?Math.max(1,Math.min(6,Math.round(o.sets))):0,r:o.reps?Math.max(R[0],Math.min(R[1],o.reps)):0}}
+      return null;
+    }).filter(Boolean).slice(0,12);
+    return ops.length?{type:'edit',ops}:null;
+  }
+  if(x.type==='plan'){
+    const o={type:'plan'},n=Math.round(Number(x.days));if(n>=2&&n<=7)o.days=n;if([15,30,45,60].includes(Number(x.time)))o.time=Number(x.time);if(['home','gym'].includes(x.place))o.place=x.place;if(hasOwn(FOCN,x.focus||''))o.focus=x.focus;
+    if(Array.isArray(x.wd)){const w=[...new Set(x.wd.filter(i=>Number.isInteger(i)&&i>=0&&i<7))].sort((a,b)=>a-b);if(w.length>=2){o.wd=w;o.days=w.length}}
+    if(Array.isArray(x.mg))o.mg=x.mg.filter(k=>hasOwn(MG,k)).slice(0,2);if(o.focus==='mus'&&!(o.mg&&o.mg.length))delete o.focus;return o;
+  }
+  if(x.type==='limit'){if(!LIMN[x.k])return null;return {type:'limit',k:x.k,on:x.on===false?0:1}}
+  if(x.type==='remind'){if(!RM_T[x.k]||!/^\d\d:\d\d$/.test(x.t||''))return null;return {type:'remind',k:x.k,t:x.t}}
+  return x;
+}
+/* Einmaliges Training fuer heute. Am naechsten Tag steht wieder der normale Plan */
+function tpOnceEnd(){if(S.tp&&S.tp.days)S.tp.days.forEach((d,i)=>{if(d&&d.o0&&d.o0.k!==dayKey())S.tp.days[i]=d.o0.d})}
+function aiBk(id){S.tpBk={id,k:dayKey(),tp:clone(S.tp||null),prof:clone(S.prof||null)}}
+function aiUndo(id){
+  const b=S.tpBk;if(!b||b.id!==id)return;S.tp=b.tp;S.prof=b.prof;S.tpBk=null;S.ses=null;
+  aiSt().m.forEach(m=>(m.act||[]).forEach((x,i)=>{if(m.id+':'+i===id)delete x.done}));syncTraining();save();toast(Tx("Rückgängig gemacht"));render();aiRender();
+}
+function aiPlanDo(x,id){
+  if(x.type==='plan'){
+    if(!premOn()){modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody('train'):premModalBody('train'),nobtn:true});return false}
+    aiBk(id);const o={};['days','time','place'].forEach(k=>{if(x[k])o[k]=x[k]});if(x.wd)o.wd=x.wd;else if(x.days&&S.prof&&(S.prof.wd||[]).length!==x.days)o.wd=[];
+    profSet(o);if(x.focus)profFoc(x.focus,x.mg);S.tp=genPlan(tpDefaults());
+  }else if(x.type==='day'){
+    if(!premOn())return false;aiBk(id);if(!S.tp)S.tp={v:1,set:tpDefaults(),days:Array.from({length:7},restDay),at:dayKey()};
+    const i=x.slot==null?tpIdxOf(dayKey()):x.slot,d={t:1,f:'custom',n:x.name,ex:x.ex.map(y=>({id:uid(),e:y.e,s:y.s,r:y.r}))};
+    if(x.slot==null){const p=S.tp.days[i];d.o0={k:dayKey(),d:p.o0?p.o0.d:p,rest:isTrain(p)&&!(p.o0&&p.o0.rest)?0:1}}
+    S.tp.days[i]=d;if(S.ses&&!S.ses.kind)S.ses=null;
+  }else if(x.type==='edit'){
+    aiBk(id);const D=S.tp.days;
+    x.ops.forEach(o=>{const d=D[o.slot],y=o.e&&d.ex.find(z=>z.e===o.e);
+      if(o.op==='move'){const a=D[o.slot];D[o.slot]=D[o.to];D[o.to]=a}
+      else if(o.op==='add')d.ex.push({id:uid(),e:o.e,s:o.s,r:o.r});
+      else if(!y)return;else if(o.op==='remove')d.ex=d.ex.filter(z=>z!==y);
+      else if(o.op==='swap'){const n=mkEntry(o.n,S.tp.set||tpDefaults());y.e=n.e;y.s=exOf(o.n).m===exOf(o.e).m?y.s:n.s;y.r=exOf(o.n).m===exOf(o.e).m?y.r:n.r}
+      else if(o.op==='sets'){if(o.s)y.s=o.s;if(o.r)y.r=o.r}});
+    if(S.ses&&!S.ses.kind)S.ses=null;
+  }else if(x.type==='limit'){
+    aiBk(id);const L=limsOf().filter(k=>k!==x.k);if(x.on)L.push(x.k);if(S.prof)S.prof.limits=L;else S.lims=L;
+    if(x.on)aiSt().pain={k:x.k,at:dayKey()};else delete aiSt().pain;
+    x.n=0;if(x.on&&S.tp&&S.tp.days)S.tp.days.forEach(d=>{if(!isTrain(d))return;d.ex=d.ex.map(y=>{const e=exOf(y.e);if(!e||!(e.x||[]).includes(x.k))return y;x.n++;const a=aiAlt(y.e,d.ex.map(z=>z.e));return a?Object.assign(mkEntry(a.id,S.tp.set||tpDefaults()),{id:y.id}):null}).filter(Boolean)});
+  }
+  S.tpHide=false;tpd=null;tpDay=tpIdxOf(dayKey());try{syncTraining()}catch(e){}return true;
 }
 /* --- Vorschlaege ausfuehren --- */
 function aiDo(mid,i){
@@ -4104,23 +4227,44 @@ function aiDo(mid,i){
   if(x.type==='goalform'){aiOpen=false;aiRender();if(!tabUnl('verlauf'))return;tab='verlauf';heSub='';gForm={tp:x.tp==='gain'?'gain':'lose',dl:0};gFormFill(gForm);heGo('gnew');return}
   if(x.type==='goal'){const o=aiGoalOk(x);if(!o||o.s>=o.t){toast(Tx("Dieses Ziel hast du schon erreicht"));x.done=1;save();aiRender();return}if(!goalMake(o))return;x.done=1;save();toast(Tx("Ziel gesetzt"));render();aiRender();return}
   if(x.type==='goal_log'){const g=goalBy(x.id);if(!g||g.k==='w'){toast(Tx("Dieses Ziel gibt es nicht mehr."));return}if(!goalPut(g,x.value,'k'))return;x.done=1;save();toast(goalLine(g));render();aiRender();return}
-  if(x.type==='plan'){
-    if(!premOn()){modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody('train'):premModalBody('train'),nobtn:true});return}
-    S.tp=genPlan(tpDefaults());S.tpHide=false;tpd=null;tpDay=tpIdxOf(dayKey());try{syncTraining()}catch(e){}x.done=1;save();toast(Tx("Plan erstellt"));render();aiRender();
+  if(x.type==='remind'){const r=rmSet(x.k,1,x.t);r.on=1;x.done=1;save();toast(nativeOn()?Tx("Erinnerung gespeichert"):Tx("Gespeichert. Es startet mit der iPhone-App."));aiRender();return}
+  if(['plan','day','edit','limit'].includes(x.type)){
+    if(!aiPlanDo(x,mid+':'+i))return;x.done=1;save();
+    if(x.type==='day'&&x.slot==null){aiOpen=false;aiRender();tab='plan';render();sesOpen();return}
+    toast(x.type==='plan'?Tx("Plan erstellt"):Tx("Übernommen"));render();aiRender();
   }
+}
+/* Karten im Chat */
+const aiSR=(e,x)=>e.m==='min'||e.m==='km'?String(x.r).replace('.',DS)+' '+unitOf(e):x.s+' × '+x.r+(e.m==='sec'?' '+unitOf(e):'');
+function aiCard(x){
+  const N=id=>{const e=exOf(id);return e?esc(Dx(e.n)):''},row=(e,r)=>'<div class="aicr">'+exThumb(e,40)+'<b>'+esc(Dx(e.n))+'</b><span>'+r+'</span></div>',li=(ic,a)=>'<div class="aicl">'+icn(ic)+'<span>'+a+'</span></div>';
+  if(x.type==='day')return [esc(x.name),(x.slot==null?Tx("Nur für heute"):Tx("Jede Woche am {0}",wdL(x.slot)))+' · '+Tx("etwa {0} Min.",dayMin({ex:x.ex})),x.ex.map(y=>{const e=exOf(y.e);return e?row(e,aiSR(e,y)):''}).join(''),x.slot==null?Tx("Jetzt starten"):Tx("Übernehmen")];
+  if(x.type==='plan'){
+    const P=tpDefaults(),n=x.days||P.days,w=x.wd||(P.wd&&P.wd.length===n?P.wd:DAYPOS[n]||DAYPOS[3]);
+    return [S.tp?Tx("Neuer Trainingsplan"):Tx("Dein Trainingsplan"),Tx("{0} Tage pro Woche",n),li('clock',Tx("{0} Minuten",x.time||P.time))+li((x.place||P.place)==='gym'?'dumb':'user',(x.place||P.place)==='gym'?Tx("Im Studio"):Tx("Zu Hause"))+li('flag',x.focus==='mus'?x.mg.map(k=>MG[k].n).join(', '):FOCN[x.focus||P.foc][0])+li('moon',w.map(i=>WD[i]).join(', ')),S.tp?Tx("Plan ersetzen"):Tx("Plan erstellen")];
+  }
+  if(x.type==='edit')return [Tx("Plan anpassen"),'',x.ops.map(o=>{const d=wdL(o.slot),e=exOf(o.e);
+    return o.op==='move'?li('swap',Tx("{0} auf {1} verschieben",d,wdL(o.to))):o.op==='swap'?li('swap','<small>'+d+'</small>'+N(o.e)+' → <b>'+N(o.n)+'</b>'):o.op==='add'?li('plus','<small>'+d+'</small><b>'+N(o.e)+'</b> '+aiSR(e,o)):o.op==='remove'?li('minus','<small>'+d+'</small>'+N(o.e)):li('up','<small>'+d+'</small>'+N(o.e)+' <b>'+(o.s?o.s+' × ':'')+(o.r||Tx("wie bisher"))+'</b>')}).join(''),Tx("Übernehmen")];
+  if(x.type==='limit')return x.on?[Tx("{0} schonen",LIMN[x.k]),Tx("Belastende Übungen werden in deinem Plan ersetzt."),'',Tx("Übernehmen")]:[Tx("{0} wieder belasten",LIMN[x.k]),Tx("Diese Übungen sind dann wieder erlaubt."),'',Tx("Übernehmen")];
+  if(x.type==='remind')return [Tx("Erinnerung um {0}",x.t),x.k==='train'?Tx("An deinen Trainingstagen"):x.k==='open'?Tx("Nur wenn noch etwas offen ist"):Tx("Wenn du ein Training verpasst"),'',Tx("Einschalten")];
+  return null;
 }
 function aiActHtml(m){
   if(!m.act||!m.act.length)return '';
   return m.act.map((x,i)=>{
+    const cd=['day','plan','edit','limit','remind'].includes(x.type)&&aiCard(x),aid=m.id+':'+i;
+    if(cd){const again=x.done&&x.type==='day'&&x.slot==null&&dayKey(new Date(m.ts))===dayKey()&&!trainedOn(dayKey());
+      return '<div class="aicd"><div class="aict"><b>'+cd[0]+'</b>'+(cd[1]?'<small>'+cd[1]+'</small>':'')+'</div>'+cd[2]+(x.done?'<div class="aicx"><b class="aiok">✓ '+Tx("Übernommen")+'</b>'+(again?'<button class="btn ok sm" data-act="ai-go">'+Tx("Weiter")+'</button>':S.tpBk&&S.tpBk.id===aid&&S.tpBk.k===dayKey()?'<button class="btn ghost sm" data-act="ai-undo" data-id="'+aid+'">'+Tx("Rückgängig")+'</button>':'')+'</div>':'<button class="btn ok" data-act="ai-do" data-id="'+m.id+'" data-i="'+i+'">'+cd[3]+'</button>')+'</div>'}
+    if(['day','plan','edit','limit','remind'].includes(x.type))return '';
     if(x.type==='report')return '<div class="aiact"><span>'+Tx("Monatsrückblick {0}",esc(mkName(x.mk||repMk())))+'</span><button class="btn ok sm" data-act="ai-do" data-id="'+m.id+'" data-i="'+i+'">'+Tx("Öffnen")+'</button></div>';
     if(x.type==='goalform')return '<div class="aiact"><span>'+Tx("Gewichtsziel")+'</span><button class="btn ok sm" data-act="ai-do" data-id="'+m.id+'" data-i="'+i+'">'+Tx("Öffnen")+'</button></div>';
     const gl=x.type==='goal_log'&&goalBy(x.id);if(x.type==='goal_log'&&!gl)return '';
-    const lab=x.type==='goal'?Tx("Neues Ziel: {0}",esc(x.name||'')+' · '+fmtN(x.target)+' '+esc(Dx(x.unit||''))):gl?Tx("Eintragen: {0}",esc(goalN(gl))+' · '+esc(gVal(gl,x.value))):x.type==='plan'?Tx("Trainingsplan aus deinem Fragebogen"):Tx("Neue Quest: {0}",esc(x.name)+(x.target>1||x.unit?' · '+fmtN(x.target)+(x.unit?' '+esc(x.unit):''):''));
+    const lab=x.type==='goal'?Tx("Neues Ziel: {0}",esc(x.name||'')+' · '+fmtN(x.target)+' '+esc(Dx(x.unit||''))):gl?Tx("Eintragen: {0}",esc(goalN(gl))+' · '+esc(gVal(gl,x.value))):Tx("Neue Quest: {0}",esc(x.name)+(x.target>1||x.unit?' · '+fmtN(x.target)+(x.unit?' '+esc(x.unit):''):''));
     return '<div class="aiact"><span>'+lab+'</span>'+(x.done?'<b class="aiok">✓ '+Tx("Übernommen")+'</b>':'<button class="btn ok sm" data-act="ai-do" data-id="'+m.id+'" data-i="'+i+'">'+Tx("Übernehmen")+'</button>')+'</div>';
   }).join('');
 }
 /* --- Ansicht --- */
-const AI_CHIPS=()=>[Tx("Wie war meine Woche?"),Tx("Wie stehen meine Ziele?"),Tx("Mein Monatsrückblick"),Tx("Gib mir eine neue Quest"),Tx("Bau mir einen Plan"),Tx("Tipps zum Essen"),Tx("Ich habe keine Lust")];
+const AI_CHIPS=()=>[Tx("Training für heute"),S.tp?Tx("Passe meinen Plan an"):Tx("Bau mir einen Plan"),Tx("Wie war meine Woche?"),Tx("Gib mir eine neue Quest"),Tx("Wie stehen meine Ziele?"),Tx("Mein Monatsrückblick"),Tx("Tipps zum Essen"),Tx("Ich habe keine Lust")];
 /* v205: Chat wie in guten Messengern: Tage, Gruppen, Zeit, Antworten nur unter der letzten Nachricht */
 function aiTidy(){
   /* Unbeantwortete Nachfragen nicht stapeln: nur die neuste bleibt */
@@ -4136,12 +4280,12 @@ function aiMsgs(ms){
     const d=dayKey(new Date(m.ts||Date.now())),nx=ms[i+1],nd=d!==day;
     if(nd){day=d;h+='<div class="aiday">'+esc(aiDayN(m.ts||Date.now()))+'</div>'}
     const same=x=>x&&x.r===m.r&&Math.abs((x.ts||0)-(m.ts||0))<6e5&&dayKey(new Date(x.ts||0))===d,end=!same(nx);
-    h+='<div class="aimsg '+m.r+(same(ms[i-1])?' mid':'')+(end?' end':'')+'"><span>'+esc(m.t)+'</span>'+(m.r==='a'?aiActHtml(m):'')+(end&&m.ts&&!(i===ln&&aiBusy)?'<time>'+aiTime(m.ts)+'</time>':'')+
+    h+='<div class="aimsg '+m.r+(same(ms[i-1])?' mid':'')+(end?' end':'')+'"><span>'+esc(m.t)+'</span>'+(m.r==='a'?aiActHtml(m):'')+(m.mem?'<p class="aimm">'+icn('mark')+Tx("Gemerkt: {0}",esc(m.mem.join(' · ')))+'</p>':'')+(end&&m.ts&&!(i===ln&&aiBusy)?'<time>'+aiTime(m.ts)+'</time>':'')+
       (i===ln&&m.qr&&!m.qd?'<div class="aiqr">'+(AI_QR[m.qr]||[]).map((x,j)=>'<button type="button" data-act="ai-qr" data-id="'+m.id+'" data-i="'+j+'">'+x[1]+'</button>').join('')+'</div>':'')+'</div>';
   });
   return h;
 }
-const AI_IC=['chart','flag','doc','plus','dumb','heart','moon'];
+const AI_IC=['dumb','swap','chart','plus'];
 function aiRender(){
   let el=document.getElementById('aichat');
   if(!aiOpen){if(el)el.remove();aiBadge();return}
@@ -4152,7 +4296,7 @@ function aiRender(){
   const head='<div class="aih"><button type="button" class="aib0" data-act="ai-close" aria-label="'+Tx("Schließen")+'">'+icn('back')+'</button>'+aiAv(w)+'<div class="ain"><b>'+esc(w.n)+'</b><small>'+Tx("KI-Trainer")+'</small></div>'+(on?'<button type="button" class="aib0" data-act="ai-menu" aria-label="'+Tx("Einstellungen")+'">'+icn('gear')+'</button>':'')+'</div>';
   let body;
   if(!on)body='<div class="aie">'+aiAv(w,' xl')+'<h2>'+Tx("Dein persönlicher KI-Trainer")+'</h2><p>'+Tx("Er kennt deine Quests, dein Training und deinen Rhythmus. Er baut dir Pläne und Quests, erinnert dich und feiert deine Fortschritte.")+'</p><button class="btn ok" data-act="prem-open" data-id="ai">'+Tx("KI-Trainer ansehen")+'</button></div>';
-  else if(!ms.length&&!aiBusy)body='<div class="aie">'+aiAv(w,' xl')+'<h2>'+Tx("Wie kann ich dir helfen?")+'</h2>'+(chat?'<div class="aisg">'+AI_CHIPS().map((c,i)=>[c,i]).filter(x=>[0,3,4,5].includes(x[1])).map(([c,i])=>'<button type="button" data-act="ai-chip">'+icn(AI_IC[i])+'<span>'+c+'</span></button>').join('')+'</div>':'<p>'+Tx("Hier meldet sich dein Trainer nach dem Training, bei neuen Rekorden und wenn du länger Pause machst.")+'</p>')+'<small>'+Tx("Empfehlungen sind allgemein und ersetzen keine ärztliche Beratung.")+'</small></div>';
+  else if(!ms.length&&!aiBusy)body='<div class="aie">'+aiAv(w,' xl')+'<h2>'+Tx("Wie kann ich dir helfen?")+'</h2>'+(chat?'<div class="aisg">'+AI_CHIPS().map((c,i)=>[c,i]).slice(0,4).map(([c,i])=>'<button type="button" data-act="ai-chip">'+icn(AI_IC[i])+'<span>'+c+'</span></button>').join('')+'</div>':'<p>'+Tx("Hier meldet sich dein Trainer nach dem Training, bei neuen Rekorden und wenn du länger Pause machst.")+'</p>')+'<small>'+Tx("Empfehlungen sind allgemein und ersetzen keine ärztliche Beratung.")+'</small></div>';
   else body=aiMsgs(ms)+(aiBusy?'<div class="aimsg a typing"><span><i></i><i></i><i></i></span></div>':'');
   const chips=chat&&ms.length&&!aiBusy&&!(L&&L.qr&&!L.qd)?'<div class="aichips">'+AI_CHIPS().map(c=>'<button type="button" class="chip" data-act="ai-chip">'+c+'</button>').join('')+'</div>':'';
   const foot=!on?'':chat?'<div class="aif">'+chips+(left<=5?'<p class="ailf">'+(left?Tx("Heute noch {0} Nachrichten",left):Tx("Für heute ist das Limit erreicht. Morgen geht es weiter."))+'</p>':'')+'<div class="aiin"><textarea id="ai-in" rows="1" maxlength="500" placeholder="'+Tx("Schreib deinem Trainer")+'" aria-label="'+Tx("Nachricht")+'"></textarea><button type="button" class="aisd" data-act="ai-send" disabled aria-label="'+Tx("Senden")+'">'+icn('up')+'</button></div></div>'
@@ -4173,10 +4317,13 @@ function aiBadge(){
   if(e)e.textContent=n;else p.insertAdjacentHTML('beforeend','<em>'+n+'</em>');
   p.setAttribute('aria-label',Tx("KI-Trainer öffnen")+' ('+n+')');
 }
+function aiMemOpen(){
+  const M=aiMem();modal({title:Tx("Was dein Trainer weiß"),nobtn:true,body:(M.length?'<section class="hs-g aimn">'+M.map((x,i)=>'<div class="rmw"><div class="rmx"><b>'+esc(x.t)+'</b><small>'+shortD(x.d)+'</small></div><button type="button" class="aib0" data-act="ai-memx" data-i="'+i+'" aria-label="'+Tx("Löschen")+'">'+icn('trash')+'</button></div>').join('')+'</section>':'<p class="dim">'+Tx("Noch nichts. Erzähl ihm von deinen Zielen, Vorlieben oder Beschwerden.")+'</p>')+'<button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button>'});
+}
 function aiMenu(){
   const c=remsList().find(r=>r.k==='coach');
   modal({title:aiWho().n,nobtn:true,body:'<section class="hs-g aimn">'+hsT('chat',Tx("Darf mir von sich aus schreiben"),aiSt().pro!==0,'ai-prot')
-    +(nativeOn()?hsT('phone',Tx("Nachricht aufs Handy"),!!(c&&c.on),'rm-sw','coach'):'')+hsR('user',Tx("Trainer wechseln"),'','ai-swap')+hsR('trash',Tx("Verlauf löschen"),'','ai-clr')
+    +(nativeOn()?hsT('phone',Tx("Nachricht aufs Handy"),!!(c&&c.on),'rm-sw','coach'):'')+hsR('mark',Tx("Was dein Trainer weiß"),aiMem().length?String(aiMem().length):'','ai-mem')+hsR('user',Tx("Trainer wechseln"),'','ai-swap')+hsR('trash',Tx("Verlauf löschen"),'','ai-clr')
     +'</section><p class="dim aimh">'+Tx("Empfehlungen sind allgemein und ersetzen keine ärztliche Beratung.")+'</p><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button>'});
 }
 /* --- Nachrichten von sich aus (Regeln in der App, keine KI-Kosten) --- */
@@ -4200,6 +4347,13 @@ function aiPro(){
   if(u.includes(w)&&!did&&h>=19&&!sent('miss')&&!(lm&&Date.now()-lm.ts<3*864e5)){mark('miss');aiPush('a',aiSty().miss,null,1);a.m[a.m.length-1].qr='miss';save();return}
   if(did&&!sent('fb')&&!(S.ai.fb&&S.ai.fb[t])){mark('fb');aiPush('a',Tx("Training erledigt. Wie war es heute?"),null,1);a.m[a.m.length-1].qr='fb';save();return}
   if(premOn()&&Number(t.slice(8))<=3&&a.px.rep!==t.slice(0,7)&&monthStats(mkAdd(t.slice(0,7),-1)).units>=1){a.px.rep=t.slice(0,7);aiPush('a',Tx("Dein Monatsrückblick für {0} ist fertig. Schau dir an, wo du stärker geworden bist.",mkName(mkAdd(t.slice(0,7),-1))),[{type:'report',mk:mkAdd(t.slice(0,7),-1)}],1);return}
+  const td=S.tp&&S.tp.days?S.tp.days[tpIdxOf(t)]:null,pn=a.pain;
+  /* Beschwerden nach fuenf Tagen nachfragen */
+  if(pn&&limsOf().includes(pn.k)&&coachDays(pn.at,t)>=5&&!sent('pain')){mark('pain');pn.at=t;aiPush('a',Tx("Wie geht es dir inzwischen? Du hattest Beschwerden: {0}.",LIMN[pn.k]),null,1);a.m[a.m.length-1].qr='pain';save();return}
+  if([7,14,21,30,50,75,100,150,200,300,365].includes(S.streak)&&a.stk!==S.streak){a.stk=S.streak;aiPush('a',aiSty().streak.replace('{0}',S.streak),null,1);return}
+  if(isTrain(td)&&!did&&h>=6&&h<17&&!sent('go')){mark('go');aiPush('a',aiSty().go.replace('{0}',Dx(td.n)).replace('{1}',dayMin(td)),null,1);return}
+  /* Alle drei Tage kurz nachfragen, nur an ruhigen Tagen */
+  if(!isTrain(td)&&h>=10&&h<21&&(!a.ck||coachDays(a.ck,t)>=3)&&S.aiSeen){a.ck=t;aiPush('a',aiAskQ(),null,1);a.m[a.m.length-1].qr='mood';save();return}
   const ld=S.aiSeen||t;if(ld<t&&coachDays(ld,t)>=2&&!sent('back')){mark('back');aiPush('a',Tx("Da bist du ja wieder. {0} Tage Pause sind okay. Heute fangen wir klein an.",coachDays(ld,t)),null,1)}
   S.aiSeen=t;
 }
@@ -4209,17 +4363,19 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='ai-in'&&e.ke
 
 /* ---------- v61: persoenlicher Trainer + Monatsrueckblick ---------- */
 const AI_STY={
- kaito:{ask:[Tx("Wie hast du heute geschlafen?"),Tx("Was hält dich gerade am meisten auf?"),Tx("Welche Quest fällt dir am schwersten?")],miss:Tx("Heute ist dein Trainingstag. Ich sehe noch nichts. Was ist los?")},
- rex:{ask:[Tx("Und, wie fühlen sich die Muskeln an? Noch Muskelkater?"),Tx("Was ist dein nächstes großes Ziel? Raus damit!"),Tx("Welche Übung feierst du am meisten?")],miss:Tx("Hey Maschine, heute wäre Training dran! Wo steckst du?")},
- mira:{ask:[Tx("Wie geht es dir heute wirklich?"),Tx("Worauf bist du diese Woche stolz?"),Tx("Gibt es etwas, bei dem ich dir helfen kann?")],miss:Tx("Ich habe heute noch kein Training gesehen. Alles okay bei dir?")},
- thyra:{ask:[Tx("Hast du heute alles gegeben oder nur das Nötigste?"),Tx("Welche Schwäche greifst du als Nächstes an?"),Tx("Was war dein härtester Satz diese Woche?")],miss:Tx("Trainingstag. Und du? Erklär es mir.")},
- fenrik:{ask:[Tx("Müde?"),Tx("Was brauchst du?"),Tx("Wie war der Tag?")],miss:Tx("Trainingstag. Ich warte.")},
- ember:{ask:[Tx("Na, war das schon alles für heute?"),Tx("Traust du dich an eine schwerere Quest?"),Tx("Wen willst du in der Rangliste überholen?")],miss:Tx("Training geschwänzt? Ich dachte, du wolltest mich beeindrucken.")}
+ kaito:{ask:[Tx("Wie hast du geschlafen?"),Tx("Wie voll ist deine Energie heute?"),Tx("Ruhetag. Wie fühlt sich dein Körper an?")],miss:Tx("Heute ist dein Trainingstag. Ich sehe noch nichts. Was ist los?"),
+  go:Tx("Heute steht {0} an. Etwa {1} Minuten. Fang an, der Rest kommt von selbst."),streak:Tx("{0} Tage ohne Lücke. Das ist Disziplin. Weiter.")},
+ rex:{ask:[Tx("Na, noch Muskelkater?"),Tx("Wie läuft’s, Champ? Akku voll?"),Tx("Pause heute! Wie geht’s der Maschine?")],miss:Tx("Hey Maschine, heute wäre Training dran! Wo steckst du?"),
+  go:Tx("Heute ist {0} dran! Rund {1} Minuten Vollgas. Ich zähle auf dich!"),streak:Tx("{0} Tage am Stück! Du bist nicht mehr aufzuhalten!")},
+ mira:{ask:[Tx("Wie geht es dir heute wirklich?"),Tx("Wie fühlt sich dein Körper heute an?"),Tx("Hast du dich gut erholt?")],miss:Tx("Ich habe heute noch kein Training gesehen. Alles okay bei dir?"),
+  go:Tx("Heute steht {0} auf dem Plan, etwa {1} Minuten. Ich freue mich darauf, wie du das machst."),streak:Tx("{0} Tage in Folge. Ich bin richtig stolz auf dich.")}
 };
 const aiSty=()=>AI_STY[S.coach]||AI_STY.mira;
 function aiAskQ(){const a=aiSty().ask;return a[Math.floor(Math.random()*a.length)]}
 const AI_QR={
  miss:[['busy',Tx("Keine Zeit")],['tired',Tx("Bin müde")],['sick',Tx("Bin krank")],['later',Tx("Mache ich noch")]],
+ mood:[['good',Tx("Richtig gut")],['ok',Tx("Geht so")],['bad',Tx("Kaputt")]],
+ pain:[['better',Tx("Besser")],['same',Tx("Gleich")],['worse',Tx("Schlimmer")]],
  fb:[['easy',Tx("Zu leicht")],['ok',Tx("Genau richtig")],['hard',Tx("Zu schwer")]]
 };
 function aiQrReply(kind,key){
@@ -4230,8 +4386,23 @@ function aiQrReply(kind,key){
     if(key==='sick')return {t:Tx("Dann trainierst du heute nicht. Erhol dich gut, trink viel und schlaf. Gesund werden geht vor.")};
     return {t:Tx("Stark. Ich warte auf deine Meldung.")};
   }
+  if(kind==='mood'){
+    if(key==='good')return {t:Tx("Stark. Dann nutz den Schwung. Hier ist eine kleine Zusatzquest."),act:[aiQuest(aiWeak())]};
+    if(key==='bad')return {t:Tx("Dann ist heute Erholung dein Training: genug essen, trinken und früh schlafen. Zehn Minuten Dehnen tun gut."),act:[{type:'quest',name:EXL.stretch[0],target:10,unit:EXL.stretch[1],stat:'agi'}]};
+    return {t:Tx("Verstanden. Ein kurzer Spaziergang hilft oft mehr als Sofa. Morgen schauen wir weiter.")};
+  }
+  if(kind==='pain'){
+    const k=(S.ai.pain||{}).k;
+    if(key==='better')return {t:Tx("Das freut mich. Wenn du willst, nehmen wir die Übungen wieder dazu. Fang leicht an."),act:k?[{type:'limit',k,on:false}]:null};
+    if(key==='worse')return {t:Tx("Dann lass das bitte bald von einer Ärztin oder einem Arzt anschauen. Bis dahin trainierst du die Stelle nicht.")};
+    return {t:Tx("Dann schonen wir weiter. Hält es länger als zwei Wochen an, lass es bitte abklären.")};
+  }
   if(kind==='fb'){
+    const F=Object.values(S.ai.fb||{}).slice(-1)[0];
     S.ai.fb=Object.assign(S.ai.fb||{},{[dayKey()]:key});
+    /* Zweimal zu leicht oder zu schwer: Plan gleich anpassen */
+    const td=S.tp&&S.tp.days,i=td?tpIdxOf(dayKey()):-1,E=td&&isTrain(td[i])&&F===key&&key!=='ok'?td[i].ex.filter(x=>{const e=exOf(x.e);return e&&(e.m==='kg'||e.m==='bw')&&e.t==='c'}).slice(0,2).map(x=>({op:'sets',slot:i,ex:x.e,sets:x.s+(key==='easy'?1:-1)})).filter(o=>o.sets>=2&&o.sets<=5):[];
+    if(E.length)return {t:key==='easy'?Tx("Schon zum zweiten Mal zu leicht. Wir legen einen Satz drauf."):Tx("Schon zum zweiten Mal zu schwer. Wir nehmen einen Satz raus, damit du dich erholst."),act:[{type:'edit',ops:E}]};
     if(key==='easy')return {t:Tx("Dann wird es Zeit für mehr. Erhöhe beim nächsten Mal das Gewicht oder mach eine Wiederholung mehr pro Satz.")};
     if(key==='hard')return {t:Tx("Gut, dass du es sagst. Nimm beim nächsten Mal etwas weniger Gewicht und achte auf saubere Technik. Bei Schmerzen: Pause.")};
     return {t:Tx("Perfekt. Genau so wächst du: gleich bleiben und jede Woche ein kleines Stück mehr.")};
@@ -5085,6 +5256,7 @@ function lgRender(){
   document.body.appendChild(el);
 }
 function syncTraining(){
+  tpOnceEnd();
   profSync();if(!Array.isArray(S.quests))return;
   if(!premOn()){S.quests=S.quests.filter(x=>x.type!=='gym'||x.done);return}
   if(S.tp&&S.tp.days){const k0=dayKey();S.tp.days.forEach(d=>{if(d&&d.ex&&d.ex.some(x=>x.once&&x.once!==k0))d.ex=d.ex.filter(x=>!x.once||x.once===k0);if(d&&d.ex&&d.ex.some(x=>!exOf(x.e)))d.ex=d.ex.filter(x=>exOf(x.e))})}
@@ -5438,7 +5610,7 @@ function plFree(n){
 const plGenName=s=>((SPLITS[s.split]||SPLITS.fb).n+' · '+Tx("{0} Tage",s.days)).slice(0,30);
 function plSync(){
   if(!S.tp||!S.tp.days)return true;
-  const tp=Object.assign({},S.tp,{days:S.tp.days.map(d=>Object.assign({},d,{ex:(d.ex||[]).filter(x=>!x.once)}))});
+  const tp=Object.assign({},S.tp,{days:S.tp.days.map(d=>d.o0?d.o0.d:d).map(d=>Object.assign({},d,{ex:(d.ex||[]).filter(x=>!x.once)}))});
   if(!tp.days.some(isTrain))return true;
   const L=libL();let x=plActive();
   if(!x){const sg=plSig(tp.days);x=L.find(y=>{const q=planUnpack(y.p);return q&&plSig(q.days)===sg})}
@@ -8402,7 +8574,7 @@ const DAYSALL=[0,1,2,3,4,5,6];
 const dOn=(q,k)=>{const d=q.days;return !Array.isArray(d)||!d.length||d.length>=7||d.includes(wdOf(k||dayKey()))};
 const dailyOn=k=>S.quests.filter(q=>q.type==='daily'&&dOn(q,k));
 const hasPlan=()=>!!(premOn()&&S.tp&&S.tp.days&&S.tp.days.some(isTrain));
-const isTrainDate=k=>hasPlan()&&isTrain(S.tp.days[tpIdxOf(k||dayKey())]);
+const isTrainDate=k=>{if(!hasPlan())return false;let d=S.tp.days[tpIdxOf(k||dayKey())];if(d&&d.o0)d=(k||dayKey())===d.o0.k?(d.o0.rest?null:d):d.o0.d;return isTrain(d)};
 const isRestDate=k=>hasPlan()&&!isTrainDate(k);
 const trainedOn=k=>{const d=k||dayKey(),L=S.tlog||[];for(let i=L.length-1;i>=0&&L[i].d>=d;i--)if(L[i].d===d)return true;return false};
 /* Erledigt / noetig an einem Tag. Hat das Training alle Quests ersetzt, zaehlt der Tag als geschafft */
@@ -10683,11 +10855,15 @@ document.addEventListener('click',e=>{
     case 'ai-menu':aiMenu();return;
     case 'ai-prot':{const a=aiSt();a.pro=a.pro===0?1:0;save();nextModal();aiMenu();return}
     case 'ai-swap':nextModal();aiOpen=false;aiRender();tab='verlauf';heSub='';heGo('coach');return;
-    case 'ai-clr':if(!b.classList.contains('arm')){b.classList.add('arm');b.querySelector('b').textContent=Tx("Wirklich löschen?");return}aiSt().m=[];save();nextModal();aiRender();return;
+    case 'ai-clr':if(!b.classList.contains('arm')){b.classList.add('arm');b.querySelector('b').textContent=Tx("Wirklich löschen?");return}aiSt().m=[];aiSt().mem=[];save();nextModal();aiRender();return;
     case 'ai-close':aiOpen=false;aiRender();return;
     case 'ai-send':{const t=document.getElementById('ai-in');const v=t?t.value:'';if(t)t.value='';aiSend(v);return}
     case 'ai-chip':aiSend(b.textContent);return;
     case 'ai-do':aiDo(id,Number(b.dataset.i));return;
+    case 'ai-undo':aiUndo(id);return;
+    case 'ai-go':aiOpen=false;aiRender();tab='plan';render();sesOpen();return;
+    case 'ai-mem':nextModal();aiMemOpen();return;
+    case 'ai-memx':aiMem().splice(Number(b.dataset.i),1);save();nextModal();aiMemOpen();return;
     case 'ai-qr':aiQr(id,Number(b.dataset.i));return;
     case 'tut-go':nextModal();tutStart();return;
     case 'tut-skip':S.tut='done';S.tutSk=1;save();nextModal();return;
