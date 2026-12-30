@@ -2913,6 +2913,46 @@ body:has(#aichat) #modal{z-index:100001}
 .dgds button{padding:0 4px;font-size:clamp(12px,3.6vw,15px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mp-t b{white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .he-k span{overflow-wrap:anywhere;hyphens:auto}
+
+.pnl{font:600 18px/1.6 var(--f-b);margin:12px 0}
+/* v205: Trainer-Chat und Erinnerungen */
+#aichat{background:var(--bg);color:var(--fg)}
+#aichat .aih{gap:12px;padding:8px 8px 10px;border-bottom:1px solid var(--line)}
+.aib0{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--fg);cursor:pointer}.aib0:active{background:#ffffff14}.aib0 .mp-i{width:23px;height:23px}
+#aichat .aiav{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--grad);color:#14141f;overflow:hidden;flex:none}
+#aichat .aiav .mp-i{position:absolute;inset:0;margin:auto;width:21px;height:21px}#aichat .aiav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#aichat .aiav.xl{width:88px;height:88px}#aichat .aiav.xl .mp-i{width:40px;height:40px}
+#aichat .ain b{font:600 17px/1.2 var(--f-b);letter-spacing:0}#aichat .ain small{font-size:13px;color:var(--dim)}
+#aichat .aib{gap:0;padding:8px 14px 18px;scrollbar-width:none}#aichat .aib::-webkit-scrollbar{display:none}
+#aichat .aib>:first-child{margin-top:auto}
+.aiday{align-self:center;margin:22px 0 12px;font:500 13px var(--f-b);color:var(--dim)}
+.aimsg{max-width:82%;gap:8px;margin-top:14px}.aimsg.mid{margin-top:4px}.aiday+.aimsg{margin-top:0}
+.aimsg>span{padding:11px 15px;border-radius:20px;font:400 16px/1.4 var(--f-b)}
+.aimsg.a>span{align-self:flex-start;background:var(--panel2);border-radius:20px}.aimsg.u>span{align-self:flex-end;background:var(--grad);color:#14141f;border-radius:20px}
+.aimsg.a.end>span{border-bottom-left-radius:6px}.aimsg.u.end>span{border-bottom-right-radius:6px}
+.aimsg time{margin:-3px 6px 0;font:400 12px var(--f-b);color:var(--dim)}.aimsg.u time{text-align:right}
+.aiact{align-self:stretch;gap:12px;padding:12px 12px 12px 15px;border:0;border-radius:20px;background:var(--panel);font:500 15px/1.35 var(--f-b)}.aiact .btn{flex:none}
+.aiqr{gap:8px;margin-top:6px}.aiqr button{min-height:44px;padding:0 16px;border:1.5px solid #ffffff2b;border-radius:22px;background:none;color:var(--fg);font:500 15px var(--f-b);cursor:pointer}.aiqr button:active{background:#ffffff14}
+#aichat .aif{border-top:0;padding:6px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.aichips{gap:8px;margin:0 -14px;padding:4px 14px 10px}.aichips::-webkit-scrollbar{display:none}.aichips .chip{min-height:38px;padding:0 14px;border:0;border-radius:19px;background:var(--panel2);color:var(--fg);font:500 14px var(--f-b)}
+.aiin{display:flex;align-items:flex-end;gap:6px;width:100%;padding:5px;border:0;border-radius:26px;background:var(--panel2)}
+.aiin textarea{flex:1;min-width:0;height:42px;max-height:120px;margin:0;padding:10px 6px 10px 14px;border:0;outline:0;background:none;box-shadow:none;color:var(--fg);font:400 16px/1.4 var(--f-b);resize:none}
+.aiin:focus-within{box-shadow:0 0 0 1.5px #ffffff30}
+.aisd{flex:none;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--grad);color:#14141f;cursor:pointer}.aisd .mp-i{width:21px;height:21px}.aisd:disabled{background:#ffffff14;color:var(--dim)}
+.aiin.lk{align-items:center;cursor:pointer;text-align:left}.aiin.lk span{flex:1;padding-left:14px;font:500 16px var(--f-b);color:var(--dim)}
+.aitst{display:block;width:100%;min-height:40px;margin-top:4px;border:0;background:none;color:var(--dim);font:500 14px var(--f-b);cursor:pointer}
+.ailf{margin:0 0 8px;text-align:center;font-size:13px;color:var(--dim)}
+.aie{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:400px;text-align:center}.aie h2{margin:0;font-size:24px}.aie p{margin:0;color:var(--dim)}.aie small{color:var(--dim);font-size:12.5px;line-height:1.4}
+.aisg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:6px 0}.aisg button{display:grid;gap:12px;justify-items:start;min-height:96px;padding:14px;border:0;border-radius:20px;background:var(--panel);color:var(--fg);text-align:left;font:500 15px/1.3 var(--f-b);cursor:pointer}.aisg .mp-i{width:22px;height:22px;color:var(--sky)}
+.pill.ai{position:relative;overflow:visible}.pill.ai .mp-i{width:18px;height:18px}
+.pill.ai em{position:absolute;top:-13px;right:-10px;min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;border-radius:11px;background:#ff3b5c;color:#fff;font:700 13px/1 var(--f-b);box-shadow:0 0 0 3px var(--panel)}
+.aimn{background:var(--panel2);text-align:left}.aimh{margin:12px 6px;font-size:13px}.aimn .arm,.aimn .arm .mp-i{color:#ff8fa3}
+.rmw{display:flex;align-items:center;gap:13px;min-height:66px;padding:8px 14px 8px 16px}.rmw+.rmw,.rmw+.hs-r{box-shadow:inset 0 1px 0 var(--line)}
+.rmw>.mp-i{width:22px;height:22px;flex:none;color:var(--sky)}.rmx{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--fg);text-align:left;font:inherit}.rmx b{display:block;font:500 16px/1.25 var(--f-b)}.rmx small{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--dim)}
+#rems .rmi{flex:none;position:static;width:auto;max-width:112px;min-width:0;min-height:0;height:38px;margin:0;padding:0 8px;border:0;border-radius:10px;background:var(--panel2);color:var(--fg);font:500 15px var(--f-b)}
+#rems .rmi{position:relative;text-align:center}#rems .rmi::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hs-swb{flex:none;display:grid;place-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.rmh{display:flex;gap:12px;align-items:center;margin:4px 4px 14px;font-size:14px;line-height:1.4;color:var(--dim)}.rmh .mp-i{flex:none;width:22px;height:22px}.rmc{width:100%;margin-top:14px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3105,7 +3145,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v204-test';
+const APP_V='v205-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3916,7 +3956,7 @@ function cpRender(){
   if(el)return;
   el=document.createElement('div');el.id='cpick';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Trainer wählen"));
   const cards=COACH_IDS.map(id=>{const c=COACH[id];return obCard('coach-pick',id,S.coach===id,'<img class="cav" alt="" src="'+coachImg(id,'neutral',1)+'">',c.n,c.t+'. '+c.q)}).join('');
-  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\">{0}<div style=\"display:grid;gap:10px\">{1}</div><p class=\"ob-note\">Du kannst jederzeit wechseln, unter Spieler und Konto.</p><div class=\"acts\" style=\"justify-content:center;margin-top:6px\"><button type=\"button\" class=\"btn ghost sm\" data-act=\"coach-none\">Ohne Trainer</button></div></div></div></div>",obHead(Tx("Wähle deinen Trainer"),Tx("Dein Trainer begleitet dich und meldet sich nur, wenn es passt.")),cards);
+  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\">{0}<div style=\"display:grid;gap:10px\">{1}</div><p class=\"ob-note\">Du kannst jederzeit wechseln.</p><div class=\"acts\" style=\"justify-content:center;margin-top:6px\"><button type=\"button\" class=\"btn ghost sm\" data-act=\"coach-none\">Ohne Trainer</button></div></div></div></div>",obHead(Tx("Wähle deinen Trainer"),Tx("Dein Trainer begleitet dich und meldet sich nur, wenn es passt.")),cards);
   document.body.appendChild(el);
 }
 function coachSection(){
@@ -3947,7 +3987,7 @@ function aiSt(){if(!S.ai||typeof S.ai!=='object')S.ai={m:[],d:'',n:0,u:0,px:{},p
 function aiLeft(){const a=aiSt();return a.d===dayKey()?Math.max(0,AI_LIM-a.n):AI_LIM}
 function aiWho(){const c=COACH[S.coach];return c?{id:S.coach,n:c.n,img:coachImg(S.coach,'neutral',1)}:{id:'',n:Tx("Dein Trainer"),img:''}}
 let aiOpen=false,aiBusy=false,aiWait='';
-function aiPush(r,t,act,pro){const a=aiSt();a.m.push({id:uid(),r,t,ts:Date.now(),act:act||null,pro:pro?1:0});if(a.m.length>AI_KEEP)a.m=a.m.slice(-AI_KEEP);if(r==='a'&&!aiOpen)a.u=(a.u||0)+1;save()}
+function aiPush(r,t,act,pro){const a=aiSt();a.m.push({id:uid(),r,t,ts:Date.now(),act:act||null,pro:pro?1:0});if(a.m.length>AI_KEEP)a.m=a.m.slice(-AI_KEEP);if(r==='a'&&!aiOpen)a.u=(a.u||0)+1;save();aiBadge()}
 /* --- Daten fuer den Trainer --- */
 const AI_LV=()=>({anf:0,fort:1,erf:2})[(S.prof&&S.prof.level)||'anf']||0;
 function aiWeak(){let k='str',v=1e9;STATS.forEach(([s])=>{if(S.stats[s]<v){v=S.stats[s];k=s}});return k}
@@ -4081,40 +4121,63 @@ function aiActHtml(m){
 }
 /* --- Ansicht --- */
 const AI_CHIPS=()=>[Tx("Wie war meine Woche?"),Tx("Wie stehen meine Ziele?"),Tx("Mein Monatsrückblick"),Tx("Gib mir eine neue Quest"),Tx("Bau mir einen Plan"),Tx("Tipps zum Essen"),Tx("Ich habe keine Lust")];
+/* v205: Chat wie in guten Messengern: Tage, Gruppen, Zeit, Antworten nur unter der letzten Nachricht */
+function aiTidy(){
+  /* Unbeantwortete Nachfragen nicht stapeln: nur die neuste bleibt */
+  const a=aiSt(),n=a.m.length,last={};a.m.forEach(m=>{if(m.qr&&!m.qd)last[m.qr]=m.id});
+  a.m=a.m.filter(m=>!(m.qr&&!m.qd&&last[m.qr]!==m.id));if(a.m.length!==n)save();
+}
+function aiDayN(ts){const k=dayKey(new Date(ts)),t=dayKey();return k===t?Tx("Heute"):k===addDays(t,-1)?Tx("Gestern"):new Date(ts).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}
+const aiTime=ts=>new Date(ts).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
+const aiAv=(w,c)=>'<span class="aiav'+(c||'')+'">'+icn('spark')+(w.img?'<img alt="" src="'+w.img+'" onerror="this.remove()">':'')+'</span>';
+function aiMsgs(ms){
+  let h='',day='';const ln=ms.length-1;
+  ms.forEach((m,i)=>{
+    const d=dayKey(new Date(m.ts||Date.now())),nx=ms[i+1],nd=d!==day;
+    if(nd){day=d;h+='<div class="aiday">'+esc(aiDayN(m.ts||Date.now()))+'</div>'}
+    const same=x=>x&&x.r===m.r&&Math.abs((x.ts||0)-(m.ts||0))<6e5&&dayKey(new Date(x.ts||0))===d,end=!same(nx);
+    h+='<div class="aimsg '+m.r+(same(ms[i-1])?' mid':'')+(end?' end':'')+'"><span>'+esc(m.t)+'</span>'+(m.r==='a'?aiActHtml(m):'')+(end&&m.ts&&!(i===ln&&aiBusy)?'<time>'+aiTime(m.ts)+'</time>':'')+
+      (i===ln&&m.qr&&!m.qd?'<div class="aiqr">'+(AI_QR[m.qr]||[]).map((x,j)=>'<button type="button" data-act="ai-qr" data-id="'+m.id+'" data-i="'+j+'">'+x[1]+'</button>').join('')+'</div>':'')+'</div>';
+  });
+  return h;
+}
+const AI_IC=['chart','flag','doc','plus','dumb','heart','moon'];
 function aiRender(){
   let el=document.getElementById('aichat');
-  if(!aiOpen){if(el)el.remove();aiFab();return}
+  if(!aiOpen){if(el)el.remove();aiBadge();return}
   if(!el){el=document.createElement('div');el.id='aichat';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
-  const w=aiWho(),a=aiSt(),on=aiOn();
+  aiTidy();
+  const w=aiWho(),a=aiSt(),on=aiOn(),chat=aiChat(),ms=a.m.filter(m=>!m.lk),L=ms[ms.length-1],left=aiLeft();
   el.setAttribute('aria-label',Tx("KI-Trainer"));
-  const head='<div class="aih"><button class="btn ghost sm ic" data-act="ai-close" aria-label="'+Tx("Schließen")+'">←</button>'+(w.img?'<img class="aiav" alt="" src="'+w.img+'" onerror="this.remove()">':'<span class="aiav"></span>')+'<div class="ain"><b>'+esc(w.n)+'</b><small>'+Tx("KI-Trainer")+(AI_URL?'':' · '+Tx("Testmodus"))+'</small></div>'+(on?'<span class="qp num">'+aiLeft()+' / '+AI_LIM+'</span>':'')+'</div>';
+  const head='<div class="aih"><button type="button" class="aib0" data-act="ai-close" aria-label="'+Tx("Schließen")+'">'+icn('back')+'</button>'+aiAv(w)+'<div class="ain"><b>'+esc(w.n)+'</b><small>'+Tx("KI-Trainer")+'</small></div>'+(on?'<button type="button" class="aib0" data-act="ai-menu" aria-label="'+Tx("Einstellungen")+'">'+icn('gear')+'</button>':'')+'</div>';
   let body;
-  if(!on){
-    body='<div class="ailock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><h2>'+Tx("Dein persönlicher KI-Trainer")+'</h2><p class="dim">'+Tx("Er kennt deine Quests, dein Training und deinen Rhythmus. Er baut dir Pläne und Quests, erinnert dich und feiert deine Fortschritte.")+'</p>'+
-      (a.m.some(m=>m.lk)?'<div class="aimsg a lk"><span>'+Tx("Ich habe dir etwas zu deinem Training geschrieben.")+'</span></div>':'')+
-      '<button class="btn vio" data-act="prem-open" data-id="ai">'+Tx("Freischalten")+'</button></div>';
-  }else{
-    const ms=a.m.filter(m=>!m.lk);
-    body=(ms.length?'':'<div class="aiempty"><p>'+(aiChat()?Tx("Frag mich etwas zu Training, Quests, Essen oder Motivation."):Tx("Hier meldet sich dein Trainer nach dem Training, bei neuen Rekorden und wenn du länger Pause machst."))+'</p><p class="dim" style="font-size:12px">'+Tx("Empfehlungen sind allgemein und ersetzen keine ärztliche Beratung.")+'</p></div>')+
-      ms.map(m=>'<div class="aimsg '+m.r+(m.pro?' pro':'')+'"><span>'+esc(m.t)+'</span>'+(m.r==='a'?aiActHtml(m):'')+(m.qr&&!m.qd?'<div class="aiqr">'+(AI_QR[m.qr]||[]).map((x,i)=>'<button class="chip" data-act="ai-qr" data-id="'+m.id+'" data-i="'+i+'">'+x[1]+'</button>').join('')+'</div>':'')+'</div>').join('')+(aiBusy?'<div class="aimsg a typing"><span><i></i><i></i><i></i></span></div>':'');
-  }
-  const chips=on&&!aiBusy?'<div class="aichips">'+AI_CHIPS().map(c=>'<button class="chip" data-act="ai-chip">'+c+'</button>').join('')+'</div>':'';
-  const foot=on&&!aiChat()?'<div class="aif"><div class="ailock"><b>'+Tx("Antworten nur mit Premium + KI-Trainer")+'</b><span>'+Tx("Dein Trainer schreibt dir von sich aus. Fragen stellen und Antworten bekommen kannst du mit dem KI-Trainer.")+'</span><div class="acts"><button class="btn vio" data-act="prem-open" data-id="ai">'+Tx("KI-Trainer ansehen")+'</button>'+(BETA?'<button class="btn ghost" data-act="ai-test">'+Tx("Für den Test freischalten")+'</button>':'')+'</div></div><label class="aipro"><input type="checkbox" id="ai-pro"'+(a.pro!==0?' checked':'')+'> '+Tx("Trainer darf mir von sich aus schreiben")+'</label></div>':on?'<div class="aif">'+chips+'<div class="aiin"><textarea id="ai-in" rows="1" maxlength="500" placeholder="'+Tx("Schreib deinem Trainer")+'" aria-label="'+Tx("Nachricht")+'"></textarea><button class="btn ok" data-act="ai-send"'+(aiBusy?' disabled':'')+'>'+Tx("Senden")+'</button></div><label class="aipro"><input type="checkbox" id="ai-pro"'+(a.pro!==0?' checked':'')+'> '+Tx("Trainer darf mir von sich aus schreiben")+'</label></div>':'';
-  const keep=document.getElementById('ai-in'),val=keep?keep.value:'';
+  if(!on)body='<div class="aie">'+aiAv(w,' xl')+'<h2>'+Tx("Dein persönlicher KI-Trainer")+'</h2><p>'+Tx("Er kennt deine Quests, dein Training und deinen Rhythmus. Er baut dir Pläne und Quests, erinnert dich und feiert deine Fortschritte.")+'</p><button class="btn ok" data-act="prem-open" data-id="ai">'+Tx("KI-Trainer ansehen")+'</button></div>';
+  else if(!ms.length&&!aiBusy)body='<div class="aie">'+aiAv(w,' xl')+'<h2>'+Tx("Wie kann ich dir helfen?")+'</h2>'+(chat?'<div class="aisg">'+AI_CHIPS().map((c,i)=>[c,i]).filter(x=>[0,3,4,5].includes(x[1])).map(([c,i])=>'<button type="button" data-act="ai-chip">'+icn(AI_IC[i])+'<span>'+c+'</span></button>').join('')+'</div>':'<p>'+Tx("Hier meldet sich dein Trainer nach dem Training, bei neuen Rekorden und wenn du länger Pause machst.")+'</p>')+'<small>'+Tx("Empfehlungen sind allgemein und ersetzen keine ärztliche Beratung.")+'</small></div>';
+  else body=aiMsgs(ms)+(aiBusy?'<div class="aimsg a typing"><span><i></i><i></i><i></i></span></div>':'');
+  const chips=chat&&ms.length&&!aiBusy&&!(L&&L.qr&&!L.qd)?'<div class="aichips">'+AI_CHIPS().map(c=>'<button type="button" class="chip" data-act="ai-chip">'+c+'</button>').join('')+'</div>':'';
+  const foot=!on?'':chat?'<div class="aif">'+chips+(left<=5?'<p class="ailf">'+(left?Tx("Heute noch {0} Nachrichten",left):Tx("Für heute ist das Limit erreicht. Morgen geht es weiter."))+'</p>':'')+'<div class="aiin"><textarea id="ai-in" rows="1" maxlength="500" placeholder="'+Tx("Schreib deinem Trainer")+'" aria-label="'+Tx("Nachricht")+'"></textarea><button type="button" class="aisd" data-act="ai-send" disabled aria-label="'+Tx("Senden")+'">'+icn('up')+'</button></div></div>'
+    :'<div class="aif"><button type="button" class="aiin lk" data-act="prem-open" data-id="ai"><span>'+Tx("Antworten mit KI-Trainer")+'</span><i class="aisd">'+icn('lock')+'</i></button>'+(BETA?'<button type="button" class="aitst" data-act="ai-test">'+Tx("Für den Test freischalten")+'</button>':'')+'</div>';
+  const keep=document.getElementById('ai-in'),val=keep?keep.value:'',foc=keep&&document.activeElement===keep;
   el.innerHTML=head+'<div class="aib" id="ai-b">'+body+'</div>'+foot;
-  const ti=document.getElementById('ai-in');if(ti&&val)ti.value=val;
+  const ti=document.getElementById('ai-in');if(ti){ti.value=val;aiGrow(ti);if(foc)ti.focus()}
   const bb=document.getElementById('ai-b');if(bb)bb.scrollTop=bb.scrollHeight;
-  a.u=0;aiFab();
+  if(a.u){a.u=0;save()}aiBadge();
 }
-function aiFab(){
-  let f=document.getElementById('aifab');
-  if(f)f.remove();return;
-  const show=S.started&&!aiOpen&&!document.querySelector('#onb,#lgpick,#pmpick,#cpick')&&!(S.ses&&typeof sesOn!=='undefined'&&sesOn)&&!document.getElementById('coach')&&['quests','plan','status','verlauf'].includes(tab);
-  if(!show){if(f)f.remove();return}
-  if(!f){f=document.createElement('button');f.id='aifab';f.type='button';f.dataset.act='ai-open';document.body.appendChild(f)}
-  const w=aiWho(),u=aiSt().u||0;
-  f.setAttribute('aria-label',Tx("KI-Trainer öffnen")+(u?' ('+u+')':''));
-  f.innerHTML=(w.img?'<img alt="" src="'+w.img+'" onerror="this.remove()">':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>')+(u?'<span class="aid">'+Math.min(9,u)+'</span>':'');
+function aiGrow(t){t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight)+'px';const b=document.querySelector('.aiin [data-act=ai-send]');if(b)b.disabled=aiBusy||!t.value.trim()}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='ai-in')aiGrow(e.target)});
+/* Zaehler am Trainer-Knopf */
+function aiBadge(){
+  const p=document.querySelector('#hdr .pill.ai');if(!p)return;
+  const n=aiOpen?0:Math.min(9,aiSt().u||0),e=p.querySelector('em');
+  if(!n){if(e)e.remove();p.setAttribute('aria-label',Tx("KI-Trainer öffnen"));return}
+  if(e)e.textContent=n;else p.insertAdjacentHTML('beforeend','<em>'+n+'</em>');
+  p.setAttribute('aria-label',Tx("KI-Trainer öffnen")+' ('+n+')');
+}
+function aiMenu(){
+  const c=remsList().find(r=>r.k==='coach');
+  modal({title:aiWho().n,nobtn:true,body:'<section class="hs-g aimn">'+hsT('chat',Tx("Darf mir von sich aus schreiben"),aiSt().pro!==0,'ai-prot')
+    +(nativeOn()?hsT('phone',Tx("Nachricht aufs Handy"),!!(c&&c.on),'rm-sw','coach'):'')+hsR('user',Tx("Trainer wechseln"),'','ai-swap')+hsR('trash',Tx("Verlauf löschen"),'','ai-clr')
+    +'</section><p class="dim aimh">'+Tx("Empfehlungen sind allgemein und ersetzen keine ärztliche Beratung.")+'</p><button class="btn ghost" data-act="modal-ok">'+Tx("Schließen")+'</button>'});
 }
 /* --- Nachrichten von sich aus (Regeln in der App, keine KI-Kosten) --- */
 function aiPro(){
@@ -4126,21 +4189,23 @@ function aiPro(){
   if(!aiOn()){
     const wk=weekStart();if(a.px.teaser&&a.px.teaser>=wk)return;
     if(S.level<3)return;
-    a.px.teaser=t;a.m.push({id:uid(),r:'a',t:'',ts:Date.now(),lk:1});a.u=(a.u||0)+1;save();aiFab();return;
+    a.px.teaser=t;a.m.push({id:uid(),r:'a',t:'',ts:Date.now(),lk:1});a.u=(a.u||0)+1;save();aiBadge();return;
   }
   const w=(new Date().getDay()+6)%7,u=aiUsual(),did=(S.tlog||[]).some(e=>e.d===t);
   const prs=aiPRs(t);
-  if(prs.length&&!sent('pr')){mark('pr');const p=prs[0];aiPush('a',Tx("Neuer Rekord bei {0}: {1}. Das ist echte Steigerung. Weiter so.",esc(p.n),(p.w?p.w+' kg × ':'')+p.r),null,1);return}
+  if(prs.length&&!sent('pr')){mark('pr');const p=prs[0];aiPush('a',Tx("Neuer Rekord! {0}: {1}. Weiter so.",Dx(p.n),(p.w?p.w+' kg × '+p.r:p.r+' '+Dx(G_U[(exOf(p.id)||{}).m]||'')).trim()),null,1);return}
   if(w===0&&h>=8&&!sent('wk')&&(S.tlog||[]).length){mark('wk');const x=aiWeekN(1),y=aiWeekN(2);aiPush('a',x>y?Tx("Letzte Woche: {0} Trainings, {1} mehr als davor. Du wirst stärker.",x,x-y):x<y?Tx("Letzte Woche: {0} Trainings, davor {1}. Diese Woche holen wir das zurück.",x,y):Tx("Letzte Woche: {0} Trainings. Konstant. Jetzt einen drauflegen.",x),null,1);return}
-  if(u.includes(w)&&!did&&h>=19&&!sent('miss')){mark('miss');aiPush('a',aiSty().miss,null,1);a.m[a.m.length-1].qr='miss';save();return}
+  const lm=a.m.filter(m=>m.qr==='miss'&&!m.qd).pop();
+  /* Wer nicht antwortet, wird nicht jeden Tag gefragt */
+  if(u.includes(w)&&!did&&h>=19&&!sent('miss')&&!(lm&&Date.now()-lm.ts<3*864e5)){mark('miss');aiPush('a',aiSty().miss,null,1);a.m[a.m.length-1].qr='miss';save();return}
   if(did&&!sent('fb')&&!(S.ai.fb&&S.ai.fb[t])){mark('fb');aiPush('a',Tx("Training erledigt. Wie war es heute?"),null,1);a.m[a.m.length-1].qr='fb';save();return}
   if(premOn()&&Number(t.slice(8))<=3&&a.px.rep!==t.slice(0,7)&&monthStats(mkAdd(t.slice(0,7),-1)).units>=1){a.px.rep=t.slice(0,7);aiPush('a',Tx("Dein Monatsrückblick für {0} ist fertig. Schau dir an, wo du stärker geworden bist.",mkName(mkAdd(t.slice(0,7),-1))),[{type:'report',mk:mkAdd(t.slice(0,7),-1)}],1);return}
   const ld=S.aiSeen||t;if(ld<t&&coachDays(ld,t)>=2&&!sent('back')){mark('back');aiPush('a',Tx("Da bist du ja wieder. {0} Tage Pause sind okay. Heute fangen wir klein an.",coachDays(ld,t)),null,1)}
   S.aiSeen=t;
 }
-setInterval(()=>{try{aiPro();aiFab()}catch(e){}},20000);
+setInterval(()=>{try{aiPro();aiBadge()}catch(e){}},20000);
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='ai-in'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();const v=e.target.value;e.target.value='';aiSend(v)}});
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='ai-pro'){aiSt().pro=e.target.checked?1:0;save()}});
+
 
 /* ---------- v61: persoenlicher Trainer + Monatsrueckblick ---------- */
 const AI_STY={
@@ -5009,7 +5074,7 @@ function pmRender(){
   if(!(S.started&&S.pmPick&&!S.coachPick&&!ob)){if(el)el.remove();return}
   if(el)return;
   el=document.createElement('div');el.id='pmpick';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("Start wählen"));
-  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\"><div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-status.webp\" style=\"object-position:50% 40%\" onerror=\"this.parentNode.remove()\"></div>{0}<div style=\"display:grid;gap:10px\">{1}{2}</div><p class=\"ob-note\">Du kannst Premium später jederzeit unter Spieler und Konto freischalten.</p>{3}</div></div></div>",obHead(Tx("Wie möchtest du starten?"),Tx("Deine Quests sind fertig. Wähle, wie du loslegst.")),obCard('pm-trial','trial',false,gico('skill-blade',44),Tx("{0} Tage gratis testen",PREM_DAYS),Tx("Alles freigeschaltet: Training mit Stoppuhr, Muskelanalyse und Monatsbericht.")),obCard('pm-free','free',false,qico('weights',46),Tx("Ohne Kauf nutzen"),Tx("Tägliche Quests passend zu deinen Antworten, dazu Level, Rang, Freunde, Shop und Dungeons mit Schlüsseln. Training und Muskelanalyse sind gesperrt.")),BETA?Tx("<p class=\"ob-note\">Beta: Es wird nichts abgebucht.</p>"):'');
+  el.innerHTML=Tx("<div class=\"ob-top\"><div class=\"ob-brand\"><span>Step Up: SOLO</span></div></div><div class=\"ob-body\"><div class=\"ob-in\"><div style=\"width:100%\"><div class=\"scene m ob-sc\"><img alt=\"\" src=\"img/ui-status.webp\" style=\"object-position:50% 40%\" onerror=\"this.parentNode.remove()\"></div>{0}<div style=\"display:grid;gap:10px\">{1}{2}</div><p class=\"ob-note\">Premium findest du später in den Einstellungen.</p>{3}</div></div></div>",obHead(Tx("Wie möchtest du starten?"),Tx("Deine Quests sind fertig. Wähle, wie du loslegst.")),obCard('pm-trial','trial',false,gico('skill-blade',44),Tx("{0} Tage gratis testen",PREM_DAYS),Tx("Alles freigeschaltet: Training mit Stoppuhr, Muskelanalyse und Monatsbericht.")),obCard('pm-free','free',false,qico('weights',46),Tx("Ohne Kauf nutzen"),Tx("Tägliche Quests passend zu deinen Antworten, dazu Level, Rang, Freunde, Shop und Dungeons mit Schlüsseln. Training und Muskelanalyse sind gesperrt.")),BETA?Tx("<p class=\"ob-note\">Beta: Es wird nichts abgebucht.</p>"):'');
   document.body.appendChild(el);
 }
 function lgNeed(){try{return !localStorage.getItem('huntertest-lang-ok')&&!localStorage.getItem('huntertest-lang')}catch(e){return false}}
@@ -5996,7 +6061,7 @@ function doBlank(){
 }
 /* ---------- v52: Erinnerungen ---------- */
 const REM_MAX=8;
-let rmArm=null,rmT=null;
+let rmT=null,remLs=0;
 const remsList=()=>Array.isArray(S.rems)?S.rems:[];
 const remQ=r=>r.k==='quest'?S.quests.find(q=>q.type==='daily'&&q.id===r.q):null;
 const remsActive=()=>remsList().filter(r=>r.on&&(r.k!=='quest'||remQ(r)));
@@ -6013,12 +6078,13 @@ async function remSchedule(force){
   try{remMig()}catch(e){}
   const L=NAT.plug('LocalNotifications');
   if(!L||!nativeOn())return 'off';
-  const rl=remsActive(),trR=rl.find(r=>r.k==='train'),tr=!!trR,cu=rl.filter(r=>r.k!=='train');
+  const rl=remsActive(),trR=rl.find(r=>r.k==='train'),tr=!!trR,co=rl.find(r=>r.k==='coach'),cu=rl.filter(r=>r.k!=='train'&&r.k!=='coach'),done=(S.tlog||[]).some(e=>e.d===dayKey());
   if(!rl.length){if(remSig){await remOff()}return 'off'}
   const on=S.tp&&S.tp.days?S.tp.days.map((d,i)=>isTrain(d)?i:-1).filter(i=>i>=0):[];
   const today=dayKey();
-  const sig=JSON.stringify([tr?trR.t:0,tr?on:0,cu.map(r=>[r.id,r.k,r.t,r.q,r.k==='quest'?(remQ(r).done?1:0):(openNow()?1:0),r.k==='quest'?remQ(r).days:0]),today,LANG]);
+  const sig=JSON.stringify([tr?trR.t:0,tr?on:0,cu.map(r=>[r.id,r.k,r.t,r.q,r.k==='quest'?(remQ(r).done?1:0):(openNow()?1:0),r.k==='quest'?remQ(r).days:0]),today,LANG,co?[co.t,S.coach||'',done]:0]);
   if(!force&&sig===remSig)return 'same';
+  if(!remLs&&L.addListener){remLs=1;try{L.addListener('localNotificationActionPerformed',e=>{const x=e&&e.notification&&e.notification.extra;if(x&&x.go==='ai'&&aiOn()){aiOpen=true;aiRender()}})}catch(e){}}
   try{
     let pr=await L.checkPermissions();
     if(!pr||pr.display!=='granted'){pr=await L.requestPermissions()}
@@ -6031,6 +6097,14 @@ async function remSchedule(force){
       on.forEach(i=>list.push({id:100+i,title:'Step Up: SOLO',body:Tx("Zeit fürs Training. Öffne die App und starte dein Training."),schedule:{on:{weekday:((i+1)%7)+1,hour:hm[0],minute:hm[1]},allowWhileIdle:true}}));
     }
     const now=Date.now();
+    if(co){
+      const u=aiUsual(),hm=String(co.t||'19:00').split(':').map(Number);
+      for(let off=0;off<14;off++){
+        const k=addDays(today,off),[y,m,d]=k.split('-').map(Number),at=new Date(y,m-1,d,hm[0],hm[1],0);
+        if(at.getTime()<=now+5000||!u.includes((at.getDay()+6)%7)||(off===0&&done))continue;
+        list.push({id:300+off,title:aiWho().n,body:aiSty().miss,schedule:{at:at,allowWhileIdle:true},extra:{go:'ai'}});
+      }
+    }
     cu.forEach((r,ix)=>{
       const q=remQ(r),hm=String(r.t||'07:00').split(':').map(Number);
       for(let off=0;off<14;off++){
@@ -6058,6 +6132,7 @@ function remsIcs(){
   const ics=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');
   const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Step Up SOLO//DE','CALSCALE:GREGORIAN'];
   A.forEach(r=>{
+    if(r.k==='coach')return;
     if(r.k==='train'){
       const on=S.tp&&S.tp.days?S.tp.days.map((d,i)=>isTrain(d)?i:-1).filter(i=>i>=0):[];
       if(!on.length)return;
@@ -6083,32 +6158,38 @@ function remsDownload(){
     toast(Tx("Kalender-Eintrag geladen. Öffne die Datei und speichere ihn."));
   }catch(e){toast(Tx("Das Laden ging nicht. Versuche es später noch einmal."))}
 }
-function remsSection(){
-  const L=remsList(),nat=nativeOn();
-  let h=Tx("<section class=\"win\" id=\"rems\"><div class=\"sub\"><div><div class=\"lbl\">Erinnerung</div><h2>Erinnerungen</h2></div><div class=\"dim\">{0} / {1}</div></div>",L.length,REM_MAX);
-  h+='<p class="dim" style="font-size:14px;margin-bottom:6px">'+(nat?Tx("Die App erinnert dich zur gewählten Uhrzeit. Erledigte Quests melden sich heute nicht mehr."):Tx("Eine Web-App kann dich nicht wecken, solange sie geschlossen ist. Lade die Kalender-Datei, dann klingelt dein Handy trotzdem."))+'</p>';
-  if(!L.length)h+=Tx("<div class=\"empty\">Noch keine Erinnerung. Lege zum Beispiel Hautpflege um 7:00 an.</div>");
-  L.forEach(r=>{
-    const q=remQ(r),miss=r.k==='quest'&&!q,nm=r.k==='open'?Tx("Offene Quests"):r.k==='train'?Tx("Training"):(q?q.name:(r.n||Tx("Quest")));
-    h+=Tx("<div class=\"rmr{0}\"><div class=\"rmt\">{1}</div><div class=\"rmn\"><b>{2}</b><small class=\"dim\">{3}</small></div><div class=\"rma\"><button type=\"button\" class=\"btn ghost sm\" data-act=\"rm-tg\" data-id=\"{4}\">{5}</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"rm-ed\" data-id=\"{6}\" data-k=\"{7}\"{8}>Ändern</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"rm-del\" data-id=\"{9}\">{10}</button></div></div>",r.on?'':' off',esc(r.t),esc(nm),r.k==='open'?Tx("Nur wenn noch etwas offen ist"):r.k==='train'?Tx("An deinen Trainingstagen"):miss?Tx("Diese Quest gibt es nicht mehr"):dayTxt(q.days),r.id,r.on?'An':Tx("Aus"),r.id,r.k,miss?' disabled':'',r.id,rmArm===r.id?Tx("Sicher?"):Tx("Löschen"));
-  });
-  const hasT=L.some(r=>r.k==='train'),full=L.length>=REM_MAX;
-  h+=Tx("<div class=\"dtools\"><button type=\"button\" class=\"btn ok sm\" data-act=\"rm-add\" data-k=\"quest\"{0}>+ Quest</button><button type=\"button\" class=\"btn ghost sm\" data-act=\"rm-add\" data-k=\"train\"{1}>+ Training</button><button type=\"button\" class=\"btn ghost sm wide\" data-act=\"rm-add\" data-k=\"open\"{2}>+ Offene Quests</button>",full?' disabled':'',full||hasT?' disabled':'',full?' disabled':'');
-  if(!nat)h+=Tx("<button type=\"button\" class=\"btn ghost sm wide\" data-act=\"rm-ics\"{0}>Kalender-Datei laden</button>",remsActive().length?'':' disabled');
-  return h+'</div></section>';
+const RM_T={train:'18:00',open:'20:00',coach:'19:00'};
+function rmRow(ic,t,d,on,id,tm,ed){
+  return '<div class="rmw">'+icn(ic)+(ed?'<button type="button" class="rmx" data-act="rm-ed" data-k="quest" data-id="'+ed+'">':'<div class="rmx">')+'<b>'+t+'</b><small>'+d+'</small>'+(ed?'</button>':'</div>')
+    +(on&&!ed?'<input type="time" class="rmi" data-k="'+id+'" value="'+esc(tm)+'" aria-label="'+Tx("Uhrzeit")+'">':'')
+    +'<button type="button" class="hs-swb" role="switch" aria-checked="'+!!on+'" aria-label="'+t+'" data-act="'+(ed?'rm-tg':'rm-sw')+'" data-id="'+(ed||id)+'"><i class="hs-sw"></i></button></div>';
 }
+function remsSection(){
+  const L=remsList(),nat=nativeOn(),f=k=>L.find(r=>r.k===k),R=(k,ic,t,d)=>{const r=f(k);return rmRow(ic,t,d,r&&r.on,k,r?r.t:RM_T[k])},Q=L.filter(r=>r.k==='quest');
+  let h=nat?'':'<p class="rmh">'+icn('phone')+'<span>'+Tx("Nachrichten auf dem Sperrbildschirm kommen mit der iPhone-App. Bis dahin hilft dir die Kalender-Datei.")+'</span></p>';
+  h+=hsG(Tx("Nachrichten aufs Handy"),(aiOn()?R('coach','chat',Tx("Dein Trainer"),Tx("Wenn du ein Training verpasst")):'')+R('train','dumb',Tx("Training"),Tx("An deinen Trainingstagen"))+R('open','clock',Tx("Offene Quests"),Tx("Nur wenn noch etwas offen ist")));
+  h+=hsG(Tx("Einzelne Quests"),Q.map(r=>{const q=remQ(r);return rmRow('bell',esc(q?Dx(q.name):(r.n||Tx("Quest"))),q?esc(r.t):Tx("Quest gibt es nicht mehr"),r.on&&q,'quest',r.t,r.id)}).join('')
+    +(L.length<REM_MAX+3?'<button type="button" class="hs-r" data-act="rm-add" data-k="quest">'+icn('plus')+'<b>'+Tx("Quest hinzufügen")+'</b></button>':''));
+  if(!nat&&remsActive().some(r=>r.k!=='coach'))h+='<button type="button" class="btn ghost rmc" data-act="rm-ics">'+Tx("Kalender-Datei laden")+'</button>';
+  return '<div id="rems">'+h+'</div>';
+}
+function rmSet(k,on,t){
+  if(!Array.isArray(S.rems))S.rems=[];let r=S.rems.find(x=>x.k===k);
+  if(!r){r={id:uid(),k,t:RM_T[k],q:'',n:'',on:0};S.rems.push(r)}
+  if(t)r.t=t;else r.on=on==null?(r.on?0:1):on;
+  save();remDo();return r;
+}
+document.addEventListener('change',e=>{const i=e.target;if(i&&i.classList&&i.classList.contains('rmi')&&/^\d\d:\d\d$/.test(i.value))rmSet(i.dataset.k,null,i.value)});
 function rmOpen(kind,id){
   const r=id?remsList().find(x=>x.id===id):null;
-  if(!r&&remsList().length>=REM_MAX){toast(Tx("Höchstens {0} Erinnerungen",REM_MAX));return}
+  if(!r&&remsList().filter(x=>x.k==='quest').length>=REM_MAX){toast(Tx("Höchstens {0} Erinnerungen",REM_MAX));return}
   let body='';
-  if(kind==='quest'){
-    const Q=S.quests.filter(q=>q.type==='daily');
-    if(!Q.length){toast(Tx("Lege zuerst eine tägliche Quest an"));return}
-    body+=Tx("<label class=\"f\" style=\"text-align:left\">Quest<select id=\"rm-q\">{0}</select></label>",Q.map(q=>'<option value="'+esc(q.id)+'"'+(r&&r.q===q.id?' selected':'')+'>'+esc(q.name)+'</option>').join(''));
-  }else if(kind==='train')body+=Tx("<p class=\"dim\" style=\"font-size:14px\">Du bekommst die Nachricht an deinen Trainingstagen.</p>");
-  else body+=Tx("<p class=\"dim\" style=\"font-size:14px\">Du bekommst die Nachricht nur, wenn an dem Tag noch eine Quest offen ist.</p>");
-  body+=Tx("<label class=\"f\" style=\"text-align:left\">Uhrzeit<input type=\"time\" id=\"rm-t\" value=\"{0}\"></label><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"rm-save\" data-id=\"{1}\" data-k=\"{2}\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",r?r.t:(kind==='quest'?'07:00':kind==='train'?'18:00':'20:00'),r?r.id:'',kind);
-  modal({title:kind==='quest'?Tx("Quest-Erinnerung"):kind==='train'?Tx("Trainingserinnerung"):Tx("Offene Quests"),nobtn:true,body:body});
+  const Q=S.quests.filter(q=>q.type==='daily');
+  if(!Q.length){toast(Tx("Lege zuerst eine tägliche Quest an"));return}
+  body+=Tx("<label class=\"f\" style=\"text-align:left\">Quest<select id=\"rm-q\">{0}</select></label>",Q.map(q=>'<option value="'+esc(q.id)+'"'+(r&&r.q===q.id?' selected':'')+'>'+esc(Dx(q.name))+'</option>').join(''));
+  body+=Tx("<label class=\"f\" style=\"text-align:left\">Uhrzeit<input type=\"time\" id=\"rm-t\" value=\"{0}\"></label><div class=\"acts\" style=\"margin-top:12px\"><button class=\"btn ok\" data-act=\"rm-save\" data-id=\"{1}\" data-k=\"{2}\">Speichern</button><button class=\"btn ghost\" data-act=\"modal-ok\">Abbrechen</button></div>",r?r.t:'07:00',r?r.id:'',kind);
+  if(r)body+='<button class="btn ghost zi-del" data-act="rm-del" data-id="'+r.id+'">'+Tx("Erinnerung löschen")+'</button>';
+  modal({title:Tx("Quest-Erinnerung"),nobtn:true,body:body});
 }
 function viewPlan(){
   if(!premOn())return lockView('plan');
@@ -6812,7 +6893,7 @@ function obView(k){
       +qs.map(q=>row(qImgSrc(q,true),esc(q.name),q.target>1?q.target+(q.unit?' '+esc(Dx(q.unit)):''):Tx("einmal am Tag"))).join('')+'</div>'
       +(ob.mode==='quick'?'<p class="nb-note">'+HEALTH+'</p>':'');
   }
-  if(k==='pay'){const st=!!billProv();return obHead(Tx("Starte mit 7 Tagen Premium gratis"),Tx("Training mit Plan und Stoppuhr, Muskelanalyse und Monatsbericht."))+'<ol class="ob-tl"><li><b>'+Tx("Heute")+'</b><small>'+Tx("Alle Premium-Funktionen sind frei.")+'</small></li><li><b>'+Tx("Tag 5")+'</b><small>'+Tx("Die App erinnert dich, dass der Test bald endet.")+'</small></li><li><b>'+Tx("Tag 7")+'</b><small>'+(st?Tx("Ohne Kündigung startet das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Der Test endet von selbst. Es wird nichts abgebucht."))+'</small></li></ol><p class="ob-note" style="text-align:center">'+Tx("Du kannst den Test auch später unter Spieler und Konto starten.")+'</p>'}
+  if(k==='pay'){const st=!!billProv();return obHead(Tx("Starte mit 7 Tagen Premium gratis"),Tx("Training mit Plan und Stoppuhr, Muskelanalyse und Monatsbericht."))+'<ol class="ob-tl"><li><b>'+Tx("Heute")+'</b><small>'+Tx("Alle Premium-Funktionen sind frei.")+'</small></li><li><b>'+Tx("Tag 5")+'</b><small>'+Tx("Die App erinnert dich, dass der Test bald endet.")+'</small></li><li><b>'+Tx("Tag 7")+'</b><small>'+(st?Tx("Ohne Kündigung startet das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Der Test endet von selbst. Es wird nichts abgebucht."))+'</small></li></ol><p class="ob-note" style="text-align:center">'+Tx("Du kannst den Test auch später in den Einstellungen starten.")+'</p>'}
   return '';
 }
 function obFootN(k){
@@ -7955,7 +8036,7 @@ const SPC=[
  /* v155: fr = fester Rang beim Fund (0 = E ... 5 = S) */
  {id:'tamo',n:'Tamo',ti:Tx("Dorfwache"),t:'disziplin',rk:0,w:4,fm:'human',fr:0,fb:'shadow-knight',fx:''},
  {id:'pixa',n:'Pixa',ti:Tx("Laternenfee"),t:'ausdauer',rk:0,w:4,fm:'human',fr:0,fb:'sh-geist',fx:''},
- {id:'rumpel',n:'Rumpel',ti:Tx("Kistenbeisser"),t:'kraft',rk:0,w:4,fm:'beast',fr:0,fb:'mon-orc',fx:''},
+ {id:'rumpel',n:'Rumpel',ti:Tx("Kistenbeißer"),t:'kraft',rk:0,w:4,fm:'beast',fr:0,fb:'mon-orc',fx:''},
  {id:'renzo',n:'Renzo',ti:Tx("Papierninja"),t:'beweglichkeit',rk:0,w:4,fm:'human',fr:1,fb:'shadow-assassin',fx:''},
  {id:'marla',n:'Marla',ti:Tx("Faust der Taverne"),t:'kraft',rk:0,w:4,fm:'human',fr:1,fb:'sh-kraft',fx:''},
  {id:'faylin',n:'Faylin',ti:Tx("Blütenfee"),t:'ausdauer',rk:0,w:4,fm:'human',fr:1,fb:'sh-geist',fx:''},
@@ -8469,23 +8550,15 @@ const HELP={
   Tx("Training und Quests zählen beide."),
   Tx("Körpergewicht und Zeiten mit „ca.“ sind geschätzt.")].join(' ')]},
  dungeon:[Tx("Dungeon"),Tx("Ein Lauf kostet 1 Schlüssel: drei Gegner und ein Endboss. Tippe eine Karte an und spiele sie mit „Spielen“. Der Gegner zeigt seinen nächsten Zug an. Bei einer Niederlage behältst du die Hälfte der Beute.")],
- energie:[Tx("Energie"),Tx("Jede erledigte Quest lädt Energie auf, bis 100. Im Kampf kosten Fähigkeiten Energie. Angriff und Deckung laden etwas nach. Gefährten brauchen keine Energie, sie haben Abkühlzeit.")],
  system:[Tx("Herausforderung"),Tx("Etwa einmal pro Woche fordert dich dein Trainer heraus: ein Rekord oder etwas Neues. Freiwillig, du hast 3 Tage Zeit.")],
  wochenziel:[Tx("Wochenziel"),Tx("Ein großes Ziel für die ganze Woche. Du trägst deinen Fortschritt nach und nach ein.")],
  schluessel:[Tx("Schlüssel"),Tx("Mit einem Schlüssel startest du einen Dungeon-Lauf. Du findest Schlüssel bei Quests und bekommst garantiert einen an jedem Tag, an dem du alle Tagesquests schaffst.")],
- strafzone:[Tx("Strafzone"),Tx("Für jeden verpassten Tag gibt es eine Strafquest, jedes Mal eine andere. Alles geht zu Hause oder draussen. Hast du bei einer Kraftübung einen Rekord, liegt die Strafe darüber. Du darfst sie auf mehrere Sätze aufteilen.")],
+ strafzone:[Tx("Strafzone"),Tx("Für jeden verpassten Tag wartet hier eine Strafquest. Erledige sie, dann geht es normal weiter.")],
  wochen:[Tx("Wochen in Folge"),Tx("Ein Training pro Woche reicht, und deine Flamme brennt weiter. Quests zählen hier nicht.")],
  serie:[Tx("Serie"),Tx("Tage in Folge, an denen du alles aus deiner Liste geschafft hast. An Ruhetagen fällt nur das Training weg. Steht gar nichts an, bleibt die Serie stehen.")],
- konstanz:[Tx("Konstanz"),Tx("Wie viel du in den letzten 30 Tagen geschafft hast, in Prozent.")],
- fairness:[Tx("Fairness im Duell"),Tx("Im Duell zählt nur, was gemessen wurde: Wiederholungen mit der Kamera, Läufe mit einer verbundenen App. Eintippen geht nicht.")],
- haltung:[Tx("Haltung"),Tx("So kämpfst du, wenn Freunde dich herausfordern, auch wenn du offline bist. Angriff schlägt Ausgleich, Ausgleich schlägt Verteidigung, Verteidigung schlägt Angriff (+15 % Schaden). Wer dich herausfordert, kennt deine Haltung nicht.")],
- sichtbar:[Tx("Was Freunde sehen"),Tx("Freunde sehen Name, Level, Rang, Werte, Konstanz, dein Gefährten-Team, Erfolge, Rekorde und dein kleines Profilbild.")],
- kampfkraft:[Tx("Kampfkraft"),Tx("Eine Zahl aus Lebenspunkten, Angriff und Verteidigung. Sie zeigt grob, wie stark ein Spieler ist.")],
  gold:[Tx("Gold"),Tx("Gold bekommst du für Quests, Dungeons und Duelle.")],
- xp:[Tx("Erfahrung"),Tx("Erfahrung füllt deine Level-Leiste. Pro Tag zählen nur begrenzt viele XP aus Quests.")],
  schild:[Tx("Straf-Schild"),Tx("Fängt die nächste Strafe von selbst ab und rettet deine Serie. Es wird dabei verbraucht.")],
  skill:[Tx("Fähigkeiten"),Tx("Jede Quest stärkt eine Fähigkeit: Stärke, Ausdauer, Agilität, Intelligenz oder Disziplin. Sie wachsen nur durch passende Quests.")],
- schatten:[Tx("Gefährten"),Tx("Quests und besiegte Gegner bringen Gefährten. Bis zu drei bilden dein Team. Jeder bringt Karten in dein Deck, ab Rang B kämpft er als Beschwörung mit.")],
  tageslimit:[Tx("Tageslimit"),Tx("Aus Quests zählen pro Tag nur begrenzt viele XP, pro Fähigkeit noch weniger. So kann niemand mit einer einzigen Übung aufsteigen.")]
 };
 const helpBtn=k=>HELP[k]?Tx("<button type=\"button\" class=\"hq\" data-act=\"help\" data-id=\"{0}\" aria-label=\"Erklärung: {1}\">?</button>",k,esc(HELP[k][0])):'';
@@ -9928,7 +10001,7 @@ function rollover(){
       const lx=Math.min(S.xp,Math.round(sx*0.75*failed)),lg=Math.min(S.gold,Math.round(sg*0.4*failed));
       S.xp-=lx;S.gold-=lg;S.streak=0;
       const ptx=[],usedP=new Set();for(let i=0;i<failed;i++){const tx=genPenalty(usedP);ptx.push(tx);S.penalties.push({id:uid(),text:tx})}
-      modal({kind:'bad',title:Tx("Strafe"),body:Tx("<p>Die täglichen Quests wurden nicht abgeschlossen.</p><p style=\"color:var(--bad);font-family:var(--f-d);font-size:20px\">−{0} XP, −{1} G</p><p>Strafquest{2}:<br>{3}</p><p class=\"dim\">Die Serie ist zurückgesetzt. Leiste die Strafe ab. Ein Straf-Schild aus dem Shop fängt die nächste ab.</p>",lx,lg,failed>1?'s':'',ptx.map(esc).join('<br>')),btn:Tx("Verstanden")});
+      modal({kind:'bad',title:Tx("Strafe"),body:'<p>'+Tx("Du hast nicht alle Quests geschafft. Deine Serie beginnt neu.")+'</p><p class="pnl">'+ptx.map(esc).join('<br>')+'</p>'+(lx||lg?'<p class="dim">'+[lx?'−'+lx+' XP':'',lg?'−'+lg+' '+Tx("Gold"):''].filter(Boolean).join(' · ')+'</p>':''),btn:Tx("Verstanden")});
     }
   }
   if(S.lastDay)missRoll(S.lastDay,t);
@@ -10132,7 +10205,7 @@ function renderHdr(){
    Tx("{0}<div class=\"hm\"><div class=\"pname{1}\"{2}>{3} {4}</div><div class=\"ptitle\">{5}{6}{7}</div></div><div class=\"lvw\">{8}<div class=\"lvbox\"><small>Level</small><b class=\"num\">{9}</b></div></div><div class=\"xpwrap\"><div class=\"xl\"><span>Erfahrung {10}</span><span class=\"num\">{11} / {12}</span></div><div class=\"bar\" role=\"progressbar\" aria-valuenow=\"{13}\" aria-valuemax=\"{14}\"><i style=\"width:{15}%\"></i></div></div><div class=\"pills\"><span class=\"pill g\" title=\"Gold\" data-act=\"help\" data-id=\"gold\">{16}{17}</span><span class=\"pill s\" title=\"Serie in Tagen\" data-act=\"help\" data-id=\"serie\">{18}{19}</span><span class=\"pill k\" title=\"Schlüssel\" data-act=\"help\" data-id=\"schluessel\">{20}{21}</span></div>",S.avatar||S.frame?avatarHtml('',S.avatar,r,S.name,myFrame()):'<div class="hemb">'+emblem(rkOf(),72)+'</div>','','',esc(S.name),'','',esc(ttlOf()),'',S.avatar||S.frame?emblem(rkOf(),58):'',S.level,'',S.xp,n,S.xp,n,pct,SVG_COIN,S.gold,SVG_FLAME,S.streak,SVG_KEY,S.keys);
   if(tab==='status'){const a=document.querySelector('#hdr').firstElementChild,w=document.createElement('button');w.type='button';w.className='he-av';w.dataset.act='he-go';w.dataset.id='name';w.setAttribute('aria-label',Tx("Name und Foto ändern"));a.replaceWith(w);w.append(a);w.insertAdjacentHTML('beforeend','<i>'+icn('pen')+'</i>')}
   try{const gp=document.querySelector('#hdr .pill.g');if(gp&&tabUnl('shop')){gp.dataset.act='sub';gp.dataset.id='shop'}}catch(e){}
-  try{const pl=document.querySelector('#hdr .pills');if(pl&&S.started&&aiOn()){const w=aiWho();pl.insertAdjacentHTML('beforeend','<button type="button" class="pill ai" data-act="ai-open" aria-label="'+Tx("KI-Trainer öffnen")+'">'+(w.img?'<img alt="" src="'+w.img+'" onerror="this.remove()">':'')+'<span>'+Tx("Trainer")+'</span></button>')}}catch(e){}
+  try{const pl=document.querySelector('#hdr .pills');if(pl&&S.started&&aiOn()){const w=aiWho();pl.insertAdjacentHTML('beforeend','<button type="button" class="pill ai" data-act="ai-open" aria-label="'+Tx("KI-Trainer öffnen")+'">'+(w.img?'<img alt="" src="'+w.img+'" onerror="this.remove()">':icn('chat'))+'<span>'+Tx("Trainer")+'</span></button>');aiBadge()}}catch(e){}
 }
 function renderWarn(){
   const el=document.getElementById('warn');
@@ -10516,7 +10589,7 @@ function render(){
   const m=document.getElementById('main');
   const seg=heOn()?'':subSeg();
   m.innerHTML=heSub&&grpOf(tab)==='hero'?hePage():seg+({quests:viewQuests,plan:viewPlan,dungeon:viewDungeon,event:viewEvent,status:viewStatus,konto:viewSet,shop:viewShop,arena:viewArena,verlauf:viewVerlauf})[tab]();
-  markLang();tickCd();ensureLook();try{aiPro();aiFab()}catch(e){}cpRender();pmRender();qsRender();armWatch();coachWatch();unlTick();
+  markLang();tickCd();ensureLook();try{aiPro();aiBadge()}catch(e){}cpRender();pmRender();qsRender();armWatch();coachWatch();unlTick();
 }
 function tickCd(){
   const el=document.getElementById('cd');
@@ -10606,7 +10679,11 @@ document.addEventListener('click',e=>{
     case 'rt-apply':applyRetarget();nextModal();save();break;
     case 'rcshare':S.rcShare=S.rcShare===false;save();break;
     case 'unl-info':unlInfo(id);return;
-    case 'ai-open':aiOpen=true;coachHide();aiRender();setTimeout(()=>{const t=document.getElementById('ai-in');if(t)t.focus()},50);return;
+    case 'ai-open':aiOpen=true;coachHide();aiRender();return;
+    case 'ai-menu':aiMenu();return;
+    case 'ai-prot':{const a=aiSt();a.pro=a.pro===0?1:0;save();nextModal();aiMenu();return}
+    case 'ai-swap':nextModal();aiOpen=false;aiRender();tab='verlauf';heSub='';heGo('coach');return;
+    case 'ai-clr':if(!b.classList.contains('arm')){b.classList.add('arm');b.querySelector('b').textContent=Tx("Wirklich löschen?");return}aiSt().m=[];save();nextModal();aiRender();return;
     case 'ai-close':aiOpen=false;aiRender();return;
     case 'ai-send':{const t=document.getElementById('ai-in');const v=t?t.value:'';if(t)t.value='';aiSend(v);return}
     case 'ai-chip':aiSend(b.textContent);return;
@@ -10751,10 +10828,8 @@ document.addEventListener('click',e=>{
     case 'rm-ed':rmOpen(b.dataset.k,id);return;
     case 'rm-ics':remsDownload();return;
     case 'rm-tg':{const r=remsList().find(x=>x.id===id);if(r){r.on=r.on?0:1;save();render();remDo()}return}
-    case 'rm-del':{
-      if(rmArm===id){S.rems=remsList().filter(x=>x.id!==id);rmArm=null;save();render();remDo()}
-      else{rmArm=id;render()}
-      return}
+    case 'rm-del':S.rems=remsList().filter(x=>x.id!==id);save();nextModal();render();remDo();return;
+    case 'rm-sw':{const r=rmSet(id);if(aiOpen){nextModal();aiMenu()}else render();if(r.on&&!nativeOn()&&id==='coach')toast(Tx("Gespeichert. Es startet mit der iPhone-App."));return}
     case 'rm-save':{
       const k=b.dataset.k,t=((document.getElementById('rm-t')||{}).value||'').trim();
       if(!/^\d\d:\d\d$/.test(t)){toast(Tx("Bitte eine Uhrzeit wählen"));return}
@@ -10763,7 +10838,7 @@ document.addEventListener('click',e=>{
       if(!Array.isArray(S.rems))S.rems=[];
       const r=id?S.rems.find(x=>x.id===id):null;
       if(r){r.t=t;r.q=q;r.n=n}
-      else{if(S.rems.length>=REM_MAX||(k==='train'&&S.rems.some(x=>x.k==='train')))return;S.rems.push({id:uid(),k:k,t:t,q:q,n:n,on:1})}
+      else{S.rems.push({id:uid(),k:k,t:t,q:q,n:n,on:1})}
       nextModal();save();render();toast(Tx("Erinnerung gespeichert"));remDo();return}
     case 'pl-share':{
       if(id==='cur'){
