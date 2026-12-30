@@ -2908,6 +2908,11 @@ body:has(#aichat) #modal{z-index:100001}
 .pwl li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center}.pwl .mp-i{width:24px;height:24px;color:var(--sakura)}
 .pwl b{display:block;font-size:16px;line-height:1.25}.pwl small{display:block;font-size:13.5px;color:var(--dim);line-height:1.35}
 .pwo{display:grid;gap:2px;justify-items:center;padding:12px;height:auto}.pwo span{font-weight:500}.pwo small{font-size:12.5px;opacity:.85}
+
+/* v204: Platz fuer laengere Sprachen */
+.dgds button{padding:0 4px;font-size:clamp(12px,3.6vw,15px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-t b{white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.he-k span{overflow-wrap:anywhere;hyphens:auto}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3100,7 +3105,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v203-test';
+const APP_V='v204-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4875,32 +4880,10 @@ function buzz(p){
   try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}
 }
 let remSig='';
-async function remSchedule0(force){
-  const L=NAT.plug('LocalNotifications');
-  if(!L||!nativeOn()||!S.rem||!S.rem.on)return 'off';
-  const on=S.tp&&S.tp.days?S.tp.days.map((d,i)=>isTrain(d)?i:-1).filter(i=>i>=0):[];
-  const sig=JSON.stringify([S.rem.t,on,LANG]);
-  if(!force&&sig===remSig)return 'same';
-  try{
-    let pr=await L.checkPermissions();
-    if(!pr||pr.display!=='granted'){pr=await L.requestPermissions()}
-    if(!pr||pr.display!=='granted')return 'denied';
-    const pend=await L.getPending();
-    if(pend&&pend.notifications&&pend.notifications.length)await L.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
-    if(!on.length){remSig=sig;return 'none'}
-    const hm=String(S.rem.t||'18:00').split(':').map(Number);
-    await L.schedule({notifications:on.map(i=>({id:100+i,title:'Step Up: SOLO',body:Tx("Zeit fürs Training. Öffne die App und starte dein Training."),schedule:{on:{weekday:((i+1)%7)+1,hour:hm[0],minute:hm[1]},allowWhileIdle:true}}))});
-    remSig=sig;return 'ok';
-  }catch(e){return 'error'}
-}
 async function remOff(){
   const L=NAT.plug('LocalNotifications');
   try{if(L){const pend=await L.getPending();if(pend&&pend.notifications&&pend.notifications.length)await L.cancel({notifications:pend.notifications.map(n=>({id:n.id}))})}}catch(e){}
   remSig='';
-}
-function remNative(){
-  const t=(S.rem&&S.rem.t)||'18:00',on=!!(S.rem&&S.rem.on);
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Erinnerung</div><h2>Trainingszeit</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Die App erinnert dich an deinen Trainingstagen zur gewählten Uhrzeit.</p><div class=\"grid\"><label class=\"f\">Uhrzeit<input type=\"time\" id=\"remT\" value=\"{0}\"></label><div style=\"display:flex;align-items:flex-end\"><button class=\"btn\" data-act=\"rem-nat\" style=\"width:100%\">{1}</button></div></div>{2}<p class=\"ob-note\">Änderst du deinen Plan, passt die App die Erinnerungen automatisch an.</p></section>",t,on?Tx("Speichern"):Tx("Erinnerung einschalten"),on?Tx("<div class=\"acts\" style=\"margin-top:8px\"><button class=\"btn ghost sm\" data-act=\"rem-off\">Ausschalten</button></div>"):'');
 }
 /* ---------- v43: Premium ueber den Store (RevenueCat). Preise kommen live aus dem Store. ---------- */
 /* ent = Premium, entAi = Premium + KI-Trainer (im Dienst RevenueCat genau so benannt). Produkte mit _ki im Namen gehoeren zur KI-Stufe */
@@ -5549,7 +5532,7 @@ function plShare(code,name){
   plSh={code:code,name:name};
   const fr=online?peers.filter(isFriend):[];
   modal({title:Tx("Plan teilen"),nobtn:true,body:'<p class="shn">'+esc(name||'')+'</p>'
-    +(fr.length?fPick('plF',fr)+'<button type="button" class="btn ok mp-go" data-act="pl-tofriend">'+Tx("In der App senden")+'</button><div class="sho">'+Tx("Oder ausserhalb der App")+'</div>':'')
+    +(fr.length?fPick('plF',fr)+'<button type="button" class="btn ok mp-go" data-act="pl-tofriend">'+Tx("In der App senden")+'</button><div class="sho">'+Tx("Oder außerhalb der App")+'</div>':'')
     +'<div class="mp-ibs">'+mpIb('pl-send','','share',Tx("Link senden"))+mpIb('pl-copyl','','link',Tx("Link kopieren"))+mpIb('pl-copyc','','copy',Tx("Code kopieren"))+'</div>'
     +'<p class="dim shp">'+Tx("Ansehen ist gratis, zum Übernehmen braucht dein Freund Premium. Einen Code fügt er unter Training > Meine Pläne > Neuer Plan ein.")+'</p><button type="button" class="btn ghost pvb" data-act="modal-ok">'+Tx("Schließen")+'</button>'});
 }
@@ -7002,29 +6985,7 @@ function framed(av,kind,hole){
   return '<span class="fr" style="--w:'+w+'px;--h:'+hole+'px;--x:'+f[0]+'%;--y:'+f[1]+'%;--s:'+f[2]+'%">'+av+'<img class="fi" alt="" src="img/frame-'+kind+'.webp" onerror="this.parentNode.classList.add(\'nf\')"></span>';
 }
 /* Wer bei einer Übung unter dir und deinen Freunden vorne liegt (mindestens zwei Teilnehmer) */
-function places(){
-  const out={};
-  REC.forEach(r=>{
-    const e=[],m=recBestOf(r);
-    if(m>0)e.push(['me',m]);
-    peers.filter(isFriend).forEach(p=>{const c=cleanCard(p),v=c.rc&&c.rc[r.k];if(v>0)e.push([p.id,v])});
-    if(e.length<2)return;
-    e.forEach(([id,v])=>{const pl=1+e.filter(x=>x[1]>v).length;if(pl<=3)(out[id]=out[id]||{1:[],2:[],3:[]})[pl].push({k:r.k,n:r.n,u:r.u,v})});
-  });
-  return out;
-}
 const PLC=['','g','s','b'];
-function plBadge(pl,id){
-  if(!pl)return '';
-  let h='';
-  [1,2,3].forEach(p=>{const n=pl[p].length;if(n)h+='<span class="crown '+PLC[p]+'">'+CROWN+'<b>'+n+'</b></span>'});
-  return h?Tx("<button type=\"button\" class=\"plb\" data-act=\"pl-open\" data-id=\"{0}\" aria-label=\"Platzierungen anzeigen\">{1}</button>",esc(id),h):'';
-}
-function plModal(id){
-  const pl=places()[id],pe=peers.find(x=>x.id===id),nm=id==='me'?S.name:(pe?pe.name:Tx("Spieler"));
-  if(!pl)return;
-  modal({title:Tx("Platzierungen: {0}",nm),body:[1,2,3].filter(p=>pl[p].length).map(p=>Tx("<div style=\"text-align:left;margin:8px 0\"><div class=\"crown {0}\" style=\"margin:0 0 4px\"><span style=\"display:inline-flex\">{1}</span><b style=\"font-size:16px;margin-left:6px\">Platz {2}</b></div>{3}</div>",PLC[p],CROWN,p,pl[p].map(x=>'<div class="dim" style="margin-left:2px">'+esc(x.n)+': <b style="color:var(--fg)">'+fmtRec(recOf(x.k),x.v)+'</b> '+esc(x.u)+'</div>').join(''))).join('')});
-}
 /* ---------- Schritt 2: System-Dungeons, Steigerung, Wochen-Quest und Boss ---------- */
 const GSTAT={kraft:'str',ausdauer:'vit',abnehmen:'vit',beweglich:'agi',lernen:'int',alltag:'dis'};
 const WK_OK=['pushup','squat','situp','plank','pullup','lunge','run','walk','stairs','rope','stretch','mobility','focus','read'];
@@ -7210,32 +7171,6 @@ function achSection(){
   return h+'</section>';
 }
 /* Erinnerung als Kalender-Eintrag */
-function icsBuild(t){
-  const BY=['MO','TU','WE','TH','FR','SA','SU'];
-  const on=S.tp?S.tp.days.map((d,i)=>isTrain(d)?i:-1).filter(i=>i>=0):[];
-  if(!on.length)return '';
-  const p=n=>String(n).padStart(2,'0'),now=new Date();
-  let d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  for(let i=0;i<7&&!on.includes((d0.getDay()+6)%7);i++)d0=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1);
-  const ds=d0.getFullYear()+p(d0.getMonth()+1)+p(d0.getDate()),hm=t.replace(':',''),
-    st=now.getUTCFullYear()+p(now.getUTCMonth()+1)+p(now.getUTCDate())+'T'+p(now.getUTCHours())+p(now.getUTCMinutes())+p(now.getUTCSeconds())+'Z';
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Step Up SOLO//DE','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:hunter-training@hunter-system','DTSTAMP:'+st,'DTSTART:'+ds+'T'+hm+'00','DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+on.map(i=>BY[i]).join(','),'SUMMARY:Training (Step Up: SOLO)',Tx("DESCRIPTION:Öffne die App und starte dein Training."),'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY',Tx("DESCRIPTION:Zeit fürs Training"),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-}
-function downloadIcs(t){
-  const txt=icsBuild(t);
-  if(!txt){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
-  try{
-    if(natFile('huntertest-training.ics',txt,'text/calendar'))return;
-    const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})),a=document.createElement('a');
-    a.href=u;a.download='huntertest-training.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-    toast(Tx("Kalender-Eintrag geladen. Öffne die Datei und speichere ihn."));
-  }catch(e){toast(Tx("Das Laden ging nicht. Versuche es später noch einmal."))}
-}
-function remSection(){
-  if(nativeOn())return remNative();
-  const t=(S.rem&&S.rem.t)||'18:00';
-  return Tx("<section class=\"win\"><div class=\"sub\"><div><div class=\"lbl\">Erinnerung</div><h2>Trainingszeit</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Eine Web-App kann dich nicht wecken, solange sie geschlossen ist. Darum legst du einen Kalender-Eintrag an, der an deinen Trainingstagen klingelt. Das geht auf Android und auf dem iPhone.</p><div class=\"grid\"><label class=\"f\">Uhrzeit<input type=\"time\" id=\"remT\" value=\"{0}\"></label><div style=\"display:flex;align-items:flex-end\"><button class=\"btn\" data-act=\"rem-ics\" style=\"width:100%\">Kalender-Eintrag laden</button></div></div><p class=\"ob-note\">Änderst du deinen Plan, lade den Eintrag neu. Den alten kannst du im Kalender löschen.</p></section>",esc(t));
-}
 /* Passwort: neue brauchen 8 Zeichen, alte kuerzere bleiben zum Anmelden gueltig */
 const PW_MIN=8;
 function pwModal(){
@@ -7621,7 +7556,7 @@ function goalSafe(f){
   if(!(f.s>=30&&f.s<=300&&f.t>=30&&f.t<=300))return Tx("Bitte ein Gewicht zwischen 30 und 300 kg eingeben");
   if(f.t>=f.s)return '';
   if(BODY.born&&bAge()<18)return Tx("Unter 18 besprichst du Abnehmen am besten mit einer Ärztin oder einem Arzt.");
-  if(BODY.h>100&&f.t/Math.pow(BODY.h/100,2)<18.5)return Tx("Das wäre Untergewicht für deine Grösse. Wähle bitte ein höheres Ziel.");
+  if(BODY.h>100&&f.t/Math.pow(BODY.h/100,2)<18.5)return Tx("Das wäre Untergewicht für deine Größe. Wähle bitte ein höheres Ziel.");
   if(f.dl&&(f.s-f.t)/(f.dl/7)>1.02)return Tx("Das ist zu schnell. Gesund ist höchstens 1 kg pro Woche. Nimm dir mehr Zeit.");
   return '';
 }
@@ -8170,13 +8105,6 @@ function addShadow(s){
   if(!Array.isArray(S.team))S.team=[];
   if(teamList().length<TEAM_MAX)S.team.push(s.id);
 }
-function cardHtml(s,o){
-  o=o||{};const T=STYPE[s.t],R=SRAR[s.r],need=sNeed(s.lv),SPc=s.sp?spOf(s.sp):null;
-  return '<div class="scard r'+s.r+(SPc?' sp':'')+(o.big?' big':'')+'" style="--rc:'+R.c+';--tc:'+T.c+';--tg:'+T.c+'44'+'"><div class="sch"><span class="sct">'+T.n+'</span><span class="scl">Lv '+s.lv+'</span></div>'+
-   '<div class="scp">'+(SPc?'<img alt="" loading="lazy" src="img/sp-'+SPc.id+'.webp" data-fb="img/'+SPc.fb+'.webp" data-fx="'+SPc.fx+'" onerror="imgFb(this)">':'<img alt="" loading="lazy" src="img/sh-'+s.t+'.webp" onerror="this.remove()">')+'</div>'+
-   '<b>'+esc(s.name)+'</b>'+(SPc?'<small class="sti">'+SPc.ti+'</small>':'')+'<div class="scf">'+gico(R.seal,18)+'<span>'+R.n+' · '+fmtN(sPow(s))+'</span></div>'+
-   (s.lv<SMAXLV?'<div class="bar vio"><i style="width:'+Math.min(100,(s.xp||0)/need*100)+'%"></i></div>':Tx("<div class=\"scx\">Maximal</div>"))+(o.extra||'')+'</div>';
-}
 function shadowXp(n,stat){
   const tm=teamList();if(!tm.length||!(n>0))return;
   const ty=STAT2T[stat];
@@ -8480,9 +8408,6 @@ function skillGain(st,gx,m){
 const skillSum=()=>STATS.reduce((a,[k])=>a+((S.sx&&S.sx[k])||0),0);
 /* Profil eines Freundes */
 let profId=null;
-function miniShadow(s,i){
-  return {id:'p'+i,name:s.n,t:s.t,r:s.r,lv:s.l,xp:0};
-}
 /* ---------- v22.1: Profil-Seite, Radar-Vergleich ---------- */
 /* v177: Staerkenetz. a = eigene Werte, b = Vergleich (oder null), sel = gewaehlte Ecke (dann sind die Ecken Knoepfe) */
 function stNet(a,b,sel){
@@ -8492,7 +8417,7 @@ function stNet(a,b,sel){
   let g=[1,.75,.5,.25].map((f,i)=>'<polygon class="r'+(i?'':' o')+'" points="'+poly(f)+'"/>').join('')+STATS.map((_,i)=>{const p=pt(i,1);return '<path class="r" d="M'+C+' '+C+'L'+f1(p)+'"/>'}).join('');
   if(b)g+='<polygon class="b" points="'+shp(b)+'"/>';
   g+='<polygon class="a" points="'+shp(a)+'"/>'+(b?'':STATS.map(([k],i)=>{const p=pt(i,Math.max(.06,a[k]/mx));return '<circle class="d st-'+k+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel===k?6:4)+'"/>'}).join(''));
-  const co=STATS.map(([k,l],i)=>{const p=pt(i,1.52),at='class="st-'+k+'" style="left:'+(p[0]/3.2).toFixed(1)+'%;top:'+(p[1]/3.2).toFixed(1)+'%"',t='<i>'+icn('s_'+k)+'</i>'+(b?'<em>'+l+'</em><b>'+a[k]+' : '+b[k]+'</b>':'<em>'+l+' <b>'+a[k]+'</b></em>');
+  const co=STATS.map(([k,l],i)=>{const p=pt(i,1.52),at='class="st-'+k+'" style="left:'+(p[0]/3.2).toFixed(1)+'%;top:'+(p[1]/3.2).toFixed(1)+'%"',t='<i>'+icn('s_'+k)+'</i>'+(b?'<em>'+l+'</em><b>'+a[k]+' : '+b[k]+'</b>':'<em>'+l+(l.length>10?'<br>':' ')+'<b>'+a[k]+'</b></em>');
     return b?'<span '+at+'>'+t+'</span>':'<button type="button" '+at+' data-act="he-st" data-id="'+k+'" aria-pressed="'+(sel===k)+'" aria-label="'+l+' '+a[k]+'">'+t+'</button>'}).join('');
   return '<div class="snet"><svg viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset="1" stop-color="#86cdff"/></linearGradient></defs>'+g+'</svg>'+co+'</div>';
 }
@@ -8694,20 +8619,6 @@ const cfx=()=>CLS_ALL;
 const clsXpMul=st=>{const f=cfx();return 1+((f.st==='*'||f.st===st)&&f.xp?f.xp:0)};
 const skMp=k=>Math.max(1,Math.round(k.mp*(1-(cfx().mpc||0))));
 const shCd=t=>Math.max(2,(t==='disziplin'?SH_CD_B:SH_CD)-(cfx().shcd||0));
-function clsLines(n){
-  const f=CLS_FX[n];if(!f)return [];
-  const o=[];
-  if(f.xp)o.push(Tx("+{0} % Erfahrung bei {1}",Math.round(f.xp*100),f.st==='*'?Tx("allen Quests"):Tx("Quests der Fähigkeit {0}",statName(f.st))));
-  if(f.hp)o.push(Tx("+{0} % Lebenspunkte",Math.round(f.hp*100)));
-  if(f.atk)o.push(Tx("+{0} % Angriff",Math.round(f.atk*100)));
-  if(f.def)o.push(Tx("+{0} % Verteidigung",Math.round(f.def*100)));
-  if(f.dodge)o.push(Tx("+{0} % Ausweichen",Math.round(f.dodge*100)));
-  if(f.crit)o.push(Tx("+{0} % Chance auf kritische Treffer",Math.round(f.crit*100)));
-  if(f.mpc)o.push(Tx("Fähigkeiten kosten {0} % weniger Energie",Math.round(f.mpc*100)));
-  if(f.shp)o.push(Tx("+{0} % Schaden deiner Gefährten",Math.round(f.shp*100)));
-  if(f.shcd)o.push(Tx("Gefährten sind {0} Runde früher wieder bereit",f.shcd));
-  return o;
-}
 const dAtk0=()=>4+S.stats.str*0.9;
 const dAtk=()=>dAtk0()*(1+(cfx().atk||0));
 function rollInt(m){
@@ -10108,10 +10019,6 @@ async function askPlan(){
 
 /* ---------- render ---------- */
 function getProfile(){return autoProfile()}
-function clsInfo(n){
-  const f=CLS_FX[n];if(!f)return '';
-  return Tx("<div class=\"dim clsi\">{0}<br><b>{1}</b>: {2}. Ohne Auswahl bestimmt dein stärkster Wert die Klasse. Wechsel: einmal pro Tag, nicht im Dungeon.</div>",clsLines(n).map(esc).join(' · '),esc(f.sp.n),esc(f.sp.d));
-}
 function autoProfile(){
   const top=STATS.map(x=>x[0]).sort((a,b)=>S.stats[b]-S.stats[a])[0];
   const K={str:'Krieger',vit:'Dauerläufer',agi:'Schattenläufer',int:'Magier',dis:'Eiserner Wächter'};
@@ -10698,12 +10605,6 @@ document.addEventListener('click',e=>{
     case 'grow-later':S.growWait=addDays(dayKey(),3);save();break;
     case 'rt-apply':applyRetarget();nextModal();save();break;
     case 'rcshare':S.rcShare=S.rcShare===false;save();break;
-    case 'setcls':if(clsOk(id,S.level)){
-      if(getProfile().klasse===id&&S.cls===id)break;
-      if(S.run){toast(Tx("Im Dungeon-Lauf kannst du die Klasse nicht wechseln."));return}
-      if(S.cls&&S.clsAt===dayKey()){toast(Tx("Die Klasse wechselst du höchstens einmal am Tag."));return}
-      if(S.cls)S.clsAt=dayKey();
-      S.cls=id;save();toast(id+': '+(CLS_FX[id]?Tx("{0} im Kampf",CLS_FX[id].sp.n):Tx("gewählt")))}break;
     case 'unl-info':unlInfo(id);return;
     case 'ai-open':aiOpen=true;coachHide();aiRender();setTimeout(()=>{const t=document.getElementById('ai-in');if(t)t.focus()},50);return;
     case 'ai-close':aiOpen=false;aiRender();return;
@@ -10864,17 +10765,6 @@ document.addEventListener('click',e=>{
       if(r){r.t=t;r.q=q;r.n=n}
       else{if(S.rems.length>=REM_MAX||(k==='train'&&S.rems.some(x=>x.k==='train')))return;S.rems.push({id:uid(),k:k,t:t,q:q,n:n,on:1})}
       nextModal();save();render();toast(Tx("Erinnerung gespeichert"));remDo();return}
-    case 'rem-ics':{
-      const v=((document.getElementById('remT')||{}).value||'').trim();
-      if(!/^\d\d:\d\d$/.test(v)){toast(Tx("Bitte eine Uhrzeit wählen"));return}
-      S.rem={t:v};save();downloadIcs(v);return;
-    }
-    case 'rem-nat':{
-      const v=((document.getElementById('remT')||{}).value||'').trim();
-      if(!/^\d\d:\d\d$/.test(v)){toast(Tx("Bitte eine Uhrzeit wählen"));return}
-      S.rem={t:v,on:1};save();
-      remSchedule(true).then(r=>{if(r==='ok')toast(Tx("Erinnerung ist eingeschaltet"));else if(r==='none')toast(Tx("Dein Plan hat keinen Trainingstag"));else if(r==='denied'){S.rem.on=0;save();render();toast(Tx("Benachrichtigungen sind in den Einstellungen deines Geräts ausgeschaltet"))}else toast(Tx("Das hat nicht geklappt"))});render();return}
-    case 'rem-off':S.rem=Object.assign({},S.rem,{on:0});save();remOff().then(()=>remSchedule(true));toast(Tx("Erinnerung ausgeschaltet"));break;
     case 'pl-share':{
       if(id==='cur'){
         if(!(S.tp&&S.tp.days.some(isTrain))){toast(Tx("Dein Plan hat keinen Trainingstag"));return}
@@ -10925,14 +10815,12 @@ document.addEventListener('click',e=>{
     case 'acc-del':accDelModal();return;
     case 'acc-del-go':accDelGo();return;
     case 'addfriend':{addFriendByCode((document.getElementById('friendIn')||{}).value||'',false);return}
-    case 'delfriend-no':break;
     case 'du-new':duPickModal(id);return;
     case 'vs-go':if(modalOpen)nextModal();vsStart(id);return;
     case 'vs-x':vsQuit();return;
     case 'vs-re':vsAgain();return;
     case 'vs-ok':vsSeen(id);save();render();return;
     case 'ch-new':if(modalOpen)nextModal();chNewModal(id);break;
-    case 'pl-open':plModal(id);break;
     case 'ch-send':chSend();return;
     case 'ch-go':chGo(id);return;
     case 'du-show':duShow(id);return;
@@ -10954,7 +10842,6 @@ document.addEventListener('click',e=>{
     case 'blk-do':{const pe=peers.find(x=>x.id===id),L=blkL();if(!L.some(x=>x.id===id))L.push({id:id,name:String(pe&&pe.name||'').slice(0,30)});S.friends=S.friends.filter(f=>f.id!==id);peers=peers.filter(x=>x.id!==id);profId=null;save();nextModal();toast(Tx("Spieler blockiert"));refreshOnline(false);break}
     case 'blk-undo':S.blocked=blkL().filter(x=>x.id!==id);save();toast(Tx("Blockierung aufgehoben"));refreshOnline(false);break;
     case 'peer-open':{const y=window.scrollY;profId=id;heY=y;heAn=true;render();heAn=false;window.scrollTo(0,0);return}
-    case 'peer-close':heBack();return;
     case 'toggleall':showAll=!showAll;break;
     case 'wk-tab':wkTab=id==='cl'?'cl':'fr';break;
     case 'wkshare':S.wkShare=S.wkShare===false;save();break;
