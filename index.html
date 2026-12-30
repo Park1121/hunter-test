@@ -3100,7 +3100,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v202-test';
+const APP_V='v203-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5801,6 +5801,7 @@ function recPOpen(k){
 let camJob=null;
 const runOk=()=>(S.runs||[]).length>0;
 function camPrep(j){
+  if(!hOk(()=>camPrep(j)))return;
   camJob=j;const r=recOf(j.k);if(!r||!CAM_KINDS[j.k])return;
   const li=(ic,t)=>'<div>'+icn(ic)+'<span>'+t+'</span></div>';
   modal({title:j.opp?Tx("Duell gegen {0}",j.opp.name):Dx(r.n),act:'cam-run',btn:Tx("Kamera starten"),body:'<div class="cm-p"><p>'+(j.opp?'<b>'+esc(Dx(r.n))+'</b><br>':'')+esc(r.how)+'</p>'
@@ -6214,7 +6215,15 @@ function sesBuild(d){
     return {e:x.e,rs:restOf(e),sk:0,tg:x.r,sets:Array.from({length:n},(_,j)=>({w:wOf(j),r:rOf,d:0}))};
   })};
 }
+/* Gesundheitshinweis: einmal bestätigen, bevor das erste Training oder die Kamera startet */
+let hOkGo=null;
+function hOk(go){
+  if(S.hOk||(navigator.webdriver&&!window.__hTest))return true;
+  hOkGo=go;modal({title:Tx("Bevor du startest"),act:'h-ok',btn:Tx("Verstanden"),body:'<p>'+HEALTH+'</p>'});
+  return false;
+}
 function sesOpen(){
+  if(!hOk(sesOpen))return;
   let d=S.tp&&S.tp.days[tpIdxOf(dayKey())];
   if(!isTrain(d)&&S.mt&&!S.mt.done)d=S.mt.d;
   if(!isTrain(d)){toast(Tx("Heute ist kein Trainingstag"));return}
@@ -7971,6 +7980,7 @@ function wqAuto(){
     ex:ids.map(id=>{const e=exOf(id);return {id:uid(),e:id,s:scaleSets(e,S.tp.set),r:e.r}})};
 }
 function sesOpenDef(){
+  if(!hOk(sesOpenDef))return;
   const q=dqToday();
   if(!q||!q.ex.length){toast(Tx("Keine Schwächen-Quest aktiv"));return}
   if(q.done){toast(Tx("Die Schwächen-Quest ist schon erledigt"));return}
@@ -11135,6 +11145,7 @@ document.addEventListener('click',e=>{
     case 'wk-toggle':wkOpen=!wkOpen;break;
     case 'tp-quick':{const st=clone(tpDraft());if(st.cyc)st.cyc.st=dayKey();S.tp=genPlan(st);S.tpHide=false;tpd=null;tpArm=null;tpSetOpen=false;tpOpenEx=null;tpFocus=false;tpDay=tpIdxOf(dayKey());syncTraining();save();toast(Tx("Plan erstellt. Du kannst ihn im Tab Training ändern."));break}
     case 'ses-open':sesOpen();return;
+    case 'h-ok':{S.hOk=dayKey();save();nextModal();const g=hOkGo;hOkGo=null;if(g)g();return}
     case 'def-open':sesOpenDef();return;
     case 'ses-min':sesOn=false;sesRender();render();return;
     case 'ses-cur':{if(!S.ses)return;const i=Number(id);S.ses.cur=S.ses.cur===i?-1:i;sesRender();return}
