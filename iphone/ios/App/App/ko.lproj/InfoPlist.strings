@@ -2,3 +2,4 @@
 "NSPhotoLibraryUsageDescription" = "플레이어 프로필에 쓸 사진을 고르세요.";
 "NSHealthShareUsageDescription" = "달리기, 자전거, 수영, 걷기와 체중을 읽어 목표, 기록, 대결에 반영합니다.";
 "NSHealthUpdateUsageDescription" = "이 앱은 Apple 건강에 아무것도 기록하지 않습니다.";
+"NSPhotoLibraryAddUsageDescription" = "원할 때 운동 이미지를 사진에 저장해요.";

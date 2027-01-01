@@ -36,6 +36,8 @@
 	<string>Reads your runs, rides, swims, walks and weight so they count for goals, records and duels.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>The app does not write to Apple Health.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves your workout picture to your photos when you choose to.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a photo for your player profile.</string>
 	<key>UIApplicationSceneManifest</key>

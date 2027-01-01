@@ -2,14 +2,17 @@
 import plistlib,re,os,shutil,subprocess,sys
 A='ios/App/App/';p=A+'Info.plist';d=plistlib.load(open(p,'rb'))
 T={'en':{'NSCameraUsageDescription':'The camera counts your push-ups, squats and planks. The picture stays on your iPhone and is not saved.',
+ 'NSPhotoLibraryAddUsageDescription':'Saves your workout picture to your photos when you choose to.',
  'NSPhotoLibraryUsageDescription':'Choose a photo for your player profile.',
  'NSHealthShareUsageDescription':'Reads your runs, rides, swims, walks and weight so they count for goals, records and duels.',
  'NSHealthUpdateUsageDescription':'The app does not write to Apple Health.'},
 'de':{'NSCameraUsageDescription':'Die Kamera zählt deine Liegestütze, Kniebeugen und Planks. Das Bild bleibt auf deinem iPhone und wird nicht gespeichert.',
+ 'NSPhotoLibraryAddUsageDescription':'Sichert dein Trainingsbild in deinen Fotos, wenn du das willst.',
  'NSPhotoLibraryUsageDescription':'Wähle ein Foto für dein Spielerprofil.',
  'NSHealthShareUsageDescription':'Liest deine Läufe, Radfahrten, Schwimmen, Spaziergänge und dein Gewicht, damit sie für Ziele, Rekorde und Duelle zählen.',
  'NSHealthUpdateUsageDescription':'Die App schreibt nichts in Apple Health.'},
 'ko':{'NSCameraUsageDescription':'카메라로 푸시업, 스쿼트, 플랭크를 셉니다. 영상은 iPhone에만 있고 저장되지 않습니다.',
+ 'NSPhotoLibraryAddUsageDescription':'원할 때 운동 이미지를 사진에 저장해요.',
  'NSPhotoLibraryUsageDescription':'플레이어 프로필에 쓸 사진을 고르세요.',
  'NSHealthShareUsageDescription':'달리기, 자전거, 수영, 걷기와 체중을 읽어 목표, 기록, 대결에 반영합니다.',
  'NSHealthUpdateUsageDescription':'이 앱은 Apple 건강에 아무것도 기록하지 않습니다.'}}

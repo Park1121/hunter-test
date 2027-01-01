@@ -2,3 +2,4 @@
 "NSPhotoLibraryUsageDescription" = "Wähle ein Foto für dein Spielerprofil.";
 "NSHealthShareUsageDescription" = "Liest deine Läufe, Radfahrten, Schwimmen, Spaziergänge und dein Gewicht, damit sie für Ziele, Rekorde und Duelle zählen.";
 "NSHealthUpdateUsageDescription" = "Die App schreibt nichts in Apple Health.";
+"NSPhotoLibraryAddUsageDescription" = "Sichert dein Trainingsbild in deinen Fotos, wenn du das willst.";
