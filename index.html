@@ -2876,6 +2876,11 @@ body:has(#aichat) #modal{z-index:100001}
 #rep.a4 .r2{grid-template-columns:1fr 1fr}#rep.a4 .nw .r2{grid-template-columns:1fr}#rep.a4 .rcal{gap:4px}#rep.a4 .rcal i{height:20px;border-radius:7px;font-size:11.5px}#rep.a4 .rnx{padding:11px 18px!important}#rep.a4 .rw+.rw{margin-top:10px}#rep.a4 .rnx img{width:50px;height:50px}#rep.a4 .rc h3{margin-bottom:10px}#rep.a4 .rnx h3{margin-bottom:3px}
 .rpc{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 4px}.rpc>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:60px;padding:6px 10px 6px 14px;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer}.rpc .mp-i{flex:none;width:22px;height:22px;color:var(--sky)}.rpc span{flex:1;min-width:0}.rpc b,.rpc small{display:block}.rpc b{font:600 16px/1.25 var(--f-b)}.rpc small{margin-top:2px;font-size:13px;color:var(--dim)}.rpc .mp-i:last-child,.rpc .aib0 .mp-i{width:18px;height:18px;color:var(--dim)}
 @media print{@page{size:A4;margin:0}html,body{background:#0b0b12!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important}body>*:not(#rep){display:none!important}#rep{position:static!important;padding:0!important;overflow:hidden!important;height:296.5mm!important}.rp-bar0,.rp-pdf{display:none!important}}
+
+/* v208: Ziele im Monatsrueckblick */
+.rz+.rz{margin-top:17px}.rz div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rz b{min-width:0;font-weight:500}.rz em{flex:none;font:700 17px var(--f-d)}.rz i{display:block;height:9px;margin:7px 0 6px;border-radius:5px;background:#2a2a37;overflow:hidden}.rz u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff9ec4,#86d0ff)}.rz span{font-size:13px;color:#9a9aab}.rz span.up{color:#57dba6}.rz span{white-space:nowrap}
+#rep.a4 .r2.c1{grid-template-columns:1fr}#rep.a4 .r2.c3{grid-template-columns:repeat(3,minmax(0,1fr))}#rep.a4 .rz+.rz{margin-top:9px}#rep.a4 .rz i{height:7px;margin:4px 0 3px}#rep.a4 .rz span{font-size:11.5px}#rep.a4 .rz em{font-size:15px}
+#rep.a4 .c3 .rc{padding:14px 15px}#rep.a4 .c3 .rw{gap:9px}#rep.a4 .c3 .rw .mp-i{width:17px;height:17px}#rep.a4 .c3 .rw b{font-size:13px;line-height:1.2}#rep.a4 .c3 .rw small{font-size:11.5px}#rep.a4 .c3 .rw em{font-size:15px}#rep.a4 .c3 .rcal{gap:3px}#rep.a4 .c3 .rcal i{font-size:10.5px;border-radius:6px}#rep.a4 .c3 .rcal span{font-size:10.5px}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3068,7 +3073,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v207-test';
+const APP_V='v208-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -4356,6 +4361,11 @@ function repData(mk){
   let c=0;o.run=0;o.act=0;o.days=days;for(let i=1;i<=n;i++){const k=mk+'-'+String(i).padStart(2,'0'),h=(S.hist||{})[k];if(days.has(k)||(h&&h.d>0)){c++;o.act++;o.run=Math.max(o.run,c)}else c=0}
   return o;
 }
+/* Stand eines Ziels an einem Tag: das Blatt zeigt den Monat, nicht den heutigen Stand */
+function repGoals(mk,n){
+  const to=mk+'-'+String(n).padStart(2,'0'),pre=addDays(mk+'-01',-1),at=(g,d)=>{const L=goalLog(g).filter(x=>x[0]<=d);return !L.length?g.s:gEx(g)&&g.t>g.s?Math.max(g.s,...L.map(x=>x[1])):L[L.length-1][1]},pc=(g,v)=>g.t===g.s?100:Math.max(0,Math.min(100,(v-g.s)/(g.t-g.s)*100));
+  return allGoals().filter(g=>(g.at||'')<=to).map(g=>{const c=at(g,to),b=at(g,pre),p=Math.round(pc(g,c)),d=p-Math.round(pc(g,b));return {g,c,p,d,v:c-b}}).sort((a,b)=>b.d-a.d||b.p-a.p).slice(0,3);
+}
 function repHtml(mk){
   const o=repData(mk),pv=repData(mkAdd(mk,-1)),c=COACH[S.coach],img=S.thumb||S.avatar||'',MN=(m,y)=>new Date(y,m-1,1).toLocaleDateString(LOC(),{month:'long'}),nx=mkAdd(mk,1);
   const card=(cl,h,b)=>'<section class="rc '+cl+'">'+(h?'<h3>'+h+'</h3>':'')+b+'</section>';
@@ -4377,8 +4387,10 @@ function repHtml(mk){
   const end=mkAdd(mk,1)+'-01',W=[];
   o.prs.map(q=>({n:q.e.n,p:(q.cur-q.pre)/q.pre})).sort((a,b)=>b.p-a.p).slice(0,3).forEach(q=>{const p=Math.round(q.p*100);if(p>0)W.push(['up',esc(Dx(q.n)),Tx("stärker als davor"),'+'+p+' %'])});
   REC.forEach(rr=>{const r2=(S.pr||{})[rr.k];if(!r2)return;const h=(r2.h||[]).filter(x=>x[2]&&x[0]<end),pre=Math.max(0,...h.filter(x=>x[0]<mk+'-01').map(x=>x[1])),cur=Math.max(0,...h.filter(x=>x[0]>=mk+'-01').map(x=>x[1]));if(cur>pre)W.push(['cup',esc(rr.n),Tx("Neuer Rekord"),fmtRec(rr,cur)+' '+Dx(rr.u)])});
-  if(mk>=mkAdd(dayKey().slice(0,7),-1))allGoals().forEach(g=>{const p=Math.round(gPct(g));if(p>0)W.push(['flag',esc(goalN(g)),p>=100?Tx("Ziel erreicht"):Tx("auf dem Weg zum Ziel"),p+' %'])});
-  const win=W.length?card('rwin',Tx("Deine Erfolge"),W.slice(0,4).map(x=>'<div class="rw">'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><em>'+x[3]+'</em></div>').join('')):'';
+  /* Ziele: Stand am Monatsende und Fortschritt im Monat. Vom Koerpergewicht nur Prozent, das Blatt wird geteilt */
+  const GL=repGoals(mk,o.n),goals=GL.length?card('rgo',Tx("Deine Ziele"),GL.map(x=>{const w=x.g.k==='w',dn=x.p>=100;
+    return '<div class="rz"><div><b>'+esc(goalN(x.g))+'</b><em>'+x.p+' %</em></div><i><u style="width:'+x.p+'%"></u></i><div><span>'+(w?'':dn?esc(gVal(x.g,x.g.t)):gF(x.c)+' → '+esc(gVal(x.g,x.g.t)))+'</span><span'+(dn||x.d>0?' class="up"':'')+'>'+(dn?Tx("Erreicht"):x.d>0?Tx("+{0} % diesen Monat",x.d):x.d<0?Tx("−{0} % diesen Monat",-x.d):Tx("unverändert"))+'</span></div></div>'}).join('')):'';
+  const win=W.length?card('rwin',Tx("Deine Erfolge"),W.slice(0,goals?3:4).map(x=>'<div class="rw">'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><em>'+x[3]+'</em></div>').join('')):'';
   /* Kalender */
   let cal='<div class="rcal">'+WD.map(w=>'<span>'+w+'</span>').join('')+'<i class="e"></i>'.repeat((new Date(o.Y,o.M-1,1).getDay()+6)%7);
   for(let d=1;d<=o.n;d++){const kk=mk+'-'+String(d).padStart(2,'0'),h=(S.hist||{})[kk];cal+='<i class="'+(o.days.has(kk)?'rt':h&&h.d>0?'rq':'')+'">'+d+'</i>'}
@@ -4397,9 +4409,9 @@ function repHtml(mk){
   const weak=ks.slice().sort((a,b)=>(o.pts[a]||0)/muRec(a)[0]-(o.pts[b]||0)/muRec(b)[0])[0],sg=muSug(weak,o.det).slice(0,2).map(e=>esc(Dx(e.n)));
   const say=!o.units?Tx("Starte klein: zwei Trainings pro Woche reichen für den Anfang."):sg.length&&o.lv(weak)<2?Tx("Gib mehr Gas bei: {0}. Gut geeignet: {1}.",'<b>'+MU[weak]+'</b>',sg.join(', ')):Tx("Dein Körper ist gut im Gleichgewicht. Steigere jetzt langsam das Gewicht.");
   const nxt=card('rnx','','<div>'+(c?'<img alt="" src="'+coachImg(S.coach,'proud',1)+'" onerror="this.remove()">':icn('flag'))+'<span><h3>'+Tx("Dein Fokus im {0}",MN(+nx.slice(5,7),+nx.slice(0,4)))+'</h3><p>'+say+'</p></span></div>');
-  return '<div class="rp7'+(W.length?'':' nw')+'"><header><div><h1>'+esc(MN(o.M,o.Y))+'</h1><p>'+o.Y+'</p></div><div class="rme"><span><b>'+esc(S.name||Tx("Spieler"))+'</b><small><u>'+Tx("Rang {0}",rankOf(S.level))+' · </u>'+Tx("Level {0}",S.level)+'</small></span>'+(img?'<img alt="" src="'+esc(img)+'">':'<i>'+esc((S.name||'?').slice(0,1))+'</i>')+'</div></header>'
+  return '<div class="rp7"><header><div><h1>'+esc(MN(o.M,o.Y))+'</h1><p>'+o.Y+'</p></div><div class="rme"><span><b>'+esc(S.name||Tx("Spieler"))+'</b><small><u>'+Tx("Rang {0}",rankOf(S.level))+' · </u>'+Tx("Level {0}",S.level)+'</small></span>'+(img?'<img alt="" src="'+esc(img)+'">':'<i>'+esc((S.name||'?').slice(0,1))+'</i>')+'</div></header>'
     +'<section class="rh"><div><strong>'+ton[0]+'</strong><b>'+ton[1]+'</b></div><p>'+vg+'</p></section>'+kpi
-    +'<div class="rg">'+body+'<div class="rs">'+mus+fx+'</div></div><div class="rg r2">'+(win||'')+calc+'</div>'+nxt
+    +'<div class="rg">'+body+'<div class="rs">'+mus+fx+'</div></div><div class="rg r2 c'+(1+!!win+!!goals)+'">'+goals+win+calc+'</div>'+nxt
     +'<footer>STEP UP: SOLO · '+Tx("Kein medizinischer Bericht")+'</footer></div>';
 }
 const fmtT0=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'\u202f');
