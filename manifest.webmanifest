@@ -1,6 +1,6 @@
 {
- "name": "SOLO Test",
- "short_name": "SOLO Test",
+ "name": "E to S Test",
+ "short_name": "E to S Test",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
@@ -27,5 +27,5 @@
    "purpose": "maskable"
   }
  ],
- "description": "The System for your daily Quests"
+ "description": "Daily Quests, Workouts, Habits"
 }
