@@ -1,5 +1,5 @@
 /* E to S: Offline-Start. Immer zuerst das Netz, damit Updates sofort ankommen. */
-const CACHE='huntertest-v213a';
+const CACHE='huntertest-v214a';
 self.addEventListener('install',e=>{
   self.skipWaiting();
   /* Kern sofort sichern, damit die App auch direkt nach einem Update offline startet */
