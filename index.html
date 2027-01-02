@@ -2916,7 +2916,7 @@ body.pre::after{content:"";position:fixed;inset:0;z-index:44;background:var(--bg
 #modal .win::before{width:44px;margin-left:-22px;background:#ffffff4d}
 .qsg{width:44px;background:#ffffff4d}
 .tools{gap:8px}
-.tools .btn.ic{width:44px;min-height:44px;color:#fff;border-radius:50%;display:grid;place-items:center}
+.tools .btn.ic{padding:0;width:44px;min-height:44px;color:#fff;border-radius:50%;display:grid;place-items:center}
 .tools .btn.ic .mp-i{width:23px;height:23px;stroke-width:2.1}
 .q.big .tools .btn.ic{background:#0b0b12c7}
 .q.big .tagrow{padding-right:104px}
@@ -2956,7 +2956,8 @@ body.pre::after{content:"";position:fixed;inset:0;z-index:44;background:var(--bg
 #gd .gdb b{font:800 20px/1.2 var(--f-b)}#gd .gdb p{margin:5px 0 0;font-size:16px;line-height:1.4;color:var(--fg)}
 #gd .gdf{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #gd .gdf .btn{min-height:46px}#gd .gdf .btn.ok{min-width:112px}
-#gd .gdf span{display:flex;gap:5px}#gd .gdf u{width:7px;height:7px;border-radius:50%;background:#ffffff33}#gd .gdf u.on{background:var(--sakura)}
+#gd .gdf span{font-size:14px;font-weight:700;color:var(--dim);white-space:nowrap}
+@media (max-width:350px){#gd .gdb{padding:16px 14px}#gd .gdf .btn{padding:0 10px}#gd .gdf .btn.ok{min-width:84px}}
 @media (prefers-reduced-motion:reduce){#gd .gdr{transition:none}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
@@ -3152,7 +3153,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v215-test';
+const APP_V='v216-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -7156,23 +7157,27 @@ function bodySection(){
 let gdI=-1;
 function gdAsk(){
   if(!S.started||ob||gdI>=0)return;const c=COACH[S.coach];
-  modal({title:Tx("Soll ich dir die App kurz zeigen?"),nobtn:true,body:(c?'<img class="tutav" alt="" src="'+coachImg(S.coach,'cheer',1)+'" onerror="this.remove()">':'')+'<p class="dim">'+Tx("Dauert nur eine halbe Minute.")+'</p><div class="btnrow"><button type="button" class="btn ok" data-act="gd-go">'+Tx("Ja, zeig mir alles")+'</button></div><button type="button" class="btn ghost" data-act="modal-ok">'+Tx("Selbst entdecken")+'</button>'});
+  modal({title:Tx("Soll ich dir die App kurz zeigen?"),nobtn:true,body:(c?'<img class="tutav" alt="" src="'+coachImg(S.coach,'cheer',1)+'" onerror="this.remove()">':'')+'<p class="dim">'+Tx("Dauert nur eine Minute.")+'</p><div class="btnrow"><button type="button" class="btn ok" data-act="gd-go">'+Tx("Ja, zeig mir alles")+'</button></div><button type="button" class="btn ghost" data-act="modal-ok">'+Tx("Selbst entdecken")+'</button>'});
 }
 const GD=()=>[
   ['quests','#tabs [data-act=tab]:nth-child(1)',Tx("Heute"),Tx("Hier stehen deine Quests für den Tag. Erledige sie, dann bekommst du XP und steigst im Rang auf.")],
+  ['quests','#main .qadd',Tx("Eigene Quests"),Tx("Hier erstellst du deine eigenen Quests, zum Beispiel Lesen oder früher schlafen. Oder du nimmst einen Vorschlag.")],
   ['plan','#tabs [data-act=tab]:nth-child(2)',Tx("Training"),(S.tp?Tx("Hier findest du deinen Trainingsplan. Er führt dich Übung für Übung durch das Training."):Tx("Hier kannst du dir einen Trainingsplan bauen. Er führt dich Übung für Übung durch das Training."))+(premOn()?'':' '+Tx("Das gehört zu Premium."))],
+  ['plan',!premOn()?'#main [data-act=prem-open]':S.tp?'#main [data-act=pm-pls]':'#main [data-act=tp-quick]',Tx("Dein Plan, deine Wahl"),Tx("Nimm den Plan vom System oder stell dir selbst einen zusammen.")+(aiOn()?' '+Tx("Auch dein Trainer schlägt dir einen Plan vor, der zu deinen Angaben passt."):'')],
   ['dungeon','#tabs [data-act=tab]:nth-child(3)',Tx("Kampf"),Tx("Hier kämpfst du mit Karten in Dungeons. Quests und Sport machen dich stärker und bringen dir Schlüssel.")],
+  ['event','#main .seg [data-id=event]',Tx("Events"),Tx("Hier machen alle zusammen mit. Beim Liegestütz-Weltkampf sammelst du Liegestütze für dein Land.")],
   ['status','#tabs [data-act=tab]:nth-child(4)',Tx("Ich"),Tx("Hier siehst du deine Werte, Ziele und Erfolge.")],
   ['arena','#main .seg [data-id=arena]',Tx("Freunde"),Tx("Lade Freunde ein, vergleicht eure Ränge und fordert euch zu Duellen heraus.")],
   ['quests','#hdr .pill.ai',Tx("Dein Trainer"),Tx("Schreib ihm, wenn du Hilfe bei Training, Quests oder Motivation brauchst.")]
-].filter(x=>x[1]!=='#hdr .pill.ai'||aiOn());
+].filter(x=>(x[1]!=='#hdr .pill.ai'||aiOn())&&(x[1]!=='#main .qadd'||!S.auto));
 function gdGo(i){
   const L=GD();if(i>=L.length||i<0){gdEnd();return}
   gdI=i;const x=L[i];subReset();heSub='';form=null;sugOpen=false;tab=x[0];render();window.scrollTo(0,0);
+  const tg=document.querySelector(x[1]),tr=tg&&tg.closest('#main')&&tg.getBoundingClientRect();if(tr&&tr.bottom>innerHeight*.45)window.scrollTo(0,tr.top-innerHeight*.3);
   let el=document.getElementById('gd');
   if(!el){el=document.createElement('div');el.id='gd';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("App-Erklärung"));document.body.appendChild(el)}
   const c=COACH[S.coach];
-  el.innerHTML='<i class="gdr"></i><div class="gdb">'+(c?'<img alt="" src="'+coachImg(S.coach,'encourage',1)+'" onerror="this.remove()">':'')+'<div><b>'+x[2]+'</b><p aria-live="polite">'+x[3]+'</p></div><div class="gdf"><button type="button" class="btn ghost sm" data-act="gd-end">'+(i<L.length-1?Tx("Überspringen"):'')+'</button><span aria-hidden="true">'+L.map((_,j)=>'<u'+(j===i?' class="on"':'')+'></u>').join('')+'</span><button type="button" class="btn ok" data-act="gd-next">'+(i<L.length-1?Tx("Weiter"):Tx("Los geht’s"))+'</button></div></div>';
+  el.innerHTML='<i class="gdr"></i><div class="gdb">'+(c?'<img alt="" src="'+coachImg(S.coach,'encourage',1)+'" onerror="this.remove()">':'')+'<div><b>'+x[2]+'</b><p aria-live="polite">'+x[3]+'</p></div><div class="gdf"><button type="button" class="btn ghost sm" data-act="gd-end">'+(i<L.length-1?Tx("Überspringen"):'')+'</button><span aria-label="'+Tx("{0} von {1}",i+1,L.length)+'">'+(i+1)+' / '+L.length+'</span><button type="button" class="btn ok" data-act="gd-next">'+(i<L.length-1?Tx("Weiter"):Tx("Los geht’s"))+'</button></div></div>';
   if(i===L.length-1)el.querySelector('[data-act=gd-end]').style.visibility='hidden';
   gdPos();setTimeout(gdPos,300);const b=el.querySelector('[data-act=gd-next]');if(b)b.focus({preventScroll:true});
 }
