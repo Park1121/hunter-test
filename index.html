@@ -2945,6 +2945,19 @@ body.pre::after{content:"";position:fixed;inset:0;z-index:44;background:var(--bg
 #tq .tqe{color:var(--bad)}#modal #tq .tqn{font-size:12.5px}
 .tqr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tqr div{background:var(--panel2);border-radius:18px;padding:14px 8px;display:grid;gap:3px}.tqr div:first-child{grid-column:1/-1}
 .tqr b{font-size:25px;font-weight:800;letter-spacing:-.02em}.tqr small{font-size:14px;margin-left:3px;color:var(--dim)}.tqr span{font-size:13px;color:var(--dim)}
+/* ===== v215 Einstieg ===== */
+.obk-mode .nb-rows.big .nb-row{min-height:122px}
+.nb-ic .mp-i{width:31px;height:31px}
+#gd{position:fixed;inset:0;z-index:49;touch-action:none}
+#gd .gdr{position:absolute;border-radius:24px;box-shadow:0 0 0 2.5px var(--sakura),0 0 0 200vmax #05050cb0;transition:all .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#gd .gdb{position:absolute;left:14px;right:14px;max-width:460px;margin:0 auto;padding:18px;border-radius:26px;background:#22222f;display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center}
+#gd .gdb>img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 0}
+#gd .gdb>div:first-child{grid-column:1/-1}
+#gd .gdb b{font:800 20px/1.2 var(--f-b)}#gd .gdb p{margin:5px 0 0;font-size:16px;line-height:1.4;color:var(--fg)}
+#gd .gdf{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gd .gdf .btn{min-height:46px}#gd .gdf .btn.ok{min-width:112px}
+#gd .gdf span{display:flex;gap:5px}#gd .gdf u{width:7px;height:7px;border-radius:50%;background:#ffffff33}#gd .gdf u.on{background:var(--sakura)}
+@media (prefers-reduced-motion:reduce){#gd .gdr{transition:none}}
 </style>
 <script>window.__TEST_LOCAL=1</script>
 <style>#testbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 2px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:#ff3b5c;color:#fff;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 10px #0008}</style>
@@ -3139,7 +3152,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v214-test';
+const APP_V='v215-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -3928,7 +3941,7 @@ function coachShow(m){
 function coachHide(){clearTimeout(coachTm);const el=document.getElementById('coach');if(el)el.remove()}
 function coachFlush(){
   if(!coachQ.length)return;
-  if(modalOpen||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
+  if(modalOpen||document.querySelector('#lgpick,#pmpick,#cpick,#onb,#gd'))return;
   coachShow(coachQ.shift());
 }
 setInterval(function(){try{coachFlush()}catch(e){}},1500);
@@ -4872,7 +4885,7 @@ function tutNext(){
 function tutEnd(){S.tut='done';delete S.tutSk;S.cb=null;cbSel=null;cbAnim=0;save();cbClose()}
 /* Angebot, sobald gerade nichts anderes offen ist */
 function tutTick(){
-  if(S.tut!=='due'||!S.started||modalOpen||S.cb||CBX||S.coachPick||S.pmPick||(S.ses&&sesOn)||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
+  if(S.tut!=='due'||!S.started||modalOpen||S.cb||CBX||S.coachPick||S.pmPick||(S.ses&&sesOn)||document.querySelector('#lgpick,#pmpick,#cpick,#onb,#gd'))return;
   S.tut='asked';save();const c=chWho();
   modal({title:Tx("Dein erster Kampf"),nobtn:true,body:'<img class="tutav" alt="" src="'+coachImg(c,'cheer',1)+'" onerror="this.remove()"><p>'+Tx("Deine Quest hat dich stärker gemacht. Probier es in einem kurzen Übungskampf aus!")+'</p><div class="btnrow"><button type="button" class="btn ok" data-act="tut-go">'+Tx("Kämpfen")+'</button></div><button type="button" class="btn ghost" data-act="tut-skip">'+Tx("Überspringen")+'</button>'});
 }
@@ -5230,7 +5243,7 @@ function unlInfo(k){
 }
 /* Neu freigeschaltet: kurzer Hinweis mit direktem Weg dorthin */
 function unlTick(){
-  if(!S.started||modalOpen||S.coachPick||S.pmPick||CBX||(S.ses&&sesOn)||document.querySelector('#lgpick,#pmpick,#cpick,#onb'))return;
+  if(!S.started||modalOpen||S.coachPick||S.pmPick||CBX||(S.ses&&sesOn)||document.querySelector('#lgpick,#pmpick,#cpick,#onb,#gd'))return;
   /* Expeditionen gibt es nicht mehr: Gefaehrten aus alten Spielstaenden kommen mit ihrer Belohnung zurueck */
   if(S.exp&&S.exp.length){const e=S.exp.find(x=>expLeft(x)<=0);if(e){if(!expCollect(e.id)){S.exp=S.exp.filter(x=>x!==e);save()}return}}
   if(S.unl===1||!S.unlQ||!S.unlQ.length)return;
@@ -5713,7 +5726,7 @@ function plInModal(code,pl){
 }
 function planInCheck(){
   let code='';try{code=localStorage.getItem('huntertest-plan-in')||''}catch(e){}
-  if(!code||!S.started||modalOpen||sesOn||document.getElementById('onb'))return;
+  if(!code||!S.started||modalOpen||sesOn||document.querySelector('#onb,#gd'))return;
   const k=premOn()?'p':'f';
   if(plShown[k]===code)return;
   plShown[k]=code;
@@ -7138,6 +7151,43 @@ function bodySection(){
   const h=bodySection0();
   return bodyForm?h:h.replace(/<\/section>$/,bodyViewSeg()+'</section>');
 }
+/* ---------- v215: Kurze App-Erklaerung ----------
+   Nach dem ersten Start wird einmal gefragt. Spaeter unter Einstellungen, Hilfe. Zeigt die echten Seiten */
+let gdI=-1;
+function gdAsk(){
+  if(!S.started||ob||gdI>=0)return;const c=COACH[S.coach];
+  modal({title:Tx("Soll ich dir die App kurz zeigen?"),nobtn:true,body:(c?'<img class="tutav" alt="" src="'+coachImg(S.coach,'cheer',1)+'" onerror="this.remove()">':'')+'<p class="dim">'+Tx("Dauert nur eine halbe Minute.")+'</p><div class="btnrow"><button type="button" class="btn ok" data-act="gd-go">'+Tx("Ja, zeig mir alles")+'</button></div><button type="button" class="btn ghost" data-act="modal-ok">'+Tx("Selbst entdecken")+'</button>'});
+}
+const GD=()=>[
+  ['quests','#tabs [data-act=tab]:nth-child(1)',Tx("Heute"),Tx("Hier stehen deine Quests für den Tag. Erledige sie, dann bekommst du XP und steigst im Rang auf.")],
+  ['plan','#tabs [data-act=tab]:nth-child(2)',Tx("Training"),(S.tp?Tx("Hier findest du deinen Trainingsplan. Er führt dich Übung für Übung durch das Training."):Tx("Hier kannst du dir einen Trainingsplan bauen. Er führt dich Übung für Übung durch das Training."))+(premOn()?'':' '+Tx("Das gehört zu Premium."))],
+  ['dungeon','#tabs [data-act=tab]:nth-child(3)',Tx("Kampf"),Tx("Hier kämpfst du mit Karten in Dungeons. Quests und Sport machen dich stärker und bringen dir Schlüssel.")],
+  ['status','#tabs [data-act=tab]:nth-child(4)',Tx("Ich"),Tx("Hier siehst du deine Werte, Ziele und Erfolge.")],
+  ['arena','#main .seg [data-id=arena]',Tx("Freunde"),Tx("Lade Freunde ein, vergleicht eure Ränge und fordert euch zu Duellen heraus.")],
+  ['quests','#hdr .pill.ai',Tx("Dein Trainer"),Tx("Schreib ihm, wenn du Hilfe bei Training, Quests oder Motivation brauchst.")]
+].filter(x=>x[1]!=='#hdr .pill.ai'||aiOn());
+function gdGo(i){
+  const L=GD();if(i>=L.length||i<0){gdEnd();return}
+  gdI=i;const x=L[i];subReset();heSub='';form=null;sugOpen=false;tab=x[0];render();window.scrollTo(0,0);
+  let el=document.getElementById('gd');
+  if(!el){el=document.createElement('div');el.id='gd';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',Tx("App-Erklärung"));document.body.appendChild(el)}
+  const c=COACH[S.coach];
+  el.innerHTML='<i class="gdr"></i><div class="gdb">'+(c?'<img alt="" src="'+coachImg(S.coach,'encourage',1)+'" onerror="this.remove()">':'')+'<div><b>'+x[2]+'</b><p aria-live="polite">'+x[3]+'</p></div><div class="gdf"><button type="button" class="btn ghost sm" data-act="gd-end">'+(i<L.length-1?Tx("Überspringen"):'')+'</button><span aria-hidden="true">'+L.map((_,j)=>'<u'+(j===i?' class="on"':'')+'></u>').join('')+'</span><button type="button" class="btn ok" data-act="gd-next">'+(i<L.length-1?Tx("Weiter"):Tx("Los geht’s"))+'</button></div></div>';
+  if(i===L.length-1)el.querySelector('[data-act=gd-end]').style.visibility='hidden';
+  gdPos();setTimeout(gdPos,300);const b=el.querySelector('[data-act=gd-next]');if(b)b.focus({preventScroll:true});
+}
+function gdPos(){
+  const el=document.getElementById('gd'),x=gdI>=0&&GD()[gdI];if(!el||!x)return;
+  const t=document.querySelector(x[1]),g=el.querySelector('.gdr'),b=el.querySelector('.gdb');if(!t){g.style.display='none';return}
+  const r=t.getBoundingClientRect(),p=5;g.style.cssText='left:'+(r.left-p)+'px;top:'+(r.top-p)+'px;width:'+(r.width+2*p)+'px;height:'+(r.height+2*p)+'px';
+  if(r.top>innerHeight/2){b.style.top='auto';b.style.bottom=(innerHeight-r.top+18)+'px'}else{b.style.bottom='auto';b.style.top=(r.bottom+18)+'px'}
+}
+function gdEnd(){
+  const el=document.getElementById('gd');if(el)el.remove();if(gdI<0)return;gdI=-1;
+  subReset();heSub='';tab='quests';render();window.scrollTo(0,0);
+}
+window.addEventListener('resize',gdPos);
+document.addEventListener('keydown',e=>{if(gdI>=0&&e.key==='Escape')gdEnd()});
 /* ---------- v214: Der Trainer fragt nach ein paar Tagen nach ----------
    Groesse, Gewicht und Alter bleiben in BODY auf dem Geraet. In S steht nur, ob schon gefragt wurde (S.tq) */
 let tqS=0,tqE='';
@@ -7180,7 +7230,7 @@ const OB_VIDEO=''; /* sobald da: 'img/intro.mp4' (Hochformat, ohne Ton). Bis dah
 const OB_GOAL={kraft:'ob-goal-kraft',ausdauer:'ob-goal-ausdauer',abnehmen:'ob-goal-abnehmen',beweglich:'ob-goal-beweglich',lernen:'ob-goal-lernen',alltag:'ob-goal-alltag'};
 const OB_HAB=[['water','quest-vitamins',Tx("Wasser trinken")],['read','quest-reading',Tx("Lesen")],['walk','quest-detox',Tx("Spazieren")],['focus','quest-study',Tx("Fokus-Lernen")],['wake','quest-sunlight',Tx("Früh aufstehen")],['meal','quest-meal',Tx("Gesund essen")],['stretch','quest-stretch',Tx("Dehnen")],['cold','quest-coldshower',Tx("Kalt duschen")]];
 const OB_HABG={kraft:['water'],ausdauer:['water'],abnehmen:['water','meal'],beweglich:['stretch'],lernen:['focus','read'],alltag:['wake','water']};
-const OB_MOOD={goal:'neutral',mode:'encourage',level:'neutral',place:'neutral',plan:'encourage',limits:'neutral',habits:'encourage',name:'encourage'};
+const OB_MOOD={goal:'neutral',mode:'encourage',hero:'cheer',level:'neutral',place:'neutral',plan:'encourage',limits:'neutral',habits:'encourage',name:'encourage'};
 const OB_COL={kaito:'#7ea6ff',rex:'#ffad5c',mira:'#4fe3c4'};
 const OB_WD=()=>[Tx("Mo"),Tx("Di"),Tx("Mi"),Tx("Do"),Tx("Fr"),Tx("Sa"),Tx("So")];
 let ob=null,obLast='';
@@ -7193,7 +7243,7 @@ function obNew(redo){
 function obSeq(){
   if(ob.redo)return ['goal','level','place','plan','limits'];
   const L=['start','coach','goal','mode'];
-  if(ob.mode==='quick')L.push('place');else L.push('level','place','plan','limits','habits');
+  if(ob.mode==='quick')L.push('place');else if(ob.mode==='hero')L.push('hero');else L.push('level','place','plan','limits','habits');
   L.push('name','card');
   if(!premOn()&&!(S.prem&&S.prem.used))L.push('pay');
   return L;
@@ -7203,19 +7253,25 @@ function obOk(k){
   if(k==='goal')return ob.goals.length>0;
   if(k==='mode')return !!ob.mode;
   if(k==='level')return !!ob.level;
+  if(k==='hero')return !!ob.hero;
   if(k==='plan')return ob.wd.length>=2;
   if(k==='habits')return obHabs().length>0;
   return true;
 }
-const obProf=()=>Object.assign({role:'',mg:[]},S.prof||{},{goals:ob.goals.slice(),place:ob.place,equip:ob.equip.slice(),level:ob.level||'anf',time:ob.time,days:ob.wd.length,limits:ob.limits.slice(),limO:(ob.limO||'').trim().slice(0,60),quick:ob.mode==='quick'?1:0,wd:ob.wd.slice().sort((a,b)=>a-b),at:dayKey()});
+const obProf=()=>Object.assign({role:'',mg:[]},S.prof||{},{goals:ob.goals.slice(),place:ob.place,equip:ob.equip.slice(),level:ob.level||'anf',time:ob.time,days:ob.wd.length,limits:ob.limits.slice(),limO:(ob.limO||'').trim().slice(0,60),quick:ob.mode&&ob.mode!=='full'?1:0,wd:ob.wd.slice().sort((a,b)=>a-b),at:dayKey()});
 function obCollect(){
   if(!ob)return;
   const n=document.getElementById('ob-name');if(n)ob.name=n.value;
   const t=document.getElementById('ob-remt');if(t&&t.value)ob.remT=t.value;
   const o=document.getElementById('ob-limo');if(o)ob.limO=o.value;
 }
+/* v215: das klassische Tagesprogramm. Wer klein anfaengt, waechst ueber die Steigerung (growList) bis 100 und 10 km hinein */
+const HERO=[['e',20,2,Tx("Einstieg"),'anf'],['h',50,5,Tx("Halbes Programm"),'mid'],['v',100,10,Tx("Volles Programm"),'adv']];
+const heroOf=k=>HERO.find(x=>x[0]===k)||HERO[0];
+const heroQs=k=>{const h=heroOf(k);return [['Liegestütze',h[1],'Wdh.','str'],['Sit-ups',h[1],'Wdh.','str'],['Kniebeugen',h[1],'Wdh.','str'],['Laufen',h[2],'km','vit']].map(a=>Object.assign(mkQ(...a),{hc:1}))};
 /* Erste Quests. Mit Trainingsplan nur die Gewohnheiten, sonst dazu hoechstens drei Uebungen */
 function obQuests(P,plan){
+  if(ob&&ob.mode==='hero')return heroQs(ob.hero);
   const hb=obHabs().map(k=>questOf(k,P,{}));
   if(plan)return hb;
   return buildPlan(P,S.pr).filter(q=>['str','vit','agi'].includes(q.stat)&&!hb.some(h=>h.name===q.name)).slice(0,3).concat(hb);
@@ -7234,7 +7290,9 @@ function obView(k){
   if(k==='goal')return obAsk(Tx("Was willst du erreichen?"),Tx("Wähle alles, was du erreichen willst."))+'<div class="nb-tiles">'+GOALS.map(g=>obTile('ob-goal',g.k,ob.goals.includes(g.k),OB_GOAL[g.k],g.n)).join('')+'</div>';
   if(k==='mode')return obAsk(Tx("Wie willst du starten?"),Tx("Du kannst später alles ändern."))+'<div class="nb-rows big">'
     +obRow('ob-mode','quick',ob.mode==='quick','<i class="nb-ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>',Tx("Schnellstart"),Tx("Nur eine Frage, dann geht es los. Den Rest fragt dich dein Trainer später."))
-    +obRow('ob-mode','full',ob.mode==='full','<i class="nb-ic"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i>',Tx("Genau einstellen"),Tx("Fünf kurze Fragen, dann passt dein Plan von Anfang an."))+'</div>';
+    +obRow('ob-mode','full',ob.mode==='full','<i class="nb-ic"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></i>',Tx("Genau einstellen"),Tx("Fünf kurze Fragen, dann passt dein Plan von Anfang an."))
+    +obRow('ob-mode','hero',ob.mode==='hero','<i class="nb-ic">'+icn('dumb')+'</i>',Tx("Die 100er-Challenge"),Tx("Jeden Tag 100 Liegestütze, 100 Sit-ups, 100 Kniebeugen und 10 km Laufen."))+'</div>';
+  if(k==='hero')return obAsk(Tx("Wie viel schaffst du heute?"),Tx("Du darfst alles über den Tag verteilen."))+'<div class="nb-rows">'+HERO.map((h,i)=>obRow('ob-hero',h[0],ob.hero===h[0],'<i class="nb-bars n'+(i+1)+'"><u></u><u></u><u></u></i>',h[3],Tx("je {0} Wiederholungen und {1} km",h[1],h[2]))).join('')+'</div><p class="nb-note">'+Tx("Fang lieber klein an. Nach sieben geschafften Tagen schlägt dir das System mehr vor, bis du beim vollen Programm bist.")+'</p>';
   if(k==='level')return obAsk(Tx("Wie fit bist du?"),'')+'<div class="nb-rows">'+LEVELS.map((l,i)=>obRow('ob-lvl',l[0],ob.level===l[0],'<i class="nb-bars n'+(i+1)+'"><u></u><u></u><u></u></i>',l[1],l[2])).join('')+'</div>';
   if(k==='place')return obAsk(Tx("Wo trainierst du?"),'')+'<div class="nb-rows pics">'+PLACES.map(p=>obRow('ob-place',p[0],ob.place===p[0],obPic(p[3]),p[1],p[2])).join('')+'</div>'
     +(ob.place!=='gym'?'<div class="nb-grp"><b>'+Tx("Was hast du dabei?")+'</b><div class="pick">'+EQUIP.map(e=>obChip('ob-eq',e[0],ob.equip.includes(e[0]),e[1])).join('')+'</div></div>':'');
@@ -7247,9 +7305,9 @@ function obView(k){
     const P=obProf(),qs=obQuests(P,premOn()),W=OB_WD(),row=(im,t,d)=>'<div class="nb-q"><img alt="" src="'+im+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+t+'</b><small>'+d+'</small></span></div>';
     return '<div class="nb-pc" data-tilt="hold"><div class="nb-pcb">'+obPic('ui-status')+'<i class="nb-gl"></i><span class="nb-pcl">'+Tx("Neuer Spieler")+'</span><span class="nb-em"><img alt="" src="img/emblem-E.webp"><b>E</b></span><b class="nb-pn">'+esc((ob.name||'').trim()||Tx("Spieler"))+'</b><span class="nb-pr">'+Tx("Rang {0}",'E')+' · '+Tx("Level {0}",1)+'</span></div></div>'
       +'<div class="nb-hd l"><h2>'+Tx("Dein Start")+'</h2></div><div class="nb-qs">'
-      +(premOn()?row('img/quest-weights.webp',Tx("Training"),P.wd.map(i=>W[i]).join(', ')+' · '+(P.time>=60?'60+':P.time)+' '+Tx("Min.")):'')
+      +(premOn()&&ob.mode!=='hero'?row('img/quest-weights.webp',Tx("Training"),P.wd.map(i=>W[i]).join(', ')+' · '+(P.time>=60?'60+':P.time)+' '+Tx("Min.")):'')
       +qs.map(q=>row(qImgSrc(q,true),esc(q.name),q.target>1?q.target+(q.unit?' '+esc(Dx(q.unit)):''):Tx("einmal am Tag"))).join('')+'</div>'
-      +(ob.mode==='quick'?'<p class="nb-note">'+HEALTH+'</p>':'');
+      +(ob.mode!=='full'?'<p class="nb-note">'+HEALTH+'</p>':'');
   }
   if(k==='pay'){const st=!!billProv();return obHead(Tx("Starte mit 7 Tagen Premium gratis"),Tx("Training mit Plan und Stoppuhr, Muskelanalyse und Monatsbericht."))+'<ol class="ob-tl"><li><b>'+Tx("Heute")+'</b><small>'+Tx("Alle Premium-Funktionen sind frei.")+'</small></li><li><b>'+Tx("Tag 5")+'</b><small>'+Tx("Die App erinnert dich, dass der Test bald endet.")+'</small></li><li><b>'+Tx("Tag 7")+'</b><small>'+(st?Tx("Ohne Kündigung startet das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Der Test endet von selbst. Es wird nichts abgebucht."))+'</small></li></ol><p class="ob-note" style="text-align:center">'+Tx("Du kannst den Test auch später in den Einstellungen starten.")+'</p>'}
   return '';
@@ -7259,8 +7317,8 @@ function obFootN(k){
   if(k==='start')return go(Tx("Los geht's"))+'<p class="nb-legal">'+Tx("Mit „Los geht's“ bestätigst du, dass du mindestens 14 bist und die <a href=\"{0}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> akzeptierst. <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a>",termsHref())+'</p>';
   if(k==='coach')return go('<span id="nb-cgo">'+obCoachGo()+'</span>')+link('ob-nocoach',Tx("Ohne Trainer"));
   if(k==='pay')return '<button type="button" class="btn ok ob-go" data-act="ob-trial">'+Tx("7 Tage gratis starten")+'</button>'+link('ob-next',Tx("Später"));
-  if(k==='card')return go(Tx("Abenteuer starten"))+(ob.mode==='quick'?link('ob-tune',Tx("Genauer einstellen")):'');
-  if((k==='mode'&&!ob.mode)||(k==='level'&&!ob.level))return '';
+  if(k==='card')return go(Tx("Abenteuer starten"));
+  if((k==='mode'&&!ob.mode)||(k==='hero'&&!ob.hero)||(k==='level'&&!ob.level))return '';
   return go(ob.redo&&k==='limits'?Tx("Speichern"):Tx("Weiter"),!obOk(k));
 }
 const obCoachGo=()=>Tx("Mit {0} starten",(COACH[ob.coach]||COACH.kaito).n);
@@ -7359,7 +7417,7 @@ function obFinish(){
     S.prof=P;S.tpF=null;tpd=null;ob=null;obRender();save();render();toast(Tx("Angaben gespeichert"));return;
   }
   const trial=!!o.trial,qs=obQuests(P,premOn()||trial);
-  delete P.part;S.prof=P;S.tpF=null;tpd=null;S.onbSkip=true;S.growAt=dayKey();S.st0=dayKey();
+  delete P.part;S.prof=P;S.tpF=null;tpd=null;S.onbSkip=true;if(o.mode==='hero'){S.tp=null;S.tpHide=true}S.growAt=dayKey();S.st0=dayKey();
   S.name=(nameOk(o.name)?(o.name||'').trim():'')||Tx("Spieler");S.cls='';S.quests=qs;S.started=true;S.unl={};S.unlQ=[];S.lastDay=dayKey();S.sys=sysNew();
   S.prem={m:'free',used:0};S.pmPick=0;S.coach=COACH[o.coach]?o.coach:'none';S.coachPick=0;S.cw=coachSnap();
   if(!S.tp&&!S.tpHide){try{S.tp=genPlan(tpDefaults());tpDay=tpIdxOf(dayKey())}catch(e){}}
@@ -7369,7 +7427,7 @@ function obFinish(){
   ensureLive();ob=null;obRender();tab='quests';save();render();window.scrollTo(0,0);
   if(o.file)setAvatar(o.file);if(o.pic)URL.revokeObjectURL(o.pic);
   if(trial){if(billProv())modal({kind:'vio',title:Tx("Premium"),body:usePaywall()?paywallBody(''):premModalBody(''),nobtn:true});else toast(Tx("{0} Tage Test gestartet",PREM_DAYS))}
-  if(S.coach!=='none')setTimeout(()=>{try{coachTry('welcome')}catch(e){}},1500);
+  setTimeout(gdAsk,700);
 }
 function trialWarn(){
   const p=S.prem;if(!p||p.m!=='trial'||p.warn||modalOpen||!S.started)return;
@@ -7474,8 +7532,8 @@ function fullDaysSince(k){let n=0;Object.keys(S.hist||{}).forEach(d=>{const h=S.
 function growList(){
   const out=[];
   S.quests.filter(q=>q.type==='daily'&&q.target>1&&q.unit).forEach(q=>{
-    const cap=GROW_CAP[q.unit];if(!cap||q.target>=cap)return;
-    const t=Math.min(cap,q.unit==='km'?Math.round(q.target*1.1*2)/2:Math.max(q.target+1,nice(q.target*1.1)));
+    const cap=q.hc?(q.unit==='km'?10:100):GROW_CAP[q.unit];if(!cap||q.target>=cap)return;
+    const t=Math.min(cap,q.unit==='km'?Math.max(q.hc?q.target+.5:0,Math.round(q.target*1.1*2)/2):Math.max(q.target+1,nice(q.target*1.1)));
     if(t>q.target)out.push({id:q.id,name:q.name,from:q.target,to:t,u:q.unit});
   });
   return out;
@@ -10853,7 +10911,7 @@ function viewSet(){
      +(S.aiC?hsT('chat',Tx("KI-Trainer darf antworten"),true,'ai-off'):'')+hsT('swap',Tx("Quests automatisch wählen"),S.auto,'auto-ask')+hsT('sound',Tx("Töne im Kampf"),S.fx&&S.fx.snd===true,'fx','snd')+hsT('vib',Tx("Vibration"),!(S.fx&&S.fx.vib===false),'fx','vib'))
    +(online?hsG(Tx("Das sehen Freunde"),hsT('chart',Tx("Mein Platz im Ranking"),S.wkShare!==false,'wkshare')+hsT('cup',Tx("Meine Rekorde"),S.rcShare!==false,'rcshare')):'')
    +hsG(Tx("Konto"),hsR('lock',Tx("Konto"),online?(acct.guest?Tx("Gast"):Tx("Angemeldet")):Tx("Nicht angemeldet"),'he-go','acc')+hsR('star',Tx("Premium"),ps,'he-go','prem')+hsR('share',Tx("Sicherung"),S.bk||'','he-go','backup')+(alone?'':hsR('phone',Tx("Auf den Startbildschirm"),'','he-go','inst')))
-   +hsG(Tx("Hilfe"),hsR('chat',Tx("Feedback senden"),'','fb-open')+hsR('doc',Tx("Datenschutz und Rechtliches"),'','he-go','legal')+(BETA?hsR('flask',Tx("Level 7 setzen (Test)"),'','beta-lvl'):''))
+   +hsG(Tx("Hilfe"),hsR('eye',Tx("App-Erklärung"),'','gd-go')+hsR('chat',Tx("Feedback senden"),'','fb-open')+hsR('doc',Tx("Datenschutz und Rechtliches"),'','he-go','legal')+(BETA?hsR('flask',Tx("Level 7 setzen (Test)"),'','beta-lvl'):''))
    +'<p class="pfoot">E to S · '+APP_V+'</p></div>';
 }
 function accSection(){
@@ -11006,16 +11064,19 @@ document.addEventListener('click',e=>{
     case 'terms-ok':S.terms={v:TERMS_V,at:dayKey()};save();nextModal();render();return;
     case 'ob-next':obNext();return;
     case 'ob-back':obBack();return;
-    case 'ob-tune':ob.mode='full';obGo('level');return;
     case 'ob-nocoach':ob.coach='none';obGo('goal');return;
     case 'ob-coach':{const c=document.getElementById('nb-car');if(c&&b.classList.contains('on')){obNext();return}if(c)c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'smooth'});return}
     case 'ob-goal':tog(ob.goals,id);ob.hab=null;ob.mood=ob.goals.length?'cheer':'';obRender();return;
-    case 'ob-mode':ob.mode=id;if(id==='quick'){ob.level='anf';ob.place='home';ob.equip=[];ob.time=30;ob.wd=DAYPOS[3].slice();ob.limits=[];ob.hab=null;ob.rem=false}obRender();obAuto();return;
+    case 'ob-mode':ob.mode=id;if(id!=='full'){ob.level='anf';ob.place='home';ob.equip=[];ob.time=30;ob.wd=DAYPOS[3].slice();ob.limits=[];ob.hab=null;ob.rem=false}obRender();obAuto();return;
+    case 'ob-hero':ob.hero=id;ob.level=heroOf(id)[4];obRender();obAuto();return;
     case 'ob-lvl':ob.level=id;obRender();obAuto();return;
     case 'ob-wd':obCollect();tog(ob.wd,Number(id));obRender();return;
     case 'ob-rem':obCollect();ob.rem=!ob.rem;obRender();return;
     case 'ob-hab':{const h=obHabs().slice();if(!h.includes(id)&&h.length>=3){toast(Tx("Höchstens drei Quests"));return}tog(h,id);ob.hab=h;obRender();return}
     case 'ob-trial':ob.trial=1;obFinish();return;
+    case 'gd-go':if(modalOpen)nextModal();gdGo(0);return;
+    case 'gd-next':gdGo(gdI+1);return;
+    case 'gd-end':gdEnd();return;
     case 'tq-open':if(aiOpen){aiOpen=false;aiRender()}tqOpen();return;
     case 'tq-later':{const q=tqSt();q.n=(q.n||0)+1;q.at=addDays(dayKey(),7);save();break}
     case 'tq-sex':bodyRead('bf',bf);bf.sex=id;tqRe();return;
