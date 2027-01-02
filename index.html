@@ -3156,7 +3156,7 @@ const CLS_K={'Krieger':'krieger','Dauerläufer':'dauerlaeufer','Schattenläufer'
 const gico=(f,sz)=>'<img class="gi" alt="" loading="lazy" src="img/'+f+'.webp"'+(sz?' style="--gs:'+sz+'px"':'')+' onerror="this.remove()">';
 const clsIco=(n,sz)=>CLS_K[n]?gico('class-'+CLS_K[n],sz):'';
 /* ---------- v23j: Verborgene Ränge S+ und S★ ---------- */
-const APP_V='v217-test';
+const APP_V='v218-test';
 const SPR=[{r:'S+',n:Tx("Herrscher"),d:100,c:'#ffd36b'},{r:'S★',n:Tx("Monster"),d:365,c:'#ff7ad9'}];
 const SP_TXT=[Tx("Hundert Tage ohne eine Lücke. Wenige erreichen die Schwelle, noch weniger treten hindurch. Das System erkennt dich als Herrscher an."),Tx("Ein ganzes Jahr, Tag für Tag. Das System kennt keinen Höheren. Du bist das Monster.")];
 const SEAL_C=['#d98c4a','#cfd8ff','#ffd36b','#7be7ff'];
@@ -5353,7 +5353,7 @@ const billPer=p=>({year:Tx(" pro Jahr"),month:Tx(" pro Monat"),week:Tx(" pro Woc
 const billName=p=>({year:Tx("Jährlich"),month:Tx("Monatlich"),week:Tx("Wöchentlich")}[p]||Tx("Premium"));
 const subsUrl=()=>NAT.os()==='android'?'https://play.google.com/store/account/subscriptions':'https://apps.apple.com/account/subscriptions';
 function paywallBody(f){
-  if(f==='ai')pwTier='ai';
+  if(f!==undefined)pwTier=f==='ai'?'ai':'p';
   const L=pwTiers();
   const pv=LANG==='de'?'datenschutz.html':'privacy.html',im=LANG==='de'?'impressum.html':'imprint.html';
   const prov=billProv();
@@ -5376,7 +5376,7 @@ let pwTier='p';
 function pwTiers(){
   const ai=pwTier==='ai',c=(id,nm)=>'<button type="button" class="pwt'+(pwTier===id?' on':'')+'" data-act="pw-tier" data-id="'+id+'" aria-pressed="'+(pwTier===id)+'">'+nm+'</button>';
   const L=(ai?[['chat',Tx("Chat mit deinem KI-Trainer"),Tx("30 Nachrichten pro Tag. Er kennt deinen Plan und deine Werte.")]]:[]).concat([['dumb',Tx("Trainingsplan"),Tx("Übungen, Sätze und Stoppuhr für deine Woche")],['body',Tx("Muskelanalyse"),Tx("Sieh, was zu kurz kommt")],['chart',Tx("Monatsbericht"),Tx("Dein Rückblick auf einer Seite, als PDF")],['sword',Tx("Dungeons ohne Limit"),Tx("Gratis ist einer pro Tag")],['list',Tx("10 eigene Quests"),Tx("Statt 5")]]);
-  return '<div class="pwg">'+c('p',Tx("Premium"))+c('ai',Tx("Mit KI-Trainer"))+'</div><ul class="pwl">'+L.map(x=>'<li>'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join('')+'</ul>';
+  return '<div class="pwg">'+c('p',Tx("Premium"))+c('ai',Tx("Mit KI-Trainer"))+'</div><ul class="pwl">'+L.map(x=>'<li>'+icn(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join('')+'</ul>'+(ai?'<p class="dim" style="font-size:13.5px;margin:0 0 12px">'+Tx("Die 7 Gratistage gelten nur für Premium ohne KI-Trainer.")+'</p>':'');
 }
 function pwRefresh(){const b=document.getElementById('pw-box');if(!b)return;const f=usePaywall()?paywallBody():premModalBody();const t=document.createElement('div');t.innerHTML=f;const n=t.querySelector('#pw-box');b.innerHTML=n?n.innerHTML:t.innerHTML}
 function premOn(){if(BETA&&!S.betaLock)return true;const p=S.prem;if(!p)return false;if(p.m==='pro')return !(p.src==='store'&&p.until&&dayKey()>addDays(p.until,3));return p.m==='trial'&&dayKey()<=p.until}
@@ -5384,7 +5384,7 @@ function premLeft(){const p=S.prem;if(!p||p.m!=='trial')return 0;const a=dayKey(
 function premMode(){if(BETA&&!S.betaLock)return 'beta';const p=S.prem;if(!p)return 'free';if(p.m==='pro')return 'pro';if(p.m==='trial')return dayKey()<=p.until?'trial':'expired';return 'free'}
 const premTrialOk=()=>BETA&&!(S.prem&&S.prem.used);
 function premSet(p){S.prem=p;S.betaLock=0;try{syncTraining()}catch(e){}save()}
-function premTrial(){if(!premTrialOk())return;premSet({m:'trial',t0:dayKey(),until:addDays(dayKey(),PREM_DAYS-1),used:1,ai:pwTier==='ai'?1:0})}
+function premTrial(){if(!premTrialOk())return;premSet({m:'trial',t0:dayKey(),until:addDays(dayKey(),PREM_DAYS-1),used:1,ai:0})}
 function premBuy(){premSet({m:'pro',t0:dayKey(),used:1,ai:pwTier==='ai'?1:0})}
 function lockView(f){
   const x=PREM_F[f],md=premMode(),img={plan:'plan',arena:'arena',muskel:'verlauf'}[f]||'status';
@@ -5395,10 +5395,10 @@ function premCard(){
   return Tx("<section class=\"win vio\" id=\"premc\"><div class=\"sub\"><div><div class=\"lbl\" style=\"color:var(--violet)\">Premium</div><h2>Mehr aus dem System holen</h2></div></div><p class=\"dim\" style=\"font-size:14px;margin-bottom:10px\">Training mit Plan und Stoppuhr, Muskelanalyse mit Schwächen-Quest und Monatsbericht.</p><div class=\"acts\">{0}<button class=\"btn ghost\" data-act=\"prem-open\">Premium ansehen</button></div></section>",premTrialOk()?Tx("<button class=\"btn ok\" data-act=\"prem-trial\">{0} Tage gratis testen</button>",PREM_DAYS):'');
 }
 function premModalBody(f){
-  if(f==='ai')pwTier='ai';
+  if(f!==undefined)pwTier=f==='ai'?'ai':'p';
   const L=pwTiers(),nm=pwTier==='ai'?Tx("Premium + KI-Trainer"):Tx("Premium");
   const pv=LANG==='de'?'datenschutz.html':'privacy.html',im=LANG==='de'?'impressum.html':'imprint.html';
-  return '<div id="pw-box">'+Tx("<p class=\"pwlead\">Wähle, was du freischalten willst.</p>{0}<div style=\"display:grid;gap:8px\">{1}<button class=\"btn\" data-act=\"prem-buy\">{6} freischalten</button><button class=\"btn ghost sm\" data-act=\"prem-restore\">Käufe wiederherstellen</button><button class=\"btn ghost sm\" data-act=\"modal-ok\">Schließen</button></div>{2}<p class=\"dim\" style=\"font-size:12.5px;margin-top:6px\"><a href=\"{3}\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"{4}\" target=\"_blank\" rel=\"noopener\">Impressum</a> · <a href=\"{5}\" target=\"_blank\" rel=\"noopener\">AGB</a></p>",L,premTrialOk()?Tx("<button class=\"btn ok\" data-act=\"prem-trial\">{0} Tage gratis testen</button>",PREM_DAYS):'',BETA?Tx("<p class=\"dim\" style=\"font-size:12.5px;margin-top:10px\">Beta: Es wird nichts abgebucht. In der Store-Version zeigt Apple hier Preis und Laufzeit.</p>"):'',pv,im,termsHref(),nm)+'</div>';
+  return '<div id="pw-box">'+Tx("<p class=\"pwlead\">Wähle, was du freischalten willst.</p>{0}<div style=\"display:grid;gap:8px\">{1}<button class=\"btn\" data-act=\"prem-buy\">{6} freischalten</button><button class=\"btn ghost sm\" data-act=\"prem-restore\">Käufe wiederherstellen</button><button class=\"btn ghost sm\" data-act=\"modal-ok\">Schließen</button></div>{2}<p class=\"dim\" style=\"font-size:12.5px;margin-top:6px\"><a href=\"{3}\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"{4}\" target=\"_blank\" rel=\"noopener\">Impressum</a> · <a href=\"{5}\" target=\"_blank\" rel=\"noopener\">AGB</a></p>",L,premTrialOk()&&pwTier!=='ai'?Tx("<button class=\"btn ok\" data-act=\"prem-trial\">{0} Tage gratis testen</button>",PREM_DAYS):'',BETA?Tx("<p class=\"dim\" style=\"font-size:12.5px;margin-top:10px\">Beta: Es wird nichts abgebucht. In der Store-Version zeigt Apple hier Preis und Laufzeit.</p>"):'',pv,im,termsHref(),nm)+'</div>';
 }
 function premSection(){
   const md=premMode(),n=premLeft();
@@ -7311,10 +7311,10 @@ function gdAsk(){
 const GD=()=>[
   ['quests','#tabs [data-act=tab]:nth-child(1)',Tx("Heute"),Tx("Hier stehen deine Quests für den Tag. Erledige sie, dann bekommst du XP und steigst im Rang auf.")],
   ['quests','#main .qadd',Tx("Eigene Quests"),Tx("Hier erstellst du deine eigenen Quests, zum Beispiel Lesen oder früher schlafen. Oder du nimmst einen Vorschlag.")],
-  ['plan','#tabs [data-act=tab]:nth-child(2)',Tx("Training"),(S.tp?Tx("Hier findest du deinen Trainingsplan. Er führt dich Übung für Übung durch das Training."):Tx("Hier kannst du dir einen Trainingsplan bauen. Er führt dich Übung für Übung durch das Training."))+(premOn()?'':' '+Tx("Das gehört zu Premium."))],
-  ['plan',!premOn()?'#main [data-act=prem-open]':S.tp?'#main [data-act=pm-pls]':'#main [data-act=tp-quick]',Tx("Dein Plan, deine Wahl"),Tx("Nimm den Plan vom System oder stell dir selbst einen zusammen.")+(aiOn()?' '+Tx("Auch dein Trainer schlägt dir einen Plan vor, der zu deinen Angaben passt."):'')],
+  ['plan','#tabs [data-act=tab]:nth-child(2)',Tx("Training"),(S.tp&&premOn()?Tx("Hier findest du deinen Trainingsplan. Er führt dich Übung für Übung durch das Training."):Tx("Hier kannst du dir einen Trainingsplan bauen. Er führt dich Übung für Übung durch das Training."))+(premOn()?'':' '+Tx("Das gehört zu Premium."))],
+  ['plan',!premOn()?'#main [data-act=prem-open]':S.tp?'#main [data-act=pm-pls]':'#main [data-act=tp-quick]',Tx("Dein Plan, deine Wahl"),(premOn()?Tx("Nimm den Plan vom System oder stell dir selbst einen zusammen."):Tx("Mit Premium nimmst du den Plan vom System oder stellst dir selbst einen zusammen. Quests, Freunde, Duelle und Events sind gratis."))+(aiOn()&&premOn()?' '+Tx("Auch dein Trainer schlägt dir einen Plan vor, der zu deinen Angaben passt."):'')],
   ['dungeon','#tabs [data-act=tab]:nth-child(3)',Tx("Kampf"),Tx("Hier kämpfst du mit Karten in Dungeons. Quests und Sport machen dich stärker und bringen dir Schlüssel.")],
-  ['event','#main .seg [data-id=event]',Tx("Events"),Tx("Hier machen alle zusammen mit. Beim Liegestütz-Weltkampf sammelst du Liegestütze für dein Land.")],
+  ['event','#main .seg [data-id=event]',Tx("Events"),Tx("Hier trittst du gegen andere Leute an und kannst Sachen gewinnen. Es gibt immer wieder neue Events.")],
   ['status','#tabs [data-act=tab]:nth-child(4)',Tx("Ich"),Tx("Hier siehst du deine Werte, Ziele und Erfolge.")],
   ['arena','#main .seg [data-id=arena]',Tx("Freunde"),Tx("Lade Freunde ein, vergleicht eure Ränge und fordert euch zu Duellen heraus.")],
   ['quests','#hdr .pill.ai',Tx("Dein Trainer"),Tx("Schreib ihm, wenn du Hilfe bei Training, Quests oder Motivation brauchst.")]
@@ -7463,14 +7463,14 @@ function obView(k){
       +qs.map(q=>row(qImgSrc(q,true),esc(q.name),q.target>1?q.target+(q.unit?' '+esc(Dx(q.unit)):''):Tx("einmal am Tag"))).join('')+'</div>'
       +(ob.mode!=='full'?'<p class="nb-note">'+HEALTH+'</p>':'');
   }
-  if(k==='pay'){const st=!!billProv();return obHead(Tx("Starte mit 7 Tagen Premium gratis"),Tx("Training mit Plan und Stoppuhr, Muskelanalyse und Monatsbericht."))+'<ol class="ob-tl"><li><b>'+Tx("Heute")+'</b><small>'+Tx("Alle Premium-Funktionen sind frei.")+'</small></li><li><b>'+Tx("Tag 5")+'</b><small>'+Tx("Die App erinnert dich, dass der Test bald endet.")+'</small></li><li><b>'+Tx("Tag 7")+'</b><small>'+(st?Tx("Ohne Kündigung startet das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Der Test endet von selbst. Es wird nichts abgebucht."))+'</small></li></ol><p class="ob-note" style="text-align:center">'+Tx("Du kannst den Test auch später in den Einstellungen starten.")+'</p>'}
+  if(k==='pay'){const st=!!billProv();return obHead(Tx("Starte mit 7 Tagen Premium gratis"),Tx("Training mit Plan und Stoppuhr, Muskelanalyse und Monatsbericht."))+'<ol class="ob-tl"><li><b>'+Tx("Heute")+'</b><small>'+Tx("Alle Premium-Funktionen sind frei. Der KI-Trainer gehört nicht dazu.")+'</small></li><li><b>'+Tx("Tag 5")+'</b><small>'+Tx("Die App erinnert dich, dass der Test bald endet.")+'</small></li><li><b>'+Tx("Tag 7")+'</b><small>'+(st?Tx("Ohne Kündigung startet das Abo. Kündigen kannst du jederzeit in deinem App-Store-Konto."):Tx("Der Test endet von selbst. Es wird nichts abgebucht."))+'</small></li></ol><p class="ob-note" style="text-align:center">'+Tx("Du kannst den Test auch später in den Einstellungen starten.")+'</p>'}
   return '';
 }
 function obFootN(k){
   const go=(t,dis)=>'<button type="button" class="btn ok ob-go" data-act="ob-next"'+(dis?' disabled':'')+'>'+t+'</button>',link=(a,t)=>'<button type="button" class="ob-link" data-act="'+a+'">'+t+'</button>';
   if(k==='start')return go(Tx("Los geht's"))+'<p class="nb-legal">'+Tx("Mit „Los geht's“ bestätigst du, dass du mindestens 14 bist und die <a href=\"{0}\" target=\"_blank\" rel=\"noopener\">Nutzungsbedingungen</a> akzeptierst. <a href=\"datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutz</a> · <a href=\"impressum.html\" target=\"_blank\" rel=\"noopener\">Impressum</a>",termsHref())+'</p>';
   if(k==='coach')return go('<span id="nb-cgo">'+obCoachGo()+'</span>')+link('ob-nocoach',Tx("Ohne Trainer"));
-  if(k==='pay')return '<button type="button" class="btn ok ob-go" data-act="ob-trial">'+Tx("7 Tage gratis starten")+'</button>'+link('ob-next',Tx("Später"));
+  if(k==='pay')return '<button type="button" class="btn ok ob-go" data-act="ob-trial">'+Tx("7 Tage gratis starten")+'</button>'+link('ob-next',Tx("Gratis weitermachen"));
   if(k==='card')return go(Tx("Abenteuer starten"));
   if((k==='mode'&&!ob.mode)||(k==='hero'&&!ob.hero)||(k==='level'&&!ob.level))return '';
   return go(ob.redo&&k==='limits'?Tx("Speichern"):Tx("Weiter"),!obOk(k));
