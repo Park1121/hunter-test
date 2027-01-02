@@ -16,6 +16,7 @@ for f in('lang-en.js','lang-ko.js','datenschutz.html','impressum.html','agb.html
 shutil.copytree(W+'/img','www/img',ignore=shutil.ignore_patterns('ex-overhead_tri*'))
 v='node_modules/@mediapipe/tasks-vision/'
 shutil.copy(v+'vision_bundle.mjs','www/mp/');shutil.copytree(v+'wasm','www/mp/wasm')
+if os.path.exists('mp/pose_lite.task'):shutil.copy('mp/pose_lite.task','www/mp/')
 if os.path.exists('mp/pose.task'):shutil.copy('mp/pose.task','www/mp/')
 elif os.environ.get('CI'):sys.exit('mp/pose.task fehlt')
 else:print('Hinweis: mp/pose.task fehlt, wird beim Bauen in der Cloud geladen')
